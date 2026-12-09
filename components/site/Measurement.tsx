@@ -10,7 +10,6 @@
 // never a session id.
 
 import { useEffect, useRef } from "react";
-import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { isPreviewDeployment, siteConfig } from "@/lib/site-config";
 import { track } from "@/lib/track";
@@ -18,6 +17,47 @@ import { track } from "@/lib/track";
 export default function Measurement() {
   const pathname = usePathname();
   const firstPage = useRef(true);
+
+  // The owner's analytics tags (site-config's analyticsTags) are appended by
+  // script elements in the head, here, on the production build only; the
+  // component itself renders nothing.
+  useEffect(() => {
+    if (isPreviewDeployment()) return;
+    const tags = siteConfig.analyticsTags;
+    if (!tags) return;
+    const added: HTMLScriptElement[] = [];
+    const add = (attrs: Record<string, string>, inline?: string) => {
+      const s = document.createElement("script");
+      for (const [k, v] of Object.entries(attrs)) s.setAttribute(k, v);
+      if (inline) s.textContent = inline;
+      document.head.appendChild(s);
+      added.push(s);
+    };
+    try {
+      if (tags.cloudflare?.token)
+        add({
+          src: "https://static.cloudflareinsights.com/beacon.min.js",
+          "data-cf-beacon": JSON.stringify({ token: tags.cloudflare.token }),
+          async: "true",
+        });
+      if (tags.plausible?.src)
+        add({ src: tags.plausible.src, "data-domain": tags.plausible.domain ?? "", defer: "true" });
+      if (tags.clarity?.id)
+        add({ src: `https://www.clarity.ms/tag/${tags.clarity.id}`, async: "true" });
+      if (tags.gtm?.id) {
+        add({ src: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tags.gtm.id)}`, async: "true" });
+        add(
+          { id: "analytics-gtag-init" },
+          `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${tags.gtm.id}');`,
+        );
+      }
+    } catch {
+      /* measurement must never break the page */
+    }
+    return () => {
+      for (const s of added) s.remove();
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -47,29 +87,5 @@ export default function Measurement() {
     }
   }, [pathname]);
 
-  if (isPreviewDeployment()) return null;
-  const tags = siteConfig.analyticsTags;
-  if (!tags) return null;
-
-  return (
-    <>
-      {tags.cloudflare?.token ? (
-        <Script
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon={JSON.stringify({ token: tags.cloudflare.token })}
-          strategy="afterInteractive"
-        />
-      ) : null}
-      {tags.plausible?.src ? (
-        <Script src={tags.plausible.src} data-domain={tags.plausible.domain} strategy="afterInteractive" />
-      ) : null}
-      {tags.clarity?.id ? <Script src={`https://www.clarity.ms/tag/${tags.clarity.id}`} strategy="afterInteractive" /> : null}
-      {tags.gtm?.id ? <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tags.gtm.id)}`} strategy="afterInteractive" /> : null}
-      {tags.gtm?.id ? (
-        <Script id="analytics-gtag-init" strategy="afterInteractive">
-          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${tags.gtm.id}');`}
-        </Script>
-      ) : null}
-    </>
-  );
+  return null;
 }
