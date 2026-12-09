@@ -1,33 +1,25 @@
 {
-  "title": "Refund Policy – Youtube Channel Analyzer",
-  "description": "When Youtube Channel Analyzer refunds a subscription and how cancelling works for monthly and yearly plans.",
-  "h1": "Refund policy",
-  "heroText": "Subscriptions cancel anytime. This page states when a refund applies and how to ask for one.",
+  "title": "Refund Policy — Youtube Channel Analyzer",
+  "description": "Refund Policy for Youtube Channel Analyzer: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Youtube Channel Analyzer. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling",
-      "body": "Cancel in your account any time before the next renewal date. Cancelling stops future charges immediately; the plan stays active until the end of the period you already paid for, and used analyses are not restored."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "when-refunded",
-      "title": "When a refund applies",
-      "body": "If you are charged after cancelling, or charged twice for the same period, the duplicate or mistaken charge is refunded in full. Refunds are not given for unused time after a normal cancellation, because the plan stays active to the end of the paid period."
-    },
-    {
-      "id": "how-to-ask",
-      "title": "How to ask",
-      "body": "Write through the form on the contact page with the email address used at payment and the date of the charge. Refunds go back to the original payment method within 5 to 10 business days."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Refund policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Youtube Channel Analyzer"
-    }
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-09"
   }
 }

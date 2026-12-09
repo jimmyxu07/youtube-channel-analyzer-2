@@ -33,6 +33,7 @@
 import { Children, isValidElement } from "react";
 import type { ReactNode } from "react";
 import { PageIndex } from "./PageIndex";
+import { renderCopy } from "../lib/renderCopy";
 
 /**
  * A page that reads long: three or more titled reading sections side by side in one parent, no aside and no tool.
@@ -48,7 +49,9 @@ const LAYOUT_CSS = `@layer theme, base, components, utilities;
 .ss-container{box-sizing:border-box;width:100%;max-width:var(--container,1200px);margin-inline:auto;padding-inline:var(--gutter,clamp(16px,4vw,32px))}
 .ss-section{padding-block:var(--space-section,clamp(56px,8vw,96px))}
 .ss-section:not(.ss-band)+.ss-section:not(.ss-band){padding-block-start:0}
-.ss-band{background:var(--surface-alt,var(--surface,transparent))}
+.ss-band{background:var(--surface-alt,var(--surface,transparent));color:var(--ink);--text:var(--ink);--text-muted:var(--ink-muted);--muted-on-dark:var(--ink-muted);--text-on-dark:var(--ink)}
+.ss-band :is(h1,h2,h3){color:var(--ink)}
+.ss-band .ss-lead{color:var(--ink-muted)}
 .ss-section>.ss-container{display:flex;flex-direction:column;gap:var(--space-group,clamp(20px,3vw,32px))}
 .ss-section[data-reading]>.ss-container{max-width:calc(80ch + 2 * var(--gutter,clamp(16px,4vw,32px)))}
 .ss-head,.ss-flow,.ss-point{display:flex;flex-direction:column;gap:var(--space-related,12px);min-width:0}
@@ -165,7 +168,7 @@ export function Section({ id, title, lead, aside, band, level = 2, className, ch
         {title || lead ? (
           <div className="ss-head">
             {title ? <Heading id={titleId}>{title}</Heading> : null}
-            {lead ? <p className="ss-lead lead">{lead}</p> : null}
+            {lead ? <p className="ss-lead lead">{typeof lead === "string" ? renderCopy(lead) : lead}</p> : null}
           </div>
         ) : null}
         {body.length || aside ? (

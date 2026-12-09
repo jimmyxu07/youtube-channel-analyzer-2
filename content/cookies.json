@@ -1,42 +1,25 @@
 {
-  "title": "Cookie Policy – Youtube Channel Analyzer",
-  "description": "The cookies Youtube Channel Analyzer sets and why: allowance counting, sign-in and payment sessions.",
-  "h1": "Cookie policy",
-  "heroText": "The site sets a small number of cookies, each tied to a function described here. No advertising cookies are used.",
+  "title": "Cookie Policy — Youtube Channel Analyzer",
+  "description": "Cookie Policy for Youtube Channel Analyzer: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Youtube Channel Analyzer. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies-used",
-      "title": "Cookies this site sets",
-      "body": "Three kinds, nothing else.",
-      "items": [
-        {
-          "title": "Allowance counting",
-          "body": "A cookie records that you have used your daily analyses, so the free limit works without an account."
-        },
-        {
-          "title": "Sign-in session",
-          "body": "If you sign in with Google, a session cookie keeps you signed in between visits."
-        },
-        {
-          "title": "Payment session",
-          "body": "Stripe sets its own cookies during checkout for fraud prevention. Those are governed by Stripe's own policies."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "controls",
-      "title": "Your controls",
-      "body": "You can clear or block cookies in your browser at any time. Blocking the allowance cookie resets the count of anonymous analyses; blocking the session cookie signs you out. The site works without cross-site tracking, and there is no banner to click through because only these functional cookies are set."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Youtube Channel Analyzer"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-09"
   }
 }
