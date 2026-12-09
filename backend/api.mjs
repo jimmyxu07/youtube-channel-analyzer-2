@@ -2,6 +2,7 @@
 // platform contract names: /api/analyze, /api/tracked, /api/pay/*, /api/auth/*,
 // and the site's contact store at POST /api/_site/contact.
 import { analyzeChannel } from "./analyze.mjs";
+import { handleEvent } from "./events.mjs";
 
 const PLANS = [
   { id: "anonymous", name: "Guest", price: null, analyses: { limit: 2, period: "day" } },
@@ -86,6 +87,9 @@ export async function handleApi(request, env) {
   if (!path.startsWith("/api/")) return null;
   const method = request.method.toUpperCase();
 
+  // --- Liveness: the smoke and monitors ping this first ---
+  if (path === "/api/health" && method === "GET") return json({ ok: true });
+
   // --- The health card ---
   if (path === "/api/analyze" && method === "POST") {
     const gate = await checkAllowance(env, request);
@@ -136,6 +140,9 @@ export async function handleApi(request, env) {
     }
     return errorJson(409, "sign_in_not_configured", "Sign-in is not available yet. The analyzer works without an account.");
   }
+
+  // --- Shipsite's event record (the site's measurement) ---
+  if (path === "/api/_site/events") return handleEvent(request, env);
 
   // --- Contact form ---
   if (path === "/api/_site/contact" && method === "POST") {

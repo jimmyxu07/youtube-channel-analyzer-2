@@ -4,6 +4,7 @@
 // lib/ui-strings passed in as props; this file imports no site data itself.
 
 import { usePathname } from "next/navigation";
+import Measurement from "@/components/site/Measurement";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -104,6 +105,7 @@ export function SiteChrome({ config, children }: { config: ChromeConfig; childre
       <SiteHeader config={config} />
       <main id="main" className="site-main">{children}</main>
       <SiteFooter config={config} />
+      <Measurement />
     </div>
   );
 }

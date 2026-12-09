@@ -8,6 +8,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
+import { taskAttempt, track } from "@/lib/track";
 
 type Month = { month: string; views: number | null };
 type Outlier = { videoId: string; title: string; views: number };
@@ -123,6 +124,8 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
       setStatus({ kind: "error", text: strings.chEmptyInput });
       return;
     }
+    const attempt = taskAttempt("channel-health");
+    track("task_start", { tool: "channel-health", attempt_id: attempt.id, retry: attempt.retry || undefined });
     setState("working");
     setBlocker(null);
     setCard(null);
@@ -146,10 +149,12 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
       if (res.ok && data?.ok && data.card) {
         stopProgress();
         setCard(data.card);
+        track("task_complete", { tool: "channel-health", attempt_id: attempt.id });
         setState("success");
         return;
       }
       const code = data?.error?.code ?? (res.status === 404 ? "channel_not_found" : res.status === 400 ? "invalid_channel" : "network_error");
+      track("task_error", { tool: "channel-health", attempt_id: attempt.id, reason: code });
       stopProgress();
       setState("error");
       if (code === "login_required") {
@@ -183,6 +188,7 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
     } catch {
       stopProgress();
       setState("error");
+      track("task_error", { tool: "channel-health", attempt_id: attempt.id, reason: "network_error" });
       setStatus({ kind: "error", text: strings.chErrorNetwork });
     }
   }

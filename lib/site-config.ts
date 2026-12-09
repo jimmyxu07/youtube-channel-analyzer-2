@@ -201,6 +201,17 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** The owner's analytics tags, rendered in production once they have added their ids. */
+  analyticsTags?: {
+    gtm?: { id?: string } | null;
+    plausible?: { src?: string; domain?: string } | null;
+    cloudflare?: { token?: string } | null;
+    clarity?: { id?: string } | null;
+  } | null;
+  /** How the site measures: "aggregate" (anonymous, no session id), "session" or "none". */
+  runtimePrivacy?: { analytics?: "aggregate" | "session" | "none"; requiresConsent?: boolean } | null;
+  /** The conversion block, split tests included. */
+  conversion?: { experiments?: unknown } | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
