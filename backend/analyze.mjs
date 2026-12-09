@@ -114,7 +114,7 @@ export async function analyzeChannel(input, env) {
   }
   const key = env?.YOUTUBE_DATA_API_KEY;
   if (!key) {
-    throw Object.assign(new Error("youtube_data_api_not_connected"), { status: 503, code: "youtube_data_api_not_connected", detail: "The YouTube Data API key is not connected yet." });
+    throw Object.assign(new Error("api_key_missing"), { status: 503, code: "api_key_missing", detail: "The YouTube Data API key is not connected yet." });
   }
   const part = resolved.channelId ? `id=${resolved.channelId}` : resolved.handle ? `forHandle=@${resolved.handle}` : `forUsername=${resolved.legacy}`;
   const data = await api(`channels?part=snippet,statistics,contentDetails&${part}`, key);

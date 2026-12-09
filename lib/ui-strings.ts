@@ -18,7 +18,6 @@ export type UiStrings = {
     channelNotFound: string;
     quotaLine: string;
     notConnectedNote: string;
-    exampleLabel: string;
     somethingWrong: string;
     vitalLabels: {
       subscribers: string;
@@ -33,11 +32,6 @@ export type UiStrings = {
     outliersTitle: string;
     earningsLabel: string;
     unofficialTag: string;
-    refineTitle: string;
-    refineViews: string;
-    refineViewsPlaceholder: string;
-    refineRpm: string;
-    refineRpmPlaceholder: string;
     limitCardTitle: string;
     limitWorkaround: string;
     freeLabel: string;
@@ -109,11 +103,6 @@ const en: UiStrings = {
     quotaLine: "You've used today's 2 free analyses. Next reset:",
     notConnectedNote:
       "This site's YouTube Data API key is not connected yet, so some figures stay hidden until it is.",
-    refineTitle: "Refine the earnings estimate (optional)",
-    refineViews: "Monthly views",
-    refineViewsPlaceholder: "e.g. 250000",
-    refineRpm: "RPM ($ per 1,000 views)",
-    refineRpmPlaceholder: "3.0",
     somethingWrong: "The analysis failed. Check the link and try again.",
     vitalLabels: {
       subscribers: "Subscribers",

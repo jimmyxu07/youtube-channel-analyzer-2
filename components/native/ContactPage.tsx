@@ -46,7 +46,7 @@ export default function ContactPage({ content }: { content: PageContent }) {
     <>
       <SiteHeader />
       <main id="main">
-        <div className="wrap page-head">
+        <div className="container page-head">
           <h1>{content.h1}</h1>
           <p className="lede">{renderCopy(content.heroText)}</p>
         </div>

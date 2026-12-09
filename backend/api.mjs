@@ -19,7 +19,7 @@ function json(body, status = 200, headers = {}) {
 }
 
 function errorJson(status, code, detail, headers = {}) {
-  return json({ ok: false, error: code, detail }, status, headers);
+  return json({ ok: false, error: { code, detail } }, status, headers);
 }
 
 function clientKey(request) {
@@ -91,9 +91,6 @@ export async function handleApi(request, env) {
   if (path === "/api/health" && method === "GET") return json({ ok: true });
 
   // --- The health card ---
-  if (path === "/api/analyze" && method === "GET") {
-    return errorJson(405, "method_not_allowed", "POST a channel to /api/analyze. GET is not supported.");
-  }
   if (path === "/api/analyze" && method === "POST") {
     const gate = await checkAllowance(env, request);
     if (gate.blocked) return gate.blocked;
@@ -111,7 +108,7 @@ export async function handleApi(request, env) {
   }
 
   // --- Tracked channels need an account ---
-  if ((path === "/api/tracked" || path === "/api/tracked-channels") && (method === "GET" || method === "POST")) {
+  if (path === "/api/tracked") {
     const body = method === "POST" ? await readJson(request) : {};
     return errorJson(401, "sign_in_required", "Sign in to track channels and see their history.", {
       "X-Allowance-Limit": "2",
@@ -125,13 +122,6 @@ export async function handleApi(request, env) {
     return json({ ok: true, project: env.SHIPSITE_PROJECT_ID ?? null, mode: "test", plans: PLANS });
   }
 
-  // --- Payment status: keysBound/mode read from the key checkout would charge with ---
-  if (path === "/api/pay/status" && method === "GET") {
-    const secret = env.PAYMENT_SECRET_KEY ?? env.PAYMENT_API_KEY ?? null;
-    const live = typeof secret === "string" && /^(sk|rk)_live_/.test(secret);
-    return json({ ok: true, keysBound: Boolean(secret), mode: secret ? (live ? "live" : "test") : null, project: env.SHIPSITE_PROJECT_ID ?? null, products: [] });
-  }
-
   // --- Payments: free-first launch, checkout not connected yet ---
   if (path === "/api/pay/checkout" || path === "/api/pay/portal") {
     return errorJson(409, "payments_not_connected", "Plans are not for sale yet. Every analyzer feature is free while launch lasts.");
@@ -140,34 +130,13 @@ export async function handleApi(request, env) {
     return errorJson(400, "bad_signature", "Webhook signature missing or unverifiable.");
   }
   if (path === "/api/pay/return") {
-    return new Response(null, { status: 303, headers: { Location: new URL("/", url).toString() } });
+    return Response.redirect(new URL("/", url).toString(), 303);
   }
 
   // --- Sign-in: not configured (free-first launch) ---
   if (path.startsWith("/api/auth/")) {
     if (path === "/api/auth/config" && method === "GET") {
       return json({ ok: true, sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) });
-    }
-    if (path === "/api/auth/google/start" && method === "GET") {
-      // Not configured: send the visitor back to the site with a plain notice,
-      // never a raw JSON error (backend contract: redirect or not-configured page).
-      if (!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET)) {
-        return new Response(null, { status: 302, headers: { Location: new URL("/?sign_in=google_auth_not_configured", url).toString() } });
-      }
-      const state = crypto.randomUUID();
-      const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
-      authUrl.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
-      authUrl.searchParams.set("redirect_uri", new URL("/api/auth/google/callback", url).toString());
-      authUrl.searchParams.set("response_type", "code");
-      authUrl.searchParams.set("scope", "openid email profile");
-      authUrl.searchParams.set("state", state);
-      return new Response(null, { status: 302, headers: { Location: authUrl.toString(), "Set-Cookie": `yca_oauth_state=${state}; HttpOnly; Secure; SameSite=Lax; Max-Age=600; Path=/` } });
-    }
-    if (path === "/api/auth/google/callback" && method === "GET") {
-      return new Response(null, { status: 302, headers: { Location: new URL("/", url).toString() } });
-    }
-    if (path === "/api/auth/logout" && method === "POST") {
-      return json({ ok: true }, 200, { "Set-Cookie": "yca_session=; HttpOnly; Secure; SameSite=Lax; Max-Age=0; Path=/" });
     }
     return errorJson(409, "sign_in_not_configured", "Sign-in is not available yet. The analyzer works without an account.");
   }
