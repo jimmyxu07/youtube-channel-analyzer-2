@@ -1,48 +1,35 @@
 {
   "title": "Terms of Service – Youtube Channel Analyzer",
-  "description": "The terms that govern use of Youtube Channel Analyzer: unofficial estimates, fair use of the allowance, subscriptions, and our independence from YouTube and Google.",
-  "h1": "Terms of Service",
-  "heroText": "By using this site you agree to these terms. They cover what the tool's estimates are, what your plan includes, and what you may not do with the service.",
-  "ctas": [
-    {
-      "label": "Read the refund policy",
-      "href": "/refund/",
-      "primary": false
-    }
-  ],
+  "description": "The terms that apply to using Youtube Channel Analyzer: what the tool provides, what the estimates mean, and subscription conditions.",
+  "h1": "Terms of service",
+  "heroText": "By using this site you agree to these terms. They are written plainly; the summary is the whole agreement.",
+  "ctas": [],
   "sections": [
     {
-      "id": "estimates",
-      "title": "Estimates are unofficial",
-      "body": "The estimated earnings range on every health card and in the Money Calculator is an estimate computed from published RPM ranges. It is not YouTube's own figure and not financial advice. Actual earnings depend on niche, season, advertiser demand and deal terms only YouTube and your sponsors see."
+      "id": "service",
+      "title": "What the service provides",
+      "body": "The site analyzes publicly available YouTube channel statistics and produces an unofficial health card and earnings range. Figures are informational: earnings estimates use public revenue-per-view ranges and do not reflect any channel's actual income. Nothing here is financial, investment or business advice.",
+      "items": [
+        {
+          "title": "Independent site",
+          "body": "The site is independent and is not affiliated with, endorsed by or sponsored by YouTube or Google. YouTube is a trademark of Google LLC, referenced here only to describe the data the tool reads."
+        },
+        {
+          "title": "Fair use of the tool",
+          "body": "Automated scraping of this site, reselling analysis results as a service, or circumventing allowance limits is not permitted."
+        }
+      ]
     },
     {
-      "id": "independence",
-      "title": "Independent site, no affiliation",
-      "body": "Youtube Channel Analyzer is an independent site run by its owner. It is not affiliated with, endorsed by or sponsored by YouTube, Google, Social Blade, vidIQ or HypeAuditor. YouTube is a trademark of Google LLC, named here only to describe what the tool analyzes. Channel data is read through the YouTube Data API under Google's API Services Terms of Service."
-    },
-    {
-      "id": "fair-use",
-      "title": "Fair use of the service",
-      "body": "Each account is for one person or team. Do not script or automate requests to dodge the allowance, resell raw access to the API, or use the tool to harass or defame creators. We may suspend accounts that do, with the unused part of the period refunded."
-    },
-    {
-      "id": "plans-cancellation",
-      "title": "Plans, billing and cancellation",
-      "body": "Pro costs $9 a month or $90 a year for 500 analyses a month; Studio costs $29 a month or $290 a year for 2000 analyses a month. Plans renew until you cancel; cancellation takes effect at the end of the paid period. Prices and limits live on the pricing page, and refunds are governed by the refund policy."
-    },
-    {
-      "id": "liability",
-      "title": "No warranty",
-      "body": "The service is provided as is. Public channel data can be delayed or revised by YouTube, and estimates can be wrong; do not sign contracts on them alone. To the fullest extent the law allows, the site's liability is limited to what you paid it in the twelve months before a claim."
+      "id": "subscriptions",
+      "title": "Subscriptions",
+      "body": "Paid plans bill monthly or yearly in advance and renew until cancelled. Cancelling stops the next charge; the plan stays active to the end of the paid period. Refunds follow the refund policy page. Prices may change with notice before a renewal."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": "https://site.example/terms/#webpage",
-    "url": "https://site.example/terms/",
-    "name": "Terms of Service – Youtube Channel Analyzer",
+    "@type": "Article",
+    "headline": "Terms of service",
     "publisher": {
       "@type": "Organization",
       "name": "Youtube Channel Analyzer"

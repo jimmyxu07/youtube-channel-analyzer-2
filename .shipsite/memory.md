@@ -17,7 +17,8 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-09 · 首页首屏已绘制（1 次 render 已消耗，不能再画）。渲染实测发现 6+1 项问题，修复已全部写回契约的 visual_recipe.css 与 variant_defaults：输入框边框 #51656f（≥3:1）、手机端菜单按钮折叠导航、手机端工具卡置顶+lede 两行截断、结果入场动效+prefers-reduced-motion、去 header/footer hairline 改色阶 #0a1922、可读文字最小 15p — why: check_design 通过的契约若不带这些修复，构建会把首版草稿的缺陷原样上线。 (from run_b82721ea-59b-design)
 - 2026-12-09 · render_draft 无法运行：工作区未连接 Cloudflare 浏览器（owner_browser_unavailable:not_connected），首页草稿已写好并通过 self_check，只能等浏览器连接后再截图渲染。 — why: 2026-12 设计阶段：check_design 已通过，/ 的首屏草稿（含 h1「YouTube Channel Analyzer: your channel, one card.」）保留在工具中，渲染截图被平台阻塞，非设计缺陷。 (from run_71d14d75-706-design)
 
 ## Lessons
-_(none yet)_
+- 2026-12-09 · 首页 h1 必须携带主关键词「youtube channel analyzer」原词（冻结文案），品牌语 headline「Your channel, one card.」只能放在 brand_voice.headline，不能当页面 h1。 — why: render_draft 拒绝了品牌语 h1：网站名即关键词，访客和搜索引擎首先读 h1。 (from run_b82721ea-59b-design)

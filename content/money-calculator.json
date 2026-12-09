@@ -1,0 +1,141 @@
+{
+  "title": "YouTube Money Calculator – Estimate Channel Earnings",
+  "description": "Type a channel's monthly views and get a monthly and yearly earnings estimate from public RPM ranges. Free to start, no sign-up, clearly labelled unofficial.",
+  "h1": "YouTube money calculator",
+  "heroText": "Type a channel's monthly view count and see what those views roughly earn: a monthly figure, a yearly figure, shown as a low-to-high range and labelled for what it is — an unofficial estimate. Free to try, 2 estimates a day without an account, nothing to install. For the full picture of a channel, use the [YouTube channel analyzer](/) instead.",
+  "ctas": [
+    {
+      "label": "Estimate my earnings",
+      "href": "/youtube-money-calculator/",
+      "primary": true
+    },
+    {
+      "label": "Analyze a full channel",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Type views, get a range",
+      "body": "One number in, two out. The calculator turns the monthly views you type into a monthly and yearly earnings range, using public rate ranges for advertising on YouTube videos.",
+      "items": [
+        {
+          "title": "Monthly and yearly, side by side",
+          "body": "The result shows the same estimate on both time scales, so a one-off viral month and a steady year read differently."
+        },
+        {
+          "title": "A range, never one number",
+          "body": "Real rates vary too much for a single figure. The calculator shows the low and high ends of the range instead of pretending to know your exact payout."
+        },
+        {
+          "title": "Labelled as an estimate",
+          "body": "Every result carries the unofficial label. This tool has no connection to your YouTube account and no access to YouTube's own revenue records."
+        }
+      ]
+    },
+    {
+      "id": "how-estimates-work",
+      "title": "How the estimate is built",
+      "body": "Views are the input; the rate is the uncertainty. Here is where both come from.",
+      "steps": [
+        {
+          "title": "Revenue per thousand views",
+          "body": "Ad revenue on YouTube is usually talked about as a rate per 1,000 views, called RPM. The calculator multiplies your monthly views by a range of public RPM figures rather than one average, because rates differ widely by niche, audience country, season and video length."
+        },
+        {
+          "title": "Views are not all worth the same",
+          "body": "A view on a ten-minute video with mid-roll ads usually earns more than a Short. When you type a channel's views, note whether they come mostly from Shorts or long-form: the estimate treats long-form views as the higher-earning case."
+        },
+        {
+          "title": "Ad revenue is only part of the money",
+          "body": "YouTube shares ad revenue with creators in its Partner Program; memberships, Super Chats and sponsorships are outside this estimate. YouTube itself does not publish what an individual channel earns, which is why every result here says unofficial."
+        }
+      ],
+      "image": {
+        "src": "/images/creator-filming-desk.png",
+        "alt": "A creator's filming desk with camera gear",
+        "credit": "Jakub Zerdzicki via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/creative-workspace-with-vintage-photography-gear-38097318/"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Estimate questions",
+      "body": "Four questions cover most messages we get: which views to enter, what the number includes, and how honest a single range can be."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which view count should I type?",
+      "answer": "The channel's views over roughly the last 30 days, which YouTube shows on the channel and on every video's stats. Note that only a share of views are monetized: some viewers skip ads or use ad blockers, so a channel's real payout sits below what its raw views suggest."
+    },
+    {
+      "question": "Does the estimate include memberships and sponsorships?",
+      "answer": "No. The calculator estimates advertising revenue only, the part of a creator's income that scales directly with views. Brand deals, memberships and product sales can be a large share of a real channel's income, and they do not appear in this number."
+    },
+    {
+      "question": "Is the result what YouTube actually pays?",
+      "answer": "It cannot be. YouTube does not publish per-channel earnings, and its revenue share applies to creators in the Partner Program. The result is an unofficial magnitude estimate built from public rate ranges. If a figure looks implausible for your channel, check the assumptions or [tell us](/contact/)."
+    },
+    {
+      "question": "How do I find a channel's monthly views?",
+      "answer": "Run the channel through the [YouTube channel analyzer](/): the health card shows total views and recent uploads, and the calculator's method pairs those views with public rates. What we keep from your analyses is described in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "YouTube Money Calculator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "url": "https://site.example/youtube-money-calculator/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which view count should I type?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The channel's views over roughly the last 30 days. Only a share of views are monetized, so real payout sits below what raw views suggest."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the estimate include memberships and sponsorships?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The calculator estimates advertising revenue only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the result what YouTube actually pays?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It cannot be. YouTube does not publish per-channel earnings. The result is an unofficial magnitude estimate built from public rate ranges."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I find a channel's monthly views?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run the channel through the YouTube channel analyzer: the health card shows total views and recent uploads."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

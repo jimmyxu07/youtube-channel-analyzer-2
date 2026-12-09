@@ -1,16 +1,11 @@
 {
   "title": "Contact Youtube Channel Analyzer",
-  "description": "Write to the owner of Youtube Channel Analyzer: a result that looks wrong, a missing feature, a billing or privacy question. The contact form reaches the site's owner directly.",
-  "h1": "Contact Youtube Channel Analyzer",
-  "heroText": "Youtube Channel Analyzer is an independent site run by its owner, and the form below goes straight to them. Write in English or Chinese; either is read. Use this page for anything a channel analysis raised: a result that looks wrong, a missing feature, a billing question, or a request about your data.",
+  "description": "Write to the owner of Youtube Channel Analyzer about a wrong result, a missing feature, a billing question or a privacy request.",
+  "h1": "Contact",
+  "heroText": "Youtube Channel Analyzer is an independent site run by its owner. The message form below reaches the owner directly.",
   "ctas": [
     {
-      "label": "Open the pricing page",
-      "href": "/pricing/",
-      "primary": false
-    },
-    {
-      "label": "Back to the analyzer",
+      "label": "Analyze a channel",
       "href": "/",
       "primary": true
     }
@@ -18,40 +13,37 @@
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What you can write about",
-      "body": "Most messages fall into one of these. Pick whichever fits; the form is the same.",
+      "title": "What to write about",
+      "body": "Most messages fall into one of these kinds. Include the details listed so the answer can be useful.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the channel URL, @handle or channel ID you entered and the number you expected. Estimates such as views per subscriber or monthly earnings depend on published RPM ranges, so say which figure surprised you."
+          "body": "Paste the channel URL or handle you analyzed and the number you expected. Public figures come from YouTube's own data, but how growth, views per subscriber or earnings ranges are computed can be worth a second look."
         },
         {
-          "title": "A missing feature or a suggestion",
-          "body": "Tell us the job you were trying to finish. The card you see today covers subscribers, total views, upload consistency, growth charts, similar channels and estimated earnings; anything beyond that starts as a request like this one."
+          "title": "A missing feature",
+          "body": "Say what you tried to do and where you got stuck. Requests shape what gets built next."
         },
         {
-          "title": "Billing or privacy",
-          "body": "Plan and payment questions go here too, as do requests to delete your account data. See the refund policy and privacy policy for what each covers before you write."
+          "title": "Billing or plans",
+          "body": "Include the email address on the payment and roughly when you paid. Plan and refund terms are described on the pricing and refund policy pages."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say what data concerns you. Requests are handled under the privacy policy."
         }
       ]
     },
     {
-      "id": "what-to-include",
-      "title": "What to include so we can act",
-      "body": "One channel link and one question get answered fastest. For a wrong result, include your input and the result you expected. For billing, include the plan name and the date you were charged. Messages without a channel link or an order date often need a second round of questions, which slows everyone down."
-    },
-    {
       "id": "limits",
       "title": "What this site cannot help with",
-      "body": "This site reads public channel data and returns estimates; it is not YouTube support. Questions about your YouTube account, monetization approval, strikes or a hacked channel belong with YouTube itself. We also cannot recover a channel that is not yours, verify anyone's income, or change the figures YouTube publishes."
+      "body": "The site cannot manage, verify, recover or claim any YouTube account, and it cannot change the public numbers a channel shows. For those, contact YouTube directly. There is also no paid consulting or channel growth service here — the product is the analyzer itself."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": "https://site.example/contact/#webpage",
-    "url": "https://site.example/contact/",
-    "name": "Contact Youtube Channel Analyzer",
+    "@type": "Article",
+    "headline": "Contact Youtube Channel Analyzer",
     "publisher": {
       "@type": "Organization",
       "name": "Youtube Channel Analyzer"

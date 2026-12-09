@@ -1,16 +1,20 @@
 {
   "available": [
     "/images/analytics-review-laptop.png",
+    "/images/contact-writing-note.png",
     "/images/creator-filming-desk.png",
     "/images/creator-planning-notebook.png",
     "/images/phone-creator-commute.png",
+    "/images/pricing-creators-desk.png",
     "/images/video-gear-shelf.png",
     "/images/vision-manifest.json",
-    "/images/entities/home-input-output.svg",
-    "/images/entities/anon-allowance.svg",
-    "/images/entities/monthly-allowance.svg",
-    "/images/entities/prices.svg",
-    "/images/entities/card-contents.svg"
+    "/images/entities/plan-price-free.svg",
+    "/images/entities/plan-price-pro.svg",
+    "/images/entities/plan-price-studio.svg",
+    "/images/entities/plan-analyses.svg",
+    "/images/entities/plan-billing.svg",
+    "/images/entities/plan-signin.svg",
+    "/images/entities/plan-fit.svg"
   ],
   "missing": []
 }

@@ -1,57 +1,45 @@
 {
   "title": "Privacy Policy – Youtube Channel Analyzer",
-  "description": "How Youtube Channel Analyzer handles the channel links you analyze, your account data and your payments. Plain words, no dark patterns.",
-  "h1": "Privacy Policy",
-  "heroText": "This policy explains what the site stores when you analyze a channel, sign in, or buy a plan. The short version: we keep what the tool needs to run and what you ask us to keep, and we delete account data when you ask.",
-  "ctas": [
-    {
-      "label": "Contact the owner",
-      "href": "/contact/",
-      "primary": false
-    }
-  ],
+  "description": "How Youtube Channel Analyzer handles the channel URLs you paste, your account data if you sign in, and payment data if you subscribe.",
+  "h1": "Privacy policy",
+  "heroText": "This page explains what data the site collects, why, and how to have it deleted. Last updated: 2026-12-09.",
+  "ctas": [],
   "sections": [
     {
-      "id": "data-we-process",
+      "id": "what-we-process",
       "title": "What we process",
-      "body": "Each analysis sends the visitor's input to the site's server.",
+      "body": "Every analysis sends the channel URL, handle or ID you paste to the site's server. The server reads the channel's public statistics through the YouTube Data API, YouTube's official interface for public channel data, and returns the health card. We do not read private analytics, videos set to unlisted or private, or anything behind a sign-in.",
       "items": [
         {
-          "title": "The channel you look up",
-          "body": "The channel URL, @handle or channel ID you paste, and the card it produced, so the result can be shown to you."
+          "title": "Anonymous visitors",
+          "body": "A cookie or similar identifier counts your daily analyses (2 a day) so the free limit works without an account. No name or email is collected."
         },
         {
-          "title": "Account data, if you sign in",
-          "body": "When you sign in with Google, we receive your email address and Google account ID to count your 60 free monthly analyses. We never post anywhere on your behalf."
+          "title": "Signed-in visitors",
+          "body": "Signing in with Google shares your email address and basic profile with the site. It is used only to recognize your account and apply the 60 monthly analyses."
         },
         {
-          "title": "Payment data",
-          "body": "Paid plans are billed through Stripe. Your card details go to Stripe, not to this site; we keep only your plan, its status and the Stripe customer reference."
+          "title": "Subscribers",
+          "body": "Payments run through Stripe. The site records your plan, billing period and payment status; card details stay with Stripe."
         }
       ]
     },
     {
-      "id": "youtube-data-api",
-      "title": "Channel data comes from YouTube's API",
-      "body": "Channel figures such as subscribers, total views and upload dates are read through the YouTube Data API, Google's official interface for public channel data, under its API Services Terms of Service. The site uses that data to build the health card and never sells raw API data to anyone."
-    },
+      "id": "retention",
+      "title": "How long data is kept",
+      "body": "Analysis inputs are kept only as long as needed to serve the request and count allowances. You can ask for deletion of anything tied to your account at any time through the contact page, and it is removed within 30 days."
+    }
+  ],
+  "faq": [
     {
-      "id": "retention-rights",
-      "title": "Keeping and deleting your data",
-      "body": "We keep analysis records only to serve the result and count the allowance. Ask through the contact form and we delete your account and its analysis history, usually within 7 days. We do not sell personal data and do not run advertising trackers on the tool pages."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "question": "Who can I contact about my data?",
+      "answer": "Write through the form on the contact page and say what data concerns you. Deletion and access requests are handled under this policy within 30 days."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": "https://site.example/privacy/#webpage",
-    "url": "https://site.example/privacy/",
-    "name": "Privacy Policy – Youtube Channel Analyzer",
+    "@type": "Article",
+    "headline": "Privacy policy",
     "publisher": {
       "@type": "Organization",
       "name": "Youtube Channel Analyzer"

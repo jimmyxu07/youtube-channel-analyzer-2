@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T05:18:26.099Z",
+  "updatedAt": "2026-12-09T13:40:47.422Z",
   "assets": {
     "/images/analytics-review-laptop.png": {
       "path": "/images/analytics-review-laptop.png",
@@ -28,6 +28,40 @@
       "annotator": "vlm",
       "annotatedAt": "2026-12-09T05:18:26.099Z",
       "sourceEtag": "dfa3d1fb03ea4fcc79bc90e4184fecb4"
+    },
+    "/images/contact-writing-note.png": {
+      "path": "/images/contact-writing-note.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#c5c6ca",
+        "#a7a6a5",
+        "#898886",
+        "#b9bcc4",
+        "#b9b6b8"
+      ],
+      "contentDescription": "A person's hands writing on a pink sticky note with a pen at a perforated metal table beside a laptop and a takeaway coffee cup.",
+      "subjectTags": [
+        "hands",
+        "sticky-note",
+        "writing",
+        "laptop",
+        "coffee",
+        "table"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T13:40:47.422Z",
+      "sourceEtag": "885a2c8abb5c017e2be697172c97ab0e"
     },
     "/images/creator-filming-desk.png": {
       "path": "/images/creator-filming-desk.png",
@@ -111,6 +145,41 @@
       "annotatedAt": "2026-12-09T05:18:26.099Z",
       "sourceEtag": "8f4b9effb135b54334ef51d3d1d3c70a"
     },
+    "/images/pricing-creators-desk.png": {
+      "path": "/images/pricing-creators-desk.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#a79988",
+        "#383a37",
+        "#232927",
+        "#35352b",
+        "#4c4e48"
+      ],
+      "contentDescription": "A desk with a mechanical keyboard, monitor showing video color-grading software scopes, laptop, coffee cup, smartphone, and plant in shallow focus.",
+      "subjectTags": [
+        "desk",
+        "keyboard",
+        "monitor",
+        "video-editing",
+        "workspace",
+        "creator"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T13:40:47.422Z",
+      "sourceEtag": "dfe73383de10134e31ed84d6216210e8"
+    },
     "/images/video-gear-shelf.png": {
       "path": "/images/video-gear-shelf.png",
       "width": 975,
@@ -140,6 +209,6 @@
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-12-09T05:18:26.099Z"
+    "lastVlmSuccessAt": "2026-12-09T13:40:47.422Z"
   }
 }
