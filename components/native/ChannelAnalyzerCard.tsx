@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { UiStrings } from "../../lib/ui-strings";
 import { LimitCard, OfferCard, type PaywallOffer } from "../Paywall";
 
@@ -55,6 +55,8 @@ export const ENTRY_OFFER: PaywallOffer = {
 
 export default function ChannelAnalyzerCard({ s }: { s: ChannelStrings }) {
   const [channel, setChannel] = useState("");
+  const [views, setViews] = useState("");
+  const [rpm, setRpm] = useState("");
   const [state, setState] = useState<"idle" | "working" | "done" | "error">("idle");
   const [stage, setStage] = useState(s.stageResolving);
   const [progress, setProgress] = useState(0);
@@ -62,12 +64,45 @@ export default function ChannelAnalyzerCard({ s }: { s: ChannelStrings }) {
   const [error, setError] = useState<{ code: string; detail: string } | null>(null);
   const [quota, setQuota] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const viewsRef = useRef<HTMLInputElement | null>(null);
+  const rpmRef = useRef<HTMLInputElement | null>(null);
 
   const ready = channel.trim().length > 3;
 
+  // A visitor may type before React hydrates: the controlled value would wipe
+  // it, so on mount take whatever is already in the box.
+  useEffect(() => {
+    const el = inputRef.current;
+    if (el && el.value.trim().length > 3) setChannel(el.value);
+  }, []);
+
+  // Ask the Worker once whether the YouTube Data API key is connected, so a
+  // not-connected visitor never fires a request that can only fail.
+  const [notConnected, setNotConnected] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/analyze")
+      .then((r) => (r.ok ? r.json() : { connected: true }))
+      .then((j: { connected?: boolean }) => {
+        if (alive && j.connected === false) setNotConnected(true);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   async function run() {
-    if (!ready) {
+    // Uncontrolled input: read the box, so text typed before hydration still runs.
+    const value = (inputRef.current?.value ?? channel).trim();
+    if (!value || value.length <= 3) {
       inputRef.current?.focus();
+      return;
+    }
+    if (notConnected) {
+      setState("error");
+      setCard(null);
+      setError({ code: "youtube_data_api_not_connected", detail: s.notConnectedNote });
       return;
     }
     setState("working");
@@ -81,10 +116,13 @@ export default function ChannelAnalyzerCard({ s }: { s: ChannelStrings }) {
       const res = await fetch("/api/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ channel }),
+        body: JSON.stringify({ channel: value }),
       });
       clearInterval(timer);
       const body = await res.json();
+      // Contract shape is a top-level string `error`; tolerate an object shape too.
+      const code = typeof body.error === "string" ? body.error : (body.error?.code ?? body.error ?? "error");
+      const detailMsg = body.detail ?? (typeof body.error === "object" ? body.error?.detail : undefined) ?? s.somethingWrong;
       if (res.ok) {
         setProgress(100);
         setStage(s.stageDone);
@@ -92,19 +130,19 @@ export default function ChannelAnalyzerCard({ s }: { s: ChannelStrings }) {
         setState("done");
       } else if (res.status === 429) {
         setQuota(body.resets_at ?? "");
-        setError({ code: body.error ?? "quota_exceeded", detail: `${s.quotaLine} ${body.resets_at ?? ""}`.trim() });
+        setError({ code, detail: `${s.quotaLine} ${body.resets_at ?? ""}`.trim() });
         setState("error");
       } else {
         setError({
-          code: body.error ?? "error",
+          code,
           detail:
-            body.error === "invalid_channel"
+            code === "invalid_channel"
               ? s.invalidChannel
-              : body.error === "channel_not_found"
+              : code === "channel_not_found"
                 ? s.channelNotFound
-                : body.error === "youtube_data_api_not_connected"
+                : code === "youtube_data_api_not_connected"
                   ? s.notConnectedNote
-                  : body.detail || body.error || s.somethingWrong,
+                  : detailMsg,
         });
         setState("error");
       }
@@ -126,8 +164,9 @@ export default function ChannelAnalyzerCard({ s }: { s: ChannelStrings }) {
         <input
           id="channel-input"
           className="input"
+          data-tool-input="channel"
           type="text"
-          value={channel}
+          defaultValue=""
           placeholder={s.fieldPlaceholder}
           ref={inputRef}
           onChange={(e) => setChannel(e.target.value)}
@@ -141,10 +180,29 @@ export default function ChannelAnalyzerCard({ s }: { s: ChannelStrings }) {
           {state === "error" && error ? error.detail : ""}
         </p>
       </div>
+      <p className="example-line">
+        <button
+          type="button"
+          className="link-btn"
+          data-shipsite-example="channel-health-card"
+          data-shipsite-example-credit="Example channel: NASA's public YouTube channel (youtube.com/@NASA)"
+          onClick={() => {
+            const el = inputRef.current;
+            if (el) {
+              el.value = "@NASA";
+              el.dispatchEvent(new Event("input", { bubbles: true }));
+              setChannel("@NASA");
+            }
+          }}
+        >
+          {s.exampleLabel}
+        </button>
+      </p>
       <button
         type="button"
         className="btn-primary"
         data-cta="analyze"
+        data-jtbd-action="analyze-channel"
         aria-disabled={!ready && !busy ? "true" : undefined}
         aria-busy={busy || undefined}
         onClick={run}

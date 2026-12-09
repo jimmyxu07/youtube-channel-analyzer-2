@@ -3,6 +3,7 @@ import type { PageContent } from "../../lib/content";
 import { Section, Points, Cards, Closing } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import ChannelAnalyzerCard from "./ChannelAnalyzerCard";
+import EstimatorCard from "./EstimatorCard";
 import { defaultUiStrings } from "../../lib/ui-strings";
 import { renderCopy } from "../../lib/renderCopy";
 
@@ -54,7 +55,7 @@ export default function HomePage({ content }: NativeRouteProps) {
       </a>
       <SiteHeader />
       <main id="main">
-        <div className="container hero">
+        <div className="wrap hero">
           <div className="hero-copy">
             <h1>{c.h1}</h1>
             <p className="lede">
@@ -65,6 +66,10 @@ export default function HomePage({ content }: NativeRouteProps) {
             <ChannelAnalyzerCard s={s} />
           </div>
         </div>
+
+        <section className="wrap est-section" id="estimate" aria-label="Estimate earnings without a channel link">
+          <EstimatorCard s={defaultUiStrings.estimator} />
+        </section>
 
         {tool ? (
           <Section title={tool.title} id={tool.id}>

@@ -17,7 +17,7 @@ export default function PricingPage({ content }: { content: PageContent }) {
     <>
       <SiteHeader />
       <main id="main">
-        <div className="container page-head">
+        <div className="wrap page-head">
           <h1>{content.h1}</h1>
           <p className="lede">{renderCopy(content.heroText)}</p>
         </div>

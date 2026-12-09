@@ -19,15 +19,15 @@
     {
       "id": "tool",
       "title": "Type views, get a range",
-      "body": "One number in, two out. The calculator turns the monthly views you type into a monthly and yearly earnings range, using public rate ranges for advertising on YouTube videos.",
+      "body": "One number in, two out. The calculator turns the monthly views you type into a monthly and yearly earnings figure, using an RPM rate you can set yourself, and shows the low and high ends of the public rate range beside your figure.",
       "items": [
         {
           "title": "Monthly and yearly, side by side",
-          "body": "The result shows the same estimate on both time scales, so a one-off viral month and a steady year read differently."
+          "body": "The result shows the same estimate on both time scales at your chosen rate, so a one-off viral month and a steady year read differently."
         },
         {
           "title": "A range, never one number",
-          "body": "Real rates vary too much for a single figure. The calculator shows the low and high ends of the range instead of pretending to know your exact payout."
+          "body": "Real rates vary too much for a single figure. Your typed RPM gives the central figure; the result also shows the yearly range the calculator builds from the lowest ($0.50) and highest ($15) public RPM rates, so you can see how much the rate assumption moves the answer."
         },
         {
           "title": "Labelled as an estimate",
@@ -39,31 +39,31 @@
       "id": "how-estimates-work",
       "title": "How the estimate is built",
       "body": "Views are the input; the rate is the uncertainty. Here is where both come from.",
-      "steps": [
-        {
-          "title": "Revenue per thousand views",
-          "body": "Ad revenue on YouTube is usually talked about as a rate per 1,000 views, called RPM. The calculator multiplies your monthly views by a range of public RPM figures rather than one average, because rates differ widely by niche, audience country, season and video length."
-        },
-        {
-          "title": "Views are not all worth the same",
-          "body": "A view on a ten-minute video with mid-roll ads usually earns more than a Short. When you type a channel's views, note whether they come mostly from Shorts or long-form: the estimate treats long-form views as the higher-earning case."
-        },
-        {
-          "title": "Ad revenue is only part of the money",
-          "body": "YouTube shares ad revenue with creators in its Partner Program; memberships, Super Chats and sponsorships are outside this estimate. YouTube itself does not publish what an individual channel earns, which is why every result here says unofficial."
-        }
-      ],
       "image": {
         "src": "/images/creator-filming-desk.png",
         "alt": "A creator's filming desk with camera gear",
         "credit": "Jakub Zerdzicki via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/creative-workspace-with-vintage-photography-gear-38097318/"
-      }
+      },
+      "steps": [
+        {
+          "title": "Revenue per thousand views",
+          "body": "Ad revenue on YouTube is usually talked about as a rate per 1,000 views, called RPM. The card starts at $3 RPM — a common mid-range figure — and multiplies your monthly views by it. Rates differ widely by niche, audience country, season and video length, so you can change the RPM field to match what your niche is reported to earn."
+        },
+        {
+          "title": "Setting the RPM yourself",
+          "body": "If you type an RPM outside the usual public range of $0.50 to $15, the calculator warns you before you keep the figure, and the yearly range it shows widens accordingly. The rate you type is your assumption; nothing is fetched from your account."
+        },
+        {
+          "title": "Ad revenue is only part of the money",
+          "body": "YouTube shares ad revenue with creators in its Partner Program; memberships, Super Chats and sponsorships are outside this estimate. YouTube itself does not publish what an individual channel earns, which is why every result here says unofficial."
+        }
+      ]
     },
     {
       "id": "faq",
-      "title": "Estimate questions",
-      "body": "Four questions cover most messages we get: which views to enter, what the number includes, and how honest a single range can be."
+      "title": "Questions people ask",
+      "body": "Short answers to what visitors ask most about the estimate."
     }
   ],
   "faq": [
@@ -72,16 +72,16 @@
       "answer": "The channel's views over roughly the last 30 days, which YouTube shows on the channel and on every video's stats. Note that only a share of views are monetized: some viewers skip ads or use ad blockers, so a channel's real payout sits below what its raw views suggest."
     },
     {
+      "question": "Which RPM should I use?",
+      "answer": "The card defaults to $3, a common mid-range figure. If you know your niche's reported RPM, type it in the rate field; values below $0.50 or above $15 trigger a warning, because they sit outside the public range most channels report."
+    },
+    {
       "question": "Does the estimate include memberships and sponsorships?",
       "answer": "No. The calculator estimates advertising revenue only, the part of a creator's income that scales directly with views. Brand deals, memberships and product sales can be a large share of a real channel's income, and they do not appear in this number."
     },
     {
       "question": "Is the result what YouTube actually pays?",
-      "answer": "It cannot be. YouTube does not publish per-channel earnings, and its revenue share applies to creators in the Partner Program. The result is an unofficial magnitude estimate built from public rate ranges. If a figure looks implausible for your channel, check the assumptions or [tell us](/contact/)."
-    },
-    {
-      "question": "How do I find a channel's monthly views?",
-      "answer": "Run the channel through the [YouTube channel analyzer](/): the health card shows total views and recent uploads, and the calculator's method pairs those views with public rates. What we keep from your analyses is described in the [privacy policy](/privacy/)."
+      "answer": "It cannot be. YouTube does not publish per-channel earnings, and its revenue share applies to creators in the Partner Program. The result is an unofficial magnitude estimate built from the RPM you type and the public low-to-high range. If a figure looks implausible for your channel, check the assumptions or [tell us](/contact/)."
     }
   ],
   "schema": {

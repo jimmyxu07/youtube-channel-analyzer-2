@@ -258,6 +258,30 @@
 ],
   "navGroups": [],
   "navMore": [],
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        { "label": "Channel analyzer", "href": "/" },
+        { "label": "Money calculator", "href": "/youtube-money-calculator/" },
+        { "label": "Pricing", "href": "/pricing/" }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [{ "label": "Contact", "href": "/contact/" }]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        { "label": "Privacy Policy", "href": "/privacy/" },
+        { "label": "Terms of Service", "href": "/terms/" },
+        { "label": "Cookie Policy", "href": "/cookies/" },
+        { "label": "Refund Policy", "href": "/refund/" }
+      ]
+    }
+  ],
+  "footerNote": "Unofficial tool built on public YouTube data. Not affiliated with YouTube or Google.",
   "design": {
   "background": "#0c1f2a",
   "surface": "#ffffff",

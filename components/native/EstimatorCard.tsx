@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { UiStrings } from "../../lib/ui-strings";
 
 export type EstimatorStrings = UiStrings["estimator"];
@@ -8,8 +8,9 @@ export type EstimatorStrings = UiStrings["estimator"];
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
 export default function EstimatorCard({ s }: { s: EstimatorStrings }) {
-  const [views, setViews] = useState("");
-  const [rpm, setRpm] = useState("3");
+  const viewsRef = useRef<HTMLInputElement | null>(null);
+  const rpmRef = useRef<HTMLInputElement | null>(null);
+  const [views, setViews] = useState("");  const [rpm, setRpm] = useState("");
   const [warned, setWarned] = useState(false);
   const [error, setError] = useState("");
 
@@ -29,20 +30,27 @@ export default function EstimatorCard({ s }: { s: EstimatorStrings }) {
   }, [ready, viewsNum, rpmNum]);
 
   function run() {
-    if (!viewsValid) {
-      setError(views.trim() === "" ? s.missingViews : s.invalidViews);
+    // Read the boxes themselves: text typed before hydration still counts.
+    const v = viewsRef.current?.value ?? views;
+    const r = rpmRef.current?.value ?? rpm;
+    const vn = Number(v.replace(/[,\s]/g, ""));
+    const rn = Number(r);
+    if (v.trim() === "" || !Number.isFinite(vn) || vn <= 0) {
+      setError(v.trim() === "" ? s.missingViews : s.invalidViews);
       return;
     }
-    if (!rpmValid) {
+    if (r.trim() === "" || !Number.isFinite(rn) || rn < 0) {
       setError(s.invalidRpm);
       return;
     }
+    setViews(v);
+    setRpm(r);
     setError("");
-    setWarned(rpmNum < 0.5 || rpmNum > 15);
+    setWarned(rn < 0.5 || rn > 15);
   }
 
   return (
-    <div className="tool-card" data-tool="youtube-money-estimate" data-state={figures ? "done" : "idle"}>
+    <div className="tool-card" data-tool="youtube-money-estimate" data-capability="youtube-money-estimate" data-state={figures ? "done" : "idle"}>
       <h2 className="tool-title">{s.cardTitle}</h2>
       <p className="tool-hint">{s.cardHint}</p>
       <div className="est-grid">
@@ -53,7 +61,7 @@ export default function EstimatorCard({ s }: { s: EstimatorStrings }) {
             className="input"
             type="text"
             inputMode="numeric"
-            value={views}
+            defaultValue=""
             placeholder={s.viewsPlaceholder}
             aria-invalid={error !== "" || undefined}
             onChange={(e) => {
@@ -72,7 +80,7 @@ export default function EstimatorCard({ s }: { s: EstimatorStrings }) {
             className="input"
             type="text"
             inputMode="decimal"
-            value={rpm}
+            defaultValue=""
             aria-describedby="est-rpm-hint"
             onChange={(e) => {
               setRpm(e.target.value);

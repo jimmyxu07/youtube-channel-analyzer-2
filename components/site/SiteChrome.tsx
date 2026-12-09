@@ -32,7 +32,7 @@ export function SiteHeader({ config = siteConfig, currentPath }: { config?: Site
       <div className="wrap inner">
         <Link href="/" className="brand">
           {logo ? (
-            <img src={logo} alt="" width={28} height={28} style={{ borderRadius: 8 }} />
+            <img src={logo} alt="" width={28} height={28} className="brand-logo" style={{ borderRadius: 8 }} />
           ) : (
             <BrandMark />
           )}
@@ -79,8 +79,8 @@ export function SiteHeader({ config = siteConfig, currentPath }: { config?: Site
 }
 
 export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
-  const groups = (siteConfig as { footerGroups?: { title: string; links: { label: string; href: string }[] }[] }).footerGroups ?? [];
-  const note = (siteConfig as { footerNote?: string }).footerNote;
+  const groups = config.footerGroups ?? [];
+  const note = config.footerNote;
 
   return (
     <footer className="site-footer">
