@@ -79,8 +79,8 @@ export function SiteHeader({ config = siteConfig, currentPath }: { config?: Site
 }
 
 export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
-  const groups = (siteConfig as { footerGroups?: { title: string; links: { label: string; href: string }[] }[] }).footerGroups ?? [];
-  const note = (siteConfig as { footerNote?: string }).footerNote;
+  const groups = config.footerGroups ?? [];
+  const note = config.footerNote;
 
   return (
     <footer className="site-footer">
