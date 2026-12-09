@@ -89,30 +89,21 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
           <button
             type="submit"
             className="btn btn-primary primary"
+            data-ready={ready}
             data-jtbd-action="estimate-earnings"
-            aria-disabled={!ready || undefined}
             aria-busy={false}
-            onClick={(e) => {
-              if (!ready) {
-                e.preventDefault();
-                setState("error");
-                setResult(null);
-                setStatus(strings.mcEmptyInput);
-              }
-            }}
           >
             {ready ? strings.mcStartReady : strings.mcStartWaiting}
           </button>
         </div>
       </form>
 
-      {status ? (
-        <p className="tool-status" data-kind="error" role="status">
-          {status}
-        </p>
-      ) : null}
-
       <div data-tool-output>
+        {status ? (
+          <p className="tool-status" data-kind="error" role="status">
+            {status}
+          </p>
+        ) : null}
         {result ? (
           <div className="estimate-card" data-state="result">
             <div className="est-block">

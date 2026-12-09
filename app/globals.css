@@ -14,12 +14,12 @@
   --text-muted: #4c5d54;
   --line: #d3ded8;
   --accent: #0b5c40;
-  --accent-ink: #ffffff;
+  --accent-ink: color-mix(in srgb, var(--text) 92%, var(--background));
   --on-accent: #ffffff;
   --accent-soft: #dcebe3;
   --accent-line: #9db8ac;
   --secondary: #a05a10;
-  --secondary-ink: #ffffff;
+  --secondary-ink: color-mix(in srgb, var(--text) 92%, var(--background));
   --secondary-soft: #f3e6d4;
   --secondary-line: #d8bd97;
   --ok: #0b5c40;
@@ -279,6 +279,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .btn-primary:hover { background: #0e6e4d; }
 .btn-primary:active { background: #094d35; }
 .btn-primary[aria-disabled="true"] { background: #9db8ac; color: #f4f8f5; cursor: not-allowed; }
+.btn-primary[data-ready="false"] { background: #9db8ac; color: #f4f8f5; }
+.btn-primary[data-ready="false"]:hover { background: #8fab9e; color: #f4f8f5; }
 .btn-secondary { background: var(--surface); color: var(--accent); border-color: var(--accent); }
 .btn-secondary:hover { background: var(--accent-soft); }
 .btn-secondary:active { background: #c4dccf; }
