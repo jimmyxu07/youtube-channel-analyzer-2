@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/site-config";
+import type { SiteConfig } from "@/lib/site-config";
 
 const BRAND_NAME = "Youtube Channel Analyzer";
 
@@ -19,11 +20,12 @@ function BrandMark() {
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ config = siteConfig, currentPath }: { config?: SiteConfig; currentPath?: string }) {
   const pathname = usePathname();
+  const path = currentPath ?? pathname;
   const [open, setOpen] = useState(false);
-  const nav = (siteConfig as { nav?: { label: string; href: string }[] }).nav ?? [];
-  const logo = (siteConfig as { brandLogo?: string }).brandLogo;
+  const nav = config.nav;
+  const logo = config.brandLogo;
 
   return (
     <header className="site-header">
@@ -76,7 +78,7 @@ export function SiteHeader() {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
   const groups = (siteConfig as { footerGroups?: { title: string; links: { label: string; href: string }[] }[] }).footerGroups ?? [];
   const note = (siteConfig as { footerNote?: string }).footerNote;
 
