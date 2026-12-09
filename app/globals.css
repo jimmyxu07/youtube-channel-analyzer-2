@@ -335,6 +335,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   gap: 16px;
 }
 .tool-card .field-label { font-weight: 600; display: block; margin-bottom: 6px; }
+.example-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 10px; }
+.example-btn { font-size: 0.875rem; padding: 8px 14px; min-height: 36px; }
+.example-credit { font-size: 0.8125rem; color: var(--secondary); }
 .tool-input-row { display: grid; gap: 12px; }
 .tool-status { margin: 0; font-size: 0.9375rem; color: var(--text-muted); }
 .tool-status[data-kind="error"] { color: var(--bad); font-weight: 600; }

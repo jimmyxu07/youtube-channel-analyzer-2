@@ -49,6 +49,8 @@ const primary = {
   chSignInGoogle: "Sign in with Google",
   chGrowthAlt: "Monthly views across the recent months we could read",
   chCardLabel: "Channel health card",
+  chExampleLabel: "Try an example",
+  chExampleCredit: "Example channel: Marques Brownlee (MKBHD) —",
 
   // money-calculator tool
   mcViewsLabel: "Monthly views",
@@ -66,6 +68,9 @@ const primary = {
   mcBasisLine: "Based on published RPM ranges of ${low}–${high} per 1,000 views.",
   mcErrorInvalid: "Enter your monthly views as a number",
   mcCardLabel: "YouTube money calculator",
+  mcHomeTitle: "Estimate earnings for any view count",
+  mcHomeIntro: "No channel needed: type a monthly view count, pick an advertiser rate range, and see what it earns.",
+  mcHomeNote: "Full earnings breakdown on the money calculator page.",
   faqTitle: "Frequently asked questions",
   contactTitle: "Send us a message",
   contactEmailLabel: "Your email (for the reply)",

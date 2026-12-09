@@ -216,6 +216,30 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
           autoComplete="off"
           spellCheck={false}
         />
+        <div className="example-row">
+          <button
+            type="button"
+            className="btn btn-secondary example-btn"
+            data-shipsite-example
+            onClick={() => {
+              setValue("@mkbhd");
+              setState("idle");
+              setStatus(null);
+            }}
+          >
+            {strings.chExampleLabel}
+          </button>
+          <span className="example-credit">
+            <a
+              data-shipsite-example-credit
+              className="quiet-link"
+              href="https://www.youtube.com/@mkbhd"
+              rel="noopener"
+            >
+              {strings.chExampleCredit} youtube.com/@mkbhd
+            </a>
+          </span>
+        </div>
         <div className="capability-actions">
           <button
             type="submit"

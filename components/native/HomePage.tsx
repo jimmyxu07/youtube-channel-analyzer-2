@@ -1,6 +1,7 @@
 import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import ChannelHealthTool from "./ChannelHealthTool";
+import MoneyCalculatorTool from "./MoneyCalculatorTool";
 import type { NativeRouteProps } from "./registry";
 
 type Cta = { label: string; href: string; primary: boolean };
@@ -146,6 +147,22 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </section>
       ) : null}
+
+      {/* The money calculator: a second real tool, for viewers who come with a view count. */}
+      <section className="section" id="money-calculator">
+        <div className="container split">
+          <div>
+            <h2 className="title-md">{strings.mcHomeTitle}</h2>
+            <p className="prose">{strings.mcHomeIntro}</p>
+            <p className="prose">
+              <a className="quiet-link" href="/youtube-money-calculator/">
+                {strings.mcHomeNote}
+              </a>
+            </p>
+          </div>
+          <MoneyCalculatorTool strings={strings} />
+        </div>
+      </section>
 
       {rest.map((section) => (
         <SectionProse key={section.id} section={section} />
