@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-09T05:18:26.099Z",
+  "assets": {
+    "/images/analytics-review-laptop.png": {
+      "path": "/images/analytics-review-laptop.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Overhead view of hands using a laptop showing charts, surrounded by printed sales graphs and a pen.",
+      "subjectTags": [
+        "laptop",
+        "analytics",
+        "charts",
+        "hands",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T05:18:26.099Z",
+      "sourceEtag": "dfa3d1fb03ea4fcc79bc90e4184fecb4"
+    },
+    "/images/creator-filming-desk.png": {
+      "path": "/images/creator-filming-desk.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A hand holding a camera at a cluttered desk with a monitor, lenses, headphones, notebook and coffee cup.",
+      "subjectTags": [
+        "camera",
+        "desk",
+        "creator",
+        "lens",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T05:18:26.099Z",
+      "sourceEtag": "da97acffa00cb347738dfca174224c3a"
+    },
+    "/images/creator-planning-notebook.png": {
+      "path": "/images/creator-planning-notebook.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "An open laptop with a dark screen on a white table beside a spiral notebook, black tablet, and wooden board, arranged on a metallic tray.",
+      "subjectTags": [
+        "laptop",
+        "notebook",
+        "workspace",
+        "desk",
+        "planning",
+        "minimal"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T05:18:26.099Z",
+      "sourceEtag": "f8ff81138a84bcfbde98b6d6cf83d365"
+    },
+    "/images/phone-creator-commute.png": {
+      "path": "/images/phone-creator-commute.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A hand holds a smartphone displaying a video call with a man on screen, against a blurred indoor background.",
+      "subjectTags": [
+        "phone",
+        "hand",
+        "video",
+        "screen",
+        "mobile"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T05:18:26.099Z",
+      "sourceEtag": "8f4b9effb135b54334ef51d3d1d3c70a"
+    },
+    "/images/video-gear-shelf.png": {
+      "path": "/images/video-gear-shelf.png",
+      "width": 975,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Wooden shelves lined with many vintage cameras and small paper labels, with camera bags hanging below.",
+      "subjectTags": [
+        "cameras",
+        "shelf",
+        "vintage",
+        "gear",
+        "studio"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T05:18:26.099Z",
+      "sourceEtag": "fefdfea9416f462dad85f40194269381"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-09T05:18:26.099Z"
+  }
+}

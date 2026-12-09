@@ -1,0 +1,41 @@
+{
+  "title": "Refund Policy – Youtube Channel Analyzer",
+  "description": "Cancel anytime; if a plan does not fit, write within 14 days of a charge and we refund the unused period. How refunds work at Youtube Channel Analyzer.",
+  "h1": "Refund Policy",
+  "heroText": "Plans renew until you cancel, and you can cancel anytime in your account settings. If a plan was not what you expected, this page explains when money comes back and how to ask.",
+  "ctas": [
+    {
+      "label": "Write to us",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-refunds-work",
+      "title": "When you get a refund",
+      "body": "Write through the contact form within 14 days of a charge and we refund the unused part of that period. Charges made by mistake, duplicate payments and renewals you meant to cancel are refunded in full. Refunds go back to the card or account Stripe charged; they usually arrive within 5 to 10 business days."
+    },
+    {
+      "id": "cancellation",
+      "title": "Cancelling stops the next charge",
+      "body": "Cancelling a plan takes effect at the end of the period you already paid for: your monthly analyses keep working until then, and nothing renews after. Cancelling is self-service in your account settings and never requires an email or a phone call. Before you cancel, compare the plans on the pricing page; a yearly plan is the same monthly allowance at two months free."
+    },
+    {
+      "id": "edge-cases",
+      "title": "Allowance and suspension",
+      "body": "Used analyses are not refundable in themselves: a month with 500 of 500 Pro analyses used has no unused period to return. If we suspend an account for breaking the terms of service, the unused part of the paid period is refunded."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://site.example/refund/#webpage",
+    "url": "https://site.example/refund/",
+    "name": "Refund Policy – Youtube Channel Analyzer",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Youtube Channel Analyzer"
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "title": "YouTube Money Calculator – Estimate Channel Earnings",
+  "description": "Enter a channel's monthly views or paste its link and get estimated monthly and yearly earnings from published RPM ranges. Every figure is labelled as an unofficial estimate.",
+  "h1": "YouTube Money Calculator",
+  "heroText": "Type a channel's monthly view count, or paste its link and let the calculator read it, and you get estimated monthly and yearly earnings in seconds. The estimate is computed from published RPM ranges - what channels report earning per thousand views - and every figure is clearly labelled as an unofficial estimate.",
+  "ctas": [
+    {
+      "label": "Estimate my earnings now",
+      "href": "/youtube-money-calculator/",
+      "primary": true
+    },
+    {
+      "label": "See what the free plan includes",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "How the estimate is shown",
+      "body": "You give one number, the calculator gives back two: a monthly figure and a yearly one. Each result carries the unofficial-estimate label, and no sign-up is needed to run it.",
+      "items": [
+        {
+          "title": "Enter monthly views",
+          "body": "Type the view count from the channel's own analytics for the most accurate estimate, or use the whole channel's recent monthly views."
+        },
+        {
+          "title": "Or paste the channel link",
+          "body": "Paste a URL, @handle or channel ID and the calculator reads the channel's recent view count for you."
+        },
+        {
+          "title": "Monthly and yearly estimate",
+          "body": "You get both an estimated monthly figure and a projected yearly one, scaled from published RPM ranges and labelled as unofficial on screen."
+        }
+      ]
+    },
+    {
+      "id": "how-estimates-work",
+      "title": "How the estimates work",
+      "body": "The calculator converts views into money using RPM ranges - the revenue a channel earns per thousand views after YouTube's share - that creators and industry writers publish from real channel data.",
+      "items": [
+        {
+          "title": "Why a range, not one number",
+          "body": "Two channels with identical views can earn very different amounts. An estimate that claims one exact figure would be false precision, so the calculator gives an honest range instead."
+        },
+        {
+          "title": "What pushes RPM up or down",
+          "body": "Advertisers pay more for some audiences and topics than others. The niche, the audience's country, the video formats used and the season of the year all move the number."
+        },
+        {
+          "title": "What the estimate leaves out",
+          "body": "Sponsorships, memberships, merchandise and affiliate income are outside ad revenue, so they are not in the estimate. Treat the result as the ad-revenue part of the picture only."
+        },
+        {
+          "title": "A category with history",
+          "body": "Channels have tracked public statistics for years; [channel statistics services](https://en.wikipedia.org/wiki/Social_Blade) have published estimated earnings alongside raw counts since long before this site, and paid subscriptions to such [analytics services](https://socialblade.com/products/subscription/personal) start lower than most creators expect. This calculator follows the same honest convention: estimates, clearly labelled, never presented as official numbers."
+        }
+      ],
+      "steps": [
+        {
+          "title": "1. Get your monthly view count",
+          "body": "Open your channel's analytics and read the views for the last 28 or 30 days. If you would rather not dig, paste the channel link instead and the calculator reads it for you. If a number ever looks wrong, the [contact page](/contact/) reaches the owner."
+        },
+        {
+          "title": "2. Read the range, not the point",
+          "body": "The result is an estimated monthly figure and a yearly projection. Plan around the low end if the money matters to a decision, and remember both figures are unofficial estimates."
+        },
+        {
+          "title": "3. Check the other side of the story",
+          "body": "An earnings estimate says nothing about growth or consistency. Run the channel through the [health card](/) to see its growth rate, cadence and outliers beside the money."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Earnings questions, answered",
+      "body": "The questions people ask about the numbers, and what each answer can and cannot promise. Anything else, the contact page reaches the owner."
+    },
+    {
+      "id": "start-estimating",
+      "title": "Run the numbers now",
+      "body": "Type a monthly view count or paste a channel link and see the estimate on screen in seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the YouTube money calculator's result an official figure?",
+      "answer": "No. The result is an unofficial estimate computed from published RPM ranges. YouTube does not expose creators' actual earnings to outside tools, so no calculator can give a guaranteed number. Every result on this site carries that unofficial-estimate label."
+    },
+    {
+      "question": "What is RPM, in plain words?",
+      "answer": "Revenue per mille: what a channel earns, after YouTube's share, for every thousand views the ads appear on. If a channel's RPM sits around two dollars, a hundred thousand views in a month points to roughly two hundred dollars of ad revenue."
+    },
+    {
+      "question": "Why do different calculators give different numbers?",
+      "answer": "Each tool assumes a different RPM. The assumption is a judgment call, since real RPMs vary by niche, audience country and formats. That is why this calculator returns a range and tells you the assumptions behind it rather than one confident-looking figure."
+    },
+    {
+      "question": "Does the estimate include sponsorships or memberships?",
+      "answer": "No. The estimate covers ad revenue only. Sponsorship deals, channel memberships, Super Chat and merchandise all sit outside it, so for many channels the real total income is higher than the estimate shows."
+    },
+    {
+      "question": "How do I make my estimate more accurate?",
+      "answer": "Use the exact monthly view count from your own analytics instead of a rough guess, and update it monthly. If your income depends on the number, tracking it each month shows the trend, which matters more than any single estimate."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Youtube Channel Analyzer - YouTube Money Calculator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "description": "Enter a channel's monthly views or paste its link and get estimated monthly and yearly earnings from published RPM ranges, always labelled as an unofficial estimate.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Youtube Channel Analyzer"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the YouTube money calculator's result an official figure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The result is an unofficial estimate computed from published RPM ranges. YouTube does not expose creators' actual earnings to outside tools, so no calculator can give a guaranteed number. Every result on this site carries that unofficial-estimate label."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is RPM, in plain words?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Revenue per mille: what a channel earns, after YouTube's share, for every thousand views the ads appear on. If a channel's RPM sits around two dollars, a hundred thousand views in a month points to roughly two hundred dollars of ad revenue."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do different calculators give different numbers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each tool assumes a different RPM. The assumption is a judgment call, since real RPMs vary by niche, audience country and formats. That is why this calculator returns a range and tells you the assumptions behind it rather than one confident-looking figure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the estimate include sponsorships or memberships?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The estimate covers ad revenue only. Sponsorship deals, channel memberships, Super Chat and merchandise all sit outside it, so for many channels the real total income is higher than the estimate shows."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I make my estimate more accurate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the exact monthly view count from your own analytics instead of a rough guess, and update it monthly. If your income depends on the number, tracking it each month shows the trend, which matters more than any single estimate."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

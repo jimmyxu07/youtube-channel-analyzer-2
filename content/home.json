@@ -1,0 +1,188 @@
+{
+  "title": "YouTube Channel Analyzer – Free Health Card for Any Channel",
+  "description": "Paste a channel URL and get a one-screen health card: subscriber count, growth chart, upload cadence, similar channels and an estimated earnings range. No sign-up.",
+  "h1": "Free YouTube Channel Analyzer",
+  "heroText": "Paste any channel's URL, @handle or channel ID and get its health card in seconds: subscriber count, total views, upload cadence, a channel growth rate chart, similar channels and an estimated earnings range. No sign-up needed, and every visitor gets 2 free analyses a day.",
+  "ctas": [
+    {
+      "label": "Analyze a channel now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Estimate YouTube earnings",
+      "href": "/youtube-money-calculator/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "What the health card shows",
+      "body": "One screen answers the question you came with: how is this channel actually doing? Each card turns raw numbers into the six signals creators check first.",
+      "items": [
+        {
+          "title": "Subscriber count and total views",
+          "body": "The two base numbers of creator analytics, read from public YouTube data, so you compare channels on scale, not vibes."
+        },
+        {
+          "title": "Average views per video",
+          "body": "Views against subscriber count is the quickest engagement rate proxy there is: it shows whether the audience actually watches, not just whether they clicked subscribe once."
+        },
+        {
+          "title": "Upload cadence",
+          "body": "How consistently the channel publishes, week by week, because regular uploads predict growth better than one viral hit."
+        },
+        {
+          "title": "Channel growth rate",
+          "body": "A growth chart of the recent months, so you see the trend line rather than a single snapshot."
+        },
+        {
+          "title": "Outlier videos",
+          "body": "Videos that earned far more views than the channel's average, flagged so you can study what broke through."
+        },
+        {
+          "title": "Similar channels and estimated earnings",
+          "body": "Comparable channels for benchmarking, plus an earnings range clearly labelled as an unofficial estimate."
+        }
+      ],
+      "table": {
+        "caption": "What you give and what you get back",
+        "columns": [
+          "You paste",
+          "You get"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A channel URL, @handle or channel ID",
+              "A one-screen health card with the six signals above"
+            ],
+            "status": "working",
+            "recordKey": "home-input-output",
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://developers.google.com/youtube/v3/getting-started"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps, and the first analysis usually takes seconds. No account is needed to start.",
+      "steps": [
+        {
+          "title": "Paste the channel",
+          "body": "Copy any channel's URL, @handle or channel ID from its YouTube page and drop it in the box. Try your own channel first, then a competitor's, and compare the [estimated earnings](/youtube-money-calculator/) later."
+        },
+        {
+          "title": "Read the health card",
+          "body": "The card lays out subscriber count, growth, cadence and outliers on one screen, with each number traced to public YouTube data via the [official data interface](https://developers.google.com/youtube/v3/getting-started)."
+        },
+        {
+          "title": "Act on it, or check the plan",
+          "body": "Use the card for your next batch of videos. If you need more than the free allowance, [see the plans](/pricing/) — they simply raise how many channels you can analyze each month."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions creators ask first",
+      "body": "Short answers to what creators usually check before running their first analysis. If yours is not here, the contact page reaches the owner."
+    },
+    {
+      "id": "get-started",
+      "title": "Ready when you are",
+      "body": "Paste a channel link and see its health card on your screen in seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this data official?",
+      "answer": "The subscriber count, view counts and upload dates come from YouTube's public data through its official data interface. The earnings range is an unofficial estimate computed from published revenue-per-thousand-views ranges, and every card says so on the screen."
+    },
+    {
+      "question": "What happens when my free analyses run out?",
+      "answer": "Every visitor gets 2 analyses a day without signing in. When that is used up, sign in with Google for 60 analyses a month, still free. Beyond that, the Pro plan raises the allowance to 500 analyses a month."
+    },
+    {
+      "question": "Do you keep the channels I look up?",
+      "answer": "Your input is sent to the site's server to run the analysis and used only for that request. Details are in the [privacy policy](/privacy/), written in plain language."
+    },
+    {
+      "question": "Who runs this site?",
+      "answer": "Youtube Channel Analyzer is an independent site run by its owner. If a result looks wrong or a number is missing, tell the owner through the [contact page](/contact/) — include the channel link and what you expected."
+    },
+    {
+      "question": "What counts as an outlier video?",
+      "answer": "A video whose views land far outside the channel's normal range — often 5 to 10 times the channel's average views per video. Outliers are worth studying because they show what topic, title or format pushed past the channel's usual ceiling."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Youtube Channel Analyzer",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "description": "Paste a YouTube channel URL and get a one-screen health card with subscriber count, growth, upload cadence, similar channels and an unofficial estimated earnings range.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Youtube Channel Analyzer"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this data official?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The subscriber count, view counts and upload dates come from YouTube's public data through its official data interface. The earnings range is an unofficial estimate computed from published revenue-per-thousand-views ranges, and every card says so on the screen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when my free analyses run out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every visitor gets 2 analyses a day without signing in. When that is used up, sign in with Google for 60 analyses a month, still free. Beyond that, the Pro plan raises the allowance to 500 analyses a month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you keep the channels I look up?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your input is sent to the site's server to run the analysis and used only for that request. Details are in the privacy policy, written in plain language."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who runs this site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Youtube Channel Analyzer is an independent site run by its owner. If a result looks wrong or a number is missing, tell the owner through the contact page - include the channel link and what you expected."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What counts as an outlier video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A video whose views land far outside the channel's normal range - often 5 to 10 times the channel's average views per video. Outliers are worth studying because they show what topic, title or format pushed past the channel's usual ceiling."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+// The words the site's own code writes, in every language the site serves.
+// Page copy lives in content/*.json. Everything else a visitor reads comes
+// from here. A component never writes a sentence inline.
+
+const primary = {
+  // chrome
+  skipToContent: "Skip to content",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  menu: "Menu",
+
+  // channel-health tool
+  chLabel: "Channel link, @handle or ID",
+  chPlaceholder: "youtube.com/@mkbhd or UCX6OQ3DkcsbYNE6H8uQQuVA",
+  chStartReady: "Analyze this channel",
+  chStartWaiting: "Paste a channel to analyze",
+  chStartWorking: "Analyzing…",
+  chEmptyInput: "Paste a channel URL, @handle or channel ID",
+  chWorkingResolve: "Finding the channel…",
+  chWorkingFetch: "Reading recent uploads…",
+  chWorkingCompute: "Scoring channel health…",
+  chErrorTitle: "That analysis did not go through",
+  chTryAgain: "Try again",
+  chAnalyzeAnother: "Analyze another channel",
+  chQuotaTitle: "You have used today's free analyses",
+  chQuotaDetail: "Each visitor gets 2 free analyses a day. Sign-in plans are coming soon.",
+  chApiKeyMissing: "The analysis service is not connected yet. Please try again later.",
+  chSubscribers: "Subscribers",
+  chUploads: "Uploads per week",
+  chTotalViews: "Recent views (last 15)",
+  chAvgViews: "Avg views per video",
+  chEstimate: "Estimated earnings",
+  chEstimateMonthly: "per month",
+  chEstimateYearly: "per year",
+  chUnofficial: "Unofficial estimate",
+  chGrowthTitle: "Uploads and views, last 15 videos",
+  chOutliersTitle: "Standout recent videos",
+  chSimilarTitle: "Similar channels",
+  chDataGaps: "Some figures are approximate: they come from YouTube's public feed.",
+  chPerVideo: "views",
+  chErrorInvalid: "Paste a channel URL, @handle or channel ID",
+  chErrorNotFound: "We could not find that channel. Check the link and try again.",
+  chErrorNetwork: "YouTube did not answer. Try again in a moment.",
+  chHint: "Paste a channel link, handle or ID, then press Analyze.",
+  chAllowanceLeft: "{left} of {limit} left this {period}",
+  chUpgradeLine: "Need more analyses? Plans are on the pricing page.",
+  chSeePlans: "See plans",
+  chDailyCap: "The site's free window is full right now. Free use opens again tomorrow at 00:00 UTC.",
+  chSignInGoogle: "Sign in with Google",
+  chGrowthAlt: "Monthly views across the recent months we could read",
+  chCardLabel: "Channel health card",
+
+  // money-calculator tool
+  mcViewsLabel: "Monthly views",
+  mcViewsPlaceholder: "e.g. 100000",
+  mcRpmLabel: "Advertiser rates",
+  mcRpmLow: "Low RPM range ($1–$3 per 1,000 views)",
+  mcRpmTypical: "Typical RPM range ($3–$7 per 1,000 views)",
+  mcRpmHigh: "High RPM range ($7–$15 per 1,000 views)",
+  mcStartReady: "Estimate my earnings",
+  mcStartWaiting: "Enter your monthly views",
+  mcEmptyInput: "Enter your monthly views",
+  mcUnofficial: "Unofficial estimate",
+  mcPerMonth: "per month",
+  mcPerYear: "per year",
+  mcBasisLine: "Based on published RPM ranges of ${low}–${high} per 1,000 views.",
+  mcErrorInvalid: "Enter your monthly views as a number",
+  mcCardLabel: "YouTube money calculator",
+  faqTitle: "Frequently asked questions",
+  contactTitle: "Send us a message",
+  contactEmailLabel: "Your email (for the reply)",
+  contactMessageLabel: "Your message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactStored: "Message received. We reply to the email you gave.",
+  contactFailed: "The message did not go through. Please try again in a moment.",
+  contactOrEmail: "Or write to us by email:",
+  pricingFree: "Free",
+  pricingPerMonth: "/month",
+  pricingPerYear: "per year, billed yearly",
+  pricingMonthly: "Monthly",
+  pricingAnnual: "Annual",
+  pricingRecommended: "Recommended",
+  pricingSaveLine: "Two months free",
+  pricingCompareTitle: "Compare plans",
+  pricingMostPopular: "Most popular",
+  pricingGetStarted: "Get started",
+  pricingChoosePlan: "Choose",
+  pricingFreeCta: "Start free",
+  pricingCurrentPlan: "Your current plan",
+  pricingThen: "then {price}{period}",
+  pricingBillingLabel: "Billing period",
+  pricingPaidSoon: "Paid plans are not on sale yet — check back soon.",
+};
+
+export type UiStringKey = keyof typeof primary;
+export type UiStrings = Record<UiStringKey, string>;
+
+const translations: Record<string, Partial<UiStrings>> = {};
+
+export function uiStringsFor(language: string): UiStrings {
+  const code = (language || "").trim().toLowerCase();
+  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
+  return { ...primary, ...own } as UiStrings;
+}
+
+export function formatMessage(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
+}
+
+export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
+  return new Intl.NumberFormat(language || "en", options).format(value);
+}
+
+export function formatPrice(amount: number, currency: string, language: string): string {
+  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+}

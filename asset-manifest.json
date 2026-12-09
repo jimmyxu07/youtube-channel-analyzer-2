@@ -1,0 +1,16 @@
+{
+  "available": [
+    "/images/analytics-review-laptop.png",
+    "/images/creator-filming-desk.png",
+    "/images/creator-planning-notebook.png",
+    "/images/phone-creator-commute.png",
+    "/images/video-gear-shelf.png",
+    "/images/vision-manifest.json",
+    "/images/entities/home-input-output.svg",
+    "/images/entities/anon-allowance.svg",
+    "/images/entities/monthly-allowance.svg",
+    "/images/entities/prices.svg",
+    "/images/entities/card-contents.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,194 @@
+{
+  "title": "Pricing: Free Health Cards, Pro and Studio Plans – Youtube Channel",
+  "description": "Youtube Channel Analyzer pricing: try free with no sign up, then Pro at $9/month or Studio at $29/month for more channel analyses. Cancel anytime.",
+  "h1": "Youtube Channel Analyzer pricing",
+  "heroText": "These plans are for creators, freelancers and agencies who look up many channels a week and keep hitting the daily limit. The free tool always runs on the first screen; plans only raise how many channels you can analyze each month. Every price below is charged in USD and cancels anytime.",
+  "ctas": [
+    {
+      "label": "Analyze a channel free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Three plans, one tool",
+      "body": "Every plan reads the same full channel health card: subscribers, total views, upload consistency, growth charts, similar channels and an unofficial estimated earnings range. The plans differ in one thing: how many analyses you get.",
+      "items": [
+        {
+          "title": "Free – for occasional lookups",
+          "body": "No sign up, 2 analyses a day. When the day's two are used, sign in with Google for 60 analyses a month at no cost. Ideal if you check a channel now and then."
+        },
+        {
+          "title": "Pro – $9 a month, for working creators",
+          "body": "500 analyses a month, no waiting behind the anonymous allowance. Or pay $90 a year: $7.50 a month, two months free. Suits one creator or a freelancer researching channels for sponsorship fit."
+        },
+        {
+          "title": "Studio – $29 a month, for agencies",
+          "body": "2000 analyses a month, or $290 a year. Built for teams that screen dozens of channels a week for brand deals and competitive research. One account, shared by your team."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "One row per difference, nothing else.",
+      "table": {
+        "caption": "Plan limits and prices",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Use without sign-up",
+              "2 analyses a day",
+              "—",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "anon-allowance",
+            "evidenceRefs": [
+              "ev_043"
+            ],
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Analyses per month (signed in)",
+              "60",
+              "500",
+              "2000"
+            ],
+            "status": "working",
+            "recordKey": "monthly-allowance",
+            "evidenceRefs": [
+              "ev_043"
+            ],
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$9/mo or $90/yr",
+              "$29/mo or $290/yr"
+            ],
+            "status": "working",
+            "recordKey": "prices",
+            "evidenceRefs": [
+              "ev_043"
+            ],
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Health card contents",
+              "Full card",
+              "Full card",
+              "Full card"
+            ],
+            "status": "working",
+            "recordKey": "card-contents",
+            "evidenceRefs": [
+              "ev_043"
+            ],
+            "observedAt": "2026-12-09"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Answers to the questions buyers ask most. The refund policy page carries the full wording; the terms of service govern the plans."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What counts as one analysis?",
+      "answer": "One channel health card equals one analysis, whether you paste a URL, an @handle or a channel ID. Reading the card again later counts as a new analysis. Money Calculator estimates do not use your analysis allowance."
+    },
+    {
+      "question": "What happens when I run out of analyses?",
+      "answer": "Free visitors get 2 a day without an account; signed-in accounts get 60 a month on Free, 500 on Pro and 2000 on Studio. When yours are used, the tool says so plainly and offers sign-in or the next plan. It never returns a fake or empty card."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel anytime from your account settings. Cancellation stops the next renewal; you keep your monthly analyses until the end of the period you already paid for. No email or phone call is needed to cancel."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Yes. If you were charged by mistake or the tool does not fit your work, write to us within 14 days of the charge through the contact form and we refund the unused period. Full terms are on the refund policy page."
+    },
+    {
+      "question": "Is sign-up required to try the tool?",
+      "answer": "No sign up is needed for the first two analyses a day. Accounts only extend the allowance; the tool itself runs before any login or payment."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/pricing/#webpage",
+        "url": "https://site.example/pricing/",
+        "name": "Pricing: Free Health Cards, Pro and Studio Plans – Youtube Channel Analyzer",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Youtube Channel Analyzer"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/pricing/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What counts as one analysis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One channel health card equals one analysis, whether you paste a URL, an @handle or a channel ID. Reading the card again later counts as a new analysis. Money Calculator estimates do not use your analysis allowance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I run out of analyses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Free visitors get 2 a day without an account; signed-in accounts get 60 a month on Free, 500 on Pro and 2000 on Studio. When yours are used, the tool says so plainly and offers sign-in or the next plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel anytime from your account settings. Cancellation stops the next renewal; you keep your monthly analyses until the end of the period you already paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. If you were charged by mistake or the tool does not fit your work, write to us within 14 days of the charge through the contact form and we refund the unused period."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is sign-up required to try the tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No sign up is needed for the first two analyses a day. Accounts only extend the allowance; the tool itself runs before any login or payment."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

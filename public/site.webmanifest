@@ -1,0 +1,16 @@
+{
+  "name": "Youtube Channel Analyzer",
+  "short_name": "Youtube Channel Analyzer",
+  "description": "Paste any YouTube channel link for an instant health card: subscribers, views, upload cadence, growth charts and an unofficial earnings estimate. No sign-up needed.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#edf1ee",
+  "theme_color": "#edf1ee",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
