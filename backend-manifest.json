@@ -1,0 +1,75 @@
+{
+  "contract": "shipsite.backend-manifest.v1",
+  "backendMode": "WORKER_REQUIRED",
+  "authEnabled": false,
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "implementation": "handler",
+      "responseKeys": ["ok"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/analyze",
+      "implementation": "handler",
+      "samples": [
+        { "label": "empty input is an honest 400, never a 5xx", "request": { "body": { "input": "" } } }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/tracked",
+      "implementation": "handler"
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/plan",
+      "implementation": "handler",
+      "responseKeys": ["ok", "project", "mode", "plans"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/pay/checkout",
+      "implementation": "handler"
+    },
+    {
+      "method": "POST",
+      "path": "/api/pay/portal",
+      "implementation": "handler"
+    },
+    {
+      "method": "POST",
+      "path": "/api/pay/webhook",
+      "implementation": "handler"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/config",
+      "implementation": "handler",
+      "responseKeys": ["ok", "sign_in_ready"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/_site/events",
+      "implementation": "handler",
+      "samples": [
+        { "label": "page_view is recorded", "request": { "body": { "name": "page_view", "path": "/" } } },
+        { "label": "a Worker-owned name is refused", "request": { "body": { "name": "purchase", "path": "/" } } },
+        { "label": "an unknown name is refused", "request": { "body": { "name": "made_up_event", "path": "/" } } }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/_site/contact",
+      "implementation": "handler",
+      "samples": [
+        {
+          "label": "a real message is stored",
+          "request": { "body": { "email": "smoke@example.com", "message": "Please tell me when Pro plans go live." } }
+        },
+        { "label": "a bad email is refused", "request": { "body": { "email": "not-an-email", "message": "hello there friend" } } }
+      ]
+    }
+  ]
+}

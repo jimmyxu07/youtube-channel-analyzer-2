@@ -8,6 +8,7 @@
 
 import { useState } from "react";
 import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
+import { taskAttempt, track } from "@/lib/track";
 
 type Rpm = { low: number; high: number };
 const RPM: Record<string, Rpm> = {
@@ -30,8 +31,11 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
 
   function run(event: React.FormEvent) {
     event.preventDefault();
+    const attempt = taskAttempt("money-calculator");
+    track("task_start", { tool: "money-calculator", attempt_id: attempt.id, retry: attempt.retry || undefined });
     const parsed = Number(views.replace(/[,\s]/g, ""));
     if (!views.trim() || !Number.isFinite(parsed) || parsed <= 0) {
+      track("task_error", { tool: "money-calculator", attempt_id: attempt.id, reason: "invalid_input" });
       setState("error");
       setResult(null);
       setStatus(strings.mcEmptyInput);
@@ -39,6 +43,7 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
     }
     const range = RPM[rpm] ?? RPM.typical;
     const mid = (range.low + range.high) / 2;
+    track("task_complete", { tool: "money-calculator", attempt_id: attempt.id });
     setResult({ monthly: (parsed * mid) / 1000, yearly: (parsed * mid * 12) / 1000, range });
     setState("success");
     setStatus(null);
