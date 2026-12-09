@@ -19,19 +19,19 @@
     {
       "id": "tool",
       "title": "How the estimate is shown",
-      "body": "You give one number, the calculator gives back two: a monthly figure and a yearly one. Each result carries the unofficial-estimate label, and no sign-up is needed to run it.",
+      "body": "You give one number and one setting, the calculator gives back two: a monthly figure and a yearly one. Each result carries the unofficial-estimate label, and no sign-up is needed to run it.",
       "items": [
         {
           "title": "Enter monthly views",
           "body": "Type the view count from the channel's own analytics for the most accurate estimate, or use the whole channel's recent monthly views."
         },
         {
-          "title": "Or paste the channel link",
-          "body": "Paste a URL, @handle or channel ID and the calculator reads the channel's recent view count for you."
+          "title": "Pick the advertiser-rate range",
+          "body": "Advertiser rates are what a thousand views earn after YouTube's share, and they vary by niche and audience. Choose low, typical or high, and the estimate moves with your choice."
         },
         {
           "title": "Monthly and yearly estimate",
-          "body": "You get both an estimated monthly figure and a projected yearly one, scaled from published RPM ranges and labelled as unofficial on screen."
+          "body": "You get both an estimated monthly figure and a projected yearly one, scaled from the RPM range you picked and labelled as unofficial on screen."
         }
       ]
     },
@@ -56,20 +56,6 @@
           "title": "A category with history",
           "body": "Channels have tracked public statistics for years; [channel statistics services](https://en.wikipedia.org/wiki/Social_Blade) have published estimated earnings alongside raw counts since long before this site, and paid subscriptions to such [analytics services](https://socialblade.com/products/subscription/personal) start lower than most creators expect. This calculator follows the same honest convention: estimates, clearly labelled, never presented as official numbers."
         }
-      ],
-      "steps": [
-        {
-          "title": "1. Get your monthly view count",
-          "body": "Open your channel's analytics and read the views for the last 28 or 30 days. If you would rather not dig, paste the channel link instead and the calculator reads it for you. If a number ever looks wrong, the [contact page](/contact/) reaches the owner."
-        },
-        {
-          "title": "2. Read the range, not the point",
-          "body": "The result is an estimated monthly figure and a yearly projection. Plan around the low end if the money matters to a decision, and remember both figures are unofficial estimates."
-        },
-        {
-          "title": "3. Check the other side of the story",
-          "body": "An earnings estimate says nothing about growth or consistency. Run the channel through the [health card](/) to see its growth rate, cadence and outliers beside the money."
-        }
       ]
     },
     {
@@ -80,7 +66,7 @@
     {
       "id": "start-estimating",
       "title": "Run the numbers now",
-      "body": "Type a monthly view count or paste a channel link and see the estimate on screen in seconds."
+      "body": "Type a monthly view count, pick the advertiser-rate range that fits your channel and see the estimate on screen in seconds."
     }
   ],
   "faq": [
@@ -102,7 +88,7 @@
     },
     {
       "question": "How do I make my estimate more accurate?",
-      "answer": "Use the exact monthly view count from your own analytics instead of a rough guess, and update it monthly. If your income depends on the number, tracking it each month shows the trend, which matters more than any single estimate."
+      "answer": "Use the exact monthly view count from your own analytics instead of a rough guess, and pick the advertiser-rate range that matches your niche. Update it monthly: the trend matters more than any single estimate."
     }
   ],
   "schema": {
