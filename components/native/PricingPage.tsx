@@ -162,13 +162,13 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                           {strings.pricingFreeCta}
                         </a>
                       </p>
-                    ) : (
-                      <p className="plan-note">{strings.pricingPaidSoon}</p>
-                    )}
+                    ) : null}
                   </div>
                 );
               })}
             </div>
+            {/* Paid plans are said once, after the grid — not repeated per card. */}
+            <p className="fine">{strings.pricingPaidSoon}</p>
             {/* Trust, beside the offer: the refund and cancel terms, and the
                 real count of free analyses run here in the last 7 days. */}
             <p className="fine pricing-trust">{renderRich(strings.pricingTrustLine)}</p>
