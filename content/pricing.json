@@ -1,5 +1,5 @@
 {
-  "title": "Pricing: Free Health Cards, Pro and Studio Plans – Youtube Channel",
+  "title": "Youtube Channel Analyzer Pricing: Free Health Cards, Pro and Studio Plans",
   "description": "Youtube Channel Analyzer pricing: try free with no sign up, then Pro at $9/month or Studio at $29/month for more channel analyses. Cancel anytime.",
   "h1": "Youtube Channel Analyzer pricing",
   "heroText": "These plans are for creators, freelancers and agencies who look up many channels a week and keep hitting the daily limit. The free tool always runs on the first screen; plans only raise how many channels you can analyze each month. Every price below is charged in USD and cancels anytime.",
@@ -22,11 +22,11 @@
         },
         {
           "title": "Pro – $9 a month, for working creators",
-          "body": "500 analyses a month, no waiting behind the anonymous allowance. Or pay $90 a year: $7.50 a month, two months free. Suits one creator or a freelancer researching channels for sponsorship fit."
+          "body": "500 analyses a month, no waiting behind the anonymous allowance — room to check every sponsor prospect before you reply. Suits one creator or a freelancer researching channels for sponsorship fit."
         },
         {
           "title": "Studio – $29 a month, for agencies",
-          "body": "2000 analyses a month, or $290 a year. Built for teams that screen dozens of channels a week for brand deals and competitive research. One account, shared by your team."
+          "body": "2000 analyses a month, enough to screen a whole client roster in one sitting. Built for teams that screen dozens of channels a week for brand deals and competitive research. One account, shared by your team."
         }
       ]
     },
@@ -98,8 +98,7 @@
             ],
             "observedAt": "2026-12-09"
           }
-        ],
-        "lastCheckedAt": "2026-12-09"
+        ]
       }
     },
     {
@@ -115,7 +114,7 @@
     },
     {
       "question": "What happens when I run out of analyses?",
-      "answer": "Free visitors get 2 a day without an account; signed-in accounts get 60 a month on Free, 500 on Pro and 2000 on Studio. When yours are used, the tool says so plainly and offers sign-in or the next plan. It never returns a fake or empty card."
+      "answer": "The card stops at the allowance and says so plainly — it never returns a fake or empty card. Free visitors get their next two analyses the following day; paid plans reset on the billing date."
     },
     {
       "question": "How do I cancel?",
@@ -137,7 +136,7 @@
         "@type": "WebPage",
         "@id": "https://site.example/pricing/#webpage",
         "url": "https://site.example/pricing/",
-        "name": "Pricing: Free Health Cards, Pro and Studio Plans – Youtube Channel Analyzer",
+        "name": "Youtube Channel Analyzer Pricing: Free Health Cards, Pro and Studio Plans",
         "publisher": {
           "@type": "Organization",
           "name": "Youtube Channel Analyzer"
@@ -160,7 +159,7 @@
             "name": "What happens when I run out of analyses?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Free visitors get 2 a day without an account; signed-in accounts get 60 a month on Free, 500 on Pro and 2000 on Studio. When yours are used, the tool says so plainly and offers sign-in or the next plan."
+              "text": "The card stops at the allowance and says so plainly — it never returns a fake or empty card. Free visitors get their next two analyses the following day; paid plans reset on the billing date."
             }
           },
           {

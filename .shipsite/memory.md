@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-10 · The trust proof beside the /pricing/ offer is the real 7-day count from GET /api/_site/results-week (SUM of the site's own D1 analyses_used meter), rendered in PricingPage with data-results-count="7d"; the refund/cancel  — why: Owner request orq_rhdbihzouz (conversion check step 6): no fabricated reviews, users or refund promises; the count is honest (0 renders an honest zero, failure hides the line) and refund terms are the owner-set 14-day /refund/ policy. (from run_60d8d409-f3f)
 
 ## Open issues
 - 2026-12-10 · QA keeps finding: route-1:jtbd-e2e-failed:analyze-channel:channel-health-card:sample:card-renders:tool_input_missing:channel — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_ee77b447-87f)
