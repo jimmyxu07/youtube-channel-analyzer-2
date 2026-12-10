@@ -20,10 +20,14 @@ export function LegalDoc({
   const strings = uiStringsFor(config.language);
   return (
     <SiteChrome config={config}>
-      <main id="main" className="doc-page">
+      <section className="band hero-band" id="policy">
+        <div className="container narrow">
+          <h1>{copy.h1}</h1>
+          {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
+        </div>
+      </section>
+      <section className="section" id="policy-body">
         <div className="doc-inner">
-          <h1 className="doc-h1">{copy.h1}</h1>
-          {copy.heroText ? <p className="doc-lede">{copy.heroText}</p> : null}
           {copy.sections.map((section) => (
             <section key={section.id} className="doc-section">
               <h2>{section.title}</h2>
@@ -44,7 +48,7 @@ export function LegalDoc({
             </section>
           ) : null}
         </div>
-      </main>
+      </section>
     </SiteChrome>
   );
 }

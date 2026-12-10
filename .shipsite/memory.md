@@ -22,4 +22,5 @@ _(none yet)_
 - 2026-12-09 · render_draft 无法运行：工作区未连接 Cloudflare 浏览器（owner_browser_unavailable:not_connected），首页草稿已写好并通过 self_check，只能等浏览器连接后再截图渲染。 — why: 2026-12 设计阶段：check_design 已通过，/ 的首屏草稿（含 h1「YouTube Channel Analyzer: your channel, one card.」）保留在工具中，渲染截图被平台阻塞，非设计缺陷。 (from run_71d14d75-706-design)
 
 ## Lessons
+- 2026-12-10 · Post-launch platform findings (the 5-item list with no A-id) cannot be recorded with record_fix — it only accepts A1–A30; verify them on the built dist (greps + Playwright) and let run_build_check + QA's re-check carry t — why: 5 record_fix calls in run_60d8d409-f3f repair were rejected for ids B1–B5 before this was learned. (from run_e05b898c-e0d)
 - 2026-12-09 · 首页 h1 必须携带主关键词「youtube channel analyzer」原词（冻结文案），品牌语 headline「Your channel, one card.」只能放在 brand_voice.headline，不能当页面 h1。 — why: render_draft 拒绝了品牌语 h1：网站名即关键词，访客和搜索引擎首先读 h1。 (from run_b82721ea-59b-design)

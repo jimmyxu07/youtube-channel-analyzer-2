@@ -98,12 +98,14 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
 
   return (
     <SiteChrome config={chrome}>
-      <section className="section-tight" id="plans">
+      <section className="band hero-band" id="plans">
         <div className="container narrow">
           <h1>{copy.h1}</h1>
           <p className="lede">{copy.heroText}</p>
         </div>
-        {plans ? (
+      </section>
+      {plans ? (
+        <section className="section" id="plan-tiers">
           <div className="container">
             <div className="pricing-head">
               <h2 className="title-md">{plans.title}</h2>
@@ -180,8 +182,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               </p>
             ) : null}
           </div>
-        ) : null}
-      </section>
+        </section>
+      ) : null}
 
       {comparison?.table ? (
         <section className="section-tight" id={comparison.id}>
