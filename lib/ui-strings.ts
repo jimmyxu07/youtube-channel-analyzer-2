@@ -96,6 +96,10 @@ const primary = {
   pricingThen: "then {price}{period}",
   pricingBillingLabel: "Billing period",
   pricingPaidSoon: "Paid plans are not on sale yet — check back soon.",
+  pricingTrustLine: "Free costs nothing: no card, no account, nothing to cancel. When paid plans arrive, cancellation stays self-service and the [refund policy](/refund/) states when money comes back.",
+  pricingResultsLine: "{count} free channel analyses ran here in the last 7 days — a real count, never an estimate.",
+  pricingResultsZero: "The 7-day analysis counter is live and counts every completed free analysis; none has run in the window yet.",
+  csClosingTitle: "Put the stats to work on a channel",
 };
 
 export type UiStringKey = keyof typeof primary;

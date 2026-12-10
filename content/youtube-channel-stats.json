@@ -1,0 +1,151 @@
+{
+  "title": "YouTube Channel Stats: What They Mean & How to Read Them",
+  "description": "Learn what YouTube channel stats mean and which ones matter. Read subscribers, total views, upload consistency and growth free, no sign up, with our analyzer.",
+  "h1": "YouTube Channel Stats: What They Mean and How to Read Them",
+  "heroText": "Every YouTube channel shows a handful of public numbers, but they don't all tell you the same thing. This guide walks through what each stat means, which ones actually signal a healthy channel, and how to read them for any channel you care about - then points you straight to the analyzer that does the reading for you, free and without sign up.",
+  "ctas": [
+    {
+      "label": "Analyze a channel now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Estimate its earnings",
+      "href": "/youtube-money-calculator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-each-stat-means",
+      "title": "What each stat tells you",
+      "body": "A channel page and the analyzer between them surface six core stats. Each answers a different question, and none of them alone tells you whether a channel is doing well.",
+      "items": [
+        {
+          "title": "Subscriber count",
+          "body": "How many people chose to follow the channel. It measures accumulated audience, not current attention - a channel can hold millions of subscribers while its recent videos reach very few of them."
+        },
+        {
+          "title": "Total views",
+          "body": "The lifetime view count across every video. It measures the channel's whole history, weighted toward whatever performed biggest in the past, and says nothing about this month."
+        },
+        {
+          "title": "Views per subscriber",
+          "body": "Recent views divided by subscriber count. This is the loyalty signal: it shows what share of the audience the channel actually reaches now. A rising number means the audience is engaged; a falling one means subscribers who no longer watch."
+        },
+        {
+          "title": "Average views per video",
+          "body": "How a typical video performs. Compare it against recent videos rather than the all-time average, because a few old hits can prop up a number the recent uploads no longer earn."
+        },
+        {
+          "title": "Upload consistency",
+          "body": "How regularly new videos appear. Consistency predicts momentum better than talent does: a channel publishing on a rhythm the audience can rely on tends to keep its reach, while gaps let it decay."
+        },
+        {
+          "title": "Engagement rate",
+          "body": "Likes and comments relative to views. It tells you whether the people watching care about what they watched - the difference between an audience that scrolls past and one that responds."
+        }
+      ]
+    },
+    {
+      "id": "which-stats-matter",
+      "title": "Which stats matter most for channel health",
+      "body": "If you only have time to check two things, check the channel's growth rate and its momentum - the direction and pace of recent change - rather than any lifetime total. A channel at fifty thousand subscribers growing every month is healthier than one at half a million that has stalled. Totals describe the past; growth rate describes the trajectory you would be joining or competing with.",
+      "items": [
+        {
+          "title": "Why momentum beats totals",
+          "body": "Subscriber count and lifetime views are hard to move in the short term, so they flatter old channels and mislead new ones. Growth rate and upload consistency respond to what the creator did last month, which is what you can actually learn from or act on."
+        },
+        {
+          "title": "The channel health card",
+          "body": "Reading raw numbers one by one is slow and easy to get wrong, so the analyzer turns them into a one-screen health card: a plain-language verdict on the channel's trajectory, backed by its growth curve, upload rhythm and per-video reach. The card is shareable, so you can send the conclusion instead of a spreadsheet."
+        }
+      ]
+    },
+    {
+      "id": "reading-growth-charts",
+      "title": "How to read the growth chart",
+      "body": "The subscriber growth chart is where a channel's real story shows up - and where the two most common distortions hide. Three patterns cover most charts you will see.",
+      "items": [
+        {
+          "title": "Steady growth",
+          "body": "A line that climbs at a consistent pace, month after month, signals a channel that has found something repeatable: a format, a rhythm and an audience that keeps arriving. This is the pattern you want to see in a channel worth learning from."
+        },
+        {
+          "title": "Stalled or fake growth",
+          "body": "A flat line after an early climb means the channel stopped converting viewers into subscribers. And a sudden step - a sharp jump unrelated to any visible video - can point to bought subscribers, which inflates the count while making views-per-subscriber collapse. When the subscriber line and the view line move in opposite directions, distrust the subscriber line."
+        },
+        {
+          "title": "Outlier videos",
+          "body": "One viral video can bend the whole chart: it spikes total views, pulls the all-time average up and hides that every video since has underperformed. When a channel's numbers look unusually strong, find the outlier and read the chart without it before drawing any conclusion."
+        }
+      ]
+    },
+    {
+      "id": "how-to-check",
+      "title": "Check any channel's stats, step by step",
+      "body": "You don't need to compute any of this by hand. The analyzer reads the channel and draws the health card for you, free, with no sign up.",
+      "items": [
+        {
+          "title": "Copy the channel link",
+          "body": "Open the YouTube channel in a browser and copy its URL from the address bar. The handle page works; the link from a channel search result works too."
+        },
+        {
+          "title": "Paste it into the analyzer",
+          "body": "Paste the link into the YouTube Channel Analyzer on the home page and run the analysis. There is no account to create - the result appears on screen without one."
+        },
+        {
+          "title": "Read the health card",
+          "body": "Start with the verdict at the top of the card, then work down through the growth curve, the upload rhythm and the per-video reach. Each number carries its source and the time it was fetched, so you know what you are looking at."
+        },
+        {
+          "title": "Revisit before you decide",
+          "body": "A card is a snapshot. If you are benchmarking a channel you'll keep an eye on, save the link and run it again in a month - the change between two cards says more than either one alone."
+        }
+      ]
+    },
+    {
+      "id": "from-stats-to-money",
+      "title": "From stats to money",
+      "body": "View counts are also the input to the other question people usually have: what the channel earns. Ads pay per thousand views, so a channel's recent views translate into an unofficial estimated earnings range once you apply the rates its niche commands.",
+      "items": [
+        {
+          "title": "Feeding views into an estimate",
+          "body": "Take the view numbers from the health card and put them into the [YouTube money calculator](/youtube-money-calculator/). It returns a monthly and yearly estimated earnings range, clearly labelled as an unofficial estimate - ad revenue only, never a guaranteed figure."
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Two mistakes that mislead everyone",
+      "body": "Most wrong conclusions about a channel come from one of two reading errors. Both are avoidable once you know to look for them.",
+      "items": [
+        {
+          "title": "Judging by lifetime totals",
+          "body": "Big totals feel impressive, but they answer a question nobody is asking: how the channel did over its entire existence, however long that was. Before comparing two channels, compare their recent momentum instead - a smaller channel climbing faster is the one whose playbook works today."
+        },
+        {
+          "title": "Trusting a one-off viral video",
+          "body": "A single hit makes a channel look stronger than it is for months afterward: it inflates totals, lifts averages and masks a cold streak. Always ask what the channel's numbers look like with its biggest video set aside before you call it healthy."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are YouTube channel stats public?",
+      "answer": "Subscriber count, total lifetime views and the view counts of public videos are all visible on any channel page. Deeper figures - watch time, audience retention, traffic sources - are private to the channel's owner in YouTube Studio. Outside tools work from the public stats plus official public data sources."
+    },
+    {
+      "question": "What is a good growth rate for a YouTube channel?",
+      "answer": "There is no universal number, because it depends on the channel's size and niche. What matters is the direction and consistency: steady month-over-month growth, even a modest one, beats a big but stalled subscriber count. The health card's verdict weighs the trend rather than scoring against a fixed benchmark."
+    },
+    {
+      "question": "Can you tell if a channel bought subscribers?",
+      "answer": "Not with certainty from public data, but there are strong tells: a sudden jump in subscribers with no matching jump in views, and a very low views-per-subscriber ratio. The growth chart in the analyzer makes both patterns visible."
+    },
+    {
+      "question": "How often should I check a channel's stats?",
+      "answer": "Once a month is enough for any channel you're tracking. Stats move slowly, and the trend between checks is what carries the information - daily checking mostly adds noise."
+    }
+  ]
+}

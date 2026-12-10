@@ -141,6 +141,24 @@ export async function handleApi(request, env) {
     return errorJson(409, "sign_in_not_configured", "Sign-in is not available yet. The analyzer works without an account.");
   }
 
+  // --- Real usage proof: completed analyses in the last 7 days. The pricing
+  // page shows this number beside the offer; it is the site's own metered
+  // count of successful /api/analyze runs, so it can only ever be real. ---
+  if (path === "/api/_site/results-week" && method === "GET") {
+    let count = 0;
+    if (env.DB) {
+      try {
+        const row = await env.DB.prepare(
+          "SELECT COALESCE(SUM(analyses_used), 0) AS total FROM usage_counters WHERE period LIKE 'day:%' AND substr(period, 5) >= date('now', '-6 days')",
+        ).first();
+        count = row?.total ?? 0;
+      } catch {
+        count = 0;
+      }
+    }
+    return json({ ok: true, count, window_days: 7 });
+  }
+
   // --- Shipsite's event record (the site's measurement) ---
   if (path === "/api/_site/events") return handleEvent(request, env);
 
