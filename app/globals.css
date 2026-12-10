@@ -235,8 +235,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   margin: 0 auto;
   padding-inline: 24px;
 }
-.section { padding-block: var(--space-section); }
-.section-tight { padding-block: 64px; }
+.section,
+.section-tight { padding-block: var(--space-section); }
 .prose { max-width: var(--measure); color: var(--text); }
 .prose p { margin: 0 0 16px; }
 .lede { font-size: var(--type-lead); color: var(--text-muted); max-width: var(--measure); }
@@ -460,7 +460,8 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 
 @media (max-width: 860px) {
   .split { grid-template-columns: 1fr; gap: 32px; }
-  .section { padding-block: 64px; }
+  .section,
+  .section-tight { padding-block: 64px; }
   .nav-links { display: none; }
   .menu-button { display: inline-flex; }
   .tool-card { padding: 20px; }

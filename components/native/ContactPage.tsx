@@ -46,11 +46,15 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
 
   return (
     <SiteChrome config={chrome}>
-      <section className="section-tight" id="contact">
+      <section className="band hero-band" id="contact">
+        <div className="container narrow">
+          <h1>{copy.h1}</h1>
+          <p className="lede">{copy.heroText}</p>
+        </div>
+      </section>
+      <section className="section" id="reach-us">
         <div className="container contact-grid">
           <div>
-            <h1>{copy.h1}</h1>
-            <p className="lede">{copy.heroText}</p>
             {copy.sections.map((section) => (
               <div className="contact-fact" key={section.id}>
                 <h2 className="title-sm">{section.title}</h2>
