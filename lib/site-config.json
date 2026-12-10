@@ -238,6 +238,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/youtube-channel-stats/",
+      "contentKey": "youtube-channel-stats",
+      "role": "guide",
+      "title": "YouTube Channel Stats: What They Mean & How to Read Them",
+      "description": "Learn what YouTube channel stats mean and which ones matter. Read subscribers, total views, upload consistency and growth free, no sign up, with our analyzer.",
+      "index": true,
+      "navLabel": "Channel Stats Guide",
+      "lastModified": "2026-12-10",
+      "canonical": "/youtube-channel-stats/"
     }
   ],
   "nav": [
@@ -252,6 +263,10 @@
     {
       "label": "Money Calculator",
       "href": "/youtube-money-calculator/"
+    },
+    {
+      "label": "Channel Stats Guide",
+      "href": "/youtube-channel-stats/"
     }
   ],
   "navGroups": [],
@@ -818,14 +833,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "live_payment_keys"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1053,6 +1060,10 @@
           "href": "/youtube-money-calculator/"
         },
         {
+          "label": "Channel Stats Guide",
+          "href": "/youtube-channel-stats/"
+        },
+        {
           "label": "Pricing",
           "href": "/pricing/"
         }
@@ -1089,5 +1100,13 @@
       ]
     }
   ],
-  "footerNote": "Youtube Channel Analyzer is an independent site run by its owner and is not affiliated with YouTube or Google. Earnings figures are unofficial estimates, not financial advice."
+  "footerNote": "Youtube Channel Analyzer is an independent site run by its owner and is not affiliated with YouTube or Google. Earnings figures are unofficial estimates, not financial advice.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { renderRich } from "./copy";
@@ -79,6 +79,17 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor(config.language);
   const chrome = config as unknown as ChromeConfig;
   const [billing, setBilling] = useState<"monthly" | "annual">("monthly");
+  // Real 7-day analysis count from the site's own metered total (never a
+  // marketing number); null until the count comes back, hidden on failure.
+  const [weekCount, setWeekCount] = useState<number | null>(null);
+  useEffect(() => {
+    fetch("/api/_site/results-week")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { count?: number } | null) => {
+        if (d && typeof d.count === "number") setWeekCount(d.count);
+      })
+      .catch(() => {});
+  }, []);
   const byId = new Map(copy.sections.map((s) => [s.id, s]));
   const plans = byId.get("plans");
   const comparison = byId.get("comparison");
@@ -158,6 +169,16 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 );
               })}
             </div>
+            {/* Trust, beside the offer: the refund and cancel terms, and the
+                real count of free analyses run here in the last 7 days. */}
+            <p className="fine pricing-trust">{renderRich(strings.pricingTrustLine)}</p>
+            {weekCount !== null ? (
+              <p className="fine" data-results-count="7d">
+                {weekCount > 0
+                  ? strings.pricingResultsLine.replace("{count}", String(weekCount))
+                  : strings.pricingResultsZero}
+              </p>
+            ) : null}
           </div>
         ) : null}
       </section>
