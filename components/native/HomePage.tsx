@@ -18,6 +18,7 @@ type HomeSection = {
 type HomeContent = {
   h1: string;
   heroText: string;
+  lastUpdated?: string;
   ctas?: Cta[];
   sections: HomeSection[];
   faq?: { question: string; answer: string }[];
@@ -186,6 +187,19 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 </details>
               ))}
             </div>
+            {copy.lastUpdated ? (
+              <p className="doc-updated">
+                Last updated{" "}
+                <time dateTime={copy.lastUpdated}>
+                  {new Intl.DateTimeFormat("en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "UTC",
+                  }).format(new Date(`${copy.lastUpdated}T00:00:00Z`))}
+                </time>
+              </p>
+            ) : null}
           </div>
         </section>
       ) : null}

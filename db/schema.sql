@@ -46,10 +46,9 @@ CREATE TABLE IF NOT EXISTS account_plans (
   canceled_at TEXT
 );
 CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  email TEXT NOT NULL,
-  message TEXT NOT NULL,
-  user_agent TEXT,
+  id TEXT PRIMARY KEY,
+  path TEXT,
+  payload TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
 -- Shipsite's event record: every visit and key action the site reports through

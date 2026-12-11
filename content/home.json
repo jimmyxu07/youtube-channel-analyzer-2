@@ -2,6 +2,7 @@
   "title": "YouTube Channel Analyzer – Free Health Card for Any Channel",
   "description": "Paste a channel URL and get a one-screen health card: subscriber count, growth chart, upload cadence, similar channels and an estimated earnings range. No sign-up.",
   "h1": "Free YouTube Channel Analyzer",
+  "lastUpdated": "2026-12-10",
   "heroText": "Paste any channel's URL, @handle or channel ID and get its health card in seconds: subscriber count, total views, upload cadence, a channel growth rate chart, similar channels and an estimated earnings range. No sign-up needed, and every visitor gets 2 free analyses a day.",
   "ctas": [
     {
@@ -103,7 +104,7 @@
     },
     {
       "question": "What happens when my free analyses run out?",
-      "answer": "Every visitor gets 2 analyses a day without signing in. When that is used up, sign in with Google for 60 analyses a month, still free. Beyond that, the Pro plan raises the allowance to 500 analyses a month."
+      "answer": "The health card tells you when the day's free analyses are used up, and the allowance comes back the next day. If you need more, sign in with Google for 60 analyses a month, still free. Beyond that, the Pro plan raises the allowance to 500 analyses a month."
     },
     {
       "question": "Do you keep the channels I look up?",
@@ -125,6 +126,7 @@
         "@type": "SoftwareApplication",
         "name": "Youtube Channel Analyzer",
         "applicationCategory": "UtilitiesApplication",
+        "dateModified": "2026-12-10",
         "operatingSystem": "Web",
         "description": "Paste a YouTube channel URL and get a one-screen health card with subscriber count, growth, upload cadence, similar channels and an unofficial estimated earnings range.",
         "offers": {
@@ -153,7 +155,7 @@
             "name": "What happens when my free analyses run out?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Every visitor gets 2 analyses a day without signing in. When that is used up, sign in with Google for 60 analyses a month, still free. Beyond that, the Pro plan raises the allowance to 500 analyses a month."
+              "text": "The health card tells you when the day's free analyses are used up, and the allowance comes back the next day. If you need more, sign in with Google for 60 analyses a month, still free. Beyond that, the Pro plan raises the allowance to 500 analyses a month."
             }
           },
           {
