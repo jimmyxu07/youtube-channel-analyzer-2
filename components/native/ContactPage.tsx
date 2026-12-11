@@ -61,7 +61,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
         <div className="container contact-grid">
           <div>
             {copy.sections.map((section) => (
-              <div className="contact-fact" key={section.id}>
+              <div className="contact-fact" key={section.id} id={section.id}>
                 <h2 className="title-sm">{section.title}</h2>
                 <div className="prose">{renderRich(section.body)}</div>
                 {section.items?.length ? (

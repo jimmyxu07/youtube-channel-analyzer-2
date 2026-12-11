@@ -29,7 +29,7 @@ export function LegalDoc({
       <section className="section" id="policy-body">
         <div className="doc-inner">
           {copy.sections.map((section) => (
-            <section key={section.id} className="doc-section">
+            <section key={section.id} id={section.id} className="doc-section">
               <h2>{section.title}</h2>
               <p>{renderRich(section.body)}</p>
             </section>

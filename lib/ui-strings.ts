@@ -51,6 +51,7 @@ const primary = {
   chCardLabel: "Channel health card",
   chExampleLabel: "Try an example",
   chExampleCredit: "Example channel: Marques Brownlee (MKBHD) —",
+  chDownloadLabel: "Download report (CSV)",
 
   // money-calculator tool
   mcViewsLabel: "Monthly views",

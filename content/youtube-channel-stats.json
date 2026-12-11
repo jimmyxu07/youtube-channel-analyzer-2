@@ -104,6 +104,29 @@
       ]
     },
     {
+      "id": "common-mistakes",
+      "title": "Common mistakes when reading stats",
+      "body": "Most misreadings come from treating one number as the whole story. These are the traps the health card is built to prevent.",
+      "items": [
+        {
+          "title": "Reading lifetime views as current reach",
+          "body": "Total views count a channel's whole history. A channel with millions of lifetime views can have gone quiet; recent views and uploads per week show whether that audience is still being served."
+        },
+        {
+          "title": "Trusting subscriber count over views per video",
+          "body": "Subscribers are a stock of sign-ups, not attention. A channel whose average views per video holds steady often outperforms a larger channel whose audience has drifted, so compare typical views before judging size."
+        },
+        {
+          "title": "Judging growth from one outlier video",
+          "body": "A single viral video can spike one month's bar in the growth chart. Look across the whole recent window and compare typical months before calling a trend real."
+        },
+        {
+          "title": "Ignoring upload consistency",
+          "body": "A growth rate means little without cadence: two uploads a week every week is a different signal from five uploads in one busy month. The card reports uploads per week beside the chart for exactly this reason."
+        }
+      ]
+    },
+    {
       "id": "from-stats-to-money",
       "title": "From stats to money",
       "body": "View counts are also the input to the other question people usually have: what the channel earns. Ads pay per thousand views, so a channel's recent views translate into an unofficial estimated earnings range once you apply the rates its niche commands.",
