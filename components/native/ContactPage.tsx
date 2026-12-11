@@ -31,7 +31,12 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
       const response = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: data.get("email"), message: data.get("message") }),
+        body: JSON.stringify({
+          name: data.get("name"),
+          email: data.get("email"),
+          message: data.get("message"),
+          path: window.location.pathname,
+        }),
       });
       if (response.ok) {
         setState("stored");
@@ -74,6 +79,8 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
           <div className="contact-card">
             <h2 className="title-md">{strings.contactTitle}</h2>
             <form data-shipsite-contact onSubmit={submit} noValidate>
+              <label htmlFor="contact-name">{strings.contactNameLabel}</label>
+              <input id="contact-name" name="name" type="text" autoComplete="name" maxLength={200} className="input" />
               <label htmlFor="contact-email">{strings.contactEmailLabel}</label>
               <input id="contact-email" name="email" type="email" required autoComplete="email" className="input" />
               <label htmlFor="contact-message">{strings.contactMessageLabel}</label>

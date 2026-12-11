@@ -256,6 +256,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .closing-band h2 { color: var(--on-accent); }
 .closing-band p { color: #d5e6dd; max-width: var(--measure); }
+/* The band's CTA buttons carry their own 2px border + 24px padding between
+   the band's text edge and their label; pull the control back so its label
+   starts on the same edge the page's other blocks share. Below the container
+   width the margin would push the button into the viewport padding, so it
+   only applies once the page has room for it. */
+.closing-band .btn { margin-inline-start: -26px; }
+@media (max-width: 1145px) { .closing-band .btn { margin-inline-start: 0; } }
 
 /* ---------- controls ---------- */
 
@@ -549,6 +556,13 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 .months-chart { display: flex; align-items: flex-end; gap: 4px; height: 88px; }
 .months-chart .bar { flex: 1; background: var(--accent); border-radius: 3px 3px 0 0; min-height: 3px; }
 .months-chart .bar[data-empty="true"] { background: var(--accent-line); min-height: 3px; }
+.chart-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
 .months-axis { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); }
 
 .card-title-row { display: flex; align-items: center; gap: 12px; }

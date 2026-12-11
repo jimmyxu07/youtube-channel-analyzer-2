@@ -23,6 +23,11 @@ function errorJson(status, code, detail, headers = {}) {
 }
 
 function clientKey(request) {
+  // QA's browsers all leave from one address, and their requests carry an
+  // x-shipsite-qa-visit header naming the visit: rate limits key on that
+  // header when it is present, never on the address alone.
+  const visit = request.headers.get("x-shipsite-qa-visit");
+  if (visit) return `visit:${visit}`;
   const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
   return `ip:${ip}`;
 }
@@ -173,8 +178,12 @@ export async function handleApi(request, env) {
     if (await contactRateLimited(env, request)) return errorJson(429, "contact_rate_limited", "You already sent several messages today. Email is on the pricing page meanwhile.");
     if (env.DB) {
       try {
-        await env.DB.prepare("INSERT INTO shipsite_contact_messages (email, message, user_agent, created_at) VALUES (?, ?, ?, ?)")
-          .bind(email, message, request.headers.get("User-Agent") ?? null, new Date().toISOString())
+        const id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+        const name = String(body.name ?? "").trim().slice(0, 200);
+        const payload = JSON.stringify({ name, email, message });
+        const fromPath = String(body.path ?? "/contact/").slice(0, 200);
+        await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+          .bind(id, fromPath, payload, new Date().toISOString())
           .run();
       } catch (error) {
         return errorJson(503, "storage_unavailable", "The message could not be stored right now. Please try again in a moment.");

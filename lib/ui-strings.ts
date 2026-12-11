@@ -73,6 +73,7 @@ const primary = {
   mcHomeNote: "Full earnings breakdown on the money calculator page.",
   faqTitle: "Frequently asked questions",
   contactTitle: "Send us a message",
+  contactNameLabel: "Your name (optional)",
   contactEmailLabel: "Your email (for the reply)",
   contactMessageLabel: "Your message",
   contactSend: "Send message",
