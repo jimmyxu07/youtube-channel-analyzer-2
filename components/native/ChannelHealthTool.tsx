@@ -7,33 +7,9 @@
 // Every word comes from the strings prop (lib/ui-strings), never inline.
 
 import { useEffect, useRef, useState } from "react";
-import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
+import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { taskAttempt, track } from "@/lib/track";
-
-type Month = { month: string; views: number | null };
-type Outlier = { videoId: string; title: string; views: number };
-type HealthCard = {
-  source: string;
-  dataGaps: string[];
-  title: string | null;
-  channelId: string;
-  avatar: string | null;
-  subscribers: number | null;
-  subscribersText: string | null;
-  uploadsPerWeek: number | null;
-  recentVideos: number;
-  totalRecentViews: number;
-  avgViewsPerVideo: number | null;
-  outliers: Outlier[];
-  monthlyViews: Month[];
-  earningsEstimate: {
-    monthlyLow: number;
-    monthlyHigh: number;
-    yearlyLow: number;
-    yearlyHigh: number;
-  } | null;
-  similarChannels: { channelId: string; title: string }[];
-};
+import HealthCardView, { type HealthCard } from "./HealthCardView";
 
 type Status = { kind: "info" | "error"; text: string } | null;
 type Blocker = "login_required" | "quota_exhausted" | "site_daily_cap" | "api_key_missing" | null;
@@ -41,24 +17,7 @@ type Blocker = "login_required" | "quota_exhausted" | "site_daily_cap" | "api_ke
 const SAMPLE_CHANNEL = "UCX6OQ3DkcsbYNE6H8uQQuVA";
 const STORAGE_KEY = "channel-health-input";
 
-function fmt(n: number | null | undefined, lang: string): string {
-  if (n == null || !Number.isFinite(n)) return "";
-  if (Math.abs(n) >= 1e6) return formatNumber(n / 1e6, lang, { maximumFractionDigits: 1 }) + "M";
-  if (Math.abs(n) >= 1e4) return formatNumber(n / 1e3, lang, { maximumFractionDigits: 1 }) + "K";
-  return formatNumber(Math.round(n), lang);
-}
-
-function money(n: number, lang: string): string {
-  return "$" + formatNumber(Math.round(n), lang);
-}
-
-function monthLabel(key: string, lang: string): string {
-  const d = new Date(key + "-01T00:00:00Z");
-  return d.toLocaleDateString(lang, { month: "short", timeZone: "UTC" });
-}
-
 export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
-  const lang = "en";
   const [value, setValue] = useState(SAMPLE_CHANNEL);
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [blocker, setBlocker] = useState<Blocker>(null);
@@ -194,9 +153,6 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
   }
 
   const ready = value.trim().length > 0;
-  const months = card?.monthlyViews ?? [];
-  const monthValues = months.map((m) => m.views).filter((v): v is number => v != null && v > 0);
-  const maxViews = monthValues.length ? Math.max(...monthValues) : 0;
 
   return (
     <section
@@ -301,128 +257,25 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
         {state === "idle" ? <p className="tool-status">{strings.chHint}</p> : null}
 
         {card ? (
-          <div className="health-card" data-state="result">
-            <header className="card-head">
-              {card.avatar ? <img src={card.avatar} alt="" width={56} height={56} /> : null}
-              <div>
-                <h3>{card.title ?? card.channelId}</h3>
-                {card.subscribersText ? <p className="sub-line">{card.subscribersText}</p> : null}
-              </div>
-            </header>
-
-            <dl className="health-vitals">
-              <div className="vital">
-                <dt>{strings.chSubscribers}</dt>
-                <dd>{card.subscribers != null ? fmt(card.subscribers, lang) : "—"}</dd>
-              </div>
-              <div className="vital">
-                <dt>{strings.chUploads}</dt>
-                <dd>{card.uploadsPerWeek != null ? formatNumber(card.uploadsPerWeek, lang, { maximumFractionDigits: 1 }) : "—"}</dd>
-              </div>
-              <div className="vital">
-                <dt>{strings.chTotalViews}</dt>
-                <dd>{fmt(card.totalRecentViews, lang)}</dd>
-              </div>
-              <div className="vital">
-                <dt>{strings.chAvgViews}</dt>
-                <dd>{card.avgViewsPerVideo != null ? fmt(card.avgViewsPerVideo, lang) : "—"}</dd>
-              </div>
-            </dl>
-
-            {card.earningsEstimate ? (
-              <div className="est-block">
-                <h4>{strings.chEstimate}</h4>
-                <p className="est-figures">
-                  <strong>
-                    {money(card.earningsEstimate.monthlyLow, lang)}–{money(card.earningsEstimate.monthlyHigh, lang)}
-                  </strong>{" "}
-                  {strings.chEstimateMonthly}
-                  <span aria-hidden="true"> · </span>
-                  <strong>
-                    {money(card.earningsEstimate.yearlyLow, lang)}–{money(card.earningsEstimate.yearlyHigh, lang)}
-                  </strong>{" "}
-                  {strings.chEstimateYearly}
-                </p>
-                <p className="estimate-note">{strings.chUnofficial}</p>
-              </div>
-            ) : null}
-
-            {maxViews > 0 ? (
-              <figure className="growth-figure">
-                <figcaption>{strings.chGrowthTitle}</figcaption>
-                <div
-                  className="months-chart"
-                  role="img"
-                  aria-label={formatMessage(strings.chGrowthAlt, { count: String(monthValues.length) })}
+          <HealthCardView
+            card={card}
+            strings={strings}
+            footer={
+              <p className="tool-status">
+                <button
+                  type="button"
+                  className="quiet-link"
+                  onClick={() => {
+                    setCard(null);
+                    setState("idle");
+                    setStatus(null);
+                  }}
                 >
-                  {months.map((m) => {
-                    const h = m.views && maxViews ? Math.max(3, Math.round((m.views / maxViews) * 100)) : 2;
-                    return (
-                      <div
-                        key={m.month}
-                        className="month-bar"
-                        style={{ height: `${h}%` }}
-                        title={`${monthLabel(m.month, lang)}: ${m.views != null ? fmt(m.views, lang) : "—"}`}
-                      />
-                    );
-                  })}
-                </div>
-                <div className="chart-axis" aria-hidden="true">
-                  <span>{months.length ? monthLabel(months[0].month, lang) : ""}</span>
-                  <span>{months.length ? monthLabel(months[months.length - 1].month, lang) : ""}</span>
-                </div>
-              </figure>
-            ) : null}
-
-            {card.outliers.length ? (
-              <div>
-                <h4>{strings.chOutliersTitle}</h4>
-                <ul className="list-plain">
-                  {card.outliers.map((o) => (
-                    <li key={o.videoId}>
-                      <a
-                        className="outlier-link"
-                        href={`https://www.youtube.com/watch?v=${o.videoId}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {o.title}
-                      </a>
-                      <span className="v">{fmt(o.views, lang)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-
-            {card.similarChannels?.length ? (
-              <div>
-                <h4>{strings.chSimilarTitle}</h4>
-                <ul className="list-plain sim-list">
-                  {card.similarChannels.map((c) => (
-                    <li key={c.channelId}>
-                      <a
-                        className="outlier-link"
-                        href={`https://www.youtube.com/channel/${c.channelId}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {c.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-
-            {card.dataGaps.length ? <p className="tool-status">{strings.chDataGaps}</p> : null}
-
-            <p className="tool-status">
-              <button type="button" className="quiet-link" onClick={() => { setCard(null); setState("idle"); setStatus(null); }}>
-                {strings.chAnalyzeAnother}
-              </button>
-            </p>
-          </div>
+                  {strings.chAnalyzeAnother}
+                </button>
+              </p>
+            }
+          />
         ) : null}
       </div>
     </section>

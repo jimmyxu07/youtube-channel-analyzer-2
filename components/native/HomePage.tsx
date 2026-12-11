@@ -2,6 +2,8 @@ import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import ChannelHealthTool from "./ChannelHealthTool";
 import MoneyCalculatorTool from "./MoneyCalculatorTool";
+import SampleHealthCard from "./SampleHealthCard";
+import SampleCta from "./SampleCta";
 import type { NativeRouteProps } from "./registry";
 
 type Cta = { label: string; href: string; primary: boolean };
@@ -73,6 +75,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <section className="section" id={tool.id}>
           <div className="container">
             <h2 className="title-md">{tool.title}</h2>
+            <SampleHealthCard strings={strings} />
+            <SampleCta strings={strings} />
             <div className="prose">{renderRich(tool.body)}</div>
             {tool.items?.length ? (
               <div className="item-grid">
