@@ -1,8 +1,8 @@
 {
-  "title": "YouTube Money Calculator – Estimate Channel Earnings",
-  "description": "Enter a channel's monthly views or paste its link and get estimated monthly and yearly earnings from published RPM ranges. Every figure is labelled as an unofficial estimate.",
+  "title": "YouTube Money Calculator – YouTube Earnings Estimate",
+  "description": "Paste a channel link or enter monthly views for an earnings estimate: monthly and yearly figures from published RPM ranges, labelled an unofficial estimate.",
   "h1": "YouTube Money Calculator",
-  "heroText": "Type a channel's monthly view count, or paste its link and let the calculator read it, and you get estimated monthly and yearly earnings in seconds. The estimate is computed from published RPM ranges - what channels report earning per thousand views - and every figure is clearly labelled as an unofficial estimate.",
+  "heroText": "Type a channel's monthly view count, or paste its link and let the calculator read it, and you get an earnings estimate for the month and the year in seconds. The estimate is computed from published RPM ranges - what channels report earning per thousand views - and every figure is clearly labelled as an unofficial estimate.",
   "ctas": [
     {
       "label": "Estimate my earnings now",
@@ -32,6 +32,25 @@
         {
           "title": "Monthly and yearly estimate",
           "body": "You get both an estimated monthly figure and a projected yearly one, scaled from the RPM range you picked and labelled as unofficial on screen."
+        }
+      ]
+    },
+    {
+      "id": "earnings-estimate",
+      "title": "YouTube earnings estimate: what a channel really earns",
+      "body": "An earnings estimate is not a secret number YouTube keeps; it is arithmetic you can follow. Start with the channel's monthly views, multiply by an RPM range - the dollars a channel earns per thousand views after YouTube's share - and you have a monthly range. Multiply that by twelve for the year. A channel with 100,000 monthly views at a typical RPM of 2 to 5 dollars, for example, points to roughly 200 to 500 dollars a month, or about 2,400 to 6,000 dollars a year.",
+      "items": [
+        {
+          "title": "Monthly views × RPM",
+          "body": "Views are the input, RPM the exchange rate. 50,000 monthly views at an RPM of 3 dollars is about 150 dollars a month; the same views at 5 dollars is 250. The calculator runs this multiplication for both ends of the range you pick."
+        },
+        {
+          "title": "Monthly and yearly figures",
+          "body": "Every estimate shows the month and the year side by side, because a monthly figure alone hides the full picture: 300 dollars a month is 3,600 a year, enough to judge whether the channel can fund better equipment or editing help."
+        },
+        {
+          "title": "A range, never one number",
+          "body": "No outside tool can know a channel's exact RPM, so an honest earnings estimate is a range with its assumptions shown. Anyone quoting one precise figure is guessing with more confidence than the data allows."
         }
       ]
     },
@@ -66,7 +85,7 @@
     {
       "id": "start-estimating",
       "title": "Run the numbers now",
-      "body": "Type a monthly view count, pick the advertiser-rate range that fits your channel and see the estimate on screen in seconds. Not sure which views to type? The [channel stats guide](/youtube-channel-stats/) explains which numbers move the estimate."
+      "body": "Type a monthly view count, pick the advertiser-rate range that fits your channel and see your earnings estimate on screen in seconds. Not sure which views to type? The [channel stats guide](/youtube-channel-stats/) explains which numbers move the estimate."
     }
   ],
   "faq": [
@@ -87,6 +106,10 @@
       "answer": "No. The estimate covers ad revenue only. Sponsorship deals, channel memberships, Super Chat and merchandise all sit outside it, so for many channels the real total income is higher than the estimate shows."
     },
     {
+      "question": "How is a YouTube earnings estimate calculated?",
+      "answer": "Multiply the channel's monthly views by an RPM range - 100,000 views at $2-$5 RPM, for instance, gives roughly $200-$500 a month - then multiply that monthly range by twelve for the year. Real RPMs vary by niche, audience country and season, which is why the result is an unofficial estimate presented as a range."
+    },
+    {
       "question": "How do I make my estimate more accurate?",
       "answer": "Use the exact monthly view count from your own analytics instead of a rough guess, and pick the advertiser-rate range that matches your niche. Update it monthly: the trend matters more than any single estimate."
     }
@@ -99,7 +122,7 @@
         "name": "Youtube Channel Analyzer - YouTube Money Calculator",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Web",
-        "description": "Enter a channel's monthly views or paste its link and get estimated monthly and yearly earnings from published RPM ranges, always labelled as an unofficial estimate.",
+        "description": "Enter a channel's monthly views or paste its link and get an earnings estimate - monthly and yearly figures computed from published RPM ranges - always labelled as an unofficial estimate.",
         "publisher": {
           "@type": "Organization",
           "name": "Youtube Channel Analyzer"
@@ -138,6 +161,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. The estimate covers ad revenue only. Sponsorship deals, channel memberships, Super Chat and merchandise all sit outside it, so for many channels the real total income is higher than the estimate shows."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is a YouTube earnings estimate calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Multiply the channel's monthly views by an RPM range - 100,000 views at $2-$5 RPM, for instance, gives roughly $200-$500 a month - then multiply that monthly range by twelve for the year. Real RPMs vary by niche, audience country and season, which is why the result is an unofficial estimate presented as a range."
             }
           },
           {

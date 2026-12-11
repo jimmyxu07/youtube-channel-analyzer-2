@@ -47,8 +47,8 @@
     {
       "path": "/youtube-money-calculator/",
       "contentKey": "youtube-money-calculator",
-      "title": "YouTube Money Calculator – Estimate Channel Earnings",
-      "description": "Enter a channel's monthly views or paste its link and get estimated monthly and yearly earnings from published RPM ranges. Every figure is labelled as an unofficial estimate.",
+      "title": "YouTube Money Calculator – YouTube Earnings Estimate",
+      "description": "Paste a channel link or enter monthly views for an earnings estimate: monthly and yearly figures from published RPM ranges, labelled an unofficial estimate.",
       "index": true,
       "canonical": "/youtube-money-calculator/",
       "navLabel": "Money Calculator",
