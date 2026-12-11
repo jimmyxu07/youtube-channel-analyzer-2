@@ -606,3 +606,10 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 .doc-faq dt { font-weight: 700; margin-bottom: 4px; }
 .doc-faq dd { margin: 0; color: var(--text-muted); line-height: 1.65; max-width: 68ch; }
 .doc-updated { font-size: 0.875rem; color: var(--text-muted); margin: 24px 0 0; }
+
+/* ---- Homepage sample result (static, shares the real card markup) ---- */
+.sample-figure { margin: 0; max-width: 560px; }
+.sample-figure .health-card { animation: none; }
+.sample-tag { margin: 8px 0 0; font-size: 0.875rem; color: var(--text-muted); }
+.sample-cta { margin: var(--space-related) 0 0; }
+.sample-cta .btn-primary { display: inline-block; }

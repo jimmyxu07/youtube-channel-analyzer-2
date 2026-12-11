@@ -100,6 +100,8 @@ const primary = {
   pricingResultsLine: "{count} free channel analyses ran here in the last 7 days — a real count, never an estimate.",
   pricingResultsZero: "The 7-day analysis counter is live and counts every completed free analysis; none has run in the window yet.",
   csClosingTitle: "Put the stats to work on a channel",
+  sampleLabel: "Sample analysis — public data",
+  sampleCta: "Analyze any channel free",
 };
 
 export type UiStringKey = keyof typeof primary;
