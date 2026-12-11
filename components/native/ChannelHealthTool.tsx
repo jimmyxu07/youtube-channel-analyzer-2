@@ -17,6 +17,34 @@ type Blocker = "login_required" | "quota_exhausted" | "site_daily_cap" | "api_ke
 const SAMPLE_CHANNEL = "UCX6OQ3DkcsbYNE6H8uQQuVA";
 const STORAGE_KEY = "channel-health-input";
 
+// The result's own download: the card as CSV, built here so nothing leaves
+// the visitor's device. Fields with a comma, quote or newline are quoted.
+function csvField(value: string | number | null | undefined): string {
+  const s = value == null ? "" : String(value);
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+function cardCsv(card: HealthCard): string {
+  const rows: (string | number | null)[][] = [
+    ["field", "value"],
+    ["channel", card.title ?? card.channelId],
+    ["channel_id", card.channelId],
+    ["source", card.source],
+    ["subscribers", card.subscribers],
+    ["uploads_per_week", card.uploadsPerWeek],
+    ["recent_videos", card.recentVideos],
+    ["recent_views_total", card.totalRecentViews],
+    ["avg_views_per_video", card.avgViewsPerVideo],
+    ["earnings_monthly_low_usd", card.earningsEstimate?.monthlyLow ?? null],
+    ["earnings_monthly_high_usd", card.earningsEstimate?.monthlyHigh ?? null],
+    ["earnings_yearly_low_usd", card.earningsEstimate?.yearlyLow ?? null],
+    ["earnings_yearly_high_usd", card.earningsEstimate?.yearlyHigh ?? null],
+    ...card.outliers.map((o) => ["standout_video", `${o.title} — ${o.views} views — youtube.com/watch?v=${o.videoId}`]),
+    ...card.monthlyViews.map((m) => [`monthly_views_${m.month}`, m.views]),
+  ];
+  return rows.map((r) => r.map(csvField).join(",")).join("\r\n");
+}
+
 export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
   const [value, setValue] = useState(SAMPLE_CHANNEL);
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
@@ -262,6 +290,16 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
             strings={strings}
             footer={
               <p className="tool-status">
+                <a
+                  className="quiet-link"
+                  data-shipsite-export="csv"
+                  href={`data:text/csv;charset=utf-8,${encodeURIComponent(cardCsv(card))}`}
+                  download={`channel-health-${(card.channelId || "channel").replace(/[^A-Za-z0-9_-]+/g, "").slice(0, 40)}.csv`}
+                  onClick={() => track("export", { format: "csv", tool: "channel-health" })}
+                >
+                  {strings.chDownloadLabel}
+                </a>
+                {" · "}
                 <button
                   type="button"
                   className="quiet-link"
