@@ -125,7 +125,7 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
         const up = data?.upgrade ?? null;
         setQuota({
           title: strings.chQuotaTitle,
-          detail: up ? formatMessage(strings.chUpgradeLine, { name: up.name ?? up.tier ?? "Pro", price: up.price_usd ?? 9, limit: up.limit ?? 500, period: up.period ?? "month" }) : strings.chQuotaDetail,
+          detail: up ? formatMessage(strings.chUpgradeLine, { name: up.name ?? up.tier ?? "Pro", price: `$${up.price_usd ?? 9}`, limit: up.limit ?? 500, period: up.period ?? "month" }) : strings.chQuotaDetail,
           planLine: up ? strings.chSeePlans : null,
         });
       } else if (code === "site_daily_cap") {
