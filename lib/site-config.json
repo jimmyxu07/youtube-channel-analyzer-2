@@ -249,6 +249,17 @@
       "navLabel": "Channel Stats Guide",
       "lastModified": "2026-12-10",
       "canonical": "/youtube-channel-stats/"
+    },
+    {
+      "path": "/how-to-analyze-a-youtube-channel/",
+      "contentKey": "how-to-analyze-a-youtube-channel",
+      "role": "guide",
+      "title": "How to Analyze a YouTube Channel: Step-by-Step Guide",
+      "description": "A step-by-step guide to analyzing any YouTube channel: engagement, growth trends, monetization signals, and how to run it free with a channel analyzer.",
+      "index": true,
+      "navLabel": "How to Analyze a Channel",
+      "lastModified": "2026-12-11",
+      "canonical": "/how-to-analyze-a-youtube-channel/"
     }
   ],
   "nav": [
@@ -267,6 +278,10 @@
     {
       "label": "Channel Stats Guide",
       "href": "/youtube-channel-stats/"
+    },
+    {
+      "label": "How to Analyze a Channel",
+      "href": "/how-to-analyze-a-youtube-channel/"
     }
   ],
   "navGroups": [],
@@ -1062,6 +1077,10 @@
         {
           "label": "Channel Stats Guide",
           "href": "/youtube-channel-stats/"
+        },
+        {
+          "label": "How to Analyze a Channel",
+          "href": "/how-to-analyze-a-youtube-channel/"
         },
         {
           "label": "Pricing",
