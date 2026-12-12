@@ -39,11 +39,14 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
 
   return (
     <SiteChrome config={chrome}>
-      {/* First screen: headline and lede over the green ground, calculator beside it. */}
+      {/* First screen: a one-line headline, the calculator, then the lede under it. */}
       <section className="band hero-band" id="tool">
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1>{copy.h1}</h1>
+          </div>
+          <MoneyCalculatorTool strings={strings} />
+          <div className="hero-under">
             <p className="lede">{copy.heroText}</p>
             {sideCta ? (
               <p className="hero-aside">
@@ -53,7 +56,6 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
               </p>
             ) : null}
           </div>
-          <MoneyCalculatorTool strings={strings} />
         </div>
       </section>
 

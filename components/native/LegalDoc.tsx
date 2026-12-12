@@ -13,7 +13,12 @@ export function LegalDoc({
   copy: {
     h1: string;
     heroText?: string;
-    sections: { id: string; title: string; body: string }[];
+    sections: {
+      id: string;
+      title: string;
+      body: string;
+      items?: { title: string; body: string }[];
+    }[];
     faq?: { question: string; answer: string }[];
   };
 }) {
@@ -32,6 +37,16 @@ export function LegalDoc({
             <section key={section.id} id={section.id} className="doc-section">
               <h2>{section.title}</h2>
               <p>{renderRich(section.body)}</p>
+              {section.items?.length ? (
+                <dl className="doc-items">
+                  {section.items.map((item) => (
+                    <div key={item.title}>
+                      <dt>{item.title}</dt>
+                      <dd>{renderRich(item.body)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : null}
             </section>
           ))}
           {copy.faq?.length ? (

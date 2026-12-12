@@ -53,11 +53,14 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
   return (
     <SiteChrome config={chrome}>
-      {/* First screen: headline and lede over the green ground, tool beside it. */}
+        {/* First screen: a one-line headline, the tool, then the lede under it. */}
       <section className="band hero-band" id="tool">
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1>{copy.h1}</h1>
+          </div>
+          <ChannelHealthTool strings={strings} />
+          <div className="hero-under">
             <p className="lede">{copy.heroText}</p>
             {sideCta ? (
               <p className="hero-aside">
@@ -67,7 +70,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               </p>
             ) : null}
           </div>
-          <ChannelHealthTool strings={strings} />
         </div>
       </section>
 
