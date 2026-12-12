@@ -72,7 +72,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-8a4ec0c4-d9e-youtube-channel.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://youtubechannelanalyzer.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_8a4ec0c4_d9e_youtube_channel_analyzer"
 
