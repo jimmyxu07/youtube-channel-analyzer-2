@@ -52,6 +52,11 @@ const primary = {
   chExampleLabel: "Try an example",
   chExampleCredit: "Example channel: Marques Brownlee (MKBHD) —",
   chDownloadLabel: "Download report (CSV)",
+  chOfferTitle: "Keep this channel's history, and take the report with you",
+  chOfferBullet1: "Your channels' daily history tracked from the day you subscribe",
+  chOfferBullet2: "1 shareable PDF report card per month, ready to send to brands",
+  chOfferBullet3: "500 full channel analyses per month",
+  chOfferWorkaround: "Your CSV download here stays free.",
 
   // money-calculator tool
   mcViewsLabel: "Monthly views",
