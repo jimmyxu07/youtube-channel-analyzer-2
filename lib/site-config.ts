@@ -203,10 +203,11 @@ export type SiteConfig = {
   googleSiteVerification?: string | null;
   /** The owner's analytics tags, rendered in production once they have added their ids. */
   analyticsTags?: {
-    gtm?: { id?: string } | null;
+    ga4?: string | null;
+    clarity?: string | null;
+    gtm?: string | null;
+    cloudflare?: string | null;
     plausible?: { src?: string; domain?: string } | null;
-    cloudflare?: { token?: string } | null;
-    clarity?: { id?: string } | null;
   } | null;
   /** How the site measures: "aggregate" (anonymous, no session id), "session" or "none". */
   runtimePrivacy?: { analytics?: "aggregate" | "session" | "none"; requiresConsent?: boolean } | null;
