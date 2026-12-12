@@ -46,9 +46,11 @@
       "body": "This site reads public channel data and returns estimates; it is not YouTube support. Questions about your YouTube account, monetization approval, strikes or a hacked channel belong with YouTube itself. We also cannot recover a channel that is not yours, verify anyone's income, or change the figures YouTube publishes."
     }
   ],
+  "lastUpdated": "2026-12-10",
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
+    "dateModified": "2026-12-10",
     "@id": "https://site.example/contact/#webpage",
     "url": "https://site.example/contact/",
     "name": "Contact Youtube Channel Analyzer",

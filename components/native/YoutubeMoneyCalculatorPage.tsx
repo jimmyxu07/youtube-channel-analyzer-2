@@ -1,6 +1,7 @@
 import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import MoneyCalculatorTool from "./MoneyCalculatorTool";
+import TableFigure from "./TableFigure";
 import type { NativeRouteProps } from "./registry";
 
 type Cta = { label: string; href: string; primary: boolean };
@@ -10,6 +11,12 @@ type Section = {
   body: string;
   items?: { title: string; body: string }[];
   steps?: { title: string; body: string }[];
+  table?: {
+    caption: string;
+    columns: string[];
+    rows: { cells: string[] }[];
+    lastCheckedAt?: string;
+  };
 };
 type PageContent = {
   h1: string;
@@ -75,6 +82,7 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
                 ))}
               </div>
             ) : null}
+            {section.table ? <TableFigure table={section.table} /> : null}
           </div>
         </section>
       ))}
@@ -82,35 +90,32 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
       {/* How the estimates work: the method, steps and the RPM facts. */}
       {how ? (
         <section className="section-tight" id={how.id}>
-          <div className="container split">
-            <div>
-              <h2 className="title-md">{how.title}</h2>
-              <div className="prose">{renderRich(how.body)}</div>
-              {how.steps?.length ? (
-                <ol className="steps">
-                  {how.steps.map((step) => (
-                    <li key={step.title}>
-                      <div>
-                        <strong>{step.title}</strong>
-                        <p>{renderRich(step.body)}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              ) : null}
-            </div>
-            <div>
-              {how.items?.length ? (
-                <div className="item-stack">
-                  {how.items.map((item) => (
-                    <div key={item.title} className="item-card">
-                      <h3>{item.title}</h3>
-                      <p>{renderRich(item.body)}</p>
+          <div className="container">
+            <h2 className="title-md">{how.title}</h2>
+            <div className="prose">{renderRich(how.body)}</div>
+            {how.steps?.length ? (
+              <ol className="steps">
+                {how.steps.map((step) => (
+                  <li key={step.title}>
+                    <div>
+                      <strong>{step.title}</strong>
+                      <p>{renderRich(step.body)}</p>
                     </div>
-                  ))}
-                </div>
-              ) : null}
-            </div>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+            {how.items?.length ? (
+              <div className="item-grid">
+                {how.items.map((item) => (
+                  <div key={item.title} className="item-card">
+                    <h3>{item.title}</h3>
+                    <p>{renderRich(item.body)}</p>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+            {how.table ? <TableFigure table={how.table} /> : null}
           </div>
         </section>
       ) : null}

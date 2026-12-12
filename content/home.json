@@ -89,7 +89,19 @@
     {
       "id": "faq",
       "title": "Questions creators ask first",
-      "body": "Short answers to what creators usually check before running their first analysis. If yours is not here, the contact page reaches the owner."
+      "body": "Short answers to what creators usually check before running their first analysis. If yours is not here, the contact page reaches the owner.",
+      "table": {
+        "caption": "The six signals, and where each comes from",
+        "columns": ["Signal", "Where it comes from"],
+        "rows": [
+          { "cells": ["Subscriber count and total views", "The channel's own public YouTube data"] },
+          { "cells": ["Average views per video", "Views against subscriber count, the quickest engagement proxy"] },
+          { "cells": ["Upload cadence", "Week-by-week publication history"] },
+          { "cells": ["Channel growth rate", "The recent months' trend line"] },
+          { "cells": ["Outlier videos", "Videos far above the channel's average"] },
+          { "cells": ["Similar channels and estimated earnings", "Comparable public channels; earnings labelled an unofficial estimate"] }
+        ]
+      }
     },
     {
       "id": "get-started",

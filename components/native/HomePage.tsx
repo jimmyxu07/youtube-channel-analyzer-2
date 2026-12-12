@@ -4,6 +4,7 @@ import ChannelHealthTool from "./ChannelHealthTool";
 import MoneyCalculatorTool from "./MoneyCalculatorTool";
 import SampleHealthCard from "./SampleHealthCard";
 import SampleCta from "./SampleCta";
+import TableFigure from "./TableFigure";
 import type { NativeRouteProps } from "./registry";
 
 type Cta = { label: string; href: string; primary: boolean };
@@ -91,38 +92,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 ))}
               </div>
             ) : null}
-            {tool.table ? (
-              <figure className="rpm-figure">
-                <figcaption>{tool.table.caption}</figcaption>
-                {tool.table.lastCheckedAt ? (
-                  <p className="table-note">
-                    checked <time dateTime={tool.table.lastCheckedAt}>{tool.table.lastCheckedAt}</time>
-                  </p>
-                ) : null}
-                <div className="table-scroll">
-                  <table className="data-table">
-                    <thead>
-                      <tr>
-                        {tool.table.columns.map((col) => (
-                          <th key={col} scope="col">
-                            {col}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {tool.table.rows.map((row) => (
-                        <tr key={row.cells[0]}>
-                          {row.cells.map((cell, i) => (
-                            <td key={i}>{cell}</td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </figure>
-            ) : null}
+            {tool.table ? <TableFigure table={tool.table} /> : null}
           </div>
         </section>
       ) : null}
@@ -181,6 +151,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <div className="container">
             <h2 className="title-md">{faqSection.title}</h2>
             {faqSection.body ? <div className="prose">{renderRich(faqSection.body)}</div> : null}
+            {faqSection.table ? <TableFigure table={faqSection.table} /> : null}
             <div className="faq">
               {copy.faq.map((item) => (
                 <details key={item.question}>

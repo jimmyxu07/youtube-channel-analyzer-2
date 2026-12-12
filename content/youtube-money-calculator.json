@@ -33,7 +33,15 @@
           "title": "Monthly and yearly estimate",
           "body": "You get both an estimated monthly figure and a projected yearly one, scaled from the RPM range you picked and labelled as unofficial on screen."
         }
-      ]
+      ],
+      "table": {
+        "caption": "From one number and one setting to two estimates",
+        "columns": ["You give", "You get"],
+        "rows": [
+          { "cells": ["A monthly view count", "An estimated monthly figure, labelled unofficial"] },
+          { "cells": ["An advertiser-rate range ($1-$15 per 1,000 views)", "A projected yearly figure from the same range"] }
+        ]
+      }
     },
     {
       "id": "earnings-estimate",
@@ -52,7 +60,16 @@
           "title": "A range, never one number",
           "body": "No outside tool can know a channel's exact RPM, so an honest earnings estimate is a range with its assumptions shown. Anyone quoting one precise figure is guessing with more confidence than the data allows."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The arithmetic, worked through at the typical range's $5-per-1,000 midpoint",
+        "columns": ["Monthly views", "Estimated monthly", "Estimated yearly"],
+        "rows": [
+          { "cells": ["50,000", "$250", "$3,000"] },
+          { "cells": ["100,000", "$500", "$6,000"] },
+          { "cells": ["500,000", "$2,500", "$30,000"] }
+        ]
+      }
     },
     {
       "id": "how-estimates-work",
@@ -75,7 +92,16 @@
           "title": "A category with history",
           "body": "Channels have tracked public statistics for years; [channel statistics services](https://en.wikipedia.org/wiki/Social_Blade) have published estimated earnings alongside raw counts since long before this site, and paid subscriptions to such [analytics services](https://socialblade.com/products/subscription/personal) start lower than most creators expect. This calculator follows the same honest convention: estimates, clearly labelled, never presented as official numbers."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What sits inside the estimate, and what sits outside",
+        "columns": ["In the estimate", "Outside it"],
+        "rows": [
+          { "cells": ["Ad revenue on the views you type", "Sponsorships and brand deals"] },
+          { "cells": ["YouTube's share, through published RPM ranges", "Memberships, Super Chat and merchandise"] },
+          { "cells": ["The rate range you picked: low, typical or high", "Affiliate income"] }
+        ]
+      }
     },
     {
       "id": "faq",

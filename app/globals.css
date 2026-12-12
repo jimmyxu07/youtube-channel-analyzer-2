@@ -30,7 +30,7 @@
   --bad-soft: #f6dfdb;
   --radius: 14px;
   --radius-control: 10px;
-  --measure: 62ch;
+  --measure: 40rem;
   --max-width: 1120px;
   --space-related: 16px;
   --space-group: 24px;
@@ -239,6 +239,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .section-tight { padding-block: var(--space-section); }
 .prose { max-width: var(--measure); color: var(--text); }
 .prose p { margin: 0 0 16px; }
+p.prose { margin: 0 0 16px; }
 .lede { font-size: var(--type-lead); color: var(--text-muted); max-width: var(--measure); }
 .split { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: start; }
 .stack { display: grid; gap: 32px; }
@@ -479,7 +480,7 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 
 /* ---------- home composition ---------- */
 
-.hero-band { padding-block: 72px 88px; }
+.hero-band { padding-block: 56px 72px; }
 /* One-path first screen (P19): a one-line headline, the tool, then the lede. */
 .hero-grid {
   display: grid;
@@ -488,13 +489,16 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 }
 .hero-copy h1 { margin: 0; }
 .hero-under .lede { margin: 0 0 8px; max-width: 62ch; }
-.hero-aside { margin: 8px 0 0; }
+.hero-aside { margin: 16px 0 0; max-width: var(--measure); }
+/* One-path first screen (P19): the tool holds a real share of the screen,
+   its idle content spread over the card instead of a short block. */
+.hero-grid .tool-card { min-height: 400px; align-content: space-evenly; }
 
-.title-md { font-size: var(--type-title); margin-bottom: 16px; }
+.title-md { font-size: var(--type-title); margin-bottom: 16px; max-width: var(--measure); }
 
 .item-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: 1fr;
   gap: 20px;
   margin-top: 32px;
 }
@@ -636,11 +640,11 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 .doc-faq .faq-list { display: grid; gap: 16px; margin: 0; }
 .doc-faq dt { font-weight: 700; margin-bottom: 4px; }
 .doc-faq dd { margin: 0; color: var(--text-muted); line-height: 1.65; max-width: 68ch; }
-.doc-updated { font-size: 0.875rem; color: var(--text-muted); margin: 24px 0 0; }
+.doc-updated { font-size: 0.875rem; color: var(--text-muted); margin: 24px 0 0; max-width: var(--measure); }
 
 /* ---- Homepage sample result (static, shares the real card markup) ---- */
 .sample-figure { margin: 0; max-width: 560px; }
 .sample-figure .health-card { animation: none; }
 .sample-tag { margin: 8px 0 0; font-size: 0.875rem; color: var(--text-muted); }
-.sample-cta { margin: var(--space-related) 0 0; }
+.sample-cta { margin: var(--space-related) 0 0; max-width: var(--measure); }
 .sample-cta .btn-primary { display: inline-block; }

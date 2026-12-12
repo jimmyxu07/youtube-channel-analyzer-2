@@ -14,6 +14,7 @@ type PageContent = {
   ctas?: Cta[];
   sections: Section[];
   faq?: { question: string; answer: string }[];
+  lastUpdated?: string;
 };
 
 export default function ContactPage({ content, config }: NativeRouteProps) {
@@ -75,6 +76,19 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
                 ) : null}
               </div>
             ))}
+            {copy.lastUpdated ? (
+              <p className="doc-updated">
+                Last updated{" "}
+                <time dateTime={copy.lastUpdated}>
+                  {new Intl.DateTimeFormat("en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "UTC",
+                  }).format(new Date(`${copy.lastUpdated}T00:00:00Z`))}
+                </time>
+              </p>
+            ) : null}
           </div>
           <div className="contact-card">
             <h2 className="title-md">{strings.contactTitle}</h2>
