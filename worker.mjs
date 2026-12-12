@@ -94,6 +94,27 @@ export function httpsRedirectStatus(method) {
   return method === "GET" || method === "HEAD" ? 301 : 308;
 }
 
+// - A production site with its own domain must not keep a second, indexable
+//   copy on its workers.dev host: canonical, og:url, robots.txt and the
+//   sitemap all name the domain, and a 200 copy on workers.dev would split
+//   the search signals across two hosts. One 301 moves every workers.dev URL
+//   to the same path on the site's own address; the preview never redirects.
+export function domainRedirectFor(requestUrl, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  let targetUrl;
+  try { targetUrl = new URL((env.NEXT_PUBLIC_SITE_URL || "").trim()); } catch { return null; }
+  const targetHost = targetUrl.hostname.toLowerCase();
+  if (targetHost === "workers.dev" || targetHost.endsWith(".workers.dev")) return null;
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  if (targetHost === host) return null;
+  if (host !== "workers.dev" && !host.endsWith(".workers.dev")) return null;
+  url.protocol = targetUrl.protocol;
+  url.host = targetUrl.host;
+  return url.toString();
+}
+
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
@@ -115,6 +136,8 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const domainUrl = domainRedirectFor(request.url, env);
+    if (domainUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: domainUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname.startsWith("/api/")) {
       const apiResponse = await handleApi(request, env);
       if (apiResponse) {
