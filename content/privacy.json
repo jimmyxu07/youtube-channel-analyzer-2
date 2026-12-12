@@ -3,6 +3,7 @@
   "description": "How Youtube Channel Analyzer handles the channel links you analyze, your account data and your payments. Plain words, no dark patterns.",
   "h1": "Privacy Policy",
   "heroText": "This policy explains what the site stores when you analyze a channel, sign in, or buy a plan. The short version: we keep what the tool needs to run and what you ask us to keep, and we delete account data when you ask.",
+  "lastUpdated": "2026-12-09",
   "ctas": [
     {
       "label": "Contact the owner",
@@ -66,6 +67,7 @@
     "@id": "https://site.example/privacy/#webpage",
     "url": "https://site.example/privacy/",
     "name": "Privacy Policy – Youtube Channel Analyzer",
+    "dateModified": "2026-12-09",
     "publisher": {
       "@type": "Organization",
       "name": "Youtube Channel Analyzer"
