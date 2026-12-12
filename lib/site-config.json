@@ -1127,5 +1127,12 @@
       "google_sign_in",
       "live_payment_keys"
     ]
+  },
+  "attribution": false,
+  "analyticsTags": {
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "youtubechannelanalyzer.com"
+    }
   }
 }
