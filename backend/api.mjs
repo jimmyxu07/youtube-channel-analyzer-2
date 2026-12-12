@@ -3,6 +3,7 @@
 // and the site's contact store at POST /api/_site/contact.
 import { analyzeChannel } from "./analyze.mjs";
 import { handleEvent } from "./events.mjs";
+import { handleGoogleStart, handleGoogleCallback, googleClientReady } from "./auth.mjs";
 
 const PLANS = [
   { id: "anonymous", name: "Guest", price: null, analyses: { limit: 2, period: "day" } },
@@ -138,11 +139,16 @@ export async function handleApi(request, env) {
     return Response.redirect(new URL("/", url).toString(), 303);
   }
 
-  // --- Sign-in: not configured (free-first launch) ---
+  // --- Sign-in: the site's own Google client (backend/auth.mjs) turns itself
+  // on once the owner saves GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET; until
+  // then the free-first not-configured answer stands. No page links here yet
+  // (free-first launch: accounts wait for the platform's switch). ---
   if (path.startsWith("/api/auth/")) {
     if (path === "/api/auth/config" && method === "GET") {
-      return json({ ok: true, sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) });
+      return json({ ok: true, sign_in_ready: googleClientReady(env) });
     }
+    if (path === "/api/auth/google/start" && method === "GET") return handleGoogleStart(request, env);
+    if (path === "/api/auth/google/callback" && method === "GET") return handleGoogleCallback(request, env);
     return errorJson(409, "sign_in_not_configured", "Sign-in is not available yet. The analyzer works without an account.");
   }
 

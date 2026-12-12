@@ -1,5 +1,17 @@
 -- Youtube Channel Analyzer: sessions, allowance counters, tracked channels,
 -- orders/plans, contact messages (backend contract, D1 binding DB).
+CREATE TABLE IF NOT EXISTS accounts (
+  id TEXT PRIMARY KEY,
+  provider TEXT NOT NULL,
+  provider_account_id TEXT NOT NULL,
+  email TEXT,
+  email_verified INTEGER,
+  name TEXT,
+  picture TEXT,
+  created_at TEXT NOT NULL,
+  last_seen_at TEXT,
+  UNIQUE (provider, provider_account_id)
+);
 CREATE TABLE IF NOT EXISTS sessions (
   id TEXT PRIMARY KEY,
   account_id TEXT,
