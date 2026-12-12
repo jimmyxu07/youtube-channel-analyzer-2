@@ -1130,6 +1130,8 @@
     ]
   },
   "analyticsTags": {
+    "ga4": "G-H1XW8D6E4F",
+    "clarity": "zrrl2cixbv",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "youtubechannelanalyzer.com"
