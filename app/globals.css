@@ -507,6 +507,8 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
   border-radius: var(--radius);
   padding: 20px 22px;
 }
+/* The little signal diagram each item-card opens with (decorative). */
+.item-glyph { display: block; margin-bottom: 12px; color: var(--accent); }
 .item-card h3 { font-size: var(--type-heading); margin-bottom: 8px; }
 .item-card p { margin: 0; color: var(--text-muted); }
 

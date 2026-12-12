@@ -4,6 +4,7 @@ import ChannelHealthTool from "./ChannelHealthTool";
 import MoneyCalculatorTool from "./MoneyCalculatorTool";
 import SampleHealthCard from "./SampleHealthCard";
 import SampleCta from "./SampleCta";
+import SignalGlyph from "./SignalGlyph";
 import TableFigure from "./TableFigure";
 import type { NativeRouteProps } from "./registry";
 
@@ -84,8 +85,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <div className="prose">{renderRich(tool.body)}</div>
             {tool.items?.length ? (
               <div className="item-grid">
-                {tool.items.map((item) => (
+                {tool.items.map((item, index) => (
                   <div key={item.title} className="item-card">
+                    <SignalGlyph index={index} />
                     <h3>{item.title}</h3>
                     <p>{renderRich(item.body)}</p>
                   </div>
