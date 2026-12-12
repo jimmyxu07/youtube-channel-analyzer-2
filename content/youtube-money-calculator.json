@@ -106,7 +106,19 @@
     {
       "id": "faq",
       "title": "Earnings questions, answered",
-      "body": "The questions people ask about the numbers, and what each answer can and cannot promise. Anything else, the contact page reaches the owner."
+      "body": "The questions people ask about the numbers, and what each answer can and cannot promise. Anything else, the contact page reaches the owner.",
+      "table": {
+        "caption": "The six questions at a glance",
+        "columns": ["Question", "The short answer"],
+        "rows": [
+          { "cells": ["Is the result official?", "No - an unofficial estimate from published RPM ranges"] },
+          { "cells": ["What is RPM?", "Earnings per thousand views, after YouTube's share"] },
+          { "cells": ["Why do calculators disagree?", "Each assumes a different RPM; this one shows a range"] },
+          { "cells": ["Are sponsorships included?", "No - ad revenue only"] },
+          { "cells": ["How is it calculated?", "Monthly views x RPM range, x 12 for the year"] },
+          { "cells": ["How to be more accurate?", "Use your analytics' exact views; track the monthly trend"] }
+        ]
+      }
     },
     {
       "id": "start-estimating",

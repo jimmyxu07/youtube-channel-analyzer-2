@@ -69,7 +69,8 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
                   <ul className="plain-list">
                     {section.items.map((item) => (
                       <li key={item.title}>
-                        <strong>{item.title}</strong> {renderRich(item.body)}
+                        <h3>{item.title}</h3>
+                        <p>{renderRich(item.body)}</p>
                       </li>
                     ))}
                   </ul>

@@ -31,6 +31,7 @@
   --radius: 14px;
   --radius-control: 10px;
   --measure: 40rem;
+  --measure-head: 44rem;
   --max-width: 1120px;
   --space-related: 16px;
   --space-group: 24px;
@@ -105,6 +106,7 @@ h1, h2, h3 {
   line-height: 1.2;
   text-wrap: balance;
   margin: 0;
+  max-width: var(--measure-head);
 }
 
 h1 { font-size: var(--type-display); font-weight: 700; margin: 0 0 14px; }
@@ -240,9 +242,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .prose { max-width: var(--measure); color: var(--text); }
 .prose p { margin: 0 0 16px; }
 p.prose { margin: 0 0 16px; }
-.lede { font-size: var(--type-lead); color: var(--text-muted); max-width: var(--measure); }
+.lede { font-size: var(--type-lead); color: var(--text-muted); max-width: var(--measure); text-wrap: balance; }
 .split { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: start; }
 .stack { display: grid; gap: 32px; }
+/* Long list items read as their own point only with room between them
+   (finding: 3 items at 0px apart read as one wall). */
+.plain-list { display: grid; gap: 16px; margin: 0 0 16px; padding: 0; list-style: none; }
+.plain-list li > :first-child { margin-top: 0; }
+.plain-list li > :last-child { margin-bottom: 0; }
 
 .closing-band {
   background: var(--accent);
@@ -251,7 +258,7 @@ p.prose { margin: 0 0 16px; }
 .closing-band .inner {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 72px 24px;
+  padding: var(--space-section) 24px;
   display: grid;
   gap: 16px;
 }
@@ -347,7 +354,7 @@ p.prose { margin: 0 0 16px; }
 .example-btn { font-size: 0.875rem; padding: 8px 14px; min-height: 36px; }
 .example-credit { font-size: 0.8125rem; color: var(--secondary); }
 .tool-input-row { display: grid; gap: 12px; }
-.tool-status { margin: 0; font-size: 0.9375rem; color: var(--text-muted); }
+.tool-status { margin: 0; font-size: 0.9375rem; color: var(--text-muted); max-width: var(--measure); }
 .tool-status[data-kind="error"] { color: var(--bad); font-weight: 600; }
 
 .tool-progress { display: grid; gap: 8px; }
@@ -488,13 +495,13 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
   gap: 32px;
 }
 .hero-copy h1 { margin: 0; }
-.hero-under .lede { margin: 0 0 8px; max-width: 62ch; }
+.hero-under .lede { margin: 0 0 8px; max-width: var(--measure); }
 .hero-aside { margin: 16px 0 0; max-width: var(--measure); }
 /* One-path first screen (P19): the tool holds a real share of the screen,
    its idle content spread over the card instead of a short block. */
 .hero-grid .tool-card { min-height: 400px; align-content: space-evenly; }
 
-.title-md { font-size: var(--type-title); margin-bottom: 16px; max-width: var(--measure); }
+.title-md { font-size: var(--type-title); margin-bottom: 16px; max-width: var(--measure-head); }
 
 .item-grid {
   display: grid;
@@ -506,6 +513,9 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
   background: var(--surface-alt);
   border-radius: var(--radius);
   padding: 20px 22px;
+  /* The card follows the page's one reading measure, so its text lines up
+     with the prose above it instead of running the full container width. */
+  max-width: calc(var(--measure) + 44px);
 }
 /* The little signal diagram each item-card opens with (decorative). */
 .item-glyph { display: block; margin-bottom: 12px; color: var(--accent); }
@@ -516,6 +526,9 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 .rpm-figure figcaption { font-weight: 600; }
 .table-note { color: var(--text-muted); font-size: 0.875rem; margin: 4px 0 12px; }
 .table-scroll { overflow-x: auto; }
+/* Column headers keep their words on one line; the scroll box carries the
+   overflow on narrow screens (390px finding: a two-word th forced onto two lines). */
+.data-table th { white-space: nowrap; }
 .data-table {
   border-collapse: collapse;
   background: var(--surface);
@@ -527,6 +540,12 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 .data-table th:first-child, .data-table td:first-child { min-width: 9em; }
 .data-table thead th { border-bottom: 2px solid var(--accent); font-family: "Epilogue", sans-serif; }
 .data-table tbody tr + tr { border-top: 1px solid var(--line); }
+
+/* code-drawn diagram: the three growth-chart patterns, one panel each */
+.pattern-figure .pattern-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; max-width: var(--measure); }
+.pattern-figure .pattern-panel { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 16px; display: grid; gap: 10px; }
+.pattern-figure .pattern-panel svg { width: 100%; height: auto; color: var(--accent); }
+.pattern-figure .pattern-panel span { font-family: "Epilogue", sans-serif; font-weight: 600; font-size: 0.875rem; }
 
 .visually-hidden {
   position: absolute;
@@ -627,21 +646,21 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 
 /* ---- Legal / policy document reader ---- */
 .doc-page { background: var(--surface-alt); padding: 56px 0 72px; }
-.doc-inner { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+.doc-inner { max-width: calc(var(--measure) + 48px); margin: 0 auto; padding: 0 24px; }
 .doc-h1 { font-family: "Epilogue", sans-serif; font-weight: 700; font-size: var(--text-title); line-height: 1.15; margin: 0 0 12px; text-wrap: balance; }
-.doc-lede { color: var(--text-muted); font-size: 1.0625rem; line-height: 1.6; margin: 0 0 32px; max-width: 62ch; }
+.doc-lede { color: var(--text-muted); font-size: 1.0625rem; line-height: 1.6; margin: 0 0 32px; max-width: var(--measure); text-wrap: balance; }
 .doc-section { margin: 0 0 28px; }
 .doc-section h2 { font-size: 1.1875rem; font-weight: 700; margin: 0 0 10px; }
-.doc-section p { margin: 0 0 12px; line-height: 1.65; max-width: 68ch; }
+.doc-section p { margin: 0 0 12px; line-height: 1.65; max-width: var(--measure); }
 .doc-section p:last-child { margin-bottom: 0; }
 .doc-section a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 /* Scannable facts under a section's lead: labelled items, not one long paragraph. */
 .doc-section .doc-items { display: grid; gap: 14px; margin: 12px 0 0; }
 .doc-section .doc-items dt { font-weight: 700; }
-.doc-section .doc-items dd { margin: 2px 0 0; color: var(--text-muted); line-height: 1.65; max-width: 68ch; }
+.doc-section .doc-items dd { margin: 2px 0 0; color: var(--text-muted); line-height: 1.65; max-width: var(--measure); }
 .doc-faq .faq-list { display: grid; gap: 16px; margin: 0; }
 .doc-faq dt { font-weight: 700; margin-bottom: 4px; }
-.doc-faq dd { margin: 0; color: var(--text-muted); line-height: 1.65; max-width: 68ch; }
+.doc-faq dd { margin: 0; color: var(--text-muted); line-height: 1.65; max-width: var(--measure); }
 .doc-updated { font-size: 0.875rem; color: var(--text-muted); margin: 24px 0 0; max-width: var(--measure); }
 
 /* ---- Homepage sample result (static, shares the real card markup) ---- */

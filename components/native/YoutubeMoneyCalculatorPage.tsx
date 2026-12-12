@@ -126,6 +126,7 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
           <div className="container">
             <h2 className="title-md">{faqSection.title}</h2>
             {faqSection.body ? <div className="prose">{renderRich(faqSection.body)}</div> : null}
+            {faqSection.table ? <TableFigure table={faqSection.table} /> : null}
             <div className="faq">
               {copy.faq.map((item) => (
                 <details key={item.question}>

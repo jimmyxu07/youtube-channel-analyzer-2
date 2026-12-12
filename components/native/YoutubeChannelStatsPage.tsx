@@ -2,6 +2,8 @@ import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { renderRich } from "./copy";
+import TableFigure from "./TableFigure";
+import GrowthPatternsFigure from "./GrowthPatternsFigure";
 
 type Cta = { label: string; href: string; primary?: boolean };
 type Section = {
@@ -9,6 +11,12 @@ type Section = {
   title: string;
   body: string;
   items?: { title: string; body: string }[];
+  table?: {
+    caption: string;
+    columns: string[];
+    rows: { cells: string[] }[];
+  };
+  diagram?: "growth-patterns";
 };
 type PageContent = {
   h1: string;
@@ -64,6 +72,9 @@ export default function YoutubeChannelStatsPage({ content, config }: NativeRoute
           <div className="container">
             <h2 className="title-md">{section.title}</h2>
             <div className="prose">{renderRich(section.body)}</div>
+            {/* The table anchors the section before its cards, so a scanning
+                visitor meets a figure within the first screen of the section. */}
+            {section.table ? <TableFigure table={section.table} /> : null}
             {section.items?.length ? (
               <div className="item-grid">
                 {section.items.map((item) => (
@@ -74,6 +85,7 @@ export default function YoutubeChannelStatsPage({ content, config }: NativeRoute
                 ))}
               </div>
             ) : null}
+            {section.diagram === "growth-patterns" ? <GrowthPatternsFigure /> : null}
           </div>
         </section>
       ))}

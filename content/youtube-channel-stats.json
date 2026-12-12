@@ -19,6 +19,18 @@
       "id": "what-each-stat-means",
       "title": "What each stat tells you",
       "body": "A channel page and the analyzer between them surface six core stats. Each answers a different question, and none of them alone tells you whether a channel is doing well.",
+      "table": {
+        "caption": "The six stats at a glance",
+        "columns": ["Stat", "The question it answers"],
+        "rows": [
+          { "cells": ["Subscriber count", "How many people chose to follow"] },
+          { "cells": ["Total views", "The channel's whole history"] },
+          { "cells": ["Views per subscriber", "Current loyalty"] },
+          { "cells": ["Average views per video", "How a typical video performs"] },
+          { "cells": ["Upload consistency", "Momentum and rhythm"] },
+          { "cells": ["Engagement rate", "Whether watchers respond"] }
+        ]
+      },
       "items": [
         {
           "title": "Subscriber count",
@@ -50,6 +62,16 @@
       "id": "which-stats-matter",
       "title": "Which stats matter most for channel health",
       "body": "If you only have time to check two things, check the channel's growth rate and its momentum - the direction and pace of recent change - rather than any lifetime total. A channel at fifty thousand subscribers growing every month is healthier than one at half a million that has stalled. Totals describe the past; growth rate describes the trajectory you would be joining or competing with.",
+      "table": {
+        "caption": "Totals against signals: what each number describes",
+        "columns": ["Number", "What it describes", "What it responds to"],
+        "rows": [
+          { "cells": ["Subscriber count", "Accumulated audience", "Months of change"] },
+          { "cells": ["Total views", "The channel's whole history", "Old hits, not this month"] },
+          { "cells": ["Views per subscriber", "Current loyalty", "Last month's uploads"] },
+          { "cells": ["Upload consistency", "Momentum and rhythm", "What the creator did recently"] }
+        ]
+      },
       "items": [
         {
           "title": "Why momentum beats totals",
@@ -65,6 +87,7 @@
       "id": "reading-growth-charts",
       "title": "How to read the growth chart",
       "body": "The subscriber growth chart is where a channel's real story shows up - and where the two most common distortions hide. Three patterns cover most charts you will see.",
+      "diagram": "growth-patterns",
       "items": [
         {
           "title": "Steady growth",
@@ -84,6 +107,16 @@
       "id": "how-to-check",
       "title": "Check any channel's stats, step by step",
       "body": "You don't need to compute any of this by hand. The analyzer reads the channel and draws the health card for you, free, with no sign up. If you want the whole process laid out in one place, [how to analyze a YouTube channel](/how-to-analyze-a-youtube-channel/) is the step-by-step walkthrough that pairs with this guide.",
+      "table": {
+        "caption": "Where each stat lives",
+        "columns": ["Stat", "Where you can see it"],
+        "rows": [
+          { "cells": ["Subscriber count", "Public channel page"] },
+          { "cells": ["Total views", "Public channel page"] },
+          { "cells": ["Views per video", "Public video pages"] },
+          { "cells": ["Watch time, retention, traffic sources", "Private - YouTube Studio, owner only"] }
+        ]
+      },
       "items": [
         {
           "title": "Copy the channel link",
@@ -107,6 +140,16 @@
       "id": "common-mistakes",
       "title": "Common mistakes when reading stats",
       "body": "Most misreadings come from treating one number as the whole story. These are the traps the health card is built to prevent.",
+      "table": {
+        "caption": "The trap, and what to read instead",
+        "columns": ["Trap", "Read instead"],
+        "rows": [
+          { "cells": ["Reading lifetime views as current reach", "Recent views and uploads per week"] },
+          { "cells": ["Trusting subscribers over views per video", "Typical views per recent video"] },
+          { "cells": ["Calling a trend from one viral video", "The whole recent window, typical months"] },
+          { "cells": ["Ignoring upload consistency", "Uploads per week beside the chart"] }
+        ]
+      },
       "items": [
         {
           "title": "Reading lifetime views as current reach",
