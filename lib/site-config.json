@@ -1120,6 +1120,7 @@
     }
   ],
   "footerNote": "Youtube Channel Analyzer is an independent site run by its owner and is not affiliated with YouTube or Google. Earnings figures are unofficial estimates, not financial advice.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1128,7 +1129,6 @@
       "live_payment_keys"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
