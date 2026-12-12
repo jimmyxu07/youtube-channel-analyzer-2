@@ -10,8 +10,18 @@ import { useEffect, useRef, useState } from "react";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { taskAttempt, track } from "@/lib/track";
 import HealthCardView, { type HealthCard } from "./HealthCardView";
+import { OfferCard } from "@/components/Paywall";
 
 type Status = { kind: "info" | "error"; text: string } | null;
+
+// The result moment's entry offer, from the pricing contract's Pro tier.
+const CH_OFFER = {
+  id: "pro",
+  tierId: "pro",
+  button: "Get Pro — $9/month",
+  terms: null,
+  href: "/api/pay/checkout?plan=pro",
+} as const;
 type Blocker = "login_required" | "quota_exhausted" | "site_daily_cap" | "api_key_missing" | null;
 
 const SAMPLE_CHANNEL = "UCX6OQ3DkcsbYNE6H8uQQuVA";
@@ -313,6 +323,17 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
                 </button>
               </p>
             }
+          />
+        ) : null}
+
+        {card ? (
+          <OfferCard
+            moment="result"
+            offer={CH_OFFER}
+            title={strings.chOfferTitle}
+            bullets={[strings.chOfferBullet1, strings.chOfferBullet2, strings.chOfferBullet3]}
+            workaround={strings.chOfferWorkaround}
+            experiment={{ id: "exp_offer_card_after_result_2026-12-12", variant: "on" }}
           />
         ) : null}
       </div>
