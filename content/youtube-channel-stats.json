@@ -18,7 +18,7 @@
     {
       "id": "what-each-stat-means",
       "title": "What each stat tells you",
-      "body": "A channel page and the analyzer between them surface six core stats. Each answers a different question, and none of them alone tells you whether a channel is doing well.",
+      "body": "A channel page and the analyzer between them surface six core stats. Each of these youtube channel stats answers a different question, and none of them alone tells you whether a channel is doing well. Deeper figures such as watch time stay private to the owner in YouTube Studio, so outside tools build on the [YouTube Data API](https://developers.google.com/youtube/v3/), Google's official interface for public channel data.",
       "table": {
         "caption": "The six stats at a glance",
         "columns": ["Stat", "The question it answers"],
@@ -95,7 +95,7 @@
         },
         {
           "title": "Stalled or fake growth",
-          "body": "A flat line after an early climb means the channel stopped converting viewers into subscribers. And a sudden step - a sharp jump unrelated to any visible video - can point to bought subscribers, which inflates the count while making views-per-subscriber collapse. When the subscriber line and the view line move in opposite directions, distrust the subscriber line."
+          "body": "A flat line after an early climb means the channel stopped converting viewers into subscribers. And a sudden step - a sharp jump unrelated to any visible video - can point to bought subscribers, which [YouTube's fake engagement policy](https://support.google.com/youtube/answer/3399767) prohibits and which inflates the count while making views-per-subscriber collapse. When the subscriber line and the view line move in opposite directions, distrust the subscriber line."
         },
         {
           "title": "Outlier videos",
@@ -106,7 +106,7 @@
     {
       "id": "how-to-check",
       "title": "Check any channel's stats, step by step",
-      "body": "You don't need to compute any of this by hand. The analyzer reads the channel and draws the health card for you, free, with no sign up. If you want the whole process laid out in one place, [how to analyze a YouTube channel](/how-to-analyze-a-youtube-channel/) is the step-by-step walkthrough that pairs with this guide.",
+      "body": "You don't need to compute any of this by hand. The analyzer reads the channel and draws the health card for you, free, with no sign up - the fastest way to turn youtube channel stats into a verdict you can act on. If you want the whole process laid out in one place, [how to analyze a YouTube channel](/how-to-analyze-a-youtube-channel/) is the step-by-step walkthrough that pairs with this guide.",
       "table": {
         "caption": "Where each stat lives",
         "columns": ["Stat", "Where you can see it"],
@@ -139,7 +139,7 @@
     {
       "id": "common-mistakes",
       "title": "Common mistakes when reading stats",
-      "body": "Most misreadings come from treating one number as the whole story. These are the traps the health card is built to prevent.",
+      "body": "Most misreadings of youtube channel stats come from treating one number as the whole story. These are the traps the health card is built to prevent.",
       "table": {
         "caption": "The trap, and what to read instead",
         "columns": ["Trap", "Read instead"],

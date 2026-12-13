@@ -13,6 +13,7 @@ export function LegalDoc({
   copy: {
     h1: string;
     heroText?: string;
+    lastUpdated?: string;
     sections: {
       id: string;
       title: string;
@@ -29,6 +30,19 @@ export function LegalDoc({
         <div className="container narrow">
           <h1>{copy.h1}</h1>
           {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
+          {copy.lastUpdated ? (
+            <p className="doc-updated">
+              Last updated{" "}
+              <time dateTime={copy.lastUpdated}>
+                {new Intl.DateTimeFormat("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                  timeZone: "UTC",
+                }).format(new Date(`${copy.lastUpdated}T00:00:00Z`))}
+              </time>
+            </p>
+          ) : null}
         </div>
       </section>
       <section className="section" id="policy-body">
