@@ -3,6 +3,7 @@
   "description": "The terms that govern use of Youtube Channel Analyzer: unofficial estimates, fair use of the allowance, subscriptions, and our independence from YouTube and Google.",
   "h1": "Terms of Service",
   "heroText": "By using this site you agree to these terms. They cover what the tool's estimates are, what your plan includes, and what you may not do with the service.",
+  "lastUpdated": "2026-12-09",
   "ctas": [
     {
       "label": "Read the refund policy",
@@ -43,6 +44,7 @@
     "@id": "https://site.example/terms/#webpage",
     "url": "https://site.example/terms/",
     "name": "Terms of Service – Youtube Channel Analyzer",
+    "dateModified": "2026-12-09",
     "publisher": {
       "@type": "Organization",
       "name": "Youtube Channel Analyzer"
