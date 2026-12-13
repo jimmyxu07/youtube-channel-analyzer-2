@@ -198,7 +198,7 @@
   "faq": [
     {
       "question": "Is this data official?",
-      "answer": "The subscriber count, view counts and upload dates come from YouTube's public data through its official data interface. The earnings range is an unofficial estimate computed from published revenue-per-thousand-views ranges, and every card says so on the screen."
+      "answer": "Yes — the one exception is the earnings range: an unofficial estimate computed from published revenue-per-thousand-views ranges, and every card says so on the screen."
     },
     {
       "question": "What happens when my free analyses run out?",
@@ -206,7 +206,7 @@
     },
     {
       "question": "Do you keep the channels I look up?",
-      "answer": "Your input is sent to the site's server to run the analysis and used only for that request. Details are in the [privacy policy](/privacy/), written in plain language."
+      "answer": "No. The details are in the [privacy policy](/privacy/), written in plain language."
     },
     {
       "question": "Who runs this site?",
@@ -245,7 +245,7 @@
             "name": "Is this data official?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The subscriber count, view counts and upload dates come from YouTube's public data through its official data interface. The earnings range is an unofficial estimate computed from published revenue-per-thousand-views ranges, and every card says so on the screen."
+              "text": "Yes - the one exception is the earnings range: an unofficial estimate computed from published revenue-per-thousand-views ranges, and every card says so on the screen."
             }
           },
           {
@@ -261,7 +261,7 @@
             "name": "Do you keep the channels I look up?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Your input is sent to the site's server to run the analysis and used only for that request. Details are in the privacy policy, written in plain language."
+              "text": "No. Details are in the privacy policy, written in plain language."
             }
           },
           {
