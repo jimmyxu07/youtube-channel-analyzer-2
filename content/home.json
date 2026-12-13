@@ -292,7 +292,7 @@
   "faq": [
     {
       "question": "Can I analyze my own YouTube channel?",
-      "answer": "Yes — paste your own channel URL, @handle or ID and you get the same health card as for any other channel: subscriber count, average views per video, upload cadence, growth trend and an estimated earnings range. Checking your own numbers before pitching to sponsors or comparing against a rival is the most common use."
+      "answer": "Yes, and no ownership proof is involved: the analyzer reads the channel from outside, without touching YouTube Studio, so your card is exactly the view a sponsor or rival gets. That outside-in read is the point — checking your own numbers before pitching to sponsors, or against a rival you benchmark, is the most common use."
     },
     {
       "question": "Is this a free YouTube channel analyzer?",
