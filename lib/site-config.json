@@ -213,6 +213,17 @@
       "lastModified": "2026-12-09"
     },
     {
+      "path": "/brand/logo-page/",
+      "contentKey": "brand-logo-page",
+      "title": "Brand Logo – Youtube Channel Analyzer",
+      "description": "The Youtube Channel Analyzer logo at 512×512 on a plain white background, ready to save or screenshot for store listings that require a 200×200 or larger logo.",
+      "index": true,
+      "canonical": "/brand/logo-page/",
+      "navLabel": "Brand Logo",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
       "path": "/refund/",
       "contentKey": "refund",
       "title": "Refund Policy – Youtube Channel Analyzer",

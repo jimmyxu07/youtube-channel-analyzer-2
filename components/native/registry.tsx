@@ -14,6 +14,7 @@ import TermsPage from "./TermsPage";
 import YoutubeMoneyCalculatorPage from "./YoutubeMoneyCalculatorPage";
 import YoutubeChannelStatsPage from "./YoutubeChannelStatsPage";
 import HowToAnalyzeChannelPage from "./HowToAnalyzeChannelPage";
+import BrandLogoPage from "./BrandLogoPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -36,5 +37,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/youtube-money-calculator/": YoutubeMoneyCalculatorPage,
   "/youtube-channel-stats/": YoutubeChannelStatsPage,
   "/how-to-analyze-a-youtube-channel/": HowToAnalyzeChannelPage,
+  "/brand/logo-page/": BrandLogoPage,
 };
 

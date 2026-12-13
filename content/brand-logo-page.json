@@ -1,0 +1,20 @@
+{
+  "title": "Brand Logo – Youtube Channel Analyzer",
+  "description": "The Youtube Channel Analyzer logo at 512×512 on a plain white background, ready to save or screenshot for store listings that require a 200×200 or larger logo.",
+  "h1": "Brand Logo",
+  "heroText": "The Youtube Channel Analyzer mark, rendered large on a white background for store listings and app stores.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "logo",
+      "title": "Save or screenshot the logo",
+      "body": "The logo below renders at 512×512 pixels on a plain white background — well above the 200×200 pixels most store listings ask for. Right-click it and choose “Save image as”, or take a screenshot of it as it stands, and upload it wherever a store logo is required."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Brand Logo",
+    "dateModified": "2026-12-14"
+  }
+}
