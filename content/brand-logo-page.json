@@ -8,7 +8,7 @@
     {
       "id": "logo",
       "title": "Save or screenshot the logo",
-      "body": "The logo below renders at 512×512 pixels on a plain white background — well above the 200×200 pixels most store listings ask for. Right-click it and choose “Save image as”, or take a screenshot of it as it stands, and upload it wherever a store logo is required."
+      "body": "The logo below renders at 512×512 pixels on a plain white background — well above the 200×200 pixels most store listings ask for. Do not right-click it: that saves an .svg file, which store uploaders like Waffo reject. Instead, click the “Download PNG (512×512)” button below the logo — it saves a real youtube-channel-analyzer-logo.png file, ready to upload wherever a store logo is required."
     }
   ],
   "schema": {
