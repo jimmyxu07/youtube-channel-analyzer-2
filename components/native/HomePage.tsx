@@ -35,6 +35,18 @@ function SectionProse({ section }: { section: HomeSection }) {
       <div className="container">
         <h2 className="title-md">{section.title}</h2>
         <div className="prose">{renderRich(section.body)}</div>
+        {section.items?.length ? (
+          <div className="item-grid">
+            {section.items.map((item, index) => (
+              <div key={item.title} className="item-card">
+                <SignalGlyph index={index} />
+                <h3>{item.title}</h3>
+                <p>{renderRich(item.body)}</p>
+              </div>
+            ))}
+          </div>
+        ) : null}
+        {section.table ? <TableFigure table={section.table} /> : null}
       </div>
     </section>
   );
