@@ -32,11 +32,11 @@ import { renderRich } from "./copy";
 function SectionProse({ section }: { section: HomeSection }) {
   return (
     <section className="section" id={section.id}>
-      <div className="container split">
-        <div>
-          <h2 className="title-md">{section.title}</h2>
-          <div className="prose">{renderRich(section.body)}</div>
-        </div>
+      {/* The prose leads at full width; the cards and figure follow beneath it
+          spanning the container, never beside it in a half-empty column. */}
+      <div className="container prose-lead">
+        <h2 className="title-md">{section.title}</h2>
+        <div className="prose">{renderRich(section.body)}</div>
         <div className="section-aside">
           {section.items?.map((item, index) => (
             <div key={item.title} className="item-card">
@@ -94,7 +94,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <h2 className="title-md">{tool.title}</h2>
             <SampleHealthCard strings={strings} />
             <SampleCta strings={strings} />
-            <div className="split">
+            {/* The prose leads at full width; the six signal cards follow
+                beneath it spanning the container — a 167px prose beside a
+                tall aside column left a column of blank page. */}
+            <div className="prose-lead">
               <div className="prose">{renderRich(tool.body)}</div>
               <div className="section-aside">
                 {tool.items?.map((item, index) => (

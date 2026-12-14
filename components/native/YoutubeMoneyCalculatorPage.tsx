@@ -66,14 +66,13 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
         </div>
       </section>
 
-      {/* What the estimate is shown as: the three facts of the tool. */}
+      {/* What the estimate is shown as: the three facts of the tool. The
+          prose leads at full width; its cards and figure follow beneath it. */}
       {rest.map((section) => (
         <section className="section" id={section.id} key={section.id}>
-          <div className="container split">
-            <div>
-              <h2 className="title-md">{section.title}</h2>
-              <div className="prose">{renderRich(section.body)}</div>
-            </div>
+          <div className="container prose-lead">
+            <h2 className="title-md">{section.title}</h2>
+            <div className="prose">{renderRich(section.body)}</div>
             <div className="section-aside">
               {section.items?.map((item) => (
                 <div key={item.title} className="item-card">
@@ -90,11 +89,9 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
       {/* How the estimates work: the method, steps and the RPM facts. */}
       {how ? (
         <section className="section-tight" id={how.id}>
-          <div className="container split">
-            <div>
-              <h2 className="title-md">{how.title}</h2>
-              <div className="prose">{renderRich(how.body)}</div>
-            </div>
+          <div className="container prose-lead">
+            <h2 className="title-md">{how.title}</h2>
+            <div className="prose">{renderRich(how.body)}</div>
             <div className="section-aside">
               {how.items?.map((item) => (
                 <div key={item.title} className="item-card">

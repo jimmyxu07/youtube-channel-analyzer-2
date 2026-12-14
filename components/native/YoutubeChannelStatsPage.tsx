@@ -62,9 +62,10 @@ export default function YoutubeChannelStatsPage({ route, content, config }: Nati
         </div>
       </section>
 
-      {/* The guide's sections: heading and prose in the split's left column,
-          the section's figure (table or diagram) beside it, then the card grid
-          full width below — a prose section never leaves an empty half. */}
+      {/* The guide's sections: the prose leads at full container width, the
+          section's figure (table or diagram) and any short item list follow
+          beneath it spanning the container — a prose section never leaves an
+          empty half. Longer card grids stay full width below that. */}
       {copy.sections.map((section) => {
         const hasAsideFigure = Boolean(section.table) || section.diagram === "growth-patterns";
         const fewItems = (section.items?.length ?? 0) > 0 && (section.items?.length ?? 0) <= 2;
@@ -74,14 +75,12 @@ export default function YoutubeChannelStatsPage({ route, content, config }: Nati
             id={section.id}
             key={section.id}
           >
-            <div className="container split">
-              <div>
-                <h2 className="title-md">{section.title}</h2>
-                <div className="prose">{renderRich(section.body)}</div>
-              </div>
-              {/* The figure anchors the section beside its prose, so a scanning
-                  visitor meets a table or diagram within the first screen. A
-                  short item list reads as the section's key points beside it. */}
+            <div className="container prose-lead">
+              <h2 className="title-md">{section.title}</h2>
+              <div className="prose">{renderRich(section.body)}</div>
+              {/* The figure keeps the section's evidence close: a table or
+                  diagram right under the prose that explains it, with a short
+                  item list reading as the section's key points. */}
               {hasAsideFigure || fewItems ? (
                 <div className="section-aside">
                   {section.table ? <TableFigure table={section.table} /> : null}
@@ -97,7 +96,7 @@ export default function YoutubeChannelStatsPage({ route, content, config }: Nati
                 </div>
               ) : null}
             </div>
-            {/* The longer card grids stay full width beneath the split. */}
+            {/* The longer card grids stay full width beneath the section. */}
             {!fewItems && section.items?.length ? (
               <div className="container">
                 <div className="item-grid">
