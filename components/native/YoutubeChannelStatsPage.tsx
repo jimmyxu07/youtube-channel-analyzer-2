@@ -30,7 +30,7 @@ type PageContent = {
 // chrome, the green hero band, section grids and FAQ. Content only — no tool,
 // no sign-in, no price; the page's ctas lead to the analyzer and back to the
 // money calculator.
-export default function YoutubeChannelStatsPage({ content, config }: NativeRouteProps) {
+export default function YoutubeChannelStatsPage({ route, content, config }: NativeRouteProps) {
   const copy = content as unknown as PageContent;
   const strings = uiStringsFor(config.language);
   const chrome = config as unknown as ChromeConfig;
@@ -103,6 +103,19 @@ export default function YoutubeChannelStatsPage({ content, config }: NativeRoute
                 </details>
               ))}
             </div>
+            {route.lastModified ? (
+              <p className="doc-updated">
+                Last updated{" "}
+                <time dateTime={route.lastModified}>
+                  {new Intl.DateTimeFormat("en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "UTC",
+                  }).format(new Date(`${route.lastModified}T00:00:00Z`))}
+                </time>
+              </p>
+            ) : null}
           </div>
         </section>
       ) : null}

@@ -610,6 +610,7 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 .card-title-row { display: flex; align-items: center; gap: 12px; }
 .card-title-row img { width: 40px; height: 40px; border-radius: 50%; }
 .card-title-row h3 { font-size: var(--type-heading); margin: 0; }
+.card-stamp { font-size: 0.8125rem; color: var(--text-muted); margin: 0; }
 
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; gap: 32px; }

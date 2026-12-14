@@ -75,6 +75,7 @@ function buildCard(meta, videos, source) {
   if (!meta.subscribers) dataGaps.push("subscriber_count");
   return {
     source,
+    fetchedAt: new Date().toISOString(),
     dataGaps,
     title: meta.title,
     channelId: meta.channelId,
