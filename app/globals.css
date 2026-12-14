@@ -244,9 +244,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 p.prose { margin: 0 0 16px; }
 .lede { font-size: var(--type-lead); color: var(--text-muted); max-width: var(--measure); text-wrap: balance; }
 .split { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: start; }
+/* Split children shrink below their content's min width so wide tables scroll
+   in place instead of stretching the page. */
+.split > * { min-width: 0; }
 /* Prose sections never leave an empty half: their cards and tables sit beside
    the text in the split's right column. */
-.section-aside { display: grid; gap: 24px; align-content: start; }
+/* The single column is minmax(0, 1fr), not auto: an auto track sizes to the
+   content's min width, so a wide table would stretch the column past the
+   aside (390px finding: page 596px wide). As minmax(0, 1fr) the column keeps
+   the aside's width and .table-scroll carries the overflow. */
+.section-aside { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; }
 .section-aside .item-card,
 .section-aside figure { margin-top: 0; }
 .stack { display: grid; gap: 32px; }
