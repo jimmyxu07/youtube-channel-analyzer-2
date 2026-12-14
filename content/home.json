@@ -78,7 +78,7 @@
         },
         {
           "title": "Read the health card",
-          "body": "The card lays out subscriber count, growth, cadence and outliers on one screen, with each number traced to public YouTube data via the [official data interface](https://developers.google.com/youtube/v3/getting-started)."
+          "body": "The card lays out subscriber count, growth, cadence and outliers on one screen, with each number traced to public YouTube data via the [official data interface](https://developers.google.com/youtube/v3/getting-started). Not sure how to weigh them? The [YouTube channel stats](/youtube-channel-stats/) guide explains what each figure means."
         },
         {
           "title": "Act on it, or check the plan",
