@@ -62,33 +62,57 @@ export default function YoutubeChannelStatsPage({ route, content, config }: Nati
         </div>
       </section>
 
-      {/* The guide's sections: heading, prose and one card grid per stat family. */}
-      {copy.sections.map((section) => (
-        <section
-          className={section.items?.length ? "section" : "section-tight"}
-          id={section.id}
-          key={section.id}
-        >
-          <div className="container">
-            <h2 className="title-md">{section.title}</h2>
-            <div className="prose">{renderRich(section.body)}</div>
-            {/* The table anchors the section before its cards, so a scanning
-                visitor meets a figure within the first screen of the section. */}
-            {section.table ? <TableFigure table={section.table} /> : null}
-            {section.items?.length ? (
-              <div className="item-grid">
-                {section.items.map((item) => (
-                  <div key={item.title} className="item-card">
-                    <h3>{item.title}</h3>
-                    <p>{renderRich(item.body)}</p>
-                  </div>
-                ))}
+      {/* The guide's sections: heading and prose in the split's left column,
+          the section's figure (table or diagram) beside it, then the card grid
+          full width below — a prose section never leaves an empty half. */}
+      {copy.sections.map((section) => {
+        const hasAsideFigure = Boolean(section.table) || section.diagram === "growth-patterns";
+        const fewItems = (section.items?.length ?? 0) > 0 && (section.items?.length ?? 0) <= 2;
+        return (
+          <section
+            className={section.items?.length ? "section" : "section-tight"}
+            id={section.id}
+            key={section.id}
+          >
+            <div className="container split">
+              <div>
+                <h2 className="title-md">{section.title}</h2>
+                <div className="prose">{renderRich(section.body)}</div>
+              </div>
+              {/* The figure anchors the section beside its prose, so a scanning
+                  visitor meets a table or diagram within the first screen. A
+                  short item list reads as the section's key points beside it. */}
+              {hasAsideFigure || fewItems ? (
+                <div className="section-aside">
+                  {section.table ? <TableFigure table={section.table} /> : null}
+                  {section.diagram === "growth-patterns" ? <GrowthPatternsFigure /> : null}
+                  {fewItems
+                    ? section.items?.map((item) => (
+                        <div key={item.title} className="item-card">
+                          <h3>{item.title}</h3>
+                          <p>{renderRich(item.body)}</p>
+                        </div>
+                      ))
+                    : null}
+                </div>
+              ) : null}
+            </div>
+            {/* The longer card grids stay full width beneath the split. */}
+            {!fewItems && section.items?.length ? (
+              <div className="container">
+                <div className="item-grid">
+                  {section.items.map((item) => (
+                    <div key={item.title} className="item-card">
+                      <h3>{item.title}</h3>
+                      <p>{renderRich(item.body)}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             ) : null}
-            {section.diagram === "growth-patterns" ? <GrowthPatternsFigure /> : null}
-          </div>
-        </section>
-      ))}
+          </section>
+        );
+      })}
 
       {/* FAQ */}
       {copy.faq?.length ? (
