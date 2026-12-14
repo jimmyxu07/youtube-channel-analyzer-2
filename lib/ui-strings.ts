@@ -36,6 +36,7 @@ const primary = {
   chGrowthTitle: "Uploads and views, last 15 videos",
   chOutliersTitle: "Standout recent videos",
   chSimilarTitle: "Similar channels",
+  chMoreFindings: "Standout videos and similar channels",
   chDataGaps: "Some figures are approximate: they come from YouTube's public feed.",
   chPerVideo: "views",
   chErrorInvalid: "Paste a channel URL, @handle or channel ID",

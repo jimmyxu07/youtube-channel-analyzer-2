@@ -108,7 +108,7 @@ export default function HealthCardView({ card, strings, footer }: { card: Health
             {months.map((m) => (
               <div
                 key={m.month}
-                className="month-bar"
+                className="bar"
                 data-empty={m.views == null || m.views <= 0 ? "true" : "false"}
                 style={{ height: `${m.views && m.views > 0 ? Math.max(4, Math.round((m.views / maxViews) * 100)) : 4}%` }}
               />
@@ -121,34 +121,43 @@ export default function HealthCardView({ card, strings, footer }: { card: Health
           </div>
         </figure>
       ) : null}
-      {card.outliers.length ? (
-        <div className="outliers">
-          <h4>{strings.chOutliersTitle}</h4>
-          <ul className="outlier-list">
-            {card.outliers.map((o) => (
-              <li key={o.videoId}>
-                <a className="outlier-link" href={`https://www.youtube.com/watch?v=${o.videoId}`}>
-                  {o.title}
-                </a>
-                <span>{fmt(o.views, lang)}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-      {card.similarChannels.length ? (
-        <div className="similar">
-          <h4>{strings.chSimilarTitle}</h4>
-          <ul className="sim-list">
-            {card.similarChannels.map((s) => (
-              <li key={s.channelId}>
-                <a className="outlier-link" href={`https://www.youtube.com/channel/${s.channelId}`}>
-                  {s.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+      {/* Rarely followed outbound links: folded into one collapsed group so the
+          result loop stays short (control-economy, one-screen loop). */}
+      {card.outliers.length || card.similarChannels.length ? (
+        <details className="ss-tool-more card-more">
+          <summary>{strings.chMoreFindings}</summary>
+          <div className="ss-tool-part">
+            {card.outliers.length ? (
+              <div className="outliers">
+                <h4>{strings.chOutliersTitle}</h4>
+                <ul className="outlier-list">
+                  {card.outliers.map((o) => (
+                    <li key={o.videoId}>
+                      <a className="outlier-link" href={`https://www.youtube.com/watch?v=${o.videoId}`}>
+                        {o.title}
+                      </a>
+                      <span>{fmt(o.views, lang)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            {card.similarChannels.length ? (
+              <div className="similar">
+                <h4>{strings.chSimilarTitle}</h4>
+                <ul className="sim-list">
+                  {card.similarChannels.map((s) => (
+                    <li key={s.channelId}>
+                      <a className="outlier-link" href={`https://www.youtube.com/channel/${s.channelId}`}>
+                        {s.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+        </details>
       ) : null}
       {card.dataGaps.length ? <p className="tool-status">{strings.chDataGaps}</p> : null}
       {footer ?? null}
