@@ -30,7 +30,7 @@
   --bad-soft: #f6dfdb;
   --radius: 14px;
   --radius-control: 10px;
-  --measure: 35rem;
+  --measure: 51rem;
   --measure-head: 44rem;
   --max-width: 1120px;
   --space-related: 16px;
@@ -580,6 +580,8 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 }
 
 .media { margin: 0; }
+.media-float { float: right; max-width: 340px; margin: 0 0 var(--space-group) 48px; }
+@media (max-width: 820px) { .media-float { float: none; max-width: none; margin: var(--space-group) 0 0; } }
 .media img { width: 100%; border-radius: var(--radius); display: block; }
 .media figcaption { color: var(--text-muted); font-size: 0.875rem; margin-top: 10px; }
 
@@ -652,9 +654,9 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 .plan-note { margin: 0; font-size: 0.9375rem; color: var(--accent); font-weight: 600; }
 .plan-tagline { margin: 0; color: var(--text-muted); }
 
-.contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: start; }
+.contact-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
 @media (max-width: 820px) { .contact-grid { grid-template-columns: 1fr; } }
-.contact-card { background: var(--surface); border-radius: var(--radius); padding: 28px; display: grid; gap: 14px; }
+.contact-card { background: var(--surface); border-radius: var(--radius); padding: 28px; display: grid; gap: 14px; max-width: calc(var(--measure) + 3.5rem); }
 .contact-card .field-label { font-weight: 600; display: block; margin-bottom: 6px; }
 .contact-card label { font-weight: 600; display: block; margin-bottom: 6px; }
 .contact-card .stack { display: grid; gap: 14px; }
@@ -667,7 +669,7 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 
 /* ---- Legal / policy document reader ---- */
 .doc-page { background: var(--surface-alt); padding: 56px 0 72px; }
-.doc-inner { max-width: calc(30rem + 48px); margin: 0 auto; padding: 0 24px; }
+.doc-inner { max-width: calc(var(--measure) + 48px); margin: 0 auto; padding: 0 24px; }
 .doc-h1 { font-family: "Epilogue", sans-serif; font-weight: 700; font-size: var(--text-title); line-height: 1.15; margin: 0 0 12px; text-wrap: balance; }
 .doc-lede { color: var(--text-muted); font-size: 1.0625rem; line-height: 1.6; margin: 0 0 32px; max-width: var(--measure); text-wrap: balance; }
 .doc-section { margin: 0 0 28px; }

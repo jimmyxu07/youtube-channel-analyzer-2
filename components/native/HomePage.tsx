@@ -117,10 +117,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       {/* How it works: steps beside a photo of the kind of channel it reads. */}
       {how ? (
         <section className="section-tight" id={how.id}>
-          <div className="container split">
-            <div>
-              <h2 className="title-md">{how.title}</h2>
-              <div className="prose">{renderRich(how.body)}</div>
+          <div className="container">
+            <figure className="media media-float">
+              <img src="/images/creator-filming-desk.png" alt="A creator filming at a desk, the kind of channel the analyzer reads" loading="lazy" />
+              <figcaption>The analyzer reads what YouTube shows publicly: uploads, views, cadence.</figcaption>
+            </figure>
+            <h2 className="title-md">{how.title}</h2>
+            <div className="prose">{renderRich(how.body)}</div>
               {how.steps?.length ? (
                 <ol className="steps">
                   {how.steps.map((step) => (
@@ -133,27 +136,20 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   ))}
                 </ol>
               ) : null}
-            </div>
-            <figure className="media">
-              <img src="/images/creator-filming-desk.png" alt="A creator filming at a desk, the kind of channel the analyzer reads" loading="lazy" />
-              <figcaption>The analyzer reads what YouTube shows publicly: uploads, views, cadence.</figcaption>
-            </figure>
           </div>
         </section>
       ) : null}
 
       {/* The money calculator: a second real tool, for viewers who come with a view count. */}
       <section className="section" id="money-calculator">
-        <div className="container split">
-          <div>
-            <h2 className="title-md">{strings.mcHomeTitle}</h2>
-            <p className="prose">{strings.mcHomeIntro}</p>
-            <p className="prose">
-              <a className="quiet-link" href="/youtube-money-calculator/">
-                {strings.mcHomeNote}
-              </a>
-            </p>
-          </div>
+        <div className="container">
+          <h2 className="title-md">{strings.mcHomeTitle}</h2>
+          <p className="prose">{strings.mcHomeIntro}</p>
+          <p className="prose">
+            <a className="quiet-link" href="/youtube-money-calculator/">
+              {strings.mcHomeNote}
+            </a>
+          </p>
           <MoneyCalculatorTool strings={strings} />
         </div>
       </section>
