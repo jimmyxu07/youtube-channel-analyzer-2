@@ -62,7 +62,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const how = byId.get("how-it-works");
   const faqSection = byId.get("faq");
   const getStarted = byId.get("get-started");
-  const rest = copy.sections.filter((s) => !["tool", "how-it-works", "faq", "get-started"].includes(s.id));
+  const directAnswer = byId.get("what-analyzer-does");
+  const rest = copy.sections.filter((s) => !["tool", "what-analyzer-does", "how-it-works", "faq", "get-started"].includes(s.id));
   const sideCta = (copy.ctas ?? []).find((c) => c.href !== "/");
 
   return (
@@ -110,6 +111,21 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               </div>
             </div>
             {tool.table ? <TableFigure table={tool.table} /> : null}
+          </div>
+        </section>
+      ) : null}
+
+      {/* Direct answer: what the analyzer does, with one worked, recomputable
+          earnings example — quotable as-is by answer engines. */}
+      {directAnswer ? (
+        <section className="section" id={directAnswer.id}>
+          <div className="container">
+            <h2 className="title-md">{directAnswer.title}</h2>
+            <div className="prose">
+              {directAnswer.body.split("\n\n").map((para, index) => (
+                <p key={index}>{renderRich(para)}</p>
+              ))}
+            </div>
           </div>
         </section>
       ) : null}
