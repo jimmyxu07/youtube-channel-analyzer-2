@@ -229,7 +229,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ---------- page scaffolding ---------- */
 
 .band {
-  background: linear-gradient(165deg, #d2dfd9, #a9c4ba);
+  background: #bed2ca;
 }
 .band-solid { background: var(--accent); color: var(--on-accent); }
 .container {
@@ -244,6 +244,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 p.prose { margin: 0 0 16px; }
 .lede { font-size: var(--type-lead); color: var(--text-muted); max-width: var(--measure); text-wrap: balance; }
 .split { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: start; }
+/* Prose sections never leave an empty half: their cards and tables sit beside
+   the text in the split's right column. */
+.section-aside { display: grid; gap: 24px; align-content: start; }
+.section-aside .item-card,
+.section-aside figure { margin-top: 0; }
 .stack { display: grid; gap: 32px; }
 /* Long list items read as their own point only with room between them
    (finding: 3 items at 0px apart read as one wall). */

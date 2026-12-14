@@ -62,7 +62,7 @@
         }
       ],
       "table": {
-        "caption": "The arithmetic, worked through at the typical range's $5-per-1,000 midpoint",
+        "caption": "The arithmetic, worked through at the typical range's midpoint",
         "columns": ["Monthly views", "Estimated monthly", "Estimated yearly"],
         "rows": [
           { "cells": ["50,000", "$250", "$3,000"] },
@@ -125,7 +125,7 @@
     {
       "id": "single-video",
       "title": "How much one video's views earn",
-      "body": "A YouTube view to money calculator treats every thousand views the same, whether they arrived under one video or across a month of uploads, so the same arithmetic answers the single-video question: type the video's view count and read the monthly figure as that video's earning power at the tier you picked. People phrase the search every way, a YouTube video money calculator, a views-to-money converter; underneath, they all run the same multiplication. A video with 250,000 views, for example, sits near $1,250 a month at the typical midpoint of $5, and between $500 and $2,750 across the three tiers.",
+      "body": "A YouTube view to money calculator treats every thousand views the same, whether they arrived under one video or across a month of uploads, so the same arithmetic answers the single-video question: type the video's view count and read the monthly figure as that video's earning power at the tier you picked. People phrase the search every way, a YouTube video money calculator, a views-to-money converter; underneath, they all run the same multiplication. A video with 250,000 views, for example, sits near $1,250 a month at the typical tier's midpoint, and between $500 and $2,750 across the three tiers.",
       "items": [
         {
           "title": "One video, one multiplication",
