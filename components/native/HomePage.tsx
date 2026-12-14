@@ -32,21 +32,21 @@ import { renderRich } from "./copy";
 function SectionProse({ section }: { section: HomeSection }) {
   return (
     <section className="section" id={section.id}>
-      <div className="container">
-        <h2 className="title-md">{section.title}</h2>
-        <div className="prose">{renderRich(section.body)}</div>
-        {section.items?.length ? (
-          <div className="item-grid">
-            {section.items.map((item, index) => (
-              <div key={item.title} className="item-card">
-                <SignalGlyph index={index} />
-                <h3>{item.title}</h3>
-                <p>{renderRich(item.body)}</p>
-              </div>
-            ))}
-          </div>
-        ) : null}
-        {section.table ? <TableFigure table={section.table} /> : null}
+      <div className="container split">
+        <div>
+          <h2 className="title-md">{section.title}</h2>
+          <div className="prose">{renderRich(section.body)}</div>
+        </div>
+        <div className="section-aside">
+          {section.items?.map((item, index) => (
+            <div key={item.title} className="item-card">
+              <SignalGlyph index={index} />
+              <h3>{item.title}</h3>
+              <p>{renderRich(item.body)}</p>
+            </div>
+          ))}
+          {section.table ? <TableFigure table={section.table} /> : null}
+        </div>
       </div>
     </section>
   );
@@ -94,10 +94,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <h2 className="title-md">{tool.title}</h2>
             <SampleHealthCard strings={strings} />
             <SampleCta strings={strings} />
-            <div className="prose">{renderRich(tool.body)}</div>
-            {tool.items?.length ? (
-              <div className="item-grid">
-                {tool.items.map((item, index) => (
+            <div className="split">
+              <div className="prose">{renderRich(tool.body)}</div>
+              <div className="section-aside">
+                {tool.items?.map((item, index) => (
                   <div key={item.title} className="item-card">
                     <SignalGlyph index={index} />
                     <h3>{item.title}</h3>
@@ -105,7 +105,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   </div>
                 ))}
               </div>
-            ) : null}
+            </div>
             {tool.table ? <TableFigure table={tool.table} /> : null}
           </div>
         </section>

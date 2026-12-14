@@ -69,20 +69,20 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
       {/* What the estimate is shown as: the three facts of the tool. */}
       {rest.map((section) => (
         <section className="section" id={section.id} key={section.id}>
-          <div className="container">
-            <h2 className="title-md">{section.title}</h2>
-            <div className="prose">{renderRich(section.body)}</div>
-            {section.items?.length ? (
-              <div className="item-grid">
-                {section.items.map((item) => (
-                  <div key={item.title} className="item-card">
-                    <h3>{item.title}</h3>
-                    <p>{renderRich(item.body)}</p>
-                  </div>
-                ))}
-              </div>
-            ) : null}
-            {section.table ? <TableFigure table={section.table} /> : null}
+          <div className="container split">
+            <div>
+              <h2 className="title-md">{section.title}</h2>
+              <div className="prose">{renderRich(section.body)}</div>
+            </div>
+            <div className="section-aside">
+              {section.items?.map((item) => (
+                <div key={item.title} className="item-card">
+                  <h3>{item.title}</h3>
+                  <p>{renderRich(item.body)}</p>
+                </div>
+              ))}
+              {section.table ? <TableFigure table={section.table} /> : null}
+            </div>
           </div>
         </section>
       ))}
@@ -90,32 +90,20 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
       {/* How the estimates work: the method, steps and the RPM facts. */}
       {how ? (
         <section className="section-tight" id={how.id}>
-          <div className="container">
-            <h2 className="title-md">{how.title}</h2>
-            <div className="prose">{renderRich(how.body)}</div>
-            {how.steps?.length ? (
-              <ol className="steps">
-                {how.steps.map((step) => (
-                  <li key={step.title}>
-                    <div>
-                      <strong>{step.title}</strong>
-                      <p>{renderRich(step.body)}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-            {how.items?.length ? (
-              <div className="item-grid">
-                {how.items.map((item) => (
-                  <div key={item.title} className="item-card">
-                    <h3>{item.title}</h3>
-                    <p>{renderRich(item.body)}</p>
-                  </div>
-                ))}
-              </div>
-            ) : null}
-            {how.table ? <TableFigure table={how.table} /> : null}
+          <div className="container split">
+            <div>
+              <h2 className="title-md">{how.title}</h2>
+              <div className="prose">{renderRich(how.body)}</div>
+            </div>
+            <div className="section-aside">
+              {how.items?.map((item) => (
+                <div key={item.title} className="item-card">
+                  <h3>{item.title}</h3>
+                  <p>{renderRich(item.body)}</p>
+                </div>
+              ))}
+              {how.table ? <TableFigure table={how.table} /> : null}
+            </div>
           </div>
         </section>
       ) : null}
