@@ -10,6 +10,7 @@ export type Month = { month: string; views: number | null };
 export type Outlier = { videoId: string; title: string; views: number };
 export type HealthCard = {
   source: string;
+  fetchedAt?: string | null;
   dataGaps: string[];
   title: string | null;
   channelId: string;
@@ -60,6 +61,20 @@ export default function HealthCardView({ card, strings, footer }: { card: Health
           <h3>{card.title ?? strings.chCardLabel}</h3>
         </div>
         {card.subscribersText ? <p className="sub-line">{card.subscribersText}</p> : null}
+        {card.fetchedAt ? (
+          <p className="card-stamp">
+            {formatMessage(strings.chFetchedStamp, {
+              time: new Intl.DateTimeFormat("en-GB", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                timeZone: "UTC",
+              }).format(new Date(card.fetchedAt)),
+            })}
+          </p>
+        ) : null}
       </header>
       <dl className="health-vitals">
         <div className="vital">

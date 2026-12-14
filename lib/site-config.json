@@ -271,6 +271,17 @@
       "navLabel": "How to Analyze a Channel",
       "lastModified": "2026-12-11",
       "canonical": "/how-to-analyze-a-youtube-channel/"
+    },
+    {
+      "path": "/youtube-subscriber-count/",
+      "contentKey": "youtube-subscriber-count",
+      "role": "tool_variant",
+      "title": "YouTube Subscriber Count Checker – Free, No Sign Up",
+      "description": "Paste a YouTube channel link and see its current subscriber count instantly — free, no sign-up, no extension — plus how rounding and update delays work.",
+      "index": true,
+      "navLabel": "Subscriber Count Checker",
+      "lastModified": "2026-12-14",
+      "canonical": "/youtube-subscriber-count/"
     }
   ],
   "nav": [
@@ -285,6 +296,10 @@
     {
       "label": "Money Calculator",
       "href": "/youtube-money-calculator/"
+    },
+    {
+      "label": "Subscriber Count Checker",
+      "href": "/youtube-subscriber-count/"
     },
     {
       "label": "Channel Stats Guide",
