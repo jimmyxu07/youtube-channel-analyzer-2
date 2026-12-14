@@ -247,8 +247,12 @@ p.prose { margin: 0 0 16px; }
 /* Split children shrink below their content's min width so wide tables scroll
    in place instead of stretching the page. */
 .split > * { min-width: 0; }
-/* Prose sections never leave an empty half: their cards and tables sit beside
-   the text in the split's right column. */
+/* Prose sections never leave an empty half: the section's prose leads at full
+   container width and its cards and figures follow beneath it, spanning the
+   container. Setting them in the split's right column left a short prose
+   beside a tall aside column of blank page (finding: 167px of prose beside a
+   1725px aside left 1.7 screens of empty column — an accident of the grid). */
+.prose-lead > .section-aside { margin-top: 32px; }
 /* The single column is minmax(0, 1fr), not auto: an auto track sizes to the
    content's min width, so a wide table would stretch the column past the
    aside (390px finding: page 596px wide). As minmax(0, 1fr) the column keeps
