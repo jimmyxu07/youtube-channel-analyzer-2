@@ -33,6 +33,14 @@ export default function YoutubeSubscriberCountPage({ content, config }: NativeRo
   const ctas = copy.ctas ?? [];
   const primaryCta = ctas.find((c) => c.primary) ?? ctas[0];
   const secondaryCta = ctas.find((c) => c !== primaryCta);
+  const lastUpdatedLabel = copy.lastUpdated
+    ? new Intl.DateTimeFormat("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(new Date(`${copy.lastUpdated}T00:00:00Z`))
+    : null;
 
   return (
     <SiteChrome config={chrome}>
@@ -43,6 +51,12 @@ export default function YoutubeSubscriberCountPage({ content, config }: NativeRo
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1>{copy.h1}</h1>
+            {lastUpdatedLabel ? (
+              <p className="doc-updated">
+                Last updated{" "}
+                <time dateTime={copy.lastUpdated}>{lastUpdatedLabel}</time>
+              </p>
+            ) : null}
           </div>
           <ChannelHealthTool strings={strings} />
           <div className="hero-under">
@@ -95,19 +109,6 @@ export default function YoutubeSubscriberCountPage({ content, config }: NativeRo
                 </details>
               ))}
             </div>
-            {copy.lastUpdated ? (
-              <p className="doc-updated">
-                Last updated{" "}
-                <time dateTime={copy.lastUpdated}>
-                  {new Intl.DateTimeFormat("en-GB", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                    timeZone: "UTC",
-                  }).format(new Date(`${copy.lastUpdated}T00:00:00Z`))}
-                </time>
-              </p>
-            ) : null}
           </div>
         </section>
       ) : null}

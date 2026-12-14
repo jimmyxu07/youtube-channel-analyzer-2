@@ -6,7 +6,7 @@
   "heroText": "Paste a channel link into the analyzer above and its current subscriber count appears in seconds — no account, no install, nothing behind a paywall. Alongside the tool, this page explains what that number actually is: why YouTube rounds it, why it lags behind reality, and why different sites can quote different figures for the same channel.",
   "ctas": [
     {
-      "label": "Check the subscriber count",
+      "label": "Analyze this channel",
       "href": "/youtube-subscriber-count/#tool",
       "primary": true
     },
@@ -107,7 +107,7 @@
     {
       "id": "get-the-full-picture",
       "title": "Check the count — then read the whole card",
-      "body": "Scroll back to the tool, paste the channel link, and press the button. You will get the exact subscriber count with its source and fetch time — and on the same screen, the health card that adds growth rate, views per subscriber and upload consistency, so one paste answers both the size question and the health question."
+      "body": "The same single paste that returns the count also opens the health card: growth rate, views per subscriber and upload consistency appear on the same screen as the exact subscriber figure, so one check answers both the size question and the health question."
     }
   ],
   "faq": [
