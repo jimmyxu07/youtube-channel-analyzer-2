@@ -2,7 +2,7 @@
   "title": "YouTube Channel Analyzer – Free Health Card for Any Channel",
   "description": "Paste a channel URL and get a one-screen health card: subscriber count, growth chart, upload cadence, similar channels and an estimated earnings range. No sign-up.",
   "h1": "Free YouTube Channel Analyzer",
-  "lastUpdated": "2026-12-13",
+  "lastUpdated": "2026-12-14",
   "heroText": "Paste any channel's URL, @handle or channel ID and get its health card in seconds: subscriber count, total views, upload cadence, a channel growth rate chart, similar channels and an estimated earnings range. Analyze your own channel or a competitor's — free, no sign-up, 2 free analyses a day.",
   "ctas": [
     {
@@ -287,6 +287,26 @@
           "body": "Compare cards instead of vibes: similar per-video reach and an audience that is engaged and regularly fed on both sides is what makes a collaboration worth either audience's time."
         }
       ]
+    },
+    {
+      "id": "direct-answer",
+      "title": "Direct answer: see a channel clearly in three steps",
+      "body": "Three steps read a channel: copy the channel's link or @handle, paste it into the analyzer on this page, and read the health card that comes back. One paste, one click, and the card answers with subscriber count, views per video, upload cadence, growth curve, similar channels and an estimated earnings range — each figure carrying its source and fetch time. No sign-up, no extension, no price: the card is free for every visitor, and it works on any public channel, yours or a competitor's. The reason three steps are enough is that the card reads several public numbers together, which is what answers the question a subscriber count alone cannot: whether the channel is rising, coasting or declining."
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: the multiplication behind a card's earnings range",
+      "body": "The earnings range on the sample card above is one honest multiplication, and you can redo every step by hand. The example channel averages 214,000 views per video and uploads 1.8 times a week, so a month looks like 214,000 × 1.8 × 4.33 = 1,667,916 views. Divide by 1,000 to work in thousands of views: 1,667.9. The card prices those thousands across the $2–$11 RPM band this site uses: 1,667.9 × $2 = $3,336 a month at the low end, and 1,667.9 × $11 = $18,347 at the high end. Multiply each by 12 for the year: $40,032 to $220,164. That is the whole estimate — views × rate — with no hidden factors; what changes between channels is only the view count and where in the band the niche sits. Read the range as an unofficial estimate, never as a statement of anyone's accounts."
+    },
+    {
+      "id": "vs-extensions-audits",
+      "title": "Two real differences from extension tools and audit tools",
+      "body": "Search channel analyzer youtube and you meet two families of tools, each with a real cost this analyzer does not have. Browser extensions overlay scores on YouTube's own pages, but they ask for an install and an account, and they grade channels with weights they never publish. Audit-style tools return long reports, but the useful ones sit behind a form, a sign-up or a paywall, and the verdict arrives as a document rather than a read. The two differences here are plain. Nothing to install and nothing to sign up for: the analyzer runs from a pasted link in the browser you already have, free, on any channel you can open. And the assumptions sit on the card, not hidden: every figure shows its source and fetch time, the earnings range is labelled an unofficial estimate with its RPM band printed beside it, and the whole verdict fits one screen."
+    },
+    {
+      "id": "verify-yourself",
+      "title": "Switch channels and verify it yourself",
+      "body": "Every claim on this page is checkable in the same three steps, and checking costs seconds: paste a second channel — a rival, a peer you want to learn from, a collab candidate — and read its card beside the first. The figures come from YouTube's public data through its official interface, so you can spot-check any number against the channel's own page: the subscriber badge, the views on recent uploads, the rhythm of uploads. If a card looks wrong for a channel you know well, tell the owner through the contact page with the link and what you expected; those reports are how the read gets corrected."
     }
   ],
   "faq": [
