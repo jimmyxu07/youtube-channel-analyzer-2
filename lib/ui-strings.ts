@@ -49,6 +49,7 @@ const primary = {
   chSignInGoogle: "Sign in with Google",
   chGrowthAlt: "Monthly views across the recent months we could read",
   chCardLabel: "Channel health card",
+  chMoreOptions: "More options",
   chExampleLabel: "Try an example",
   chExampleCredit: "Example channel: Marques Brownlee (MKBHD) —",
   chDownloadLabel: "Download report (CSV)",
