@@ -241,6 +241,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .section-tight { padding-block: var(--space-section); }
 .prose { max-width: var(--measure); color: var(--text); }
 .prose p { margin: 0 0 16px; }
+.prose ul.prose-list { margin: -8px 0 16px; padding-left: 24px; }
+.prose ul.prose-list li { margin: 0 0 8px; }
 p.prose { margin: 0 0 16px; }
 /* Band heroes' lede needs room before the CTA row beneath it (finding: 0px
    after p.lede read the two as one block); .hero-under .lede keeps its own
