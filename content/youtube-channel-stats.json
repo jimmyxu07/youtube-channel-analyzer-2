@@ -16,7 +16,7 @@
   ],
   "sections": [
     {
-      "id": "public-vs-studio",
+      "id": "what-each-stat-means",
       "title": "Public stats and Studio stats: what each one shows",
       "body": "A YouTube channel exposes two different layers of data, and mixing them up is the most common reason a channel read goes wrong. The public layer - subscriber count, lifetime views, per-video views, likes and comments - sits on the channel page and in the [YouTube Data API](https://developers.google.com/youtube/v3/), Google's official interface for public channel data, which is what every outside tool reads. The private layer - watch time, audience retention, traffic sources, revenue - lives only in the owner's YouTube Studio. Any youtube channel analytics tool, this site's included, works from the public half; anything deeper needs the owner's own login. The two layers answer different questions: the public layer says what a channel reaches, the private one says why.",
       "table": {
@@ -35,7 +35,7 @@
       }
     },
     {
-      "id": "how-to-read-each-stat",
+      "id": "which-stats-matter",
       "title": "How to read each stat: definition, calculation, common misreadings",
       "body": "Six youtube channel stats carry most of the signal, and each has a definition, a simple calculation behind it, and one misreading that catches people out. Take the cards in order - what the number is, how it is worked out, what people get wrong - and a page of figures turns into a picture of the channel.",
       "items": [
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "id": "stat-benchmarks",
+      "id": "reading-growth-charts",
       "title": "Benchmarks: reasonable ranges for similar channels",
       "body": "No stat has a single good number: context is size and niche. The ranges below hold for most channels once you compare like with like - treat them as orientation, never as pass marks. The honest benchmark is always the channel's own past, because a stat that holds or improves against the channel's last few months beats any absolute figure. The analyzer's health card weighs trends this way rather than scoring against a fixed threshold.",
       "table": {
@@ -82,7 +82,7 @@
       }
     },
     {
-      "id": "stats-vs-card",
+      "id": "how-to-check",
       "title": "What the stats page and the analysis card each do",
       "body": "This page and the analyzer's health card are built for two different moments. This guide is the reference: it defines each stat, shows the calculation and the benchmark ranges, so you can read any dashboard or spreadsheet on your own. The health card is the reading: one paste, and the six signals are fetched, calculated and weighed together into a verdict on a single screen. Use this page to learn what a number means; use the card to get the numbers read.",
       "items": [
@@ -97,7 +97,7 @@
       ]
     },
     {
-      "id": "read-a-channel-with-the-tool",
+      "id": "from-stats-to-money",
       "title": "Read a whole channel in one pass with the tool",
       "body": "Everything above can be read by hand across a channel page and its videos - or in one pass. Copy the channel's link, paste it into the [youtube channel analyzer](/) at the end of this page, and the six signals come back together as the health card, each one drawn from the official public sources and stamped with its source and fetch time. These are free youtube channel stats: the card renders in the browser on your own device, and nothing about the check needs a login.",
       "table": {
@@ -115,7 +115,7 @@
       "diagram": "growth-patterns"
     },
     {
-      "id": "publish-checklist",
+      "id": "common-mistakes",
       "title": "The checklist before and after you publish",
       "body": "Stats are most useful at two moments: just before a video goes out, and in the days after. Run this checklist on your own channel each time - it takes a few minutes, and every number it reads is on the health card.",
       "table": {
