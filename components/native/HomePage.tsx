@@ -30,11 +30,13 @@ import { renderRich } from "./copy";
 
 
 function SectionProse({ section }: { section: HomeSection }) {
+  // A short aside (compact cards, no wide table) shares the split row beside
+  // the prose so no right half sits empty; a wide table follows beneath,
+  // spanning the container (a tall aside beside prose left a blank column).
+  const besideProse = Boolean(section.items?.length) && !section.table;
   return (
     <section className="section" id={section.id}>
-      {/* The prose leads at full width; the cards and figure follow beneath it
-          spanning the container, never beside it in a half-empty column. */}
-      <div className="container prose-lead">
+      <div className={besideProse ? "container prose-lead has-aside" : "container prose-lead"}>
         <h2 className="title-md">{section.title}</h2>
         <div className="prose">{renderRich(section.body)}</div>
         <div className="section-aside">
@@ -95,22 +97,25 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <h2 className="title-md">{tool.title}</h2>
             <SampleHealthCard strings={strings} />
             <SampleCta strings={strings} />
-            {/* The prose leads at full width; the six signal cards follow
-                beneath it spanning the container — a 167px prose beside a
-                tall aside column left a column of blank page. */}
-            <div className="prose-lead">
+            {/* The prose shares the split row with the short one-row RPM
+                table so no right half sits empty; the six signal cards
+                follow beneath spanning the container — a tall aside column
+                beside short prose left a column of blank page. */}
+            <div className="prose-lead has-aside">
               <div className="prose">{renderRich(tool.body)}</div>
               <div className="section-aside">
-                {tool.items?.map((item, index) => (
-                  <div key={item.title} className="item-card">
-                    <SignalGlyph index={index} />
-                    <h3>{item.title}</h3>
-                    <p>{renderRich(item.body)}</p>
-                  </div>
-                ))}
+                {tool.table ? <TableFigure table={tool.table} /> : null}
               </div>
             </div>
-            {tool.table ? <TableFigure table={tool.table} /> : null}
+            <div className="section-aside">
+              {tool.items?.map((item, index) => (
+                <div key={item.title} className="item-card">
+                  <SignalGlyph index={index} />
+                  <h3>{item.title}</h3>
+                  <p>{renderRich(item.body)}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       ) : null}
