@@ -218,7 +218,7 @@
     {
       "id": "public-data-unofficial-estimate",
       "title": "Public data and the 'unofficial estimate' label",
-      "body": "Everything the card shows starts from what a youtube channel analyzer online can legitimately see: the channel's public counts and upload history, read through the [official YouTube Data API](https://developers.google.com/youtube/v3/getting-started), not scraped pages. Each number carries its source and the time it was fetched, so a card is a dated snapshot, not a live feed. The one figure the card computes rather than reads — the earnings range — is labelled an unofficial estimate on the card itself: published revenue-per-thousand-views ranges for the channel's niche, applied to its recent views. Treat it as a scale for comparing channels, never as a statement about what any creator is actually paid.",
+      "body": "Everything the card shows starts from the channel's public counts and upload history, read through the [official YouTube Data API](https://developers.google.com/youtube/v3/getting-started), not scraped pages. Each number carries its source and the time it was fetched, so a card is a dated snapshot, not a live feed. The one figure the card computes rather than reads — the earnings range — is labelled an unofficial estimate on the card itself: published revenue-per-thousand-views ranges for the channel's niche, applied to its recent views. Treat it as a scale for comparing channels, never as a statement about what any creator is actually paid.",
       "items": [
         {
           "title": "Where each number comes from",
