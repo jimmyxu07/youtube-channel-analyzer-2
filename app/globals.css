@@ -242,7 +242,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .prose { max-width: var(--measure); color: var(--text); }
 .prose p { margin: 0 0 16px; }
 p.prose { margin: 0 0 16px; }
-.lede { font-size: var(--type-lead); color: var(--text-muted); max-width: var(--measure); text-wrap: balance; }
+/* Band heroes' lede needs room before the CTA row beneath it (finding: 0px
+   after p.lede read the two as one block); .hero-under .lede keeps its own
+   tighter margin on the home first screen. */
+.lede { font-size: var(--type-lead); color: var(--text-muted); max-width: var(--measure); text-wrap: balance; margin: 0 0 var(--space-related); }
 .split { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: start; }
 /* Split children shrink below their content's min width so wide tables scroll
    in place instead of stretching the page. */
