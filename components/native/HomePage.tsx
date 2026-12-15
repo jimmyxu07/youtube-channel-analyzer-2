@@ -127,9 +127,17 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <div className="container">
             <h2 className="title-md">{directAnswer.title}</h2>
             <div className="prose">
-              {directAnswer.body.split("\n\n").map((para, index) => (
-                <p key={index}>{renderRich(para)}</p>
-              ))}
+              {directAnswer.body.split("\n\n").map((para, index) =>
+                para.startsWith("- ") ? (
+                  <ul key={index} className="prose-list">
+                    {para.split("\n").map((line, i) => (
+                      <li key={i}>{renderRich(line.replace(/^- /, ""))}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p key={index}>{renderRich(para)}</p>
+                ),
+              )}
             </div>
           </div>
         </section>

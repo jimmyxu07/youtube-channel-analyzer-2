@@ -133,11 +133,11 @@
   "faq": [
     {
       "question": "Are YouTube channel stats public?",
-      "answer": "Subscriber count, total lifetime views and the view counts of public videos are all visible on any channel page. Deeper figures - watch time, audience retention, traffic sources - are private to the channel's owner in YouTube Studio. Outside tools work from the public stats plus official public data sources."
+      "answer": "Subscriber count, total lifetime views and the view counts of public videos are all visible on any channel page, and outside tools work from those public stats plus official public data sources. Which figures stop there, and what stays in Studio instead, the table in 'Public stats and Studio stats' above lists stat by stat."
     },
     {
       "question": "What is a good growth rate for a YouTube channel?",
-      "answer": "There is no universal number, because it depends on the channel's size and niche. What matters is the direction and consistency: steady month-over-month growth, even a modest one, beats a big but stalled subscriber count. The health card's verdict weighs the trend rather than scoring against a fixed benchmark."
+      "answer": "There is no universal number, because it depends on the channel's size and niche. What matters is the direction and consistency: steady month-over-month growth, even a modest one, beats a big but stalled subscriber count."
     },
     {
       "question": "Can you tell if a channel bought subscribers?",
