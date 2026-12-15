@@ -132,8 +132,65 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// The two host/asset helpers below come from the current Shipsite starter's
+// static path; only what the existing path was missing is added here.
+//
+// - A production site on youtubechannelanalyzer.com still answers on its
+//   www. twin (Cloudflare's custom domains attach apex and www), and that
+//   second copy would split search signals the way a workers.dev copy does.
+//   One 301 moves the alias host's plain page URLs to the canonical host.
+//   It never touches the preview, non-https or ported requests, API/auth/
+//   payment/webhook paths, or any URL carrying an auth or checkout token,
+//   and it stays silent on any uncertain host shape rather than guessing.
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// - A stale deploy or a partially propagated one can 404 a hashed stylesheet
+//   a cached page still asks for. In production, a 404 for a public hashed
+//   CSS path falls back to the exact file cached under that same URL before
+//   (marked X-Shipsite-Style), so the page keeps its look; nothing else is
+//   ever restored, and 200 answers are only copied into the edge cache with
+//   ctx.waitUntil, never blocking delivery. Cache availability never blocks
+//   asset delivery.
+async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 export default {
-  async fetch(request, env) {
+  // The fetch handler receives the Worker execution context so the asset
+  // path can defer edge-cache writes to ctx.waitUntil.
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const domainUrl = domainRedirectFor(request.url, env);
@@ -147,7 +204,27 @@ export default {
         return apiResponse;
       }
     }
-    const response = await env.ASSETS.fetch(request);
+    // Public-host alias redirect (from the current Shipsite starter): after
+    // the custom routes, before static assets. Production only, static public
+    // page URLs only — API, auth, payment and preview traffic never reaches it.
+    const aliasLocation = publicHostRedirect(request, env);
+    if (aliasLocation) {
+      return new Response(null, {
+        status: httpsRedirectStatus(request.method),
+        headers: {
+          Location: aliasLocation,
+          "Cache-Control": "public, max-age=3600",
+          "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
+    }
+    const assetsResponse = await env.ASSETS.fetch(request);
+    // Retained public hashed CSS (from the current Shipsite starter): restores
+    // the exact cached public stylesheet on a production 404 and stores public
+    // CSS answers via ctx.waitUntil. Awaited here, so the headers below are
+    // applied to whichever answer is actually delivered.
+    const response = await retainedStyle(request, assetsResponse, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
