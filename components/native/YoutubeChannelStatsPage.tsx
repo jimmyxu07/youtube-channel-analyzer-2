@@ -69,13 +69,20 @@ export default function YoutubeChannelStatsPage({ route, content, config }: Nati
       {copy.sections.map((section) => {
         const hasAsideFigure = Boolean(section.table) || section.diagram === "growth-patterns";
         const fewItems = (section.items?.length ?? 0) > 0 && (section.items?.length ?? 0) <= 2;
+        /* The kit's documented split rule: a SHORT aside (a couple of compact
+           cards, a table of four rows or fewer) shares the row with the prose
+           so no right half sits empty; a tall aside (a wide multi-row table,
+           the diagram) stays beneath the prose, spanning the container. */
+        const shortAside =
+          (fewItems && !hasAsideFigure) ||
+          (section.table !== undefined && section.table.rows.length <= 4);
         return (
           <section
             className={section.items?.length ? "section" : "section-tight"}
             id={section.id}
             key={section.id}
           >
-            <div className="container prose-lead">
+            <div className={`container prose-lead${shortAside ? " has-aside" : ""}`}>
               <h2 className="title-md">{section.title}</h2>
               <div className="prose">{renderRich(section.body)}</div>
               {/* The figure keeps the section's evidence close: a table or
