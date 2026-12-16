@@ -34,7 +34,21 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "This site takes no file uploads: the analyzer works from the channel URL, handle or ID you paste, and the calculator from the numbers you type. Both go only to the site's own server, are used solely to produce the analysis you asked for, and are shared with no one else. Nothing you type is kept as a file — the lookup record holds only what the allowance counting needs, is kept no longer than the schedule above, and is deleted automatically. The site records only an anonymous summary of each job (such as whether it succeeded and against which allowance), never the content you entered or a channel's data beyond the public stats shown to you."
+      "body": "This site takes no file uploads: the analyzer works from the channel URL, handle or ID you paste, and the calculator from the numbers you type.",
+      "items": [
+        {
+          "title": "Where your input goes",
+          "body": "Both go only to the site's own server, are used solely to produce the analysis you asked for, and are shared with no one else."
+        },
+        {
+          "title": "What is kept",
+          "body": "Nothing you type is kept as a file — the lookup record holds only what the allowance counting needs, is kept no longer than the schedule above, and is deleted automatically."
+        },
+        {
+          "title": "What is recorded",
+          "body": "The site records only an anonymous summary of each job (such as whether it succeeded and against which allowance), never the content you entered or a channel's data beyond the public stats shown to you."
+        }
+      ]
     }
   ],
   "schema": {

@@ -334,7 +334,7 @@ p.prose { margin: 0 0 16px; }
 .btn-primary { background: var(--accent); color: var(--on-accent); }
 .btn-primary:hover { background: #8f1d17; }
 .btn-primary:active { background: #7a1813; }
-.btn-primary[aria-disabled="true"] { background: var(--accent-soft); color: #7a2d27; border: 1px solid var(--accent-line); cursor: not-allowed; }
+
 .btn-primary[data-ready="false"] { background: #c9bab8; color: #7d5350; }
 .btn-primary[data-ready="false"]:hover { background: #b39d99; color: #7d5350; }
 .btn-secondary { background: var(--surface); color: var(--accent); border-color: var(--accent); }
