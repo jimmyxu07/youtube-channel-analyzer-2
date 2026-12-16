@@ -385,12 +385,20 @@ p.prose { margin: 0 0 16px; }
 .tool-card {
   background: var(--surface);
   border-radius: var(--radius);
-  padding: 28px;
+  padding: 56px;
   box-shadow: 0 12px 40px rgba(20, 33, 26, 0.12);
   display: grid;
-  gap: 16px;
+  gap: 24px;
 }
-.tool-card .field-label { font-weight: 600; display: block; margin-bottom: 6px; }
+/* The first input is the tool's subject: keep it large and central, with a
+   matching primary action, so the idle card carries the first screen. */
+.tool-card .field-label { font-weight: 600; font-size: 1.0625rem; display: block; margin-bottom: 8px; }
+.tool-card .input { min-height: 84px; padding: 16px 20px; font-size: 1.25rem; }
+.tool-card .ss-tool-more { margin-top: 10px; }
+.tool-card .ss-tool-more > summary { min-block-size: 48px; }
+.tool-card .capability-actions { margin-top: 10px; }
+.tool-card .btn.primary { min-height: 72px; padding: 18px 30px; font-size: 1.25rem; }
+.tool-card .tool-status { min-height: 32px; font-size: 1.0625rem; }
 .example-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 10px; }
 .example-btn { font-size: 0.875rem; padding: 8px 14px; min-height: 36px; }
 .example-credit { font-size: 0.8125rem; color: var(--secondary); }
@@ -544,6 +552,8 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
   .menu-button { display: inline-flex; }
   .row-split { grid-template-columns: 1fr; gap: 32px; }
   .tool-card { padding: 20px; }
+  .tool-card .input { min-height: 56px; font-size: 1rem; padding: 12px 14px; }
+  .tool-card .btn.primary { min-height: 56px; }
   .site-header .bar { gap: 12px; padding: 10px 16px; }
   .brand { font-size: 0.95rem; gap: 8px; min-width: 0; }
   .brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -555,6 +565,10 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 /* ---------- home composition ---------- */
 
 .hero-band { padding-block: 56px 24px; }
+/* The home first screen gives the tool the screen: the one-line headline and
+   the card directly beneath it (HeroTool order), lede and CTAs after. */
+.home-hero { padding-block: 20px 32px; }
+.home-hero .hero-grid { gap: 16px; }
 /* One-path first screen (P19): a one-line headline, the tool, then the lede. */
 .hero-grid {
   display: grid;
