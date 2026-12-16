@@ -63,7 +63,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   return (
     <SiteChrome config={chrome}>
       {/* First screen: one headline line, the tool, then the intro under it. */}
-      <section className="band hero-band" id="tool">
+      <section className="band hero-band home-hero" id="tool">
         <div className="container hero-grid">
           <div className="hero-head">
             <h1>{copy.h1}</h1>
