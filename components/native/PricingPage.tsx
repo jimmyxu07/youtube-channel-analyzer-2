@@ -6,12 +6,13 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { renderRich } from "./copy";
 import type { NativeRouteProps } from "./registry";
 
-type Cta = { label: string; href: string; primary: boolean };
+type Cta = { label: string; href: string; primary: boolean; action?: string; product?: string };
+type Item = { title: string; body: string };
 type Section = {
   id: string;
   title: string;
   body: string;
-  items?: { title: string; body: string }[];
+  items?: Item[];
   table?: {
     caption: string;
     columns: string[];
@@ -27,10 +28,12 @@ type PageContent = {
   faq?: { question: string; answer: string }[];
 };
 
-// The tier ids and prices in the checkout links come from the pricing
-// contract (backend/api.mjs PLANS): pro $9/mo or $90/yr, studio $29/mo
-// or $290/yr. Both the monthly and the annual link sit in the page's HTML;
-// the billing toggle only switches which set shows.
+// The tier ids and prices in the checkout links are the ones the Worker
+// charges with (backend/payments.mjs): pro $9/mo, pro-annual $90/yr
+// ($7.50/mo), studio $29/mo, studio-annual $290/yr (about $24/mo). An annual
+// card shows the monthly equivalent as its big figure with the billed-yearly
+// sentence beside it, so the big figure always matches what the checkout
+// collects per month and the yearly charge is stated beside it.
 type Tier = {
   id: string;
   name: string;
@@ -38,10 +41,8 @@ type Tier = {
   featured?: boolean;
   monthlyPrice: string;
   annualPrice: string;
-  annualNote: string;
-  monthlyCheckout?: string;
-  annualCheckout?: string;
-  freeCta?: boolean;
+  annualTotal: string;
+  saved: string;
 };
 
 const TIERS: Tier[] = [
@@ -51,7 +52,8 @@ const TIERS: Tier[] = [
     free: true,
     monthlyPrice: "$0",
     annualPrice: "$0",
-    annualNote: "",
+    annualTotal: "$0",
+    saved: "",
   },
   {
     id: "pro",
@@ -59,20 +61,30 @@ const TIERS: Tier[] = [
     featured: true,
     monthlyPrice: "$9",
     annualPrice: "$7.50",
-    annualNote: "$90 billed yearly — two months free",
-    monthlyCheckout: "/api/pay/checkout?plan=pro&billing=monthly",
-    annualCheckout: "/api/pay/checkout?plan=pro&billing=annual",
+    annualTotal: "$90",
+    saved: "$18",
   },
   {
     id: "studio",
     name: "Studio",
     monthlyPrice: "$29",
-    annualPrice: "$290",
-    annualNote: "$290 billed yearly",
-    monthlyCheckout: "/api/pay/checkout?plan=studio&billing=monthly",
-    annualCheckout: "/api/pay/checkout?plan=studio&billing=annual",
+    annualPrice: "$24",
+    annualTotal: "$290",
+    saved: "$58",
   },
 ];
+
+// The selling-funnel tags every checkout link carries, per the pricing
+// contract: the click is the link, so the browser leaves for the hosted
+// checkout at once; no pending state is needed.
+function checkoutAttrs(product: string) {
+  return {
+    "data-shipsite-checkout": "",
+    "data-product": product,
+    "data-shipsite-cta": "",
+    "data-shipsite-moment": "page",
+  };
+}
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const copy = content as unknown as PageContent;
@@ -90,25 +102,35 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
       })
       .catch(() => {});
   }, []);
-  const byId = new Map(copy.sections.map((s) => [s.id, s]));
-  const plans = byId.get("plans");
-  const comparison = byId.get("comparison");
-  const faqSection = byId.get("faq");
-  const toolsCta = (copy.ctas ?? []).find((c) => c.href !== "/pricing/");
+  // Sections render in the content file's own order; each block maps to its
+  // position so a Studio reorder moves the page with it.
+  const [plansSec, billingSec, comparison, trust] = copy.sections;
+  const ctas = copy.ctas ?? [];
+  const toolsCta = ctas.find((c) => !c.action);
+
+  // Each paid card carries both billing states' own approved CTA in the HTML;
+  // the toggle only switches which one shows. The checkout links carry the
+  // Worker's own tier ids (pro, pro-annual, studio, studio-annual).
+  function ctaForTier(tier: Tier, forBilling: "monthly" | "annual"): Cta | undefined {
+    if (tier.free) return ctas.find((c) => !c.action);
+    const product = forBilling === "monthly" ? tier.id : `${tier.id}-annual`;
+    return ctas.find((c) => c.action === "checkout" && c.product === product);
+  }
 
   return (
     <SiteChrome config={chrome}>
-      <section className="band hero-band" id="plans">
+      <section className="band hero-band pricing-hero">
         <div className="container narrow">
           <h1>{copy.h1}</h1>
           <p className="lede">{copy.heroText}</p>
         </div>
       </section>
-      {plans ? (
-        <section className="section" id="plan-tiers">
+
+      {plansSec ? (
+        <section className="section plans-billing" id={plansSec.id}>
           <div className="container">
             <div className="pricing-head">
-              <h2 className="title-md">{plans.title}</h2>
+              <h2 className="title-md">{plansSec.title}</h2>
               <div className="billing-toggle" role="group" aria-label={strings.pricingBillingLabel}>
                 <button
                   type="button"
@@ -125,62 +147,95 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   onClick={() => setBilling("annual")}
                 >
                   {strings.pricingAnnual}
+                  <span className="billing-badge">{strings.pricingAnnualSave}</span>
                 </button>
               </div>
             </div>
-            <div className="prose">{renderRich(plans.body)}</div>
-            <div className="plans">
-              {plans.items?.map((item, i) => {
-                const tier = TIERS[i] ?? TIERS[0];
+            <p className="prose prose-quiet plans-lead">{renderRich(plansSec.body)}</p>
+            <div className="plan-grid">
+              {TIERS.map((tier, i) => {
+                // Each card carries one plans item (what the plan is for) and
+                // one plans-cards item (its billing sentence).
+                const planItem = plansSec.items?.[i];
+                const billItem = billingSec?.items?.[i];
                 const price = billing === "monthly" ? tier.monthlyPrice : tier.annualPrice;
-                const per = tier.free
-                  ? ""
-                  : billing === "monthly"
-                    ? strings.pricingPerMonth
-                    : billing === "annual" && tier.id === "pro"
-                      ? strings.pricingPerMonth
-                      : strings.pricingPerYear;
-                const href = billing === "monthly" ? tier.monthlyCheckout : tier.annualCheckout;
-                                return (
-                  <div
+                const tagline = planItem
+                  ? planItem.title.split(/[–—]/).slice(1).join("–").trim()
+                  : "";
+                return (
+                  <article
                     className={tier.featured ? "plan-card featured" : "plan-card"}
                     key={tier.id}
                     data-plan={tier.id}
                   >
                     {tier.featured ? <p className="plan-badge">{strings.pricingRecommended}</p> : null}
                     <h3>{tier.name}</h3>
-                    <p className="plan-tagline">{item.title.split(/[–—]/).slice(1).join("–").trim()}</p>
+                    {tagline ? <p className="plan-tagline">{tagline}</p> : null}
                     <p className="price-row">
                       <span className="price">{price}</span>
-                      {per ? <span className="per"> {per}</span> : null}
+                      {!tier.free ? <span className="per">{strings.pricingPerMonth}</span> : null}
                     </p>
-                    {billing === "annual" && tier.annualNote ? (
-                      <p className="plan-note">{tier.annualNote}</p>
-                    ) : null}
-                    <div className="prose plan-body">{renderRich(item.body)}</div>
-                    {tier.free ? (
-                      <p className="plan-actions">
-                        <a className="btn btn-primary" href="/">
-                          {strings.pricingFreeCta}
-                        </a>
+                    {!tier.free && billing === "annual" ? (
+                      <p className="billed-yearly">
+                        {strings.pricingBilledYearly.replace("{amount}", tier.annualTotal)}
                       </p>
                     ) : null}
-                  </div>
+                    {billItem ? <p className="plan-note">{billItem.body}</p> : null}
+                    {planItem ? (
+                      <div className="prose prose-quiet plan-body">{renderRich(planItem.body)}</div>
+                    ) : null}
+                    {!tier.free ? (
+                      <p className="save-line">
+                        {billing === "annual"
+                          ? strings.pricingSaveLine.replace("{amount}", tier.saved)
+                          : strings.pricingNoSaving}
+                      </p>
+                    ) : null}
+                    <p className="plan-actions">
+                      {tier.free ? (
+                        <a className="btn btn-outline" href="/">
+                          {strings.pricingFreeCta}
+                        </a>
+                      ) : (
+                        (["monthly", "annual"] as const).map((b) => {
+                          const cta = ctaForTier(tier, b);
+                          if (!cta) return null;
+                          const isCheckout = cta.action === "checkout" && !!cta.product;
+                          const href = isCheckout ? `/api/pay/checkout?plan=${cta.product}` : cta.href;
+                          return (
+                            <a
+                              key={cta.label}
+                              className={tier.featured ? "btn btn-primary" : "btn btn-outline"}
+                              href={href}
+                              hidden={b !== billing}
+                              {...(isCheckout && cta.product ? checkoutAttrs(cta.product) : {})}
+                            >
+                              {cta.label}
+                            </a>
+                          );
+                        })
+                      )}
+                    </p>
+                  </article>
                 );
               })}
             </div>
-            {/* Paid plans are said once, after the grid — not repeated per card. */}
-            <p className="fine">{strings.pricingPaidSoon}</p>
-            {/* Trust, beside the offer: the refund and cancel terms, and the
-                real count of free analyses run here in the last 7 days. */}
-            <p className="fine pricing-trust">{renderRich(strings.pricingTrustLine)}</p>
-            {weekCount !== null ? (
-              <p className="fine" data-results-count="7d">
-                {weekCount > 0
-                  ? strings.pricingResultsLine.replace("{count}", String(weekCount))
-                  : strings.pricingResultsZero}
-              </p>
-            ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      {billingSec ? (
+        <section className="section-tight" id={billingSec.id}>
+          <div className="container">
+            <h2 className="title-md">{billingSec.title}</h2>
+            <div className="billing-strip">
+              {billingSec.items?.map((item) => (
+                <div key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p className="prose prose-quiet">{renderRich(item.body)}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       ) : null}
@@ -190,7 +245,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           <div className="container">
             <h2 className="title-md">{comparison.title}</h2>
             <p className="prose">{renderRich(comparison.body)}</p>
-            <div className="table-scroll">
+            <div className="table-scroll cmp-hide">
               <table className="data-table">
                 <caption>{comparison.table.caption}</caption>
                 <thead>
@@ -208,11 +263,36 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 <tbody>
                   {comparison.table.rows.map((row) => (
                     <tr key={row.cells[0]}>
-                      {row.cells.map((cell, ci) => (ci === 0 ? <th scope="row" key={ci}>{cell}</th> : <td key={ci}>{cell}</td>))}
+                      {row.cells.map((cell, ci) =>
+                        ci === 0 ? (
+                          <th scope="row" key={ci}>
+                            {cell}
+                          </th>
+                        ) : (
+                          <td key={ci}>{cell}</td>
+                        )
+                      )}
                     </tr>
                   ))}
                 </tbody>
               </table>
+            </div>
+            {/* Phone: the same rows as labelled cards, so no column is
+                squeezed; the table above stays for keyboards and print. */}
+            <div className="cmp-cards">
+              {comparison.table.rows.map((row) => (
+                <div className="cmp-card" key={row.cells[0]}>
+                  <h3>{row.cells[0]}</h3>
+                  <dl>
+                    {comparison.table!.columns.map((col, ci) => (
+                      <div className="pair" key={col}>
+                        <dt>{col}</dt>
+                        <dd>{row.cells[ci + 1] ?? "—"}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
             </div>
             {comparison.table.lastCheckedAt ? (
               <p className="fine">
@@ -223,11 +303,25 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         </section>
       ) : null}
 
-      {faqSection && copy.faq?.length ? (
-        <section className="section-tight" id={faqSection.id}>
+      {trust ? (
+        <section className="section-tight" id={trust.id}>
           <div className="container narrow">
-            <h2 className="title-md">{faqSection.title}</h2>
-            {faqSection.body ? <div className="prose">{renderRich(faqSection.body)}</div> : null}
+            <h2 className="title-md">{trust.title}</h2>
+            <p className="prose">{renderRich(trust.body)}</p>
+            {weekCount !== null ? (
+              <p className="fine" data-results-count="7d">
+                {weekCount > 0
+                  ? strings.pricingResultsLine.replace("{count}", String(weekCount))
+                  : strings.pricingResultsZero}
+              </p>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      {copy.faq?.length ? (
+        <section className="section-tight" id="faq">
+          <div className="container narrow">
             <div className="faq">
               {copy.faq.map((item) => (
                 <details key={item.question}>

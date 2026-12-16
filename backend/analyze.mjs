@@ -1,7 +1,8 @@
 // Channel data for the health card, from the YouTube Data API (www.googleapis.com)
-// with the owner's key. While the key is not bound the route answers 503
-// api_key_missing and the page shows its not-connected state. Nothing about the
-// analyzed channel is stored.
+// with the owner's key. While the key is not bound, or when its daily quota is
+// spent, the route answers 200 from the channel's public uploads feed with
+// data_source "rss_fallback" (backend contract). Nothing about the analyzed
+// channel is stored.
 
 export function resolveChannelInput(raw) {
   const input = String(raw ?? "").trim();
@@ -108,45 +109,95 @@ async function similarChannels(title, selfId, key) {
   }
 }
 
+// --- RSS fallback (backend contract): while the YouTube Data API key is not
+// bound, or when its daily quota is spent, /api/analyze still answers 200,
+// built from the channel's public uploads feed with data_source
+// "rss_fallback". Subscriber count and total views are not in that feed: they
+// stay null and the card's data_gaps say so.
+
+function rssUrl(resolved) {
+  if (resolved.channelId) return `https://www.youtube.com/feeds/videos.xml?channel_id=${resolved.channelId}`;
+  if (resolved.legacy) return `https://www.youtube.com/feeds/videos.xml?user=${encodeURIComponent(resolved.legacy)}`;
+  if (resolved.handle) return `https://www.youtube.com/feeds/videos.xml?user=${encodeURIComponent(resolved.handle)}`;
+  return null;
+}
+
+async function rssCard(resolved) {
+  const url = rssUrl(resolved);
+  if (!url) {
+    throw Object.assign(new Error("channel_not_found"), { status: 404, code: "channel_not_found", detail: "This channel cannot be read without the YouTube Data API key." });
+  }
+  const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; YoutubeChannelAnalyzer/1.0)" } });
+  if (!res.ok) {
+    throw Object.assign(new Error("channel_not_found"), { status: 404, code: "channel_not_found", detail: "No public uploads feed answered for this channel." });
+  }
+  const xml = await res.text();
+  const channelId = (xml.match(/<yt:channelId>([^<]+)<\/yt:channelId>/) ?? [])[1] ?? resolved.channelId ?? null;
+  const title = ((xml.match(/<title[^>]*>([^<]+)<\/title>/) ?? [])[1] ?? "").replace(/^Uploads from /, "").trim() || null;
+  const videos = xml.split("<entry>").slice(1).map((entry) => ({
+    videoId: (entry.match(/<yt:videoId>([^<]+)</) ?? [])[1] ?? null,
+    title: ((entry.match(/<title[^>]*>([^<]+)</) ?? [])[1] ?? "").trim(),
+    published: (entry.match(/<published>([^<]+)</) ?? [])[1] ?? null,
+    views: Number((entry.match(/views="(\d+)"/) ?? [])[1] ?? 0),
+  })).filter((v) => v.videoId);
+  if (!videos.length && !channelId) {
+    throw Object.assign(new Error("channel_not_found"), { status: 404, code: "channel_not_found", detail: "The uploads feed did not name a channel." });
+  }
+  const card = buildCard(
+    { title, channelId, avatar: null, subscribers: null, subscribersText: null },
+    videos,
+    "rss_fallback",
+  );
+  card.data_source = "rss_fallback";
+  card.dataGaps = ["subscriber_count", "total_views"];
+  card.similarChannels = [];
+  return card;
+}
+
 export async function analyzeChannel(input, env) {
   const resolved = resolveChannelInput(input);
   if (!resolved) {
     throw Object.assign(new Error("invalid_channel"), { status: 400, code: "invalid_channel", detail: "Paste a channel URL, @handle or channel ID" });
   }
   const key = env?.YOUTUBE_DATA_API_KEY;
-  if (!key) {
-    throw Object.assign(new Error("api_key_missing"), { status: 503, code: "api_key_missing", detail: "The YouTube Data API key is not connected yet." });
-  }
-  const part = resolved.channelId ? `id=${resolved.channelId}` : resolved.handle ? `forHandle=@${resolved.handle}` : `forUsername=${resolved.legacy}`;
-  const data = await api(`channels?part=snippet,statistics,contentDetails&${part}`, key);
-  const ch = data.items?.[0];
-  if (!ch) throw Object.assign(new Error("channel_not_found"), { status: 404, code: "channel_not_found" });
-  const uploadsId = ch.contentDetails?.relatedPlaylists?.uploads;
-  let videos = [];
-  if (uploadsId) {
-    const pData = await api(`playlistItems?part=contentDetails&maxResults=15&playlistId=${uploadsId}`, key);
-    const ids = (pData.items ?? []).map((i) => i.contentDetails.videoId).join(",");
-    if (ids) {
-      const vData = await api(`videos?part=snippet,statistics&id=${ids}`, key);
-      videos = (vData.items ?? []).map((v) => ({
-        videoId: v.id,
-        title: v.snippet?.title ?? "",
-        published: v.snippet?.publishedAt ?? null,
-        views: Number(v.statistics?.viewCount ?? 0),
-      }));
+  if (!key) return await rssCard(resolved);
+  try {
+    const part = resolved.channelId ? `id=${resolved.channelId}` : resolved.handle ? `forHandle=@${resolved.handle}` : `forUsername=${resolved.legacy}`;
+    const data = await api(`channels?part=snippet,statistics,contentDetails&${part}`, key);
+    const ch = data.items?.[0];
+    if (!ch) throw Object.assign(new Error("channel_not_found"), { status: 404, code: "channel_not_found" });
+    const uploadsId = ch.contentDetails?.relatedPlaylists?.uploads;
+    let videos = [];
+    if (uploadsId) {
+      const pData = await api(`playlistItems?part=contentDetails&maxResults=15&playlistId=${uploadsId}`, key);
+      const ids = (pData.items ?? []).map((i) => i.contentDetails.videoId).join(",");
+      if (ids) {
+        const vData = await api(`videos?part=snippet,statistics&id=${ids}`, key);
+        videos = (vData.items ?? []).map((v) => ({
+          videoId: v.id,
+          title: v.snippet?.title ?? "",
+          published: v.snippet?.publishedAt ?? null,
+          views: Number(v.statistics?.viewCount ?? 0),
+        }));
+      }
     }
+    const card = buildCard(
+      {
+        title: ch.snippet?.title ?? null,
+        channelId: ch.id,
+        avatar: ch.snippet?.thumbnails?.medium?.url ?? null,
+        subscribers: Number(ch.statistics?.subscriberCount ?? 0) || null,
+        subscribersText: ch.statistics?.hiddenSubscriberCount ? null : `${Number(ch.statistics?.subscriberCount ?? 0).toLocaleString("en-US")} subscribers`,
+      },
+      videos,
+      "api",
+    );
+    card.similarChannels = await similarChannels(card.title, card.channelId, key);
+    return card;
+  } catch (error) {
+    if (error && (error.code === "quota_exceeded" || error.code === "upstream_500" || error.code === "upstream_503")) {
+      return await rssCard(resolved);
+    }
+    throw error;
   }
-  const card = buildCard(
-    {
-      title: ch.snippet?.title ?? null,
-      channelId: ch.id,
-      avatar: ch.snippet?.thumbnails?.medium?.url ?? null,
-      subscribers: Number(ch.statistics?.subscriberCount ?? 0) || null,
-      subscribersText: ch.statistics?.hiddenSubscriberCount ? null : `${Number(ch.statistics?.subscriberCount ?? 0).toLocaleString("en-US")} subscribers`,
-    },
-    videos,
-    "api",
-  );
-  card.similarChannels = await similarChannels(card.title, card.channelId, key);
-  return card;
 }

@@ -48,6 +48,9 @@ export function SiteHeader({ config, currentPath }: { config: ChromeConfig; curr
             </a>
           ))}
         </nav>
+        <a className="header-cta" href={pathname === "/" ? "#tool" : "/#tool"}>
+          {t.chHeaderCta}
+        </a>
         <button
           type="button"
           className="menu-button"
@@ -60,6 +63,9 @@ export function SiteHeader({ config, currentPath }: { config: ChromeConfig; curr
       </div>
       {open ? (
         <nav id="mobile-nav" className="mobile-nav" aria-label={config.brandName}>
+          <a href={pathname === "/" ? "#tool" : "/#tool"} onClick={() => setOpen(false)}>
+            {t.chHeaderCta}
+          </a>
           {config.nav.map((link) => (
             <a key={link.href} href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined} onClick={() => setOpen(false)}>
               {link.label}

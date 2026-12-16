@@ -1,7 +1,7 @@
 "use client";
 
 // Channel health card — server-run tool (POST /api/analyze).
-// DOM contract: data-capability="channel-health" data-operation="tool-spec",
+// DOM contract: data-capability="channel-analyzer" data-operation="tool-spec",
 // data-tool-input="channel", .capability-actions button.primary,
 // data-tool-output, data-tool-blocker on error states.
 // Every word comes from the strings prop (lib/ui-strings), never inline.
@@ -14,8 +14,7 @@ import HealthCardView, { type HealthCard } from "./HealthCardView";
 type Status = { kind: "info" | "error"; text: string } | null;
 type Blocker = "login_required" | "quota_exhausted" | "site_daily_cap" | "api_key_missing" | null;
 
-const SAMPLE_CHANNEL = "UCX6OQ3DkcsbYNE6H8uQQuVA";
-const STORAGE_KEY = "channel-health-input";
+const STORAGE_KEY = "channel-analyzer-input";
 
 // The result's own download: the card as CSV, built here so nothing leaves
 // the visitor's device. Fields with a comma, quote or newline are quoted.
@@ -45,8 +44,20 @@ function cardCsv(card: HealthCard): string {
   return rows.map((r) => r.map(csvField).join(",")).join("\r\n");
 }
 
+// The card as plain text for the Copy card action.
+function cardText(card: HealthCard): string {
+  return [
+    card.title ?? card.channelId ?? "Channel",
+    `subscribers: ${card.subscribers ?? "not public"}`,
+    `upload cadence: ${card.uploadsPerWeek ?? "—"} videos / week`,
+    `recent videos: ${card.recentVideos}`,
+    `avg views / video: ${card.avgViewsPerVideo ?? "—"}`,
+    `estimated earnings this month: $${card.earningsEstimate?.monthlyLow ?? "?"}–$${card.earningsEstimate?.monthlyHigh ?? "?"} (unofficial estimate)`,
+  ].join("\n");
+}
+
 export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
-  const [value, setValue] = useState(SAMPLE_CHANNEL);
+  const [value, setValue] = useState("");
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [blocker, setBlocker] = useState<Blocker>(null);
   const [status, setStatus] = useState<Status>(null);
@@ -55,6 +66,7 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
   const [card, setCard] = useState<HealthCard | null>(null);
   const [allowance, setAllowance] = useState<string | null>(null);
   const [quota, setQuota] = useState<{ title: string; detail: string; planLine: string | null } | null>(null);
+  const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // A sign-in reloads the page: restore what the visitor had typed.
@@ -111,15 +123,15 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
       setStatus({ kind: "error", text: strings.chEmptyInput });
       return;
     }
-    const attempt = taskAttempt("channel-health");
-    track("task_start", { tool: "channel-health", attempt_id: attempt.id, retry: attempt.retry || undefined });
+    const attempt = taskAttempt("channel-analyzer");
+    track("task_start", { tool: "channel-analyzer", attempt_id: attempt.id, retry: attempt.retry || undefined });
     setState("working");
     setBlocker(null);
     setCard(null);
     setQuota(null);
     setStatus(null);
     startProgress();
-    let data: { ok?: boolean; card?: HealthCard; error?: { code?: string; detail?: string }; allowance?: { resets_at?: string }; upgrade?: { tier?: string; name?: string; price_usd?: number; limit?: number; period?: string } | null } | null = null;
+    let data: { ok?: boolean; card?: HealthCard; error?: { code?: string; detail?: string }; resets_at?: string } | null = null;
     try {
       const res = await fetch("/api/analyze", {
         method: "POST",
@@ -136,29 +148,25 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
       if (res.ok && data?.ok && data.card) {
         stopProgress();
         setCard(data.card);
-        track("task_complete", { tool: "channel-health", attempt_id: attempt.id });
+        track("task_complete", { tool: "channel-analyzer", attempt_id: attempt.id });
         setState("success");
         return;
       }
       const code = data?.error?.code ?? (res.status === 404 ? "channel_not_found" : res.status === 400 ? "invalid_channel" : "network_error");
-      track("task_error", { tool: "channel-health", attempt_id: attempt.id, reason: code });
+      track("task_error", { tool: "channel-analyzer", attempt_id: attempt.id, reason: code });
       stopProgress();
       setState("error");
       if (code === "login_required") {
         setBlocker("login_required");
         saveInputForSignIn();
         setQuota({ title: strings.chQuotaTitle, detail: strings.chQuotaDetail, planLine: null });
-      } else if (code === "quota_exhausted") {
+      } else if (code === "quota_exceeded" || code === "quota_exhausted") {
         setBlocker("quota_exhausted");
-        const up = data?.upgrade ?? null;
         setQuota({
           title: strings.chQuotaTitle,
-          detail: up ? formatMessage(strings.chUpgradeLine, { name: up.name ?? up.tier ?? "Pro", price: `$${up.price_usd ?? 9}`, limit: up.limit ?? 500, period: up.period ?? "month" }) : strings.chQuotaDetail,
-          planLine: up ? strings.chSeePlans : null,
+          detail: data?.error?.detail ?? strings.chQuotaDetail,
+          planLine: strings.chSeePlans,
         });
-      } else if (code === "site_daily_cap") {
-        setBlocker("site_daily_cap");
-        setQuota({ title: strings.chQuotaTitle, detail: strings.chDailyCap, planLine: strings.chSeePlans });
       } else if (code === "api_key_missing") {
         setBlocker("api_key_missing");
         setStatus({ kind: "error", text: strings.chApiKeyMissing });
@@ -175,7 +183,7 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
     } catch {
       stopProgress();
       setState("error");
-      track("task_error", { tool: "channel-health", attempt_id: attempt.id, reason: "network_error" });
+      track("task_error", { tool: "channel-analyzer", attempt_id: attempt.id, reason: "network_error" });
       setStatus({ kind: "error", text: strings.chErrorNetwork });
     }
   }
@@ -185,7 +193,7 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
   return (
     <section
       className="tool-card"
-      data-capability="channel-health"
+      data-capability="channel-analyzer"
       data-operation="tool-spec"
       data-state={state}
       data-tool-blocker={blocker ?? undefined}
@@ -296,12 +304,29 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
             strings={strings}
             footer={
               <p className="tool-status">
+                <button
+                  type="button"
+                  className="quiet-link"
+                  data-shipsite-copy="card"
+                  onClick={() => {
+                    navigator.clipboard
+                      ?.writeText(cardText(card))
+                      .then(() => {
+                        setCopied(true);
+                        window.setTimeout(() => setCopied(false), 2000);
+                      })
+                      .catch(() => {});
+                  }}
+                >
+                  {copied ? strings.chCopied : strings.chCopyCard}
+                </button>
+                {" · "}
                 <a
                   className="quiet-link"
                   data-shipsite-export="csv"
                   href={`data:text/csv;charset=utf-8,${encodeURIComponent(cardCsv(card))}`}
-                  download={`channel-health-${(card.channelId || "channel").replace(/[^A-Za-z0-9_-]+/g, "").slice(0, 40)}.csv`}
-                  onClick={() => track("export", { format: "csv", tool: "channel-health" })}
+                  download={`channel-analyzer-${(card.channelId || "channel").replace(/[^A-Za-z0-9_-]+/g, "").slice(0, 40)}.csv`}
+                  onClick={() => track("export", { format: "csv", tool: "channel-analyzer" })}
                 >
                   {strings.chDownloadLabel}
                 </a>

@@ -1,5 +1,6 @@
 import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { formatNumber, uiStringsFor } from "@/lib/ui-strings";
+import { estimateFor } from "@/lib/estimate-shared";
 import MoneyCalculatorTool from "./MoneyCalculatorTool";
 import TableFigure from "./TableFigure";
 import type { NativeRouteProps } from "./registry";
@@ -37,11 +38,29 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
 
   const byId = new Map(copy.sections.map((s) => [s.id, s]));
   const how = byId.get("how-estimates-work");
+  const worked = byId.get("worked-example");
   const faqSection = byId.get("faq");
   const closing = byId.get("start-estimating");
   const rest = copy.sections.filter(
-    (s) => !["how-estimates-work", "faq", "start-estimating"].includes(s.id),
+    (s) => !["how-estimates-work", "worked-example", "faq", "start-estimating"].includes(s.id),
   );
+
+  // The worked read's RPM table: the same arithmetic as /api/estimate
+  // (lib/estimate-shared), so the page and the API never disagree.
+  const rpmTable = {
+    caption: strings.mcTableCaption,
+    columns: [strings.mcTableColViews, strings.mcTableColMonth, strings.mcTableColYear],
+    rows: [10000, 100000, 320000, 1000000].map((views) => {
+      const e = estimateFor(views);
+      return {
+        cells: [
+          formatNumber(views, "en"),
+          `$${formatNumber(e.monthlyLow, "en")} – $${formatNumber(e.monthlyHigh, "en")}`,
+          `$${formatNumber(e.yearlyLow, "en")} – $${formatNumber(e.yearlyHigh, "en")}`,
+        ],
+      };
+    }),
+  };
   const sideCta = (copy.ctas ?? []).find((c) => c.href !== "/youtube-money-calculator/");
 
   return (
@@ -86,21 +105,36 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
         </section>
       ))}
 
-      {/* How the estimates work: the method, steps and the RPM facts. */}
+      {/* How the estimates work and the worked read share one row: the method
+          leads, the RPM table built from the tool's own arithmetic sits beside
+          it (comp: prose span7 | worked-example rpm-range-rows span5). */}
       {how ? (
-        <section className="section-tight" id={how.id}>
-          <div className="container prose-lead">
-            <h2 className="title-md">{how.title}</h2>
-            <div className="prose">{renderRich(how.body)}</div>
-            <div className="section-aside">
-              {how.items?.map((item) => (
-                <div key={item.title} className="item-card">
-                  <h3>{item.title}</h3>
-                  <p>{renderRich(item.body)}</p>
-                </div>
-              ))}
+        <section className="section" id={how.id}>
+          <div className="container row-split">
+            <div>
+              <h2 className="title-md">{how.title}</h2>
+              <div className="prose">{renderRich(how.body)}</div>
+              {how.steps?.length ? (
+                <ol className="steps">
+                  {how.steps.map((step) => (
+                    <li key={step.title}>
+                      <div>
+                        <strong>{step.title}</strong>
+                        <p>{renderRich(step.body)}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
               {how.table ? <TableFigure table={how.table} /> : null}
             </div>
+            {worked ? (
+              <div id={worked.id}>
+                <h2 className="title-md">{worked.title}</h2>
+                <div className="prose">{renderRich(worked.body)}</div>
+                <TableFigure table={rpmTable} />
+              </div>
+            ) : null}
           </div>
         </section>
       ) : null}
@@ -145,7 +179,7 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
             <p>{renderRich(closing.body)}</p>
             <p>
               <a className="btn btn-on-dark" href="#tool">
-                {strings.mcStartReady}
+                {strings.mcClosingCta}
               </a>
             </p>
           </div>

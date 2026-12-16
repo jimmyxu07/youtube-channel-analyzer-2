@@ -8,6 +8,7 @@ const primary = {
   openMenu: "Open menu",
   closeMenu: "Close menu",
   menu: "Menu",
+  chHeaderCta: "Analyze a channel",
 
   // channel-health tool
   chLabel: "Channel link, @handle or ID",
@@ -22,8 +23,10 @@ const primary = {
   chErrorTitle: "That analysis did not go through",
   chTryAgain: "Try again",
   chAnalyzeAnother: "Analyze another channel",
+  chCopyCard: "Copy card",
+  chCopied: "Copied",
   chQuotaTitle: "You have used today's free analyses",
-  chQuotaDetail: "Each visitor gets 2 free analyses a day. The signed-in free plan, coming soon, gives 60 analyses a month.",
+  chQuotaDetail: "Each visitor gets 2 free analyses a day. Sign in with Google — the free plan gives 60 analyses a month.",
   chApiKeyMissing: "The analysis service is not connected yet. Please try again later.",
   chSubscribers: "Subscribers",
   chUploads: "Uploads per week",
@@ -44,9 +47,9 @@ const primary = {
   chErrorNetwork: "YouTube did not answer. Try again in a moment.",
   chHint: "Paste a channel link, handle or ID, then press Analyze.",
   chAllowanceLeft: "{left} of {limit} left this {period}",
-  chUpgradeLine: "Free gives you 2 analyses a day. Get {name} — {price}/{period} for {limit} analyses a month. Paid plans are not on sale yet.",
+  chUpgradeLine: "Free gives you 2 analyses a day. Get {name} — {price}/{period} for {limit} analyses a month.",
   chSeePlans: "See plans",
-  chDailyCap: "The free daily allowance is 2 analyses; the next 2 come tomorrow at 00:00 UTC. Get Pro — $9/month for 500 analyses a month when paid plans open.",
+  chDailyCap: "The free daily allowance is 2 analyses; the next 2 come tomorrow at 00:00 UTC. Pro gives 500 analyses a month for $9/month.",
   chSignInGoogle: "Sign in with Google",
   chGrowthAlt: "Monthly views across the recent months we could read",
   chCardLabel: "Channel health card",
@@ -96,7 +99,10 @@ const primary = {
   pricingMonthly: "Monthly",
   pricingAnnual: "Annual",
   pricingRecommended: "Recommended",
-  pricingSaveLine: "Two months free",
+  pricingSaveLine: "Save {amount} compared to monthly",
+  pricingBilledYearly: "billed {amount} yearly",
+  pricingNoSaving: "No difference compared to monthly",
+  pricingAnnualSave: "save 17%",
   pricingCompareTitle: "Compare plans",
   pricingMostPopular: "Most popular",
   pricingGetStarted: "Get started",
@@ -105,13 +111,37 @@ const primary = {
   pricingCurrentPlan: "Your current plan",
   pricingThen: "then {price}{period}",
   pricingBillingLabel: "Billing period",
-  pricingPaidSoon: "Paid plans are not on sale yet — check back soon.",
-  pricingTrustLine: "Free costs nothing: no card, no account, nothing to cancel. When paid plans arrive, cancellation stays self-service and the [refund policy](/refund/) states when money comes back.",
+  pricingTrustLine: "Free costs nothing: no card, no account, nothing to cancel. Cancellation stays self-service and the [refund policy](/refund/) states when money comes back.",
   pricingResultsLine: "{count} free channel analyses ran here in the last 7 days — a real count, never an estimate.",
   pricingResultsZero: "The 7-day analysis counter is live and counts every completed free analysis; none has run in the window yet.",
+  pricingCardCtaPro: "Get Pro",
+  pricingCardCtaStudio: "Get Studio",
+  contactFigureCaption: "Replies are written by one person — notes, not tickets.",
+  contactFigureAlt: "A hand writing a note at a desk",
+  contactEmailAddress: "hello@youtubechannelanalyzer.com",
+  contactReplyTitle: "Replies",
+  contactReplyNote:
+    "Most replies go out within a couple of days, written by the person who reads the message.",
+  contactCloseTitle: "Anything else we can clear up",
   csClosingTitle: "Put the stats to work on a channel",
   sampleLabel: "Sample analysis — public data",
   sampleCta: "Analyze any channel free",
+
+  // home composition: the closing row that returns the visitor to the tool
+  homeCloseTitle: "Ready when you are",
+  homeCloseProse:
+    "Every number on the card comes from YouTube's public data, read fresh when you press the button.",
+
+  // money-calculator tool states
+  mcInvalidValue: "Enter a whole number of monthly views, like 250000, then estimate again.",
+  mcErrorNetwork: "Couldn't reach the estimator. Check your connection and try again.",
+  mcStartWorking: "Estimating…",
+  mcViewsLine: "Based on {views} views a month.",
+  mcClosingCta: "Estimate your earnings",
+  mcTableCaption: "The RPM range at common view counts",
+  mcTableColViews: "Monthly views",
+  mcTableColMonth: "Month, low – high",
+  mcTableColYear: "Year, low – high",
 };
 
 export type UiStringKey = keyof typeof primary;

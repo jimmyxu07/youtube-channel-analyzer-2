@@ -26,7 +26,7 @@
       "method": "GET",
       "path": "/api/pay/plan",
       "implementation": "handler",
-      "responseKeys": ["ok", "project", "mode", "plans"]
+      "responseKeys": ["tier", "analyze_remaining", "analyze_allowance", "resets_at"]
     },
     {
       "method": "POST",

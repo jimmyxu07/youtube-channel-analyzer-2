@@ -222,3 +222,18 @@ function errorJson(status, code, detail) {
 function errorJson409() {
   return errorJson(409, "sign_in_not_configured", "Sign-in is not available yet. The analyzer works without an account.");
 }
+
+// The account behind the visitor's session cookie, or null. Payments and
+// metering read this; the sessions table carries the expiry.
+export async function currentAccount(request, env) {
+  if (!env?.DB) return null;
+  const sessionId = cookieValue(parseCookies(request), SESSION_COOKIE);
+  if (!sessionId) return null;
+  try {
+    return (await env.DB.prepare(
+      "SELECT a.id, a.email, a.name, a.picture FROM sessions s JOIN accounts a ON a.id = s.account_id WHERE s.id = ? AND s.expires_at > ?"
+    ).bind(sessionId, new Date().toISOString()).first()) ?? null;
+  } catch {
+    return null;
+  }
+}

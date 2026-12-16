@@ -97,7 +97,8 @@
             "cells": [
               "Analyses per month",
               "60 signed in (2/day anonymous)",
-              "500"
+              "500",
+              "2000"
             ],
             "status": "working",
             "recordKey": "cmp-analyses",
@@ -107,7 +108,8 @@
             "cells": [
               "Tracked channels",
               "0",
-              "10"
+              "10",
+              "50"
             ],
             "status": "working",
             "recordKey": "cmp-tracked",
@@ -117,7 +119,8 @@
             "cells": [
               "PDF report cards",
               "0",
-              "1 / month"
+              "1 / month",
+              "4 / month"
             ],
             "status": "working",
             "recordKey": "cmp-reports",
@@ -127,6 +130,7 @@
             "cells": [
               "Daily tracked history",
               "—",
+              "from subscribe day",
               "from subscribe day"
             ],
             "status": "working",
@@ -137,7 +141,8 @@
             "cells": [
               "CSV export",
               "—",
-              "—"
+              "—",
+              "Tracked history"
             ],
             "status": "working",
             "recordKey": "cmp-csv",
@@ -147,7 +152,8 @@
             "cells": [
               "Priority queue",
               "—",
-              "—"
+              "—",
+              "Included"
             ],
             "status": "working",
             "recordKey": "cmp-queue",

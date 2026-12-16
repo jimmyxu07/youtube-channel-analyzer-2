@@ -7,14 +7,14 @@ import { renderRich } from "./copy";
 import type { NativeRouteProps } from "./registry";
 
 type Cta = { label: string; href: string; primary: boolean };
-type Section = { id: string; title: string; body: string; items?: { title: string; body: string }[] };
+type Item = { title: string; body: string };
+type Section = { id: string; title: string; body: string; items?: Item[] };
 type PageContent = {
   h1: string;
   heroText: string;
   ctas?: Cta[];
   sections: Section[];
   faq?: { question: string; answer: string }[];
-  lastUpdated?: string;
 };
 
 export default function ContactPage({ content, config }: NativeRouteProps) {
@@ -26,29 +26,31 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
+    const data = new FormData(form);
+    const payload = {
+      name: String(data.get("name") ?? ""),
+      email: String(data.get("email") ?? ""),
+      message: String(data.get("message") ?? ""),
+      path: "/contact/",
+    };
     setState("sending");
     try {
-      const data = new FormData(form);
       const response = await fetch("/api/_site/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: data.get("name"),
-          email: data.get("email"),
-          message: data.get("message"),
-          path: window.location.pathname,
-        }),
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
       });
-      if (response.ok) {
-        setState("stored");
-        form.reset();
-      } else {
-        setState("failed");
-      }
+      if (!response.ok) throw new Error(String(response.status));
+      setState("stored");
+      form.reset();
     } catch {
       setState("failed");
     }
   }
+
+  // Sections render in the content file's own order; the form sits above
+  // them all because a contact page's job is the form itself.
+  const [whatToWrite, limits, whoReads] = copy.sections;
 
   return (
     <SiteChrome config={chrome}>
@@ -58,59 +60,94 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
           <p className="lede">{copy.heroText}</p>
         </div>
       </section>
+
       <section className="section" id="reach-us">
         <div className="container contact-grid">
-          <div>
-            {copy.sections.map((section) => (
-              <div className="contact-fact" key={section.id} id={section.id}>
-                <h2 className="title-sm">{section.title}</h2>
-                <div className="prose">{renderRich(section.body)}</div>
-                {section.items?.length ? (
-                  <ul className="plain-list">
-                    {section.items.map((item) => (
-                      <li key={item.title}>
-                        <h3>{item.title}</h3>
-                        <p>{renderRich(item.body)}</p>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
-            ))}
-            {copy.lastUpdated ? (
-              <p className="doc-updated">
-                Last updated{" "}
-                <time dateTime={copy.lastUpdated}>
-                  {new Intl.DateTimeFormat("en-GB", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                    timeZone: "UTC",
-                  }).format(new Date(`${copy.lastUpdated}T00:00:00Z`))}
-                </time>
-              </p>
-            ) : null}
-          </div>
           <div className="contact-card">
             <h2 className="title-md">{strings.contactTitle}</h2>
             <form data-shipsite-contact onSubmit={submit} noValidate>
-              <label htmlFor="contact-name">{strings.contactNameLabel}</label>
-              <input id="contact-name" name="name" type="text" autoComplete="name" maxLength={200} className="input" />
-              <label htmlFor="contact-email">{strings.contactEmailLabel}</label>
-              <input id="contact-email" name="email" type="email" required autoComplete="email" className="input" />
-              <label htmlFor="contact-message">{strings.contactMessageLabel}</label>
-              <textarea id="contact-message" name="message" rows={7} required className="textarea" />
-              <button className="btn btn-primary" type="submit" disabled={state === "sending"} aria-busy={state === "sending"}>
-                {state === "sending" ? strings.contactSending : strings.contactSend}
-              </button>
-              <p data-shipsite-status role="status" aria-live="polite" className="form-status">
-                {state === "stored" ? strings.contactStored : state === "failed" ? strings.contactFailed : ""}
-              </p>
+              <div className="stack">
+                <div>
+                  <label className="field-label" htmlFor="contact-name">
+                    {strings.contactNameLabel}
+                  </label>
+                  <input id="contact-name" name="name" type="text" autoComplete="name" className="input" />
+                </div>
+                <div>
+                  <label className="field-label" htmlFor="contact-email">
+                    {strings.contactEmailLabel}
+                  </label>
+                  <input id="contact-email" name="email" type="email" autoComplete="email" required className="input" />
+                </div>
+                <div>
+                  <label className="field-label" htmlFor="contact-message">
+                    {strings.contactMessageLabel}
+                  </label>
+                  <textarea id="contact-message" name="message" rows={6} required className="textarea" />
+                </div>
+                <button className="btn btn-primary" type="submit" disabled={state === "sending"} aria-busy={state === "sending"}>
+                  {state === "sending" ? strings.contactSending : strings.contactSend}
+                </button>
+                <p
+                  className="form-status"
+                  data-shipsite-status
+                  role="status"
+                  aria-live="polite"
+                  data-kind={state === "stored" ? "ok" : state === "failed" ? "error" : undefined}
+                >
+                  {state === "stored" ? strings.contactStored : state === "failed" ? strings.contactFailed : ""}
+                </p>
+              </div>
             </form>
-            <p className="fine">{strings.contactOrEmail}</p>
           </div>
+          <aside className="contact-aside">
+            <h2 className="title-sm">{strings.contactReplyTitle}</h2>
+            <p className="prose prose-quiet">{strings.contactReplyNote}</p>
+            <p className="fine">
+              {strings.contactOrEmail}{" "}
+              <a href={`mailto:${strings.contactEmailAddress}`}>{strings.contactEmailAddress}</a>
+            </p>
+          </aside>
+
         </div>
       </section>
+
+      {whatToWrite ? (
+        <section className="section-tight" id={whatToWrite.id}>
+          <div className="container">
+            <h2 className="title-md">{whatToWrite.title}</h2>
+            <div className="prose">{renderRich(whatToWrite.body)}</div>
+            {whatToWrite.items?.length ? (
+              <div className="tips-grid">
+                {whatToWrite.items.map((item) => (
+                  <div key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{renderRich(item.body)}</p>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      {limits || whoReads ? (
+        <div className="container contact-notes">
+          {limits ? (
+            <section className="section-tight" id={limits.id}>
+              <h2 className="title-sm">{limits.title}</h2>
+              <div className="prose prose-quiet">{renderRich(limits.body)}</div>
+            </section>
+          ) : null}
+          {whoReads ? (
+            <section className="section-tight" id={whoReads.id}>
+              <h2 className="title-sm">{whoReads.title}</h2>
+              <div className="prose prose-quiet">{renderRich(whoReads.body)}</div>
+            </section>
+          ) : null}
+        </div>
+      ) : null}
+
       {copy.faq?.length ? (
         <section className="section-tight" id="faq">
           <div className="container narrow">
@@ -126,16 +163,16 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
           </div>
         </section>
       ) : null}
+
       {copy.ctas?.length ? (
         <section className="closing-band">
           <div className="inner">
-            {copy.ctas.map((cta) => (
-              <p key={cta.href}>
-                <a className={cta.primary ? "btn btn-on-dark" : "btn btn-outline-on-dark"} href={cta.href}>
-                  {cta.label}
-                </a>
-              </p>
-            ))}
+            <h2>{strings.contactCloseTitle}</h2>
+            <p>
+              <a className="btn btn-on-dark" href={copy.ctas[0].href}>
+                {copy.ctas[0].label}
+              </a>
+            </p>
           </div>
         </section>
       ) : null}

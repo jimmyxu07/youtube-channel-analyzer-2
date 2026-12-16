@@ -117,12 +117,13 @@ function destutterHeading(value: string): string {
   const words = value.trim().split(/\s+/);
   if (words.length < 4) return value.trim();
   for (let n = Math.min(4, Math.floor(words.length / 2)); n >= 2; n -= 1) {
-    for (let i = 0; i + n < words.length; i += 1) {
+    for (let i = 0; i + 2 * n <= words.length; i += 1) {
       const phrase = words.slice(i, i + n).map((word) => word.toLowerCase()).join(" ");
-      for (let j = i + n; j + n <= words.length; j += 1) {
-        if (words.slice(j, j + n).map((word) => word.toLowerCase()).join(" ") === phrase) {
-          return [...words.slice(0, j), ...words.slice(j + n)].join(" ");
-        }
+      // Only an adjacent repeat is a stutter ("How to X how to X"). A distant
+      // one across a clause is rhetoric — "What you type, what you get" lost
+      // its second half to this check until 2026-12-17.
+      if (words.slice(i + n, i + 2 * n).map((word) => word.toLowerCase()).join(" ") === phrase) {
+        return [...words.slice(0, i + n), ...words.slice(i + 2 * n)].join(" ");
       }
     }
   }
