@@ -86,20 +86,23 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
       </section>
 
       {/* What the estimate is shown as: the three facts of the tool. The
-          prose leads at full width; its cards and figure follow beneath it. */}
+          prose leads on the left; its input-to-output table and cards sit
+          beside it in the aside, so no screen is half empty. */}
       {rest.map((section) => (
         <section className="section" id={section.id} key={section.id}>
-          <div className="container prose-lead">
-            <h2 className="title-md">{section.title}</h2>
-            <div className="prose">{renderRich(section.body)}</div>
+          <div className="container prose-lead has-aside">
+            <div>
+              <h2 className="title-md">{section.title}</h2>
+              <div className="prose">{renderRich(section.body)}</div>
+            </div>
             <div className="section-aside">
+              {section.table ? <TableFigure table={section.table} /> : null}
               {section.items?.map((item) => (
                 <div key={item.title} className="item-card">
                   <h3>{item.title}</h3>
                   <p>{renderRich(item.body)}</p>
                 </div>
               ))}
-              {section.table ? <TableFigure table={section.table} /> : null}
             </div>
           </div>
         </section>

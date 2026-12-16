@@ -33,7 +33,34 @@
           "title": "Honest label",
           "body": "Every result carries an unofficial-estimate label. RPM varies by niche, audience country and season, so the range is a planning figure, not a payout."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What you enter, what comes back",
+        "columns": [
+          "You enter",
+          "The calculator returns"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Monthly views",
+              "A monthly earnings range at typical RPM rates"
+            ]
+          },
+          {
+            "cells": [
+              "Per-video views and uploads per month",
+              "A yearly estimate across those uploads"
+            ]
+          },
+          {
+            "cells": [
+              "Either figure",
+              "Both a monthly and a yearly estimate, labelled as estimates"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "how-estimates-work",
@@ -67,6 +94,11 @@
       "id": "faq",
       "title": "Calculator questions",
       "body": "Short answers on accuracy, Shorts and how to enter your views."
+    },
+    {
+      "id": "start-estimating",
+      "title": "Back to your numbers",
+      "body": "Type a monthly view count into the calculator above and the range is yours in seconds — no sign-up, every figure labelled an unofficial estimate."
     }
   ],
   "faq": [

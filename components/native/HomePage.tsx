@@ -2,6 +2,7 @@ import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import ChannelHealthTool from "./ChannelHealthTool";
 import TableFigure from "./TableFigure";
+import SampleHealthCard from "./SampleHealthCard";
 import type { NativeRouteProps } from "./registry";
 
 type Cta = { label: string; href: string; primary: boolean };
@@ -86,17 +87,20 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       {/* What the health card shows: the fields it reads and what each means. */}
       {tool ? (
         <section className="section" id={`health-card-${tool.id}`}>
-          <div className="container">
-            <h2 className="title-md">{tool.title}</h2>
-            <div className="prose">{renderRich(tool.body)}</div>
-            <div className="item-grid">
-              {tool.items?.map((item) => (
-                <div key={item.title} className="item-card">
-                  <h3>{item.title}</h3>
-                  <p>{renderRich(item.body)}</p>
-                </div>
-              ))}
+          <div className="container prose-lead has-aside">
+            <div>
+              <h2 className="title-md">{tool.title}</h2>
+              <div className="prose">{renderRich(tool.body)}</div>
+              <div className="item-grid">
+                {tool.items?.map((item) => (
+                  <div key={item.title} className="item-card">
+                    <h3>{item.title}</h3>
+                    <p>{renderRich(item.body)}</p>
+                  </div>
+                ))}
+              </div>
             </div>
+            <SampleHealthCard strings={strings} />
           </div>
         </section>
       ) : null}

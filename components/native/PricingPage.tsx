@@ -28,8 +28,8 @@ type PageContent = {
   faq?: { question: string; answer: string }[];
 };
 
-// The tier ids and prices in the checkout links are the ones the Worker
-// charges with (backend/payments.mjs): pro $9/mo, pro-annual $90/yr
+// The tier prices state each plan's own amount (backend/payments.mjs):
+// pro $9/mo, pro-annual $90/yr
 // ($7.50/mo), studio $29/mo, studio-annual $290/yr (about $24/mo). An annual
 // card shows the monthly equivalent as its big figure with the billed-yearly
 // sentence beside it, so the big figure always matches what the checkout
@@ -74,18 +74,6 @@ const TIERS: Tier[] = [
   },
 ];
 
-// The selling-funnel tags every checkout link carries, per the pricing
-// contract: the click is the link, so the browser leaves for the hosted
-// checkout at once; no pending state is needed.
-function checkoutAttrs(product: string) {
-  return {
-    "data-shipsite-checkout": "",
-    "data-product": product,
-    "data-shipsite-cta": "",
-    "data-shipsite-moment": "page",
-  };
-}
-
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const copy = content as unknown as PageContent;
   const strings = uiStringsFor(config.language);
@@ -107,15 +95,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const [plansSec, billingSec, comparison, trust] = copy.sections;
   const ctas = copy.ctas ?? [];
   const toolsCta = ctas.find((c) => !c.action);
-
-  // Each paid card carries both billing states' own approved CTA in the HTML;
-  // the toggle only switches which one shows. The checkout links carry the
-  // Worker's own tier ids (pro, pro-annual, studio, studio-annual).
-  function ctaForTier(tier: Tier, forBilling: "monthly" | "annual"): Cta | undefined {
-    if (tier.free) return ctas.find((c) => !c.action);
-    const product = forBilling === "monthly" ? tier.id : `${tier.id}-annual`;
-    return ctas.find((c) => c.action === "checkout" && c.product === product);
-  }
 
   return (
     <SiteChrome config={chrome}>
@@ -197,23 +176,11 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                           {strings.pricingFreeCta}
                         </a>
                       ) : (
-                        (["monthly", "annual"] as const).map((b) => {
-                          const cta = ctaForTier(tier, b);
-                          if (!cta) return null;
-                          const isCheckout = cta.action === "checkout" && !!cta.product;
-                          const href = isCheckout ? `/api/pay/checkout?plan=${cta.product}` : cta.href;
-                          return (
-                            <a
-                              key={cta.label}
-                              className={tier.featured ? "btn btn-primary" : "btn btn-outline"}
-                              href={href}
-                              hidden={b !== billing}
-                              {...(isCheckout && cta.product ? checkoutAttrs(cta.product) : {})}
-                            >
-                              {cta.label}
-                            </a>
-                          );
-                        })
+                        // Buying is not open yet (the payment platform's live
+                        // keys are not saved), so a paid card carries no
+                        // checkout control or /api/pay link; the plan stays
+                        // visible as "Coming soon" until buying turns on.
+                        <span className="plan-note plan-soon">Coming soon</span>
                       )}
                     </p>
                   </article>

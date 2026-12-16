@@ -8,38 +8,6 @@
       "label": "Start analyzing free",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Get Pro — $9/mo",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro yearly — $90/yr",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio — $29/mo",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio yearly — $290/yr",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual",
-      "provider": "stripe"
     }
   ],
   "sections": [
@@ -165,8 +133,8 @@
     },
     {
       "id": "trust",
-      "title": "Checkout and cancellation",
-      "body": "Secure checkout with card, Apple Pay, Google Pay or Link. Cancel anytime — the [refund policy](/refund/) has the full terms."
+      "title": "Paid plans, coming soon",
+      "body": "Buying is not open yet: paid plans are marked Coming soon on this page and no charge can be made today. The [refund policy](/refund/) already sets the terms that will apply once checkout opens."
     }
   ],
   "faq": [
@@ -188,7 +156,7 @@
     },
     {
       "question": "Which payment methods work?",
-      "answer": "Card, Apple Pay, Google Pay and Link, through a hosted checkout. Yearly plans charge once for twelve months; monthly plans charge on the same date each month."
+      "answer": "None yet — buying is not open, so no payment can be made today. When checkout opens it will take card, Apple Pay, Google Pay and Link through a hosted checkout: yearly plans charging once for twelve months, monthly plans on the same date each month."
     }
   ],
   "schema": {
