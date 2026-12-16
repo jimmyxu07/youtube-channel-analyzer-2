@@ -1,25 +1,56 @@
 {
-  "title": "Cookie Policy — Youtube Channel Analyzer",
-  "description": "Cookie Policy for Youtube Channel Analyzer: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Youtube Channel Analyzer. Practices change only after this page is updated.",
-  "ctas": [],
+  "title": "Cookie Policy – Youtube Channel Analyzer",
+  "description": "How Youtube Channel Analyzer uses cookies: a short sign-in session, secure checkout, and no tracking or advertising cookies on any page.",
+  "h1": "Cookie policy",
+  "heroText": "This page lists every cookie Youtube Channel Analyzer can set in your browser. The list is short: the site runs one free tool and carries no advertising and no third-party trackers.",
+  "ctas": [
+    {
+      "label": "Analyze a channel",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-set",
+      "title": "Cookies this site sets",
+      "body": "When you sign in with Google to reach your monthly allowance of 60 analyses, the site sets one session cookie so the next page knows you are signed in. It holds no name, email or channel data; it is deleted when you sign out or after 30 days.",
+      "items": [
+        {
+          "title": "Sign-in session",
+          "body": "One cookie set after you sign in with Google. It keeps you signed in across pages and is removed when you sign out."
+        },
+        {
+          "title": "Checkout",
+          "body": "During checkout for Pro or Studio, Stripe may set its own cookies to process the payment securely. Those cookies belong to Stripe and follow Stripe's own policy, not this one."
+        }
+      ]
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "what-we-do-not-set",
+      "title": "Cookies this site does not set",
+      "body": "No advertising cookies, no cross-site tracking, no profile built about you. Your allowance counter and every number the tool returns — subscribers, growth rate, views per subscriber, the estimated earnings range — are read fresh from the YouTube Data API each time you run an analysis and are not stored in a cookie.",
+      "items": [
+        {
+          "title": "No tracking pixels",
+          "body": "No page on this site embeds a social network's pixel or an ad network's script."
+        },
+        {
+          "title": "No stored results",
+          "body": "A channel's health card exists for the analysis you ran. It is not written to a cookie and not kept in a profile."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-09"
+    "name": "Cookie Policy – Youtube Channel Analyzer",
+    "url": "https://youtubechannelanalyzer.com/cookies/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Youtube Channel Analyzer",
+      "url": "https://youtubechannelanalyzer.com/"
+    }
   }
 }

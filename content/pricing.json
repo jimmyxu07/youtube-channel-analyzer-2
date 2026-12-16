@@ -1,41 +1,92 @@
 {
-  "title": "Youtube Channel Analyzer Pricing: Free Health Cards, Pro and Studio Plans",
-  "description": "Youtube Channel Analyzer pricing: try free with no sign up, then Pro at $9/month or Studio at $29/month for more channel analyses. Cancel anytime.",
+  "title": "Youtube Channel Analyzer Pricing – Free & Pro Plans",
+  "description": "Plans for Youtube Channel Analyzer: free daily analyses, Pro with tracked history and report cards, Studio for larger workloads. Monthly or yearly.",
   "h1": "Youtube Channel Analyzer pricing",
-  "heroText": "These plans are for creators, freelancers and agencies who look up many channels a week and keep hitting the daily limit. The free tool always runs on the first screen; plans only raise how many channels you can analyze each month. Every price below is charged in USD and cancels anytime.",
+  "heroText": "For creators who check channels every week. Start free with no sign-up; a paid plan adds tracked history, report cards and a bigger monthly allowance.",
   "ctas": [
     {
-      "label": "Analyze a channel free",
+      "label": "Start analyzing free",
       "href": "/",
-      "primary": true
+      "primary": false
+    },
+    {
+      "label": "Get Pro — $9/mo",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly — $90/yr",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio — $29/mo",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio yearly — $290/yr",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-annual",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Three plans, one tool",
-      "body": "Every plan reads the same full channel health card: subscribers, total views, upload consistency, growth charts, similar channels and an unofficial estimated earnings range. The plans differ in one thing: how many analyses you get.",
+      "title": "Plans",
+      "body": "Every plan runs the same analyzer. The difference is how many analyses a month you get, and whether the site keeps your history and exports for you.",
       "items": [
         {
-          "title": "Free – for occasional lookups",
-          "body": "No sign up, 2 analyses a day. When the day's two are used, sign in with Google for 60 analyses a month at no cost. Ideal if you check a channel now and then."
+          "title": "Free — for a first look",
+          "body": "Full health card for any channel: subscribers, total views, recent uploads and cadence. Unofficial estimated earnings range and similar channels list included. 2 full analyses per day without signing in."
         },
         {
-          "title": "Pro – $9 a month, for working creators",
-          "body": "500 analyses a month, no waiting behind the anonymous allowance — room to check every sponsor prospect before you reply. Suits one creator or a freelancer researching channels for sponsorship fit."
+          "title": "Pro — for creators tracking their own channel",
+          "body": "Your channels' daily history tracked from the day you subscribe, plus 1 shareable PDF report card a month to send to brands. 500 full analyses a month and 10 tracked channels."
         },
         {
-          "title": "Studio – $29 a month, for agencies",
-          "body": "2000 analyses a month, enough to screen a whole client roster in one sitting. Built for teams that screen dozens of channels a week for brand deals and competitive research. One account, shared by your team."
+          "title": "Studio — for small teams comparing many channels",
+          "body": "Track up to 50 channels and compare them side by side in one screen. 4 PDF report cards a month, CSV export of tracked-channel history, 2000 analyses a month and priority queue."
+        }
+      ]
+    },
+    {
+      "id": "plans-cards",
+      "title": "Pick your billing",
+      "body": "",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0 — no account needed for the first look"
+        },
+        {
+          "title": "Pro",
+          "body": "$9 a month, or $7.50 a month billed $90 yearly (save 17%)"
+        },
+        {
+          "title": "Studio",
+          "body": "$29 a month, or about $24 a month billed $290 yearly (save 17%)"
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "One row per difference, nothing else.",
+      "body": "One glance at the rows that actually differ.",
       "table": {
-        "caption": "Plan limits and prices",
+        "caption": "Plan comparison",
         "columns": [
           "Free",
           "Pro",
@@ -44,149 +95,136 @@
         "rows": [
           {
             "cells": [
-              "Use without sign-up",
-              "2 analyses a day",
+              "Analyses per month",
+              "60 signed in (2/day anonymous)",
+              "500"
+            ],
+            "status": "working",
+            "recordKey": "cmp-analyses",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "Tracked channels",
+              "0",
+              "10"
+            ],
+            "status": "working",
+            "recordKey": "cmp-tracked",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "PDF report cards",
+              "0",
+              "1 / month"
+            ],
+            "status": "working",
+            "recordKey": "cmp-reports",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "Daily tracked history",
+              "—",
+              "from subscribe day"
+            ],
+            "status": "working",
+            "recordKey": "cmp-history",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "CSV export",
               "—",
               "—"
             ],
             "status": "working",
-            "recordKey": "anon-allowance",
-            "evidenceRefs": [
-              "ev_043"
-            ],
-            "observedAt": "2026-12-09"
+            "recordKey": "cmp-csv",
+            "observedAt": "2026-12-16"
           },
           {
             "cells": [
-              "Analyses per month (signed in)",
-              "60",
-              "500",
-              "2000"
+              "Priority queue",
+              "—",
+              "—"
             ],
             "status": "working",
-            "recordKey": "monthly-allowance",
-            "evidenceRefs": [
-              "ev_043"
-            ],
-            "observedAt": "2026-12-09"
-          },
-          {
-            "cells": [
-              "Price",
-              "$0",
-              "$9/mo or $90/yr",
-              "$29/mo or $290/yr"
-            ],
-            "status": "working",
-            "recordKey": "prices",
-            "evidenceRefs": [
-              "ev_043"
-            ],
-            "observedAt": "2026-12-09"
-          },
-          {
-            "cells": [
-              "Health card contents",
-              "Full card",
-              "Full card",
-              "Full card"
-            ],
-            "status": "working",
-            "recordKey": "card-contents",
-            "evidenceRefs": [
-              "ev_043"
-            ],
-            "observedAt": "2026-12-09"
+            "recordKey": "cmp-queue",
+            "observedAt": "2026-12-16"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-16"
       }
     },
     {
-      "id": "faq",
-      "title": "Billing questions",
-      "body": "Answers to the questions buyers ask most. The refund policy page carries the full wording; the terms of service govern the plans."
+      "id": "trust",
+      "title": "Checkout and cancellation",
+      "body": "Secure checkout with card, Apple Pay, Google Pay or Link. Cancel anytime — the [refund policy](/refund/) has the full terms."
     }
   ],
   "faq": [
     {
       "question": "What counts as one analysis?",
-      "answer": "One channel health card equals one analysis, whether you paste a URL, an @handle or a channel ID. Reading the card again later counts as a new analysis. Money Calculator estimates do not use your analysis allowance."
+      "answer": "One full health card run for one channel — subscribers, views, growth, cadence, outliers, similar channels and the earnings estimate. Every completed run uses one analysis from your allowance, whether free or paid."
     },
     {
-      "question": "What happens when I run out of analyses?",
-      "answer": "The card stops at the allowance and says so plainly — it never returns a fake or empty card. Free visitors get their next two analyses the following day; paid plans reset on the billing date."
+      "question": "Can I cancel my subscription?",
+      "answer": "Yes, anytime, from your account. Cancelling stops the next charge and keeps your plan active until the end of the period you already paid for. The [refund policy](/refund/) spells out when a cancelled period is refunded."
     },
     {
-      "question": "How do I cancel?",
-      "answer": "Cancel anytime from your account settings. Cancellation stops the next renewal; you keep your monthly analyses until the end of the period you already paid for. No email or phone call is needed to cancel."
+      "question": "Do I get a refund?",
+      "answer": "The refund policy sets the terms in full. If a charge went through in error or the product failed you in a way the tool cannot fix, write through the form on the [contact page](/contact/) with the email on the receipt and it gets sorted."
     },
     {
-      "question": "Can I get a refund?",
-      "answer": "Yes. If you were charged by mistake or the tool does not fit your work, write to us within 14 days of the charge through the contact form and we refund the unused period. Full terms are on the refund policy page."
+      "question": "What happens to my tracked channels when I downgrade?",
+      "answer": "Your tracked history stops updating when the paid period ends. The channels you follow are not deleted with your account; resuming a plan picks the tracking back up from that day."
     },
     {
-      "question": "Is sign-up required to try the tool?",
-      "answer": "No sign up is needed for the first two analyses a day. Accounts only extend the allowance; the tool itself runs before any login or payment."
+      "question": "Which payment methods work?",
+      "answer": "Card, Apple Pay, Google Pay and Link, through a hosted checkout. Yearly plans charge once for twelve months; monthly plans charge on the same date each month."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "Product",
+    "name": "Youtube Channel Analyzer Pro",
+    "description": "Channel analysis plans: free daily analyses, Pro and Studio subscriptions with tracked history and report cards.",
+    "brand": {
+      "@type": "Brand",
+      "name": "Youtube Channel Analyzer"
+    },
+    "url": "https://youtubechannelanalyzer.com/pricing/",
+    "offers": [
       {
-        "@type": "WebPage",
-        "@id": "https://site.example/pricing/#webpage",
-        "url": "https://site.example/pricing/",
-        "name": "Youtube Channel Analyzer Pricing: Free Health Cards, Pro and Studio Plans",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Youtube Channel Analyzer"
-        }
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD"
       },
       {
-        "@type": "FAQPage",
-        "@id": "https://site.example/pricing/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What counts as one analysis?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "One channel health card equals one analysis, whether you paste a URL, an @handle or a channel ID. Reading the card again later counts as a new analysis. Money Calculator estimates do not use your analysis allowance."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What happens when I run out of analyses?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The card stops at the allowance and says so plainly — it never returns a fake or empty card. Free visitors get their next two analyses the following day; paid plans reset on the billing date."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I cancel?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cancel anytime from your account settings. Cancellation stops the next renewal; you keep your monthly analyses until the end of the period you already paid for."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I get a refund?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. If you were charged by mistake or the tool does not fit your work, write to us within 14 days of the charge through the contact form and we refund the unused period."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is sign-up required to try the tool?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No sign up is needed for the first two analyses a day. Accounts only extend the allowance; the tool itself runs before any login or payment."
-            }
-          }
-        ]
+        "@type": "Offer",
+        "name": "Pro monthly",
+        "price": "9.00",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro yearly",
+        "price": "90.00",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio monthly",
+        "price": "29.00",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio yearly",
+        "price": "290.00",
+        "priceCurrency": "USD"
       }
     ]
   }

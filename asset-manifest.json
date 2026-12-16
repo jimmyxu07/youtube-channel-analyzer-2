@@ -1,16 +1,28 @@
 {
   "available": [
     "/images/analytics-review-laptop.png",
+    "/images/contact-writing-note.png",
     "/images/creator-filming-desk.png",
     "/images/creator-planning-notebook.png",
     "/images/phone-creator-commute.png",
+    "/images/pricing-creators-desk.png",
     "/images/video-gear-shelf.png",
     "/images/vision-manifest.json",
-    "/images/entities/home-input-output.svg",
-    "/images/entities/anon-allowance.svg",
-    "/images/entities/monthly-allowance.svg",
-    "/images/entities/prices.svg",
-    "/images/entities/card-contents.svg"
+    "/images/entities/cmp-analyses.svg",
+    "/images/entities/cmp-tracked.svg",
+    "/images/entities/cmp-reports.svg",
+    "/images/entities/cmp-history.svg",
+    "/images/entities/cmp-csv.svg",
+    "/images/entities/cmp-queue.svg",
+    "/images/entities/metric-subscriber-count.svg",
+    "/images/entities/metric-total-views.svg",
+    "/images/entities/metric-avg-views.svg",
+    "/images/entities/metric-upload-cadence.svg",
+    "/images/entities/stat-views-per-subscriber.svg",
+    "/images/entities/stat-growth-rate.svg",
+    "/images/entities/stat-outliers.svg",
+    "/images/entities/stat-subscribers.svg",
+    "/images/entities/stat-earnings.svg"
   ],
   "missing": []
 }

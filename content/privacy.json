@@ -1,76 +1,55 @@
 {
   "title": "Privacy Policy – Youtube Channel Analyzer",
-  "description": "How Youtube Channel Analyzer handles the channel links you analyze, your account data and your payments. Plain words, no dark patterns.",
-  "h1": "Privacy Policy",
-  "heroText": "This policy explains what the site stores when you analyze a channel, sign in, or buy a plan. The short version: we keep what the tool needs to run and what you ask us to keep, and we delete account data when you ask.",
-  "lastUpdated": "2026-12-09",
+  "description": "What Youtube Channel Analyzer collects, how long it keeps it, and how to have it deleted. Written in plain language.",
+  "h1": "Privacy policy",
+  "heroText": "This site is an independent site run by its owner — a small, self-funded project with no affiliation to YouTube or Google. This page says what it collects and why, in plain language.",
   "ctas": [
     {
       "label": "Contact the owner",
       "href": "/contact/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "data-we-process",
-      "title": "What we process",
-      "body": "Each analysis sends the visitor's input to the site's server.",
-      "items": [
-        {
-          "title": "The channel you look up",
-          "body": "The channel URL, @handle or channel ID you paste, and the card it produced, so the result can be shown to you."
-        },
-        {
-          "title": "Account data, if you sign in",
-          "body": "When you sign in with Google, we receive your email address and Google account ID to count your 60 free monthly analyses. We never post anywhere on your behalf."
-        },
-        {
-          "title": "Payment data",
-          "body": "Paid plans are billed through Stripe. Your card details go to Stripe, not to this site; we keep only your plan, its status and the Stripe customer reference."
-        }
-      ]
+      "id": "collected",
+      "title": "What the site collects",
+      "body": "Using the analyzer sends the channel URL, handle or ID you paste to the site's server, so it can fetch the channel's public stats. The server stores that lookup briefly to serve your result and to count it against the daily allowance. Nothing about your browsing is profiled or sold."
     },
     {
-      "id": "youtube-data-api",
-      "title": "Channel data comes from YouTube's API",
-      "body": "Channel figures such as subscribers, total views and upload dates are read through the YouTube Data API, Google's official interface for public channel data, under its API Services Terms of Service. The site uses that data to build the health card and never sells raw API data to anyone."
+      "id": "accounts",
+      "title": "Accounts and payments",
+      "body": "If you sign in with Google, the site receives your Google account identifier and email address to recognize your account and your monthly allowance. If you buy a plan, payment is handled by Stripe; the site never sees your card details. Emails you write through the [contact form](/contact/) are kept so your question can be answered."
     },
     {
-      "id": "retention-rights",
-      "title": "Keeping and deleting your data",
-      "body": "We keep analysis records only to serve the result and count the allowance. Ask through the contact form and we delete your account and its analysis history, usually within 7 days. We do not sell personal data and do not run advertising trackers on the tool pages."
+      "id": "youtube-api",
+      "title": "YouTube API services disclosure",
+      "body": "This site uses YouTube API Services. Content fetched from YouTube is used only to produce the analysis you asked for, and this site is not endorsed by or affiliated with YouTube or Google. The applicable terms are the [YouTube API Services Terms of Service](https://developers.google.com/youtube/terms/api-services-terms-of-service)."
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control decides how long a file stays there; processing that runs on your device uploads no file.",
-      "items": [
-        {
-          "title": "Switch on (the default)",
-          "body": "A file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked."
-        },
-        {
-          "title": "Switch off",
-          "body": "The file is deleted as soon as the job finishes."
-        },
-        {
-          "title": "What the site records",
-          "body": "Only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
-        }
-      ]
+      "id": "retention",
+      "title": "Keeping and deleting data",
+      "body": "Lookup records are kept only as long as needed to run the service and its allowances. Ask for deletion of your account data or contact messages through the [contact form](/contact/) and it will be done."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": "https://site.example/privacy/#webpage",
-    "url": "https://site.example/privacy/",
-    "name": "Privacy Policy – Youtube Channel Analyzer",
-    "dateModified": "2026-12-09",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Youtube Channel Analyzer"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Privacy policy",
+        "author": {
+          "@type": "Organization",
+          "name": "Youtube Channel Analyzer",
+          "url": "https://youtubechannelanalyzer.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Youtube Channel Analyzer",
+          "url": "https://youtubechannelanalyzer.com/"
+        },
+        "mainEntityOfPage": "https://youtubechannelanalyzer.com/privacy/"
+      }
+    ]
   }
 }
