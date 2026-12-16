@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-16 · Mailbox on youtubechannelanalyzer.com is set up: Email Routing enabled (MX + SPF ready, DKIM/DMARC untouched), destination jimmy.xb@gmail.com already verified on the account, and the hello@youtubechannelanalyzer.com rout — why: Owner mailbox request (contact route P14); verified via Cloudflare API 2026-12-15: /email/routing status ready, rules list shows hello@ literal -> forward jimmy.xb@gmail.com enabled. (from run_387dc3ff-081)
 - 2026-12-10 · The trust proof beside the /pricing/ offer is the real 7-day count from GET /api/_site/results-week (SUM of the site's own D1 analyses_used meter), rendered in PricingPage with data-results-count="7d"; the refund/cancel  — why: Owner request orq_rhdbihzouz (conversion check step 6): no fabricated reviews, users or refund promises; the count is honest (0 renders an honest zero, failure hides the line) and refund terms are the owner-set 14-day /refund/ policy. (from run_60d8d409-f3f)
 
 ## Open issues
