@@ -39,7 +39,7 @@ export default function HowToAnalyzeChannelPage({ content, config }: NativeRoute
       <section className="band hero-band" id="guide">
         <div className="container">
           <h1>{copy.h1}</h1>
-          <p className="lede">{copy.heroText}</p>
+          <p className="lede">{renderRich(copy.heroText)}</p>
           <p>
             {primaryCta ? (
               <a className="btn btn-primary" href={primaryCta.href}>

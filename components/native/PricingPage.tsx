@@ -167,7 +167,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                       <p className="save-line">
                         {billing === "annual"
                           ? strings.pricingSaveLine.replace("{amount}", tier.saved)
-                          : strings.pricingNoSaving}
+                          : tier.featured
+                            ? strings.pricingNoSaving
+                            : null}
                       </p>
                     ) : null}
                     <p className="plan-actions">
@@ -186,22 +188,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   </article>
                 );
               })}
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      {billingSec ? (
-        <section className="section-tight" id={billingSec.id}>
-          <div className="container">
-            <h2 className="title-md">{billingSec.title}</h2>
-            <div className="billing-strip">
-              {billingSec.items?.map((item) => (
-                <div key={item.title}>
-                  <h3>{item.title}</h3>
-                  <p className="prose prose-quiet">{renderRich(item.body)}</p>
-                </div>
-              ))}
             </div>
           </div>
         </section>
