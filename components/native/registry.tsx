@@ -36,7 +36,11 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": RefundPage,
   "/terms/": TermsPage,
   "/youtube-money-calculator/": YoutubeMoneyCalculatorPage,
+  // The analytics guide shares the stats guide's structure with no extra
+  // block — its own copy links back to this page, the analysis guide and the
+  // subscriber checker; this page's copy links forward to the guide.
   "/youtube-channel-stats/": YoutubeChannelStatsPage,
+  "/youtube-analytics/": YoutubeChannelStatsPage,
   "/how-to-analyze-a-youtube-channel/": HowToAnalyzeChannelPage,
   "/youtube-subscriber-count/": YoutubeSubscriberCountPage,
   "/brand/logo-page/": BrandLogoPage,

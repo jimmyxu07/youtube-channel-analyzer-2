@@ -282,6 +282,17 @@
       "navLabel": "Subscriber Count Checker",
       "lastModified": "2026-12-14",
       "canonical": "/youtube-subscriber-count/"
+    },
+    {
+      "path": "/youtube-analytics/",
+      "contentKey": "youtube-analytics",
+      "role": "guide",
+      "title": "YouTube Analytics: Where to Look & What Metrics Mean",
+      "description": "Where YouTube's own analytics live, what each metric really measures, and how to read any competitor channel's public data — free, no sign up.",
+      "index": true,
+      "navLabel": "YouTube Analytics Guide",
+      "lastModified": "2026-12-16",
+      "canonical": "/youtube-analytics/"
     }
   ],
   "nav": [
@@ -308,6 +319,10 @@
     {
       "label": "How to Analyze a Channel",
       "href": "/how-to-analyze-a-youtube-channel/"
+    },
+    {
+      "label": "YouTube Analytics Guide",
+      "href": "/youtube-analytics/"
     }
   ],
   "navGroups": [],
@@ -1107,6 +1122,10 @@
         {
           "label": "How to Analyze a Channel",
           "href": "/how-to-analyze-a-youtube-channel/"
+        },
+        {
+          "label": "YouTube Analytics Guide",
+          "href": "/youtube-analytics/"
         },
         {
           "label": "Pricing",

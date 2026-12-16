@@ -30,7 +30,17 @@ type PageContent = {
 // chrome, the green hero band, section grids and FAQ. Content only — no tool,
 // no sign-in, no price; the page's ctas lead to the analyzer and back to the
 // money calculator.
-export default function YoutubeChannelStatsPage({ route, content, config }: NativeRouteProps) {
+// A sibling-guide hand-off rendered above the closing band, supplied by the
+// route (see registry): the shared guide structure never hard-codes links to
+// itself, so each route points its reader where they should go next.
+type RelatedGuides = { note: string; links: { label: string; href: string }[] };
+
+export default function YoutubeChannelStatsPage({
+  route,
+  content,
+  config,
+  related,
+}: NativeRouteProps & { related?: RelatedGuides }) {
   const copy = content as unknown as PageContent;
   const strings = uiStringsFor(config.language);
   const chrome = config as unknown as ChromeConfig;
@@ -146,6 +156,22 @@ export default function YoutubeChannelStatsPage({ route, content, config }: Nati
                 </time>
               </p>
             ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      {related ? (
+        <section className="section-tight" id="related-guides">
+          <div className="container prose">
+            <p>
+              {related.note}{" "}
+              {related.links.map((link, i) => (
+                <span key={link.href}>
+                  {i > 0 ? " " : null}
+                  <a href={link.href}>{link.label}</a>
+                </span>
+              ))}
+            </p>
           </div>
         </section>
       ) : null}
