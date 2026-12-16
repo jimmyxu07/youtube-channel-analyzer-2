@@ -84,7 +84,7 @@
     {
       "id": "how-to-check",
       "title": "What the stats page and the analysis card each do",
-      "body": "This page and the analyzer's health card are built for two different moments. This guide is the reference: it defines each stat, shows the calculation and the benchmark ranges, so you can read any dashboard or spreadsheet on your own. The health card is the reading: one paste, and the six signals are fetched, calculated and weighed together into a verdict on a single screen. Use this page to learn what a number means; use the card to get the numbers read. When you want the whole process step by step rather than single stat definitions, [how to analyze a youtube channel](/how-to-analyze-a-youtube-channel/) is the walkthrough.",
+      "body": "This page and the analyzer's health card are built for two different moments. This guide is the reference: it defines each stat, shows the calculation and the benchmark ranges, so you can read any dashboard or spreadsheet on your own. The health card is the reading: one paste, and the six signals are fetched, calculated and weighed together into a verdict on a single screen. Use this page to learn what a number means; use the card to get the numbers read. When you want the whole process step by step rather than single stat definitions, [how to analyze a youtube channel](/how-to-analyze-a-youtube-channel/) is the walkthrough. For where YouTube's own reports live, and how to read the same numbers for a competitor, see the [YouTube analytics guide](/youtube-analytics/).",
       "items": [
         {
           "title": "The stats page (this guide)",
