@@ -14,7 +14,7 @@
     {
       "id": "method-overview",
       "title": "What analyzing a channel means",
-      "body": "A channel shows four public numbers — subscriber count, total views, upload dates and per-video views — and each one answers a different question. Analyzing a channel is reading them together: how fast it grows, how steadily it publishes, and roughly what it earns. The [stats guide](/youtube-channel-stats/) explains each metric in depth; this page shows how to read them in order.",
+      "body": "A channel shows four public numbers — subscriber count, total views, upload dates and per-video views — and each one answers a different question. Analyzing a channel is reading them together: how fast it grows, how steadily it publishes, and roughly what it earns. The [stats guide](/youtube-channel-stats/) explains each metric in depth; this page shows how to read them in order. The method is how to analyze a YouTube channel from the outside — no Studio access or owner login, only the numbers anyone can already see on the channel's public page.",
       "items": [
         {
           "title": "The channel health card",
@@ -125,7 +125,7 @@
     {
       "id": "try-it",
       "title": "Run your first analysis",
-      "body": "Pick a channel you follow, paste its link into the analyzer, and read its channel health card against these steps."
+      "body": "Pick a channel you follow, paste its link into the analyzer, and read its channel health card against these steps. That single pass is also how to analyze a YouTube channel on your own: the card follows the same order as this guide, so the method transfers to every channel you check."
     },
     {
       "id": "faq",
@@ -148,7 +148,7 @@
     },
     {
       "question": "Why use this instead of reading the numbers on the channel page myself?",
-      "answer": "You can, and it works. The analyzer saves the arithmetic: it computes growth rate, upload cadence, views per video, flags outliers and finds similar channels in one pass, so you compare ten channels in the time it takes to do two by hand."
+      "answer": "You can, and it works. The analyzer saves the arithmetic: it computes growth rate, upload cadence, views per video, flags outliers and finds similar channels in one pass, so you compare ten channels in the time it takes to do two by hand. It is also the most repeatable answer to how to analyze a YouTube channel, because it applies the same rules to every link you paste instead of leaving the judgement to each sitting."
     },
     {
       "question": "What can I do with the result?",
