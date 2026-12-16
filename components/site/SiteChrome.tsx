@@ -5,6 +5,7 @@
 
 import { usePathname } from "next/navigation";
 import Measurement from "@/components/site/Measurement";
+import { AccountArea } from "@/components/AccountArea";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -51,6 +52,7 @@ export function SiteHeader({ config, currentPath }: { config: ChromeConfig; curr
         <a className="header-cta" href={pathname === "/" ? "#tool" : "/#tool"}>
           {t.chHeaderCta}
         </a>
+        <AccountArea layout="menu" />
         <button
           type="button"
           className="menu-button"
@@ -71,6 +73,7 @@ export function SiteHeader({ config, currentPath }: { config: ChromeConfig; curr
               {link.label}
             </a>
           ))}
+          <AccountArea layout="list" />
         </nav>
       ) : null}
     </header>
