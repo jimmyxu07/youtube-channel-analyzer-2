@@ -1,11 +1,8 @@
 import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import ChannelHealthTool from "./ChannelHealthTool";
-import MoneyCalculatorTool from "./MoneyCalculatorTool";
-import SampleHealthCard from "./SampleHealthCard";
-import SampleCta from "./SampleCta";
-import SignalGlyph from "./SignalGlyph";
 import TableFigure from "./TableFigure";
+import SampleHealthCard from "./SampleHealthCard";
 import type { NativeRouteProps } from "./registry";
 
 type Cta = { label: string; href: string; primary: boolean };
@@ -28,11 +25,7 @@ type HomeContent = {
 
 import { renderRich } from "./copy";
 
-
 function SectionProse({ section }: { section: HomeSection }) {
-  // A short aside (compact cards, no wide table) shares the split row beside
-  // the prose so no right half sits empty; a wide table follows beneath,
-  // spanning the container (a tall aside beside prose left a blank column).
   const besideProse = Boolean(section.items?.length) && !section.table;
   return (
     <section className="section" id={section.id}>
@@ -40,9 +33,8 @@ function SectionProse({ section }: { section: HomeSection }) {
         <h2 className="title-md">{section.title}</h2>
         <div className="prose">{renderRich(section.body)}</div>
         <div className="section-aside">
-          {section.items?.map((item, index) => (
+          {section.items?.map((item) => (
             <div key={item.title} className="item-card">
-              <SignalGlyph index={index} />
               <h3>{item.title}</h3>
               <p>{renderRich(item.body)}</p>
             </div>
@@ -62,97 +54,64 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const byId = new Map(copy.sections.map((s) => [s.id, s]));
   const tool = byId.get("tool");
   const how = byId.get("how-it-works");
+  const limits = byId.get("limits");
   const faqSection = byId.get("faq");
-  const getStarted = byId.get("get-started");
-  const directAnswer = byId.get("what-analyzer-does");
-  const rest = copy.sections.filter((s) => !["tool", "what-analyzer-does", "how-it-works", "faq", "get-started"].includes(s.id));
-  const sideCta = (copy.ctas ?? []).find((c) => c.href !== "/");
+  const composed = new Set(["tool", "how-it-works", "limits", "faq"]);
+  const rest = copy.sections.filter((s) => !composed.has(s.id));
+  const ctas = copy.ctas ?? [];
 
   return (
     <SiteChrome config={chrome}>
-        {/* First screen: a one-line headline, the tool, then the lede under it. */}
+      {/* First screen: one headline line, the tool, then the intro under it. */}
       <section className="band hero-band" id="tool">
         <div className="container hero-grid">
-          <div className="hero-copy">
+          <div className="hero-head">
             <h1>{copy.h1}</h1>
           </div>
           <ChannelHealthTool strings={strings} />
           <div className="hero-under">
             <p className="lede">{copy.heroText}</p>
-            {sideCta ? (
+            {ctas.length ? (
               <p className="hero-aside">
-                <a className="quiet-link" href={sideCta.href}>
-                  {sideCta.label}
-                </a>
+                {ctas.map((cta) => (
+                  <a key={cta.href} className="quiet-link" href={cta.href}>
+                    {cta.label}
+                  </a>
+                ))}
               </p>
             ) : null}
           </div>
         </div>
       </section>
 
-      {/* What the health card shows: the six fields, then the RPM table. */}
+      {/* What the health card shows: the fields it reads and what each means. */}
       {tool ? (
-        <section className="section" id={tool.id}>
-          <div className="container">
-            <h2 className="title-md">{tool.title}</h2>
-            <SampleHealthCard strings={strings} />
-            <SampleCta strings={strings} />
-            {/* The prose shares the split row with the short one-row RPM
-                table so no right half sits empty; the six signal cards
-                follow beneath spanning the container — a tall aside column
-                beside short prose left a column of blank page. */}
-            <div className="prose-lead has-aside">
+        <section className="section" id={`health-card-${tool.id}`}>
+          <div className="container prose-lead has-aside">
+            <div>
+              <h2 className="title-md">{tool.title}</h2>
               <div className="prose">{renderRich(tool.body)}</div>
-              <div className="section-aside">
-                {tool.table ? <TableFigure table={tool.table} /> : null}
+              <div className="item-grid">
+                {tool.items?.map((item) => (
+                  <div key={item.title} className="item-card">
+                    <h3>{item.title}</h3>
+                    <p>{renderRich(item.body)}</p>
+                  </div>
+                ))}
               </div>
             </div>
-            <div className="section-aside">
-              {tool.items?.map((item, index) => (
-                <div key={item.title} className="item-card">
-                  <SignalGlyph index={index} />
-                  <h3>{item.title}</h3>
-                  <p>{renderRich(item.body)}</p>
-                </div>
-              ))}
-            </div>
+            <SampleHealthCard strings={strings} />
           </div>
         </section>
       ) : null}
 
-      {/* Direct answer: what the analyzer does, with one worked, recomputable
-          earnings example — quotable as-is by answer engines. */}
-      {directAnswer ? (
-        <section className="section" id={directAnswer.id}>
-          <div className="container">
-            <h2 className="title-md">{directAnswer.title}</h2>
-            <div className="prose">
-              {directAnswer.body.split("\n\n").map((para, index) =>
-                para.startsWith("- ") ? (
-                  <ul key={index} className="prose-list">
-                    {para.split("\n").map((line, i) => (
-                      <li key={i}>{renderRich(line.replace(/^- /, ""))}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p key={index}>{renderRich(para)}</p>
-                ),
-              )}
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      {/* How it works: steps beside a photo of the kind of channel it reads. */}
+      {/* How it works (steps) beside the limits note — one split row. */}
       {how ? (
         <section className="section-tight" id={how.id}>
-          <div className="container">
-            <figure className="media media-float">
-              <img src="/images/creator-filming-desk.png" alt="A creator filming at a desk, the kind of channel the analyzer reads" loading="lazy" />
-              <figcaption>The analyzer reads what YouTube shows publicly: uploads, views, cadence.</figcaption>
-            </figure>
-            <h2 className="title-md">{how.title}</h2>
-            <div className="prose">{renderRich(how.body)}</div>
+          <div className={limits ? "container row-split" : "container"}>
+            <div>
+              <h2 className="title-md">{how.title}</h2>
+              <div className="prose">{renderRich(how.body)}</div>
               {how.steps?.length ? (
                 <ol className="steps">
                   {how.steps.map((step) => (
@@ -165,23 +124,16 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   ))}
                 </ol>
               ) : null}
+            </div>
+            {limits ? (
+              <aside className="row-aside" id={limits.id}>
+                <h2 className="aside-title">{limits.title}</h2>
+                <div className="prose prose-quiet">{renderRich(limits.body)}</div>
+              </aside>
+            ) : null}
           </div>
         </section>
       ) : null}
-
-      {/* The money calculator: a second real tool, for viewers who come with a view count. */}
-      <section className="section" id="money-calculator">
-        <div className="container">
-          <h2 className="title-md">{strings.mcHomeTitle}</h2>
-          <p className="prose">{strings.mcHomeIntro}</p>
-          <p className="prose">
-            <a className="quiet-link" href="/youtube-money-calculator/">
-              {strings.mcHomeNote}
-            </a>
-          </p>
-          <MoneyCalculatorTool strings={strings} />
-        </div>
-      </section>
 
       {rest.map((section) => (
         <SectionProse key={section.id} section={section} />
@@ -219,20 +171,19 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         </section>
       ) : null}
 
-      {/* The page ends back at the tool. */}
-      {getStarted ? (
-        <section className="closing-band" id={getStarted.id}>
-          <div className="inner">
-            <h2>{getStarted.title}</h2>
-            <p>{renderRich(getStarted.body)}</p>
-            <p>
-              <a className="btn btn-on-dark" href="#tool">
-                {strings.chStartReady}
-              </a>
-            </p>
+      {/* The page ends back at the tool: the analyzer's own verb, a link that
+          returns the visitor to the input on the first screen. */}
+      <section className="section-tight closing-section">
+        <div className="container closing-line">
+          <div>
+            <h2 className="title-md">{strings.homeCloseTitle}</h2>
+            <p className="prose prose-quiet">{strings.homeCloseProse}</p>
           </div>
-        </section>
-      ) : null}
+          <a className="link-btn" href="#tool">
+            {strings.chAnalyzeAnother}
+          </a>
+        </div>
+      </section>
     </SiteChrome>
   );
 }

@@ -1,0 +1,139 @@
+{
+  "title": "YouTube Money Calculator – Estimate Channel Earnings",
+  "description": "Type your monthly or per-video views and get an estimated YouTube earnings range, monthly and yearly, from public RPM rates. Labelled as an unofficial estimate.",
+  "h1": "YouTube Money Calculator",
+  "heroText": "Type your view counts and get an estimated earnings range — monthly and yearly — calculated from public RPM rates for your category. It takes seconds and no sign-up, and every figure is clearly labelled an unofficial estimate.",
+  "ctas": [
+    {
+      "label": "Analyze a full channel",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How channel stats work",
+      "href": "/youtube-channel-stats/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "What you type, what you get",
+      "body": "The calculator needs only view counts — your own, or a channel's average views per video if you are checking a competitor's ballpark. Enter monthly views for a monthly estimate, or per-video views and an upload count for a yearly picture.",
+      "items": [
+        {
+          "title": "Monthly estimate",
+          "body": "Your monthly views multiplied through typical RPM rates for the category, shown as a low-to-high range rather than one false-precision number."
+        },
+        {
+          "title": "Yearly estimate",
+          "body": "The same range projected across twelve months, useful when you are weighing YouTube income against a day job or a brand deal."
+        },
+        {
+          "title": "Honest label",
+          "body": "Every result carries an unofficial-estimate label. RPM varies by niche, audience country and season, so the range is a planning figure, not a payout."
+        }
+      ],
+      "table": {
+        "caption": "What you enter, what comes back",
+        "columns": [
+          "You enter",
+          "The calculator returns"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Monthly views",
+              "A monthly earnings range at typical RPM rates"
+            ]
+          },
+          {
+            "cells": [
+              "Per-video views and uploads per month",
+              "A yearly estimate across those uploads"
+            ]
+          },
+          {
+            "cells": [
+              "Either figure",
+              "Both a monthly and a yearly estimate, labelled as estimates"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "how-estimates-work",
+      "title": "How the estimates work",
+      "body": "YouTube pays through ads measured in RPM: revenue per thousand views, after YouTube's share. The calculator applies public RPM ranges to the views you enter.",
+      "steps": [
+        {
+          "title": "RPM, not CPM",
+          "body": "CPM is what advertisers bid; RPM is what lands with the creator per thousand monetized views. The calculator works in RPM because that is the number a creator actually sees."
+        },
+        {
+          "title": "Ranges, not single figures",
+          "body": "RPM swings with the category (finance and tech earn more than vlogs), the audience's country and the time of year. A range states that honestly; one number would not."
+        },
+        {
+          "title": "Monetized views",
+          "body": "Only views on videos with ads enabled earn RPM. If some uploads are not monetized, the real figure lands below the estimate — enter the monetized share for a closer range."
+        },
+        {
+          "title": "Beyond ads",
+          "body": "Memberships, Super Chat and sponsorships sit outside RPM entirely. The estimate covers ad revenue only, so treat brand deals as separate income."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked read",
+      "body": "Say a channel averages 40,000 views per video and uploads 8 times a month — 320,000 monthly views. Type that in and the range shows what a mid-size channel in an average category might clear from ads in a month and across a year. Compare it with your own numbers and the gap tells you whether views or rates are your lever: if the range looks thin even at your view count, the category's RPM is the constraint worth knowing before you chase volume. To read the rest of a channel's health, follow the [full analysis guide](/how-to-analyze-a-youtube-channel/)."
+    },
+    {
+      "id": "faq",
+      "title": "Calculator questions",
+      "body": "Short answers on accuracy, Shorts and how to enter your views."
+    },
+    {
+      "id": "start-estimating",
+      "title": "Back to your numbers",
+      "body": "Type a monthly view count into the calculator above and the range is yours in seconds — no sign-up, every figure labelled an unofficial estimate."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How accurate is this YouTube money calculator?",
+      "answer": "Accurate enough for planning, not for accounting. It applies public RPM ranges to the views you type, and real RPM varies by niche, audience country and season. Use the range as an order-of-magnitude estimate and expect your actual ad revenue to land inside it, not on a precise point."
+    },
+    {
+      "question": "Does it work for Shorts revenue?",
+      "answer": "Shorts pay through a different revenue-sharing pool, so their per-thousand-views rate is far lower than long-form RPM. The calculator's ranges are built for long-form views. For a Shorts-heavy channel, treat the result as an upper bound and expect less."
+    },
+    {
+      "question": "What is a good RPM on YouTube?",
+      "answer": "RPM varies widely by category: topics where advertisers pay more per view — finance, business, tech — sit well above entertainment and vlogs, and audiences in higher-paying countries raise it further. Check the [stats guide](/youtube-channel-stats/) for how RPM fits with the other numbers on a channel."
+    },
+    {
+      "question": "Should I enter monthly or yearly views?",
+      "answer": "Enter the period you are planning for. Monthly views give the monthly estimate creators usually track; if you only know average views per video, multiply by your uploads per month. The calculator shows both monthly and yearly figures either way."
+    },
+    {
+      "question": "Can I estimate another channel's earnings?",
+      "answer": "Yes. Find the channel's recent view counts, enter its average views per video and upload frequency, and the calculator gives the same unofficial range. For the fuller picture — growth, cadence, similar channels — run the channel through the [analyzer on the home page](/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "YouTube Money Calculator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "url": "https://youtubechannelanalyzer.com/youtube-money-calculator/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+}

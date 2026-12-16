@@ -3,14 +3,26 @@
 // and the site's contact store at POST /api/_site/contact.
 import { analyzeChannel } from "./analyze.mjs";
 import { handleEvent } from "./events.mjs";
-import { handleGoogleStart, handleGoogleCallback, googleClientReady } from "./auth.mjs";
+import { handleGoogleStart, handleGoogleCallback, googleClientReady, currentAccount } from "./auth.mjs";
+import { ANONYMOUS, TIERS } from "./plans.mjs";
+// One RPM range for the money calculator, shared with the site's own pages
+// (lib/estimate-shared.ts reads the same file).
+import bands from "../lib/rpm-bands.json";
+import {
+  handlePayCheckout,
+  handlePayPortal,
+  handlePayReturn,
+  handlePayStatus,
+  handlePayWebhook,
+} from "./payments.mjs";
 
-const PLANS = [
-  { id: "anonymous", name: "Guest", price: null, analyses: { limit: 2, period: "day" } },
-  { id: "free", name: "Free", price: null, analyses: { limit: 60, period: "month" } },
-  { id: "pro", name: "Pro", price: { monthly: 9, annual: 90 }, analyses: { limit: 500, period: "month" } },
-  { id: "studio", name: "Studio", price: { monthly: 29, annual: 290 }, analyses: { limit: 2000, period: "month" } },
-];
+
+// The session cookie's value on this request ("session", backend/auth.mjs).
+function requestSessionId(request) {
+  const cookie = request.headers.get("cookie") ?? "";
+  const match = cookie.match(/(?:^|;\s*)session=([^;]*)/);
+  return match ? decodeURIComponent(match[1]) : "";
+}
 
 function json(body, status = 200, headers = {}) {
   return new Response(JSON.stringify(body), {
@@ -33,10 +45,33 @@ function clientKey(request) {
   return `ip:${ip}`;
 }
 
+// The plan a signed-in visitor is on: their account_plans row while it is
+// current, else Free. Anonymous visitors (no sign-in) meter by the day.
+async function callerPlan(env, request) {
+  const account = await currentAccount(request, env);
+  if (account && env.DB) {
+    try {
+      const row = await env.DB.prepare("SELECT tier_id, period, renews_at, canceled_at FROM account_plans WHERE account_id = ?")
+        .bind(account.id)
+        .first();
+      if (row && TIERS[row.tier_id] && String(row.renews_at ?? "") > new Date().toISOString() && !row.canceled_at) {
+        return { account, tier: TIERS[row.tier_id], period: row.period === "yearly" ? "yearly" : "monthly" };
+      }
+    } catch {
+      /* metering falls back to Free, never breaks the tool */
+    }
+    return { account, tier: TIERS.free, period: "monthly" };
+  }
+  return { account: null, tier: null };
+}
+
 async function checkAllowance(env, request) {
-  // Anonymous visitors: 2 analyses a day. Free-first launch: no accounts yet.
-  const key = clientKey(request);
-  const period = `day:${new Date().toISOString().slice(0, 10)}`;
+  const { account, tier } = await callerPlan(env, request);
+  const now = new Date();
+  const key = account ? `acc:${account.id}` : clientKey(request);
+  const period = account ? `month:${now.toISOString().slice(0, 7)}` : `day:${now.toISOString().slice(0, 10)}`;
+  const limit = account ? tier.analysesPerMonth : ANONYMOUS.analysesPerDay;
+  const periodName = account ? "month" : "day";
   let used = 0;
   if (env.DB) {
     try {
@@ -48,14 +83,28 @@ async function checkAllowance(env, request) {
       used = 0;
     }
   }
+  const resetsAt = account
+    ? new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toISOString()
+    : new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1)).toISOString();
   const headers = {
-    "X-Allowance-Remaining": String(Math.max(0, 2 - used)),
-    "X-Allowance-Limit": "2",
-    "X-Allowance-Period": "day",
-    "X-Allowance-Plan": "anonymous",
+    "X-Allowance-Remaining": String(Math.max(0, limit - used)),
+    "X-Allowance-Limit": String(limit),
+    "X-Allowance-Period": periodName,
+    "X-Allowance-Plan": account ? tier.id : "anonymous",
+    "X-Allowance-Reset": resetsAt,
   };
-  if (used >= 2) return { blocked: errorJson(429, "site_daily_cap", "Free analyses for today are used up. Sign in (soon) or come back tomorrow for 2 more.", headers), headers };
-  return { headers, key, period };
+  if (used >= limit) {
+    const planLine = account
+      ? `Your ${tier.label} plan allows ${limit} analyses a month and they are used up. Your meter resets at ${resetsAt.slice(0, 10)}.`
+      : `Today's free analyses are used up. Sign in for 60 analyses a month, or come back tomorrow for 2 more.`;
+    return {
+      blocked: json({ ok: false, error: { code: "quota_exceeded", detail: planLine, resets_at: resetsAt }, resets_at: resetsAt }, 429, headers),
+      headers,
+      limit,
+      periodName,
+    };
+  }
+  return { headers, key, period, account, tier, limit, periodName };
 }
 
 async function recordUse(env, key, period) {
@@ -113,31 +162,145 @@ export async function handleApi(request, env) {
     }
   }
 
-  // --- Tracked channels need an account ---
-  if (path === "/api/tracked") {
+  // --- The money calculator (tool-specs.json): typed monthly views in, an
+  // honest range out. It shares the analyze allowance table for rate-limiting
+  // (a visitor over their allowance cannot hammer it) but records nothing:
+  // an estimate is not a completed analysis and must not eat metered quota.
+  if (path === "/api/estimate" && method === "POST") {
+    const gate = await checkAllowance(env, request);
+    if (gate.blocked) return gate.blocked;
+    const body = await readJson(request);
+    const views = Number(body.monthly_views ?? body.views);
+    if (!Number.isFinite(views) || views < 0 || views > 1e12) {
+      return errorJson(400, "invalid_views", "Enter the channel's monthly views as a number (0 or more).", gate.headers);
+    }
+    const monthlyLow = Math.round((views / 1000) * bands.low);
+    const monthlyHigh = Math.round((views / 1000) * bands.high);
+    return json({
+      ok: true,
+      estimate: {
+        monthly_views: Math.round(views),
+        monthly_low: monthlyLow,
+        monthly_high: monthlyHigh,
+        yearly_low: monthlyLow * 12,
+        yearly_high: monthlyHigh * 12,
+        rpm_basis: bands.basis,
+        label: bands.label,
+      },
+      rate_limit: { limit: gate.limit, period: gate.periodName },
+    }, 200, gate.headers);
+  }
+
+  // --- Tracked channels: signed-in visitors on Pro (10) or Studio (50);
+  // Free tracks none (the pricing contract's limits, enforced here). ---
+  if (path === "/api/tracked" && (method === "GET" || method === "POST" || method === "DELETE")) {
+    const account = await currentAccount(request, env);
+    if (!account) {
+      return errorJson(401, "sign_in_required", "Sign in to track channels and see their history.");
+    }
+    if (!env.DB) return errorJson(503, "storage_unavailable", "Channel tracking is not connected right now.");
+    const { tier } = await callerPlan(env, request);
+    const limit = tier ? tier.trackedChannels : TIERS.free.trackedChannels;
+    if (method === "GET") {
+      try {
+        const rows = await env.DB.prepare("SELECT channel_id, title, tracked_since FROM tracked_channels WHERE account_id = ? ORDER BY tracked_since DESC")
+          .bind(account.id)
+          .all();
+        return json({ ok: true, tracked: rows.results ?? [], limit });
+      } catch {
+        return errorJson(503, "storage_unavailable", "Channel tracking is not connected right now.");
+      }
+    }
     const body = method === "POST" ? await readJson(request) : {};
-    return errorJson(401, "sign_in_required", "Sign in to track channels and see their history.", {
-      "X-Allowance-Limit": "2",
-      "X-Allowance-Period": "day",
-      "X-Allowance-Plan": "anonymous",
-    });
+    if (method === "DELETE") {
+      const channelId = String(url.searchParams.get("channel_id") ?? body.channel_id ?? "");
+      await env.DB.prepare("DELETE FROM tracked_channels WHERE account_id = ? AND channel_id = ?").bind(account.id, channelId).run();
+      return json({ ok: true, limit });
+    }
+    const channelId = String(body.channel_id ?? "").trim();
+    if (!/^UC[\w-]{22}$/.test(channelId)) {
+      return errorJson(400, "invalid_channel", "Track a channel by its channel ID (UC…).");
+    }
+    const countRow = await env.DB.prepare("SELECT COUNT(*) AS n FROM tracked_channels WHERE account_id = ?").bind(account.id).first();
+    if ((countRow?.n ?? 0) >= limit) {
+      return json({
+        ok: false,
+        error: {
+          code: "plan_limit",
+          detail: `Tracking holds ${limit} channel${limit === 1 ? "" : "s"} on ${tier?.label ?? "Free"}.`,
+          free_limit: limit,
+          paid_limit: (tier?.id ?? "free") === "studio" ? TIERS.studio.trackedChannels : TIERS.pro.trackedChannels,
+          unit: "channels",
+        },
+      }, 403);
+    }
+    try {
+      await env.DB.prepare(
+        "INSERT INTO tracked_channels (account_id, channel_id, title, tracked_since) VALUES (?, ?, ?, ?) ON CONFLICT (account_id, channel_id) DO NOTHING"
+      ).bind(account.id, channelId, String(body.title ?? "").slice(0, 200), new Date().toISOString()).run();
+    } catch {
+      return errorJson(503, "storage_unavailable", "The channel could not be tracked right now.");
+    }
+    return json({ ok: true, limit });
   }
 
-  // --- Plans (the numbers the site states) ---
+  // --- Plans: the numbers the site states, the caller's own meter, and
+  // ?session_id= for the checkout's return lookup. ---
   if (path === "/api/pay/plan" && method === "GET") {
-    return json({ ok: true, project: env.SHIPSITE_PROJECT_ID ?? null, mode: "test", plans: PLANS });
+    const sessionId = url.searchParams.get("session_id") ?? "";
+    if (sessionId && env.DB) {
+      try {
+        const order = await env.DB.prepare("SELECT status, tier_id FROM orders WHERE provider_ref = ?").bind(sessionId).first();
+        const tierId = String(order?.tier_id ?? "").split(":")[0];
+        const paidTier = order && order.status === "completed" ? TIERS[tierId] : null;
+        if (paidTier) {
+          // The webhook may not have landed yet: the just-paid buyer's own
+          // meter answers with the new tier and a fresh month period.
+          const now = new Date();
+          return json({
+            tier: paidTier.id,
+            analyze_remaining: paidTier.analysesPerMonth,
+            analyze_allowance: paidTier.analysesPerMonth,
+            resets_at: new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toISOString(),
+          });
+        }
+      } catch {
+        return errorJson(503, "storage_unavailable", "The plan record is not connected right now.");
+      }
+    }
+    const gate = await checkAllowance(env, request);
+    const { account, tier } = await callerPlan(env, request);
+    const limit = account ? tier.analysesPerMonth : ANONYMOUS.analysesPerDay;
+    let used = 0;
+    if (env.DB) {
+      try {
+        const row = await env.DB.prepare("SELECT analyses_used FROM usage_counters WHERE visitor_or_account_key=? AND period=?")
+          .bind(gate.key, gate.period)
+          .first();
+        used = row?.analyses_used ?? 0;
+      } catch {
+        used = 0;
+      }
+    }
+    const now = new Date();
+    const resetsAt = account
+      ? new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toISOString()
+      : new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1)).toISOString();
+    return json({
+      tier: account ? tier.id : "anonymous",
+      analyze_remaining: Math.max(0, limit - used),
+      analyze_allowance: limit,
+      resets_at: resetsAt,
+    }, 200, gate.headers);
   }
 
-  // --- Payments: free-first launch, checkout not connected yet ---
-  if (path === "/api/pay/checkout" || path === "/api/pay/portal") {
-    return errorJson(409, "payments_not_connected", "Plans are not for sale yet. Every analyzer feature is free while launch lasts.");
-  }
-  if (path === "/api/pay/webhook" && method === "POST") {
-    return errorJson(400, "bad_signature", "Webhook signature missing or unverifiable.");
-  }
-  if (path === "/api/pay/return") {
-    return Response.redirect(new URL("/", url).toString(), 303);
-  }
+  // --- Payments on Waffo (backend/payments.mjs): checkout, return, portal,
+  // status and webhook. ---
+  if (path === "/api/pay/checkout") return handlePayCheckout(request, env);
+  if (path === "/api/pay/portal") return handlePayPortal(request, env);
+  if (path === "/api/pay/return") return handlePayReturn(request, env);
+  if (path === "/api/pay/status" && method === "GET") return handlePayStatus(env);
+  if (path === "/api/pay/webhook" && method === "POST") return handlePayWebhook(request, env);
 
   // --- Sign-in: the site's own Google client (backend/auth.mjs) turns itself
   // on once the owner saves GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET; until
@@ -149,6 +312,46 @@ export async function handleApi(request, env) {
     }
     if (path === "/api/auth/google/start" && method === "GET") return handleGoogleStart(request, env);
     if (path === "/api/auth/google/callback" && method === "GET") return handleGoogleCallback(request, env);
+    if (path === "/api/auth/me" && method === "GET") {
+      const account = await currentAccount(request, env);
+      if (!account) return json({ ok: true, signed_in: false, sign_in_ready: googleClientReady(env) });
+      const { tier, period } = await callerPlan(env, request);
+      const planTier = tier ?? TIERS.free;
+      const limit = planTier.analysesPerMonth;
+      let used = 0;
+      if (env.DB) {
+        try {
+          const row = await env.DB.prepare("SELECT analyses_used FROM usage_counters WHERE visitor_or_account_key=? AND period=?")
+            .bind(`acc:${account.id}`, `month:${new Date().toISOString().slice(0, 7)}`)
+            .first();
+          used = row?.analyses_used ?? 0;
+        } catch {
+          used = 0;
+        }
+      }
+      return json({
+        ok: true,
+        signed_in: true,
+        account: { id: account.id, email: account.email ?? null, name: account.name ?? null, picture: account.picture ?? null },
+        plan: {
+          tier: planTier.id,
+          period: period ?? "monthly",
+          analyze_allowance: limit,
+          analyze_remaining: Math.max(0, limit - used),
+        },
+      });
+    }
+    if (path === "/api/auth/logout" && method === "POST") {
+      const sessionId = requestSessionId(request);
+      if (env.DB && sessionId) {
+        try {
+          await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(sessionId).run();
+        } catch {
+          /* the cookie is cleared either way */
+        }
+      }
+      return json({ ok: true }, 200, { "Set-Cookie": "session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0" });
+    }
     return errorJson(409, "sign_in_not_configured", "Sign-in is not available yet. The analyzer works without an account.");
   }
 

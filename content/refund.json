@@ -1,56 +1,58 @@
 {
   "title": "Refund Policy – Youtube Channel Analyzer",
-  "description": "Cancel anytime; if a plan does not fit, write within 14 days of a charge and we refund the unused period. How refunds work at Youtube Channel Analyzer.",
-  "h1": "Refund Policy",
-  "lastUpdated": "2026-12-13",
-  "heroText": "Plans renew until you cancel, and you can cancel anytime in your account settings. If a plan was not what you expected, this page explains when money comes back and how to ask.",
+  "description": "Refund terms for Pro and Studio plans on Youtube Channel Analyzer: request a refund within 14 days of a payment, how to ask, and what a refund does not cover.",
+  "h1": "Refund policy",
+  "heroText": "If a paid plan does not do what you expected, you can ask for your money back. This page says when we refund, how to ask, and what a refund does not undo.",
   "ctas": [
     {
-      "label": "Write to us",
-      "href": "/contact/",
-      "primary": false
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "how-refunds-work",
-      "title": "When you get a refund",
-      "body": "Write through the contact form within 14 days of a charge and we refund the unused part of that period. Charges made by mistake, duplicate payments and renewals you meant to cancel are refunded in full. Refunds go back to the card or account Stripe charged; they usually arrive within 5 to 10 business days."
-    },
-    {
-      "id": "cancellation",
-      "title": "Cancelling stops the next charge",
-      "body": "Cancelling a plan takes effect at the end of the period you already paid for: your monthly analyses keep working until then, and nothing renews after.",
+      "id": "when-we-refund",
+      "title": "When we refund",
+      "body": "Request a refund within 14 days of a payment and we return it in full, no questions asked. This covers a first Pro payment ($9 a month for 500 analyses a month) and any renewal, as well as Studio ($29 a month for 2000 analyses a month) and the yearly options ($90 and $290 a year). After 14 days from the payment date, refunds are discretionary: write through the contact form and we will look at the case.",
       "items": [
         {
-          "title": "Self-service, no call needed",
-          "body": "Cancelling is done in your account settings and never requires an email or a phone call."
-        },
-        {
-          "title": "Compare before you cancel",
-          "body": "Before you cancel, compare the plans on the pricing page; a yearly plan is the same monthly allowance at two months free."
-        },
-        {
-          "title": "Every feature is also free",
-          "body": "Every analyzer feature is also free without a plan: the [channel stats guide](/youtube-channel-stats/) shows what it reads on any channel, and the [step-by-step guide to analyzing a YouTube channel](/how-to-analyze-a-youtube-channel/) walks through the whole workflow."
+          "title": "Yearly plans",
+          "body": "A yearly plan can also be refunded pro rata after the first 14 days for the unused whole months remaining, if you ask within the first half of the term."
         }
       ]
     },
     {
-      "id": "edge-cases",
-      "title": "Allowance and suspension",
-      "body": "Used analyses are not refundable in themselves: a month with 500 of 500 Pro analyses used has no unused period to return. If we suspend an account for breaking the terms of service, the unused part of the paid period is refunded."
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Use the form on the contact page. Include the email address you paid with and the date of the charge. We reply within three business days, and refunds go back through Stripe to the original payment method, usually within five business days after we confirm them."
+    },
+    {
+      "id": "what-refunds-do-not-cover",
+      "title": "What a refund does not cover",
+      "body": "Cancelling a plan stops the next charge and keeps your remaining analyses until the paid period ends; that is not a refund situation and needs no request. A refund also cannot undo results you already received: the tool's numbers come from public channel data, and the estimated earnings range is a labelled unofficial estimate based on public RPM ranges, not a promise of what a channel is paid. An estimate that differs from a channel's actual revenue is not grounds for a refund.",
+      "items": [
+        {
+          "title": "Cancelling instead",
+          "body": "You can cancel any time from your account; the plan stays active to the end of the period you paid for."
+        }
+      ]
+    },
+    {
+      "id": "disputes",
+      "title": "Disputes",
+      "body": "Please contact us before opening a payment dispute. We answer every refund request, and a dispute filed first only slows the same outcome. What each plan includes is on the pricing page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": "https://site.example/refund/#webpage",
-    "url": "https://site.example/refund/",
     "name": "Refund Policy – Youtube Channel Analyzer",
+    "url": "https://youtubechannelanalyzer.com/refund/",
     "publisher": {
       "@type": "Organization",
-      "name": "Youtube Channel Analyzer"
+      "name": "Youtube Channel Analyzer",
+      "url": "https://youtubechannelanalyzer.com/"
     }
   }
 }
