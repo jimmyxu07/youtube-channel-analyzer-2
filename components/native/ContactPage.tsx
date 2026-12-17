@@ -12,6 +12,7 @@ type Section = { id: string; title: string; body: string; items?: Item[] };
 type PageContent = {
   h1: string;
   heroText: string;
+  lastUpdated?: string;
   ctas?: Cta[];
   sections: Section[];
   faq?: { question: string; answer: string }[];
@@ -58,6 +59,19 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
         <div className="container narrow">
           <h1>{copy.h1}</h1>
           <p className="lede">{copy.heroText}</p>
+          {copy.lastUpdated ? (
+            <p className="doc-updated">
+              Last updated{" "}
+              <time dateTime={copy.lastUpdated}>
+                {new Intl.DateTimeFormat("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                  timeZone: "UTC",
+                }).format(new Date(`${copy.lastUpdated}T00:00:00Z`))}
+              </time>
+            </p>
+          ) : null}
         </div>
       </section>
 
