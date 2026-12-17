@@ -1,9 +1,9 @@
 {
   "title": "YouTube Money Calculator – Estimate Channel Earnings",
-  "description": "Type your monthly or per-video views and get an estimated YouTube earnings range, monthly and yearly, from public RPM rates. Labelled as an unofficial estimate.",
+  "description": "Paste a channel's view counts or type your own and this youtube views to money calculator estimates dollar earnings across public RPM bands — a monthly and yearly range, labelled an unofficial estimate. No sign-up.",
   "h1": "YouTube Money Calculator",
-  "lastUpdated": "2026-12-16",
-  "heroText": "Type your view counts and get an estimated earnings range — monthly and yearly — calculated from public RPM rates for your category. It takes seconds and no sign-up, and every figure is clearly labelled an unofficial estimate.",
+  "lastUpdated": "2026-12-17",
+  "heroText": "A monetization calculator for views: paste a channel's view counts or type your own, and an RPM band — low to high for the category — comes back as estimated dollar earnings, monthly and yearly. Every figure is labelled an unofficial estimate.",
   "ctas": [
     {
       "label": "Analyze a full channel",
@@ -65,8 +65,8 @@
     },
     {
       "id": "how-estimates-work",
-      "title": "How the estimates work",
-      "body": "YouTube pays through ads measured in RPM: revenue per thousand views, after YouTube's share. The calculator applies public RPM ranges to the views you enter. That contract — views in, range out, estimate label on — is what makes this page a proper YouTube money calculator rather than a payout promise.",
+      "title": "Views to money: how the estimate works",
+      "body": "Views in, dollars out — that is the whole deal a youtube views to money calculator offers, and it works because YouTube pays through ads measured in RPM: revenue per thousand monetized views, after YouTube's share. Google documents the ad revenue share and how earnings are reported in its [partner earnings overview](https://support.google.com/youtube/answer/72902). The calculator applies public RPM ranges to the views you enter. That contract — views in, range out, estimate label on — is what makes this page a proper YouTube money calculator rather than a payout promise.",
       "steps": [
         {
           "title": "RPM, not CPM",
@@ -82,14 +82,62 @@
         },
         {
           "title": "Beyond ads",
-          "body": "Memberships, Super Chat and sponsorships sit outside RPM entirely. The estimate covers ad revenue only, so treat brand deals as separate income."
+          "body": "Memberships, Super Chat and sponsorships sit outside RPM entirely — they are among the [other ways to earn money on YouTube](https://support.google.com/youtube/answer/72857). The estimate covers ad revenue only, so treat brand deals as separate income."
         }
       ]
     },
     {
       "id": "worked-example",
-      "title": "A worked read",
-      "body": "Say a channel averages 40,000 views per video and uploads 8 times a month — 320,000 monthly views. Type that in and the range shows what a mid-size channel in an average category might clear from ads in a month and across a year. Compare it with your own numbers and the gap tells you whether views or rates are your lever: if the range looks thin even at your view count, the category's RPM is the constraint worth knowing before you chase volume. To read the rest of a channel's health, follow the [full analysis guide](/how-to-analyze-a-youtube-channel/)."
+      "title": "What 100,000 views are worth: low, mid and high RPM",
+      "body": "Put a concrete number in. 100,000 monthly views is the calculator's default, and three RPM bands bracket what those views clear from ads in a month and a year: the low band near $2.50 per 1,000 views, a mid band around $10, and the high band near $40. The tool itself answers the low-to-high range for whatever count you type; the table shows how far apart the tiers sit. To read growth and cadence alongside these figures, follow the [full analysis guide](/how-to-analyze-a-youtube-channel/).",
+      "table": {
+        "caption": "100,000 monthly views across low, mid and high RPM",
+        "columns": ["RPM band", "Rate per 1,000 views", "Monthly", "Yearly"],
+        "rows": [
+          { "cells": ["Low band", "$2.50", "$250", "$3,000"] },
+          { "cells": ["Mid band", "≈ $10", "$1,000", "$12,000"] },
+          { "cells": ["High band", "$40", "$4,000", "$48,000"] }
+        ]
+      },
+      "aside": "Views pay at the band your niche and audience earn. The calculator answers the low-to-high range; this table shows the tiers inside it."
+    },
+    {
+      "id": "rpm-by-niche",
+      "title": "How the RPM range moves with the niche",
+      "body": "The same 100,000 views pay differently depending on what the video is about. Advertisers bid more to reach viewers who are about to buy something, so finance, business and tech topics sit near the top of the public $2.50–$40 band and entertainment or vlogs near the bottom. Where the audience lives moves it too: views from higher-paying advertising markets lift the rate the same views earn elsewhere. The table below shows the direction, not a rate card — your YouTube Studio revenue tab is the only source for what your channel actually earns.",
+      "table": {
+        "caption": "Which direction a niche tends to pull RPM",
+        "columns": ["Niche", "Where RPM tends to sit"],
+        "rows": [
+          { "cells": ["Finance, business & tech", "Top of the band: advertisers pay a premium to reach buying-intent viewers"] },
+          { "cells": ["Education & how-to", "Mid to high: informed audiences, steady advertiser demand"] },
+          { "cells": ["Lifestyle, travel & vlogs", "Low to mid: large reach, cheaper ads"] },
+          { "cells": ["Gaming & entertainment", "Low to mid: big audiences, mixed advertiser demand"] },
+          { "cells": ["Shorts views in any niche", "Separate revenue pool, far below long-form RPM"] }
+        ]
+      },
+      "aside": "Niche sets the direction; the calculator keeps the whole band. Pick your niche and read the range that fits it."
+    },
+    {
+      "id": "how-to-use",
+      "title": "Four steps with the calculator",
+      "body": "Nothing to configure — the calculator has one input and one result. Run it once for a single upload or once for the whole channel: the youtube view to money calculator arithmetic is the same either way. Four steps and the range is on screen.",
+      "steps": [
+        { "title": "Find your monthly views", "body": "YouTube Studio → Analytics → Overview shows Views for the last 28 days. For another channel, read the average views on its recent uploads and multiply by uploads per month." },
+        { "title": "Type the number in", "body": "Paste it into the Monthly views box above — commas are fine. Any count works, from one video's views to a year of channel traffic." },
+        { "title": "Read the range", "body": "The calculator answers a low-to-high dollar range for the month and the year, stamped with the RPM basis and the unofficial-estimate label." },
+        { "title": "Adjust for your niche", "body": "Slide the range up or down against the niche table above — a finance channel lands near the top, a vlog near the bottom — before you plan against it." }
+      ]
+    },
+    {
+      "id": "estimate-limits",
+      "title": "What the estimate cannot know",
+      "body": "A range built from public RPM bands is honest about its own edges. Three things a view count alone cannot tell the calculator — and what they do to the number:",
+      "items": [
+        { "title": "Shorts views", "body": "Shorts pay from a separate creator-pool revenue share, far below long-form RPM. A Shorts-heavy channel earns well below the top of the range." },
+        { "title": "Where viewers live", "body": "The same views earn different rates by country. A US-heavy audience pushes toward the top of the band; other mixes pull the real figure down." },
+        { "title": "Season and demand swings", "body": "Advertiser budgets rise and fall through the year — Q4 tends to pay more than January. The range absorbs some of that, not all." }
+      ]
     },
     {
       "id": "faq",
