@@ -121,6 +121,18 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
               {strings.contactOrEmail}{" "}
               <a href={`mailto:${strings.contactEmailAddress}`}>{strings.contactEmailAddress}</a>
             </p>
+            {limits ? (
+              <section id={limits.id}>
+                <h2 className="title-sm">{limits.title}</h2>
+                <div className="prose prose-quiet">{renderRich(limits.body)}</div>
+              </section>
+            ) : null}
+            {whoReads ? (
+              <section id={whoReads.id}>
+                <h2 className="title-sm">{whoReads.title}</h2>
+                <div className="prose prose-quiet">{renderRich(whoReads.body)}</div>
+              </section>
+            ) : null}
           </aside>
 
         </div>
@@ -129,8 +141,10 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
       {whatToWrite ? (
         <section className="section-tight" id={whatToWrite.id}>
           <div className="container">
-            <h2 className="title-md">{whatToWrite.title}</h2>
-            <div className="prose">{renderRich(whatToWrite.body)}</div>
+            <div className="doc-col">
+              <h2 className="title-md">{whatToWrite.title}</h2>
+              <div className="prose">{renderRich(whatToWrite.body)}</div>
+            </div>
             {whatToWrite.items?.length ? (
               <div className="tips-grid">
                 {whatToWrite.items.map((item) => (
@@ -143,23 +157,6 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
             ) : null}
           </div>
         </section>
-      ) : null}
-
-      {limits || whoReads ? (
-        <div className="container contact-notes">
-          {limits ? (
-            <section className="section-tight" id={limits.id}>
-              <h2 className="title-sm">{limits.title}</h2>
-              <div className="prose prose-quiet">{renderRich(limits.body)}</div>
-            </section>
-          ) : null}
-          {whoReads ? (
-            <section className="section-tight" id={whoReads.id}>
-              <h2 className="title-sm">{whoReads.title}</h2>
-              <div className="prose prose-quiet">{renderRich(whoReads.body)}</div>
-            </section>
-          ) : null}
-        </div>
       ) : null}
 
       {copy.faq?.length ? (
