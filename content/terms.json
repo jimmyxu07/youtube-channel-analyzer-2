@@ -2,6 +2,7 @@
   "title": "Terms of Service – Youtube Channel Analyzer",
   "description": "The terms for using Youtube Channel Analyzer: what the tool gives you, what the estimates mean, and the rules for paid plans.",
   "h1": "Terms of service",
+  "lastUpdated": "2026-12-16",
   "heroText": "These terms cover your use of this site. They are written to be short and readable. By using the site, you accept them.",
   "ctas": [
     {
@@ -48,6 +49,8 @@
       {
         "@type": "Article",
         "headline": "Terms of service",
+        "datePublished": "2026-12-13",
+        "dateModified": "2026-12-16",
         "author": {
           "@type": "Organization",
           "name": "Youtube Channel Analyzer",
