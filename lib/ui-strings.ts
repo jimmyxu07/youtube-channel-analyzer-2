@@ -63,6 +63,11 @@ const primary = {
   chOfferBullet2: "1 shareable PDF report card per month, ready to send to brands",
   chOfferBullet3: "500 full channel analyses per month",
   chOfferWorkaround: "Your CSV download here stays free.",
+  chPaywallTitle: "Keep this card — and track the channel daily",
+  chPaywallBullet1: "Daily history tracking",
+  chPaywallBullet2: "1 shareable PDF report card per month",
+  chPaywallBullet3: "500 analyses/month",
+  chPaywallButton: "Get Pro — $9/month",
 
   // money-calculator tool
   mcViewsLabel: "Monthly views",

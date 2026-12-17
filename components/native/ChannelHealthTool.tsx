@@ -9,6 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { taskAttempt, track } from "@/lib/track";
+import { OfferCard } from "@/components/Paywall";
 import HealthCardView, { type HealthCard } from "./HealthCardView";
 
 type Status = { kind: "info" | "error"; text: string } | null;
@@ -68,6 +69,47 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
   const [quota, setQuota] = useState<{ title: string; detail: string; planLine: string | null } | null>(null);
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [payLive, setPayLive] = useState(false);
+  const paywallShownFor = useRef<HealthCard | null>(null);
+  const paywallRef = useRef<HTMLDivElement | null>(null);
+
+  // Buying opens only when the payment platform's live keys are saved and the
+  // product catalog is registered: the Worker's /api/pay/status says so. Until
+  // then this tool renders no checkout control and no /api/pay link anywhere
+  // (paid plans stay "Coming soon" on /pricing/).
+  useEffect(() => {
+    let live = true;
+    fetch("/api/pay/status")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { keysBound?: boolean; mode?: string; productsReady?: boolean } | null) => {
+        if (live && data?.keysBound && data.mode === "live" && data.productsReady) setPayLive(true);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  // One paywall_shown per result: the first time the offer shows for a given
+  // card; a fresh result reports again.
+  useEffect(() => {
+    if (!card || !payLive || paywallShownFor.current === card) return;
+    paywallShownFor.current = card;
+    track("paywall_shown", { moment: "export", offer_id: "pro" });
+  }, [card, payLive]);
+
+  // On a phone the card alone is taller than the viewport, so the offer under
+  // it starts off-screen. Bring it into view with the minimal scroll
+  // (block:"nearest" bottom-aligns it, keeping the CSV row above it on
+  // screen); desktop never scrolls for it.
+  useEffect(() => {
+    if (!card || !payLive) return;
+    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    const id = window.requestAnimationFrame(() => {
+      paywallRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [card, payLive]);
 
   // A sign-in reloads the page: restore what the visitor had typed.
   useEffect(() => {
@@ -345,6 +387,33 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
               </p>
             }
           />
+        ) : null}
+
+        {card && payLive ? (
+          // The export-moment offer beside the free CSV download, which stays
+          // complete. At most one paid CTA at the result: this card is it.
+          <div
+            ref={paywallRef}
+            onClickCapture={(event) => {
+              if ((event.target as HTMLElement).closest("[data-shipsite-cta]")) {
+                track("cta_click", { moment: "export", offer_id: "pro" });
+              }
+            }}
+          >
+            <OfferCard
+              moment="export"
+              offer={{
+                id: "pro",
+                tierId: "pro",
+                button: strings.chPaywallButton,
+                terms: null,
+                href: "/api/pay/checkout?plan=pro",
+              }}
+              title={strings.chPaywallTitle}
+              bullets={[strings.chPaywallBullet1, strings.chPaywallBullet2, strings.chPaywallBullet3]}
+              workaround={strings.chOfferWorkaround}
+            />
+          </div>
         ) : null}
       </div>
     </section>
