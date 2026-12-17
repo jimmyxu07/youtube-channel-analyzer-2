@@ -269,6 +269,7 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
                   setValue("@mkbhd");
                   setState("idle");
                   setStatus(null);
+                  document.getElementById("channel-health-input")?.focus();
                 }}
               >
                 {strings.chExampleLabel}
@@ -338,7 +339,15 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
       {allowance && state !== "error" ? <p className="allowance-line">{allowance}</p> : null}
 
       <div data-tool-output>
-        {state === "idle" ? <p className="tool-status">{strings.chHint}</p> : null}
+        {state === "idle" ? (
+          <button
+            type="button"
+            className="tool-status tool-hint"
+            onClick={() => document.getElementById("channel-health-input")?.focus()}
+          >
+            {strings.chHint}
+          </button>
+        ) : null}
 
         {card ? (
           <HealthCardView
