@@ -99,7 +99,7 @@
     {
       "id": "from-stats-to-money",
       "title": "Read a whole channel in one pass with the tool",
-      "body": "Everything above can be read by hand across a channel page and its videos - or in one pass. Copy the channel's link, paste it into the [youtube channel analyzer](/) at the end of this page, and the six signals come back together as the health card, each one drawn from the official public sources and stamped with its source and fetch time. These are free youtube channel stats: the card renders in the browser on your own device, and nothing about the check needs a login.",
+      "body": "Everything above can be read by hand across a channel page and its videos - or in one pass. Copy the channel's link, paste it into the [youtube channel analyzer](/) at the end of this page, and the six signals come back together as the health card, each one drawn from the official public sources and stamped with its source and fetch time. These are free youtube channel stats: the card renders in the browser on your own device, and nothing about the check needs a login. When the money signal is the one you want, the [youtube views to money calculator](/youtube-money-calculator/) reads a view count straight into an estimated dollar range.",
       "table": {
         "caption": "The six signals the card returns for one pasted link",
         "columns": ["Signal on the card", "What it tells you"],
