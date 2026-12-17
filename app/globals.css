@@ -409,7 +409,8 @@ p.prose { margin: 0 0 16px; }
 .tool-input-row { display: grid; gap: 12px; }
 /* The idle hint is a control on mobile: tapping it focuses the input
    (Clarity session: visitors tapped the hint before the field). Button reset
-   only; .tool-status below keeps its look, and no underline shifts. */
+   only; .tool-status below keeps its look, and an underline marks it as
+   tappable so it never reads as plain text. */
 .tool-hint {
   background: none;
   border: 0;
@@ -418,7 +419,12 @@ p.prose { margin: 0 0 16px; }
   font: inherit;
   text-align: left;
   cursor: pointer;
+  min-height: 24px;
+  text-decoration: underline;
+  text-decoration-color: var(--accent, currentColor);
+  text-underline-offset: 3px;
 }
+.tool-hint:hover { text-decoration-thickness: 2px; }
 .tool-status { margin: 0; font-size: 0.9375rem; color: var(--text-muted); max-width: var(--measure); }
 .tool-status[data-kind="error"] { color: var(--bad); font-weight: 600; }
 
