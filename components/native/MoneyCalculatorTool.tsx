@@ -23,6 +23,27 @@ function money(n: number): string {
   return "$" + formatNumber(Math.round(n), "en");
 }
 
+// Standard CSV for the estimate: the visitor's own numbers plus the RPM basis
+// and the unofficial-estimate label, so the result travels with the plan.
+function estimateCsv(est: Estimate, views: number): string {
+  const cell = (v: string | number): string => {
+    const s = String(v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  const rows: (string | number)[][] = [
+    ["metric", "value"],
+    ["monthly_views", views],
+    ["monthly_low_usd", Math.round(est.monthly_low)],
+    ["monthly_high_usd", Math.round(est.monthly_high)],
+    ["yearly_low_usd", Math.round(est.yearly_low)],
+    ["yearly_high_usd", Math.round(est.yearly_high)],
+    ["rpm_basis", est.rpm_basis],
+    ["label", est.label],
+    ["estimate_type", "unofficial estimate"],
+  ];
+  return rows.map((row) => row.map(cell).join(",")).join("\r\n");
+}
+
 export default function MoneyCalculatorTool({ strings }: { strings: UiStrings }) {
   const [views, setViews] = useState("100000");
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
@@ -153,6 +174,17 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
                 </p>
                 <p className="estimate-note">{result.rpm_basis}</p>
                 <p className="estimate-note">{result.label}</p>
+                <p className="tool-status">
+                  <a
+                    className="quiet-link"
+                    data-shipsite-export="csv"
+                    href={`data:text/csv;charset=utf-8,${encodeURIComponent(estimateCsv(result, entered ?? 0))}`}
+                    download="youtube-money-estimate.csv"
+                    onClick={() => track("export", { format: "csv", tool: "money-calculator" })}
+                  >
+                    {strings.mcDownloadCsv}
+                  </a>
+                </p>
               </div>
             </div>
           ) : null}
