@@ -2,6 +2,7 @@
   "title": "Privacy Policy – Youtube Channel Analyzer",
   "description": "What Youtube Channel Analyzer collects, how long it keeps it, and how to have it deleted. Written in plain language.",
   "h1": "Privacy policy",
+  "lastUpdated": "2026-12-16",
   "heroText": "This site is an independent site run by its owner — a small, self-funded project with no affiliation to YouTube or Google. This page says what it collects and why, in plain language.",
   "ctas": [
     {
@@ -57,6 +58,8 @@
       {
         "@type": "Article",
         "headline": "Privacy policy",
+        "datePublished": "2026-12-13",
+        "dateModified": "2026-12-16",
         "author": {
           "@type": "Organization",
           "name": "Youtube Channel Analyzer",
