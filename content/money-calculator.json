@@ -3,7 +3,7 @@
   "description": "Paste a channel's view counts or type your own and this youtube views to money calculator estimates dollar earnings across public RPM bands — a monthly and yearly range, labelled an unofficial estimate. No sign-up.",
   "h1": "YouTube Money Calculator",
   "lastUpdated": "2026-12-17",
-  "heroText": "A monetization calculator for views: paste a channel's view counts or type your own, and an RPM band — low to high for the category — comes back as estimated dollar earnings, monthly and yearly. Every figure is labelled an unofficial estimate.",
+  "heroText": "A monetization calculator for views: paste a channel's view counts or type your own, and an RPM band — low to high for the category — comes back as estimated dollar earnings, monthly and yearly, with the result downloadable as CSV. Every figure is labelled an unofficial estimate.",
   "ctas": [
     {
       "label": "Analyze a full channel",
@@ -137,6 +137,50 @@
         { "title": "Shorts views", "body": "Shorts pay from a separate creator-pool revenue share, far below long-form RPM. A Shorts-heavy channel earns well below the top of the range." },
         { "title": "Where viewers live", "body": "The same views earn different rates by country. A US-heavy audience pushes toward the top of the band; other mixes pull the real figure down." },
         { "title": "Season and demand swings", "body": "Advertiser budgets rise and fall through the year — Q4 tends to pay more than January. The range absorbs some of that, not all." }
+      ]
+    },
+    {
+      "id": "social-blade-what",
+      "title": "What Social Blade gives you",
+      "body": "Social Blade is the best-known public stats site for YouTube channels: paste a channel's handle and it shows subscriber history, daily view gains, a letter grade and — the part creators look for — a social blade youtube money calculator reading: an estimated earnings range for the channel. That range comes from a wide public CPM bracket, roughly $0.25 to $4.00 per 1,000 views, applied to the channel's monthly views. It answers one question fast — how big is this channel, roughly, in dollars — for any public channel, without signing in. What it does not do is narrow the number for your niche: one band covers finance channels and vlogs alike, because it reads the view count, not what the videos are about.",
+      "items": [
+        { "title": "Public stats", "body": "Subscriber and view history for any public channel, no sign-in needed." },
+        { "title": "A letter grade", "body": "Channels are graded on growth consistency — a quick feel for cadence, not for money." },
+        { "title": "One earnings range", "body": "An estimate built from roughly $0.25–$4.00 CPM — one band for every niche on the platform." }
+      ]
+    },
+    {
+      "id": "social-blade-rpm",
+      "title": "The same question, our way: RPM bands",
+      "body": "This social blade money calculator alternative answers the same question with RPM instead of CPM. CPM is what advertisers bid before YouTube's cut; RPM is what lands with the creator per thousand monetized views — the number a payout plan actually needs. Paste your monthly views into the calculator above — or a single video's views multiplied by your uploads per month — and the calculator returns monthly and yearly income ranges from the public RPM bands, stamped as an unofficial estimate, with the result downloadable as CSV for your planning sheet.",
+      "items": [
+        { "title": "RPM bands, not CPM", "body": "The creator-side number: what your channel keeps per 1,000 monetized views, after YouTube's share." },
+        { "title": "Your niche narrows it", "body": "Finance, business and tech read near the top of the band; vlogs and entertainment near the bottom." },
+        { "title": "CSV out", "body": "The estimate downloads as a standard CSV file, so the range and its RPM basis travel with your plan." }
+      ]
+    },
+    {
+      "id": "social-blade-example",
+      "title": "Two readings of 100,000 monthly views",
+      "body": "Put the same channel in front of both tools and the difference is the width of the bracket. Social Blade's public CPM range spans sixteen-fold, from a quarter of a dollar to four dollars per thousand views; the RPM bands here start higher and, once you pick your niche, bracket much tighter around what the channel actually clears from ads.",
+      "table": {
+        "caption": "100,000 monthly views: the two readings side by side",
+        "columns": ["Reading", "Monthly", "Yearly"],
+        "rows": [
+          { "cells": ["Social Blade estimate — about $0.25–$4.00 per 1,000 views", "$25 – $400", "$300 – $4,800"] },
+          { "cells": ["This calculator, low band — $2.50 RPM", "$250", "$3,000"] },
+          { "cells": ["This calculator, high band — $40 RPM", "$4,000", "$48,000"] }
+        ]
+      },
+      "aside": "Neither number is a payout. Both are brackets built from public rates — the difference is how wide the bracket sits and what it assumes about your niche."
+    },
+    {
+      "id": "social-blade-planning",
+      "title": "Which number to plan with",
+      "body": "Use each reading for what it is good at. A social blade earnings estimate is a scale check: fast, handle-only, and good for telling whether a channel's ad money runs in the tens, hundreds or thousands of dollars a month. It is too wide to budget against — the same 100,000 monthly views can read as $300 a year or $4,800. For planning — when the channel can quit the day job, what a sponsorship is worth, whether an upload cadence pays — enter the views in the calculator above, slide the RPM range toward your niche with the table higher up the page, and download the CSV so the range and its assumptions sit in your own planning sheet.",
+      "items": [
+        { "title": "Scale check: Social Blade", "body": "Right tool when the question is how big the channel is, not what it pays the rent." },
+        { "title": "Budget line: the RPM range", "body": "Right tool when the question is a decision — quit, sponsor, cadence — and the range needs to be tight." }
       ]
     },
     {

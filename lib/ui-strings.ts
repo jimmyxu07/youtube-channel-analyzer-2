@@ -82,6 +82,7 @@ const primary = {
   mcUnofficial: "Unofficial estimate",
   mcPerMonth: "per month",
   mcPerYear: "per year",
+  mcDownloadCsv: "Download estimate (CSV)",
   mcBasisLine: "Based on published RPM ranges of ${low}–${high} per 1,000 views.",
   mcErrorInvalid: "Enter your monthly views as a number",
   mcCardLabel: "YouTube money calculator",
