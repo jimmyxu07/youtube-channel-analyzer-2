@@ -24,7 +24,7 @@
       "items": [
         {
           "title": "Monthly estimate",
-          "body": "Your monthly views multiplied through typical RPM rates for the category, shown as a low-to-high range rather than one false-precision number."
+          "body": "Your monthly views multiplied through typical RPM rates for the category, shown as a range rather than one false-precision number."
         },
         {
           "title": "Yearly estimate",
@@ -99,12 +99,12 @@
           { "cells": ["High band", "$40", "$4,000", "$48,000"] }
         ]
       },
-      "aside": "Views pay at the band your niche and audience earn. The calculator answers the low-to-high range; this table shows the tiers inside it."
+      "aside": "Every tier scales with the count: 200,000 monthly views — double the default — clear $500, $2,000 or $8,000 a month across the three bands."
     },
     {
       "id": "rpm-by-niche",
       "title": "How the RPM range moves with the niche",
-      "body": "The same 100,000 views pay differently depending on what the video is about. Advertisers bid more to reach viewers who are about to buy something, so finance, business and tech topics sit near the top of the public $2.50–$40 band and entertainment or vlogs near the bottom. Where the audience lives moves it too: views from higher-paying advertising markets lift the rate the same views earn elsewhere. The table below shows the direction, not a rate card — your YouTube Studio revenue tab is the only source for what your channel actually earns.",
+      "body": "The same 100,000 views pay differently depending on what the video is about. Advertisers bid more to reach viewers who are about to buy something, so finance, business and tech topics sit near the top of that public band and entertainment or vlogs near the bottom. Where the audience lives moves it too: views from higher-paying advertising markets lift the rate the same views earn elsewhere. The table below shows the direction, not a rate card — your YouTube Studio revenue tab is the only source for what your channel actually earns.",
       "table": {
         "caption": "Which direction a niche tends to pull RPM",
         "columns": ["Niche", "Where RPM tends to sit"],
@@ -125,7 +125,7 @@
       "steps": [
         { "title": "Find your monthly views", "body": "YouTube Studio → Analytics → Overview shows Views for the last 28 days. For another channel, read the average views on its recent uploads and multiply by uploads per month." },
         { "title": "Type the number in", "body": "Paste it into the Monthly views box above — commas are fine. Any count works, from one video's views to a year of channel traffic." },
-        { "title": "Read the range", "body": "The calculator answers a low-to-high dollar range for the month and the year, stamped with the RPM basis and the unofficial-estimate label." },
+        { "title": "Read the range", "body": "Read the month and the year side by side — the yearly figure is simply the monthly one times twelve. The result carries the RPM basis and the unofficial-estimate label, so it stays honest wherever you reuse it." },
         { "title": "Adjust for your niche", "body": "Slide the range up or down against the niche table above — a finance channel lands near the top, a vlog near the bottom — before you plan against it." }
       ]
     },

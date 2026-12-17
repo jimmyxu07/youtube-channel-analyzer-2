@@ -140,7 +140,7 @@
     },
     {
       "question": "Where does the data come from?",
-      "answer": "From the channel's public statistics, fetched through the official YouTube Data API. The tool reads only what anyone can see on the channel page; it never accesses private analytics, and it cannot analyze private, deleted or made-for-kids-hidden channels."
+      "answer": "From the numbers a channel's public page already shows: subscriber count, lifetime views and upload dates. Owner-only figures from YouTube Studio — watch time, revenue and audience demographics — never appear in a card, whatever link you paste in."
     },
     {
       "question": "How accurate are the earnings estimates?",
@@ -193,7 +193,7 @@
             "name": "Where does the data come from?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "From the channel's public statistics, fetched through the official YouTube Data API. The tool reads only what anyone can see on the channel page; it cannot analyze private or deleted channels."
+              "text": "From the numbers a channel's public page already shows: subscriber count, lifetime views and upload dates. Owner-only figures from YouTube Studio never appear in a card."
             }
           },
           {

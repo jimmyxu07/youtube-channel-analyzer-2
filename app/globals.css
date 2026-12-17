@@ -264,7 +264,7 @@ p.prose { margin: 0 0 16px; }
 .prose-lead > .section-aside { margin-top: 32px; }
 .prose-lead.has-aside {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 48px;
   align-items: start;
 }
@@ -551,6 +551,7 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
   .nav-links { display: none; }
   .menu-button { display: inline-flex; }
   .row-split { grid-template-columns: 1fr; gap: 32px; }
+  .closing-line { grid-template-columns: 1fr; gap: 16px; }
   .tool-card { padding: 20px; }
   .tool-card .input { min-height: 56px; font-size: 1rem; padding: 12px 14px; }
   .tool-card .btn.primary { min-height: 56px; }
@@ -615,9 +616,18 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 .row-aside { background: var(--surface-alt); border-radius: var(--radius); padding: 24px; }
 .aside-title { font-family: "Schibsted Grotesk", sans-serif; font-size: var(--type-heading); margin: 0 0 12px; }
 
-/* The closing row returns the visitor to the tool (draft: .ss-closing). */
-.closing-line { display: flex; gap: 16px 32px; align-items: center; flex-wrap: wrap; }
+/* The closing row returns the visitor to the tool (draft: .ss-closing).
+   Same two tracks as .row-split, so the second column sits on the same
+   column line as the how-it-works split above it (1440 finding: its
+   flex layout put the link 50px right of that line). */
+.closing-line {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 16px 48px;
+  align-items: center;
+}
 .closing-line > div { max-width: var(--measure); }
+.closing-line .link-btn { justify-self: start; }
 .link-btn {
   background: none;
   border: 0;
@@ -900,8 +910,10 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px 32px;
   margin-top: 24px;
-  max-width: var(--measure);
 }
+/* No measure on the grid itself: capped at 72ch its two columns read at
+   about 33 characters a line (1440 finding); across the container each
+   column is about 520px, inside the 45-90ch reading measure. */
 .tips-grid h3 { font-size: var(--type-heading); margin: 0 0 6px; }
 .tips-grid p { margin: 0; color: var(--text-muted); }
 
