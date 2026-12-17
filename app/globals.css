@@ -30,7 +30,7 @@
   --bad-soft: #f6dfdb;
   --radius: 14px;
   --radius-control: 8px;
-  --measure: 72ch;
+  --measure: 66ch;
   --measure-head: 44rem;
   --max-width: 1120px;
   --space-related: 16px;
@@ -240,6 +240,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .section,
 .section-tight { padding-block: var(--space-section); }
 .prose { max-width: var(--measure); color: var(--text); }
+/* A section whose prose stands alone is centred on the reading measure:
+   a left-aligned column beside nothing leaves an empty half of the screen
+   (1440 finding on the contact page's "What to write about"). */
+.doc-col { max-width: var(--measure); margin-inline: auto; }
 .prose p { margin: 0 0 16px; }
 .prose ul.prose-list { margin: -8px 0 16px; padding-left: 24px; }
 .prose ul.prose-list li { margin: 0 0 8px; }
@@ -278,7 +282,7 @@ p.prose { margin: 0 0 16px; }
    content's min width, so a wide table would stretch the column past the
    aside (390px finding: page 596px wide). As minmax(0, 1fr) the column keeps
    the aside's width and .table-scroll carries the overflow. */
-.section-aside { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; }
+.section-aside { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; margin-top: 32px; }
 .section-aside .item-card,
 .section-aside figure { margin-top: 0; }
 .stack { display: grid; gap: 32px; }
@@ -472,7 +476,10 @@ p.prose { margin: 0 0 16px; }
 .list-plain .v { font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* steps index list */
-.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 20px; clear: both; }
+/* Steps read a touch wider than the prose measure so their number column
+   still leaves the body inside the 45-90ch rhythm (money-calculator
+   reading-rhythm finding). */
+.steps { list-style: none; margin-inline: auto; padding: 0; counter-reset: step; display: grid; gap: 20px; clear: both; max-width: 76ch; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 2.2em 1fr; gap: 14px; }
 .steps li p { max-width: var(--measure); }
 .steps li::before {
@@ -674,9 +681,11 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
   background: var(--surface-alt);
   border-radius: var(--radius);
   padding: 20px 22px;
-  /* The card follows the page's one reading measure, so its text lines up
-     with the prose above it instead of running the full container width. */
-  max-width: calc(var(--measure) + 44px);
+  /* The card's body keeps the 45-90ch reading rhythm (money-calculator
+     finding: card bodies beside a split column read at half the measure),
+     centred when it stands alone below its section's prose. */
+  max-width: calc(76ch + 44px);
+  margin-inline: auto;
 }
 /* The little signal diagram each item-card opens with (decorative). */
 .item-glyph { display: block; margin-bottom: 12px; color: var(--accent); }
@@ -898,11 +907,10 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
   .table-scroll.cmp-hide { display: none; }
 }
 
-/* ---------- contact page: form beside the photo, tips grid, quiet notes
-   row ---------- */
+/* ---------- contact page: form beside the notes aside, tips grid ---------- */
 
 @media (min-width: 821px) {
-  .contact-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
 }
 
 .tips-grid {
@@ -917,18 +925,17 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 .tips-grid h3 { font-size: var(--type-heading); margin: 0 0 6px; }
 .tips-grid p { margin: 0; color: var(--text-muted); }
 
-.contact-notes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 48px;
-}
 .title-sm { font-size: 1.125rem; margin: 0 0 8px; }
 .contact-aside { align-self: start; padding: 24px; border-radius: var(--radius); background: var(--surface-alt); display: grid; gap: 10px; }
 .contact-aside .title-sm { margin: 0; }
 .contact-aside .fine { margin: 0; }
+/* The quiet notes (limits, who reads) live in the aside: a short replies
+   note alone beside the form left most of the aside column empty (1440
+   column-void finding); the sections get their own separation here. */
+.contact-aside section { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
 
 @media (max-width: 820px) {
-  .tips-grid, .contact-notes { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
 }
 
 /* Home item grid: two columns at desktop with the last card spanning both
