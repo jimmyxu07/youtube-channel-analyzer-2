@@ -2,6 +2,7 @@ import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { renderRich } from "./copy";
+import TableFigure from "./TableFigure";
 
 type Cta = { label: string; href: string; primary?: boolean };
 type Section = {
@@ -9,6 +10,18 @@ type Section = {
   title: string;
   body: string;
   items?: { title: string; body: string }[];
+  steps?: { title: string; body: string }[];
+  table?: {
+    caption: string;
+    columns: string[];
+    rows: { cells: string[] }[];
+  };
+  image?: {
+    src: string;
+    alt: string;
+    credit: string;
+    sourceUrl: string;
+  };
 };
 type PageContent = {
   h1: string;
@@ -68,29 +81,69 @@ export default function HowToAnalyzeChannelPage({ content, config }: NativeRoute
         </div>
       </section>
 
-      {/* The guide's sections: heading, prose and one card grid per signal set. */}
-      {copy.sections.map((section) => (
-        <section
-          className={section.items?.length ? "section" : "section-tight"}
-          id={section.id}
-          key={section.id}
-        >
-          <div className="container">
-            <h2 className="title-md">{section.title}</h2>
-            <div className="prose">{renderRich(section.body)}</div>
-            {section.items?.length ? (
-              <div className="item-grid">
-                {section.items.map((item) => (
-                  <div key={item.title} className="item-card">
-                    <h3>{item.title}</h3>
-                    <p>{renderRich(item.body)}</p>
-                  </div>
-                ))}
+      {/* The guide's sections. method-overview keeps its four-row table beside
+          the prose (the kit's short-aside rule) with its card grid beneath;
+          steps reads as prose, then its numbered walkthrough, then its photo;
+          the shorter sections read as plain prose. */}
+      {copy.sections.map((section) => {
+        const shortAside = section.table !== undefined && section.table.rows.length <= 4;
+        return (
+          <section
+            className={section.items?.length ? "section" : "section-tight"}
+            id={section.id}
+            key={section.id}
+          >
+            <div className={`container prose-lead${shortAside ? " has-aside" : ""}`}>
+              <div>
+                <h2 className="title-md">{section.title}</h2>
+                <div className="prose">{renderRich(section.body)}</div>
+              </div>
+              {shortAside && section.table ? (
+                <div className="section-aside">
+                  <TableFigure table={section.table} />
+                </div>
+              ) : null}
+              {section.steps?.length ? (
+                <ol className="steps">
+                  {section.steps.map((step) => (
+                    <li key={step.title}>
+                      <div>
+                        <strong>{step.title}</strong>
+                        <p>{renderRich(step.body)}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              {section.image ? (
+                <figure className="media">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={section.image.src} alt={section.image.alt} loading="lazy" />
+                  <figcaption>
+                    Photo:{" "}
+                    <a href={section.image.sourceUrl} rel="noopener noreferrer nofollow">
+                      {section.image.credit}
+                    </a>
+                  </figcaption>
+                </figure>
+              ) : null}
+            </div>
+            {/* The signal-set card grids stay full width beneath the section. */}
+            {section.items?.length && !shortAside ? (
+              <div className="container">
+                <div className="item-grid">
+                  {section.items.map((item) => (
+                    <div key={item.title} className="item-card">
+                      <h3>{item.title}</h3>
+                      <p>{renderRich(item.body)}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             ) : null}
-          </div>
-        </section>
-      ))}
+          </section>
+        );
+      })}
 
       {/* FAQ */}
       {copy.faq?.length ? (
@@ -99,7 +152,7 @@ export default function HowToAnalyzeChannelPage({ content, config }: NativeRoute
             <h2 className="title-md">{strings.faqTitle}</h2>
             <div className="faq">
               {copy.faq.map((item) => (
-                <details key={item.question}>
+                <details key={item.question} open>
                   <summary>{item.question}</summary>
                   <p>{renderRich(item.answer)}</p>
                 </details>
