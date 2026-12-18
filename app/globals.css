@@ -565,8 +565,6 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
   .section-tight { padding-block: 64px; }
   .nav-links { display: none; }
   .menu-button { display: inline-flex; }
-  .row-split { grid-template-columns: 1fr; gap: 32px; }
-  .closing-line { grid-template-columns: 1fr; gap: 16px; }
   .tool-card { padding: 20px; }
   .tool-card .input { min-height: 56px; font-size: 1rem; padding: 12px 14px; }
   .tool-card .btn.primary { min-height: 56px; }
@@ -650,6 +648,13 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 
 /* How-it-works steps with the limits note beside them (draft's split row). */
 .row-split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+/* Both collapses live after their base rules (same specificity: source order
+   wins, so overrides placed earlier were dead and the split kept its two
+   tracks at 390px — the aside title set in a 103px column, 7 lines). */
+@media (max-width: 860px) {
+  .row-split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .closing-line { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
 .row-aside { background: var(--surface-alt); border-radius: var(--radius); padding: 24px; }
 .aside-title { font-family: "Schibsted Grotesk", sans-serif; font-size: var(--type-heading); margin: 0 0 12px; }
 
