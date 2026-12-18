@@ -112,7 +112,7 @@
         },
         {
           "title": "Estimate the earnings range",
-          "body": "Type the channel's monthly view count into the [money calculator](/youtube-money-calculator/) to get an estimated monthly and yearly earnings range, built from public RPM ranges. Treat it as a bracket, not a salary: real income depends on the channel's niche, ad formats and sponsorships."
+          "body": "Type the channel's monthly view count into the [money calculator](/youtube-money-calculator/) to get an estimated monthly and yearly earnings range, built from public RPM ranges. YouTube itself documents how partner earnings are reported and shared in its [partner earnings overview](https://support.google.com/youtube/answer/72902). Treat it as a bracket, not a salary: real income depends on the channel's niche, ad formats and sponsorships."
         }
       ],
       "image": {
@@ -136,11 +136,11 @@
   "faq": [
     {
       "question": "Is the analyzer free to use?",
-      "answer": "Yes, your first two analyses a day are free and need no sign up. When you use them up, signing in with Google gives you 60 analyses a month free. Beyond that, Pro costs $9 a month for 500 analyses — the [plans](/pricing/) list every allowance."
+      "answer": "Yes. When the free daily quota on the home page is used up, signing in with Google gives you 60 analyses a month free. Beyond that, Pro costs $9 a month for 500 analyses — the [plans](/pricing/) list every allowance."
     },
     {
       "question": "Where does the data come from?",
-      "answer": "From the numbers a channel's public page already shows: subscriber count, lifetime views and upload dates. Owner-only figures from YouTube Studio — watch time, revenue and audience demographics — never appear in a card, whatever link you paste in."
+      "answer": "Every card is fetched live through the [official YouTube Data API](https://developers.google.com/youtube/v3/getting-started) at the moment you analyze — not from a cached snapshot. Owner-only figures from YouTube Studio — watch time, revenue and audience demographics — never appear in a card, whatever link you paste in."
     },
     {
       "question": "How accurate are the earnings estimates?",
@@ -185,7 +185,7 @@
             "name": "Is the analyzer free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, your first two analyses a day are free and need no sign up. When you use them up, signing in with Google gives you 60 analyses a month free. Beyond that, Pro costs $9 a month for 500 analyses."
+              "text": "Yes. When the free daily quota is used up, signing in with Google gives you 60 analyses a month free. Beyond that, Pro costs $9 a month for 500 analyses."
             }
           },
           {
@@ -193,7 +193,7 @@
             "name": "Where does the data come from?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "From the numbers a channel's public page already shows: subscriber count, lifetime views and upload dates. Owner-only figures from YouTube Studio never appear in a card."
+              "text": "Every card is fetched live through the official YouTube Data API at the moment you analyze, not from a cached snapshot. Owner-only figures from YouTube Studio never appear in a card."
             }
           },
           {
