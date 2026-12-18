@@ -58,7 +58,7 @@
         },
         {
           "title": "Watch time",
-          "body": "Minutes viewers spend, which YouTube rewards more than raw clicks. Public profiles do not expose it directly, so analysts read proxies: average views per video and engagement rate stand in for it when judging content strength."
+          "body": "Minutes viewers spend, which YouTube rewards more than raw clicks. Public profiles do not expose it directly - the watch time and retention reports live only in the owner's [YouTube Studio analytics](https://support.google.com/youtube/answer/9314486) - so analysts read proxies: average views per video and engagement rate stand in for it when judging content strength."
         },
         {
           "title": "Shorts against long-form",
