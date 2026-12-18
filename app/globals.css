@@ -151,7 +151,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .site-header {
   background: var(--surface);
-  border-bottom: 1px solid var(--line);
 }
 .site-header .bar {
   max-width: var(--max-width);
@@ -503,8 +502,7 @@ p.prose { margin: 0 0 16px; }
 }
 
 /* FAQ */
-.faq { display: grid; gap: 0; max-width: var(--measure); }
-.faq details { border-bottom: 1px solid var(--line); }
+.faq { display: grid; gap: 12px; max-width: var(--measure); }
 .faq summary {
   cursor: pointer;
   font-weight: 600;
