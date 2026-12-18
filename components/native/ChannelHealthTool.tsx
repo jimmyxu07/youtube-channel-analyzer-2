@@ -340,13 +340,11 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
 
       <div data-tool-output>
         {state === "idle" ? (
-          <button
-            type="button"
-            className="tool-status tool-hint"
-            onClick={() => document.getElementById("channel-health-input")?.focus()}
-          >
+          // A real <label for> the input: tapping the hint anywhere focuses
+          // the field natively — no JavaScript, no dead click on a phone.
+          <label className="tool-status tool-hint" htmlFor="channel-health-input">
             {strings.chHint}
-          </button>
+          </label>
         ) : null}
 
         {card ? (

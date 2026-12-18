@@ -407,17 +407,10 @@ p.prose { margin: 0 0 16px; }
 .example-btn { font-size: 0.875rem; padding: 8px 14px; min-height: 36px; }
 .example-credit { font-size: 0.8125rem; color: var(--secondary); }
 .tool-input-row { display: grid; gap: 12px; }
-/* The idle hint is a control on mobile: tapping it focuses the input
-   (Clarity session: visitors tapped the hint before the field). Button reset
-   only; .tool-status below keeps its look, and an underline marks it as
-   tappable so it never reads as plain text. */
+/* The idle hint is a <label for> the input (native tap-to-focus, no JS).
+   It keeps .tool-status's look, with an underline marking it as tappable so
+   it never reads as plain text. */
 .tool-hint {
-  background: none;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  font: inherit;
-  text-align: left;
   cursor: pointer;
   min-height: 24px;
   text-decoration: underline;
@@ -608,6 +601,12 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
     min-height: 60px;
     padding: 16px 20px;
     font-size: 1.125rem;
+  }
+  /* The hint is the field's label: give its tap target the 44px floor. */
+  .home-hero .tool-card .tool-hint {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
   }
 }
 .home-hero .hero-grid { gap: 16px; }
