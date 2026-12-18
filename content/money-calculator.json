@@ -1,9 +1,9 @@
 {
   "title": "YouTube Money Calculator – Estimate Channel Earnings",
-  "description": "Paste a channel's view counts or type your own and this youtube views to money calculator estimates dollar earnings across public RPM bands — a monthly and yearly range, labelled an unofficial estimate. No sign-up.",
+  "description": "Paste a channel or video link, or type your own monthly views, and this youtube views to money calculator estimates dollar earnings across public RPM bands — a monthly and yearly range, labelled an unofficial estimate. No sign-up.",
   "h1": "YouTube Money Calculator",
   "lastUpdated": "2026-12-17",
-  "heroText": "A monetization calculator for views: paste a channel's view counts or type your own, and an RPM band — low to high for the category — comes back as estimated dollar earnings, monthly and yearly, with the result downloadable as CSV. Every figure is labelled an unofficial estimate.",
+  "heroText": "A monetization calculator for views: paste a channel or video link — or type your own monthly view count — and an RPM band, low to high for the category, comes back as estimated dollar earnings, monthly and yearly, with the result downloadable as CSV. Every figure is labelled an unofficial estimate.",
   "ctas": [
     {
       "label": "Analyze a full channel",
@@ -20,7 +20,7 @@
     {
       "id": "tool",
       "title": "What you type, what you get",
-      "body": "The calculator needs only view counts — your own, or a channel's average views per video if you are checking a competitor's ballpark. Enter monthly views for a monthly estimate, or per-video views and an upload count for a yearly picture.",
+      "body": "Paste a channel or video link and the calculator reads that channel's public views for you — or type your own monthly views, or a competitor's average views per video for a ballpark. Enter monthly views for a monthly estimate, or per-video views and an upload count for a yearly picture.",
       "items": [
         {
           "title": "Monthly estimate",

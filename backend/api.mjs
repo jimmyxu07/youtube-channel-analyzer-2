@@ -1,7 +1,7 @@
 // /api routes for Youtube Channel Analyzer (backend contract). Fixed paths the
 // platform contract names: /api/analyze, /api/tracked, /api/pay/*, /api/auth/*,
 // and the site's contact store at POST /api/_site/contact.
-import { analyzeChannel } from "./analyze.mjs";
+import { analyzeChannel, basisFromChannelCard, resolveChannelInput, videoCard } from "./analyze.mjs";
 import { handleEvent } from "./events.mjs";
 import { handleGoogleStart, handleGoogleCallback, googleClientReady, currentAccount } from "./auth.mjs";
 import { ANONYMOUS, TIERS } from "./plans.mjs";
@@ -162,17 +162,52 @@ export async function handleApi(request, env) {
     }
   }
 
-  // --- The money calculator (tool-specs.json): typed monthly views in, an
-  // honest range out. It shares the analyze allowance table for rate-limiting
-  // (a visitor over their allowance cannot hammer it) but records nothing:
-  // an estimate is not a completed analysis and must not eat metered quota.
+  // --- The money calculator (tool-specs.json): a pasted channel/video link
+  // or typed monthly views in, an honest range out. It shares the analyze
+  // allowance table for rate-limiting (a visitor over their allowance cannot
+  // hammer it) but records nothing: an estimate is not a completed analysis
+  // and must not eat metered quota — the link path is unmetered the same way.
   if (path === "/api/estimate" && method === "POST") {
     const gate = await checkAllowance(env, request);
     if (gate.blocked) return gate.blocked;
     const body = await readJson(request);
-    const views = Number(body.monthly_views ?? body.views);
+    const link = typeof body.link === "string" ? body.link.trim() : "";
+    let basis = null;
+    if (link) {
+      try {
+        const resolved = resolveChannelInput(link);
+        if (!resolved) {
+          return errorJson(
+            422,
+            "link_unreadable",
+            "That doesn't look like a YouTube channel or video link. Paste the link, or type your monthly views below.",
+            gate.headers,
+          );
+        }
+        basis = resolved.videoId
+          ? await videoCard(resolved.videoId)
+          : basisFromChannelCard(await analyzeChannel(link, env));
+      } catch (error) {
+        const status = !error.status || error.status === 500 || error.status === 502 ? 422 : error.status;
+        const code = error.code === "channel_not_found" ? "channel_not_found" : error.code ?? "link_unreadable";
+        const detail =
+          error.detail ??
+          (code === "channel_not_found"
+            ? "No channel answers to that link. Check the spelling, or paste the channel ID."
+            : "Couldn't read public views from that link. Type your monthly views instead.");
+        return errorJson(status, code, detail, gate.headers);
+      }
+    }
+    const views = basis ? basis.monthlyViews : Number(body.monthly_views ?? body.views);
     if (!Number.isFinite(views) || views < 0 || views > 1e12) {
-      return errorJson(400, "invalid_views", "Enter the channel's monthly views as a number (0 or more).", gate.headers);
+      return errorJson(
+        400,
+        basis ? "no_view_basis" : "invalid_views",
+        basis
+          ? "Couldn't read enough public views from that link. Type your monthly views instead."
+          : "Enter the channel's monthly views as a number (0 or more).",
+        gate.headers,
+      );
     }
     const monthlyLow = Math.round((views / 1000) * bands.low);
     const monthlyHigh = Math.round((views / 1000) * bands.high);
@@ -186,6 +221,18 @@ export async function handleApi(request, env) {
         yearly_high: monthlyHigh * 12,
         rpm_basis: bands.basis,
         label: bands.label,
+        ...(basis
+          ? {
+              basis: {
+                kind: basis.kind,
+                title: basis.title,
+                monthly_views: basis.monthlyViews,
+                ...(basis.lifetimeViews != null ? { lifetime_views: basis.lifetimeViews } : {}),
+                ...(basis.published ? { published: basis.published } : {}),
+                ...(basis.source ? { source: basis.source } : {}),
+              },
+            }
+          : {}),
       },
       rate_limit: { limit: gate.limit, period: gate.periodName },
     }, 200, gate.headers);
