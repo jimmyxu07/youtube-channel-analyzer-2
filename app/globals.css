@@ -390,7 +390,6 @@ p.prose { margin: 0 0 16px; }
   background: var(--surface);
   border-radius: var(--radius);
   padding: 56px;
-  box-shadow: 0 12px 40px rgba(20, 33, 26, 0.12);
   display: grid;
   gap: 24px;
 }
