@@ -9,6 +9,10 @@ export function resolveChannelInput(raw) {
   if (!input) return null;
   const uc = input.match(/(UC[\w-]{22})/);
   if (uc) return { channelId: uc[1] };
+  // A single video link (watch?v=, youtu.be, /shorts/, /live/): the money
+  // calculator can read that video's public views directly.
+  const vid = input.match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/i);
+  if (vid) return { videoId: vid[1] };
   const handle = input.match(/@([\w.-]{3,40})/);
   if (handle) return { handle: handle[1] };
   // youtube.com/c/name or /user/name
@@ -118,11 +122,50 @@ async function similarChannels(title, selfId, key) {
 function rssUrl(resolved) {
   if (resolved.channelId) return `https://www.youtube.com/feeds/videos.xml?channel_id=${resolved.channelId}`;
   if (resolved.legacy) return `https://www.youtube.com/feeds/videos.xml?user=${encodeURIComponent(resolved.legacy)}`;
-  if (resolved.handle) return `https://www.youtube.com/feeds/videos.xml?user=${encodeURIComponent(resolved.handle)}`;
+  // No handle branch here: the feed's ?user= param only answers for true
+  // legacy usernames; a modern @handle fed to it can return an unrelated
+  // channel (verified: @MrBeast resolved to a 2006 channel with 3 videos).
+  // rssCard resolves a handle to its channel ID first.
   return null;
 }
 
+// Resolve a modern @handle to its channel ID from the public channel page's
+// canonical link. Returns null when the page cannot be read.
+async function resolveHandleId(handle) {
+  try {
+    const res = await fetch(`https://www.youtube.com/@${encodeURIComponent(handle)}`, {
+      headers: { "User-Agent": VIDEO_UA, "Accept-Language": "en-US,en;q=0.9" },
+      redirect: "follow",
+    });
+    if (!res.ok) return null;
+    const html = await res.text();
+    return (html.match(/rel="canonical" href="https:\/\/www\.youtube\.com\/channel\/(UC[\w-]{22})"/) ?? [])[1] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function parseFeedVideos(xml) {
+  return xml
+    .split("<entry>")
+    .slice(1)
+    .map((entry) => ({
+      videoId: (entry.match(/<yt:videoId>([^<]+)</) ?? [])[1] ?? null,
+      title: ((entry.match(/<title[^>]*>([^<]+)</) ?? [])[1] ?? "").trim(),
+      published: (entry.match(/<published>([^<]+)</) ?? [])[1] ?? null,
+      views: Number((entry.match(/views="(\d+)"/) ?? [])[1] ?? 0),
+    }))
+    .filter((v) => v.videoId);
+}
+
 async function rssCard(resolved) {
+  if (resolved.handle && !resolved.channelId) {
+    const channelId = await resolveHandleId(resolved.handle);
+    if (!channelId) {
+      throw Object.assign(new Error("channel_not_found"), { status: 404, code: "channel_not_found", detail: "No channel answers to that handle. Check the spelling, or paste the channel ID." });
+    }
+    resolved = { channelId };
+  }
   const url = rssUrl(resolved);
   if (!url) {
     throw Object.assign(new Error("channel_not_found"), { status: 404, code: "channel_not_found", detail: "This channel cannot be read without the YouTube Data API key." });
@@ -134,12 +177,7 @@ async function rssCard(resolved) {
   const xml = await res.text();
   const channelId = (xml.match(/<yt:channelId>([^<]+)<\/yt:channelId>/) ?? [])[1] ?? resolved.channelId ?? null;
   const title = ((xml.match(/<title[^>]*>([^<]+)<\/title>/) ?? [])[1] ?? "").replace(/^Uploads from /, "").trim() || null;
-  const videos = xml.split("<entry>").slice(1).map((entry) => ({
-    videoId: (entry.match(/<yt:videoId>([^<]+)</) ?? [])[1] ?? null,
-    title: ((entry.match(/<title[^>]*>([^<]+)</) ?? [])[1] ?? "").trim(),
-    published: (entry.match(/<published>([^<]+)</) ?? [])[1] ?? null,
-    views: Number((entry.match(/views="(\d+)"/) ?? [])[1] ?? 0),
-  })).filter((v) => v.videoId);
+  const videos = parseFeedVideos(xml);
   if (!videos.length && !channelId) {
     throw Object.assign(new Error("channel_not_found"), { status: 404, code: "channel_not_found", detail: "The uploads feed did not name a channel." });
   }
@@ -200,4 +238,134 @@ export async function analyzeChannel(input, env) {
     }
     throw error;
   }
+}
+
+// --- Money-calculator link basis: turn a pasted video link into a public
+// views basis the estimator can use. Reads the public watch page only; nothing
+// about the video is stored. ---
+
+const VIDEO_UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
+
+function linkError(code, detail, status = 422) {
+  throw Object.assign(new Error(code), { status, code, detail });
+}
+
+function decodeHtmlEntities(s) {
+  return s
+    .replace(/\\u0026/g, "&")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
+
+export async function videoCard(videoId) {
+  // oEmbed answers without a bot wall and names the video and its channel.
+  let oembed = null;
+  try {
+    const res = await fetch(
+      `https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D${encodeURIComponent(videoId)}&format=json`,
+      { headers: { "User-Agent": "Mozilla/5.0 (compatible; YoutubeChannelAnalyzer/1.0)" } },
+    );
+    if (res.ok) oembed = await res.json();
+  } catch {
+    // fall through to the public pages
+  }
+  let html = "";
+  try {
+    const res = await fetch(`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}&hl=en`, {
+      headers: { "User-Agent": VIDEO_UA, "Accept-Language": "en-US,en;q=0.9" },
+      redirect: "follow",
+    });
+    if (res.ok) html = await res.text();
+  } catch {
+    // fall through: nothing readable from the public page
+  }
+  const viewsMatch =
+    html.match(/itemprop="interactionCount" content="(\d+)"/) ?? html.match(/"viewCount":"(\d+)"/);
+  let lifetimeViews = viewsMatch ? Number(viewsMatch[1]) : null;
+  let published =
+    (html.match(/itemprop="datePublished" content="([\d-]{10})/) ??
+      html.match(/"publishDate":"([\d-]{10})/) ??
+      [])[1] ?? null;
+  let channel =
+    decodeHtmlEntities(
+      (html.match(/"ownerChannelName":"((?:[^"\\]|\\.)*)"/) ?? html.match(/"author":"((?:[^"\\]|\\.)*)"/) ?? [])[1] ?? "",
+    ).trim() || oembed?.author_name || null;
+  // No exact views from the watch page (it is often bot-walled): the channel's
+  // public uploads feed still carries this video's views and date when it is
+  // among the recent uploads.
+  if (!lifetimeViews || !published) {
+    const authorUrl = typeof oembed?.author_url === "string" ? oembed.author_url : null;
+    const handleFromUrl = authorUrl ? (authorUrl.match(/\/@([\w.-]+)/) ?? [])[1] ?? null : null;
+    const channelId =
+      (authorUrl?.match(/channel\/(UC[\w-]{22})/) ?? [])[1] ??
+      (handleFromUrl ? await resolveHandleId(handleFromUrl) : null);
+    if (channelId) {
+      try {
+        const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`, {
+          headers: { "User-Agent": "Mozilla/5.0 (compatible; YoutubeChannelAnalyzer/1.0)" },
+        });
+        if (res.ok) {
+          const entry = parseFeedVideos(await res.text()).find((v) => v.videoId === videoId);
+          if (entry) {
+            lifetimeViews = lifetimeViews || (entry.views > 0 ? entry.views : null);
+            published = published || entry.published;
+          }
+        }
+      } catch {
+        // fall through
+      }
+    }
+  }
+  if (!lifetimeViews || lifetimeViews <= 0) {
+    linkError("link_unreadable", "Couldn't read public views from that video link. Type your monthly views instead.");
+  }
+  const title =
+    decodeHtmlEntities(
+      ((html.match(/<meta name="title" content="([^"]*)"/) ?? [])[1] || "") || oembed?.title || "",
+    ).trim() || "This video";
+  const ageDays = published ? Math.max(1, (Date.now() - new Date(published).getTime()) / 86400000) : null;
+  const monthlyViews = ageDays ? Math.round((lifetimeViews / ageDays) * 30.44) : null;
+  return {
+    kind: "video",
+    videoId,
+    title,
+    channel,
+    lifetimeViews,
+    published,
+    monthlyViews,
+  };
+}
+
+// A channel link's estimate basis: average views per video times the upload
+// pace from the card; when the sample is too thin for that, the recent full
+// months of views (the current calendar month is still partial and excluded).
+export function basisFromChannelCard(card) {
+  const uploadsPerMonth = card.uploadsPerWeek ? card.uploadsPerWeek * 4.33 : null;
+  let monthly =
+    card.avgViewsPerVideo && uploadsPerMonth ? Math.round(card.avgViewsPerVideo * uploadsPerMonth) : null;
+  if (!monthly) {
+    const currentMonth = new Date().toISOString().slice(0, 7);
+    const recent = (card.monthlyViews ?? []).filter(
+      (m) => m.views != null && m.month !== currentMonth,
+    ).slice(-3);
+    monthly = recent.length
+      ? Math.round(recent.reduce((sum, m) => sum + m.views, 0) / recent.length)
+      : null;
+  }
+  if (!monthly || monthly <= 0) {
+    linkError(
+      "no_view_basis",
+      "Couldn't read enough public views from that channel to base an estimate on. Type your monthly views instead.",
+    );
+  }
+  return {
+    kind: "channel",
+    title: card.title ?? "This channel",
+    monthlyViews: monthly,
+    source: card.data_source === "rss_fallback" ? "rss_fallback" : card.source ?? "api",
+  };
 }

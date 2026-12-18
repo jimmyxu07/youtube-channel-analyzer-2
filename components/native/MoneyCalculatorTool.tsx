@@ -17,7 +17,24 @@ type Estimate = {
   yearly_high: number;
   rpm_basis: string;
   label: string;
+  basis?: {
+    kind: string;
+    title: string;
+    monthly_views: number;
+    lifetime_views?: number;
+    published?: string;
+    source?: string;
+  } | null;
 };
+
+// "1 Mar 2024" for the video basis line; falls back to the raw date.
+function formatDate(iso?: string): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime())
+    ? iso.slice(0, 10)
+    : d.toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" });
+}
 
 function money(n: number): string {
   return "$" + formatNumber(Math.round(n), "en");
@@ -40,12 +57,20 @@ function estimateCsv(est: Estimate, views: number): string {
     ["rpm_basis", est.rpm_basis],
     ["label", est.label],
     ["estimate_type", "unofficial estimate"],
+    ...(est.basis
+      ? [
+          ["basis_kind", est.basis.kind],
+          ["basis_title", est.basis.title],
+          ["basis_monthly_views", Math.round(est.basis.monthly_views)],
+        ]
+      : []),
   ];
   return rows.map((row) => row.map(cell).join(",")).join("\r\n");
 }
 
 export default function MoneyCalculatorTool({ strings }: { strings: UiStrings }) {
   const [views, setViews] = useState("100000");
+  const [link, setLink] = useState("");
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [status, setStatus] = useState<string | null>(null);
   const [result, setResult] = useState<Estimate | null>(null);
@@ -55,8 +80,10 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
     event.preventDefault();
     const attempt = taskAttempt("money-calculator");
     track("task_start", { tool: "money-calculator", attempt_id: attempt.id, retry: attempt.retry || undefined });
+    const linkValue = link.trim();
+    const usingLink = linkValue.length > 0;
     const parsed = Number(views.replace(/[,\s]/g, ""));
-    if (!views.trim() || !Number.isFinite(parsed)) {
+    if (!usingLink && (!views.trim() || !Number.isFinite(parsed))) {
       track("task_error", { tool: "money-calculator", attempt_id: attempt.id, reason: "invalid_input" });
       setState("error");
       setResult(null);
@@ -69,7 +96,7 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
       const res = await fetch("/api/estimate", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ monthly_views: parsed }),
+        body: JSON.stringify(usingLink ? { link: linkValue } : { monthly_views: parsed }),
       });
       const data = await res.json().catch(() => null);
       // The Worker wraps the payload as { ok, estimate: {...} } — unwrap it
@@ -80,7 +107,7 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
           : (data as Estimate | null);
       if (res.ok && est && typeof est.monthly_low === "number") {
         setResult(est);
-        setEntered(parsed);
+        setEntered(Math.round(est.basis?.monthly_views ?? parsed));
         track("task_complete", { tool: "money-calculator", attempt_id: attempt.id });
         setState("success");
         return;
@@ -88,7 +115,15 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
       track("task_error", { tool: "money-calculator", attempt_id: attempt.id, reason: data?.error?.code ?? "estimate_failed" });
       setState("error");
       setResult(null);
-      setStatus(res.status === 400 ? strings.mcInvalidValue : strings.mcErrorNetwork);
+      setStatus(
+        usingLink
+          ? data?.error?.code === "channel_not_found" || res.status === 404
+            ? strings.mcLinkNotFound
+            : strings.mcLinkUnreadable
+          : res.status === 400
+            ? strings.mcInvalidValue
+            : strings.mcErrorNetwork,
+      );
     } catch {
       track("task_error", { tool: "money-calculator", attempt_id: attempt.id, reason: "network_error" });
       setState("error");
@@ -97,7 +132,7 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
     }
   }
 
-  const ready = views.trim().length > 0;
+  const ready = link.trim().length > 0 || views.trim().length > 0;
 
   return (
     <section
@@ -110,6 +145,21 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
     >
       <div className="mc-grid">
         <form noValidate onSubmit={run}>
+          <label className="field-label" htmlFor="money-link">
+            {strings.mcLinkLabel}
+          </label>
+          <input
+            id="money-link"
+            className="input"
+            type="text"
+            inputMode="url"
+            data-tool-input="link"
+            value={link}
+            onChange={(e) => setLink(e.target.value)}
+            placeholder={strings.mcLinkPlaceholder}
+            autoComplete="off"
+          />
+          <p className="estimate-note">{strings.mcLinkHelper}</p>
           <label className="field-label" htmlFor="money-views">
             {strings.mcViewsLabel}
           </label>
@@ -170,7 +220,21 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
                   </div>
                 </div>
                 <p className="estimate-note">
-                  {formatMessage(strings.mcViewsLine, { views: formatNumber(entered ?? 0, "en") })}
+                  {result.basis
+                    ? result.basis.kind === "video"
+                      ? formatMessage(strings.mcBasisVideoLine, {
+                          title: result.basis.title,
+                          views: formatNumber(Math.round(result.basis.lifetime_views ?? 0), "en"),
+                          date: formatDate(result.basis.published),
+                          monthly: formatNumber(Math.round(result.basis.monthly_views), "en"),
+                        })
+                      : formatMessage(strings.mcBasisChannelLine, {
+                          title: result.basis.title,
+                          views: formatNumber(Math.round(result.basis.monthly_views), "en"),
+                          source:
+                            result.basis.source === "rss_fallback" ? strings.mcSourceRss : strings.mcSourceApi,
+                        })
+                    : formatMessage(strings.mcViewsLine, { views: formatNumber(entered ?? 0, "en") })}
                 </p>
                 <p className="estimate-note">{result.rpm_basis}</p>
                 <p className="estimate-note">{result.label}</p>
@@ -183,6 +247,11 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
                     onClick={() => track("export", { format: "csv", tool: "money-calculator" })}
                   >
                     {strings.mcDownloadCsv}
+                  </a>
+                </p>
+                <p className="tool-status">
+                  <a className="quiet-link" href="/">
+                    {strings.mcAnalyzeCta}
                   </a>
                 </p>
               </div>

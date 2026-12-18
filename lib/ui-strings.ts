@@ -148,6 +148,16 @@ const primary = {
   mcTableColViews: "Monthly views",
   mcTableColMonth: "Month, low – high",
   mcTableColYear: "Year, low – high",
+  mcLinkLabel: "Channel or video link (optional)",
+  mcLinkPlaceholder: "https://www.youtube.com/@channel or a video URL",
+  mcLinkHelper: "Paste a channel or video link and the estimator reads its public views for you — or leave it empty and type monthly views below.",
+  mcBasisChannelLine: "Based on {views} monthly views read from {title} ({source}).",
+  mcBasisVideoLine: "{views} views on “{title}” since {date} — averaged to about {monthly} views a month.",
+  mcLinkNotFound: "No channel answers to that link. Check the spelling, or paste the channel ID.",
+  mcLinkUnreadable: "Couldn't read public views from that link. Type your monthly views instead and estimate again.",
+  mcSourceApi: "YouTube Data API",
+  mcSourceRss: "the channel's public uploads feed",
+  mcAnalyzeCta: "Run the full channel analysis",
 };
 
 export type UiStringKey = keyof typeof primary;
