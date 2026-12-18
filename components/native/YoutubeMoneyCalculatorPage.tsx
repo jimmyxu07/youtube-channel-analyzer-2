@@ -95,7 +95,7 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
               </div>
               {worked ? (
                 <div id={worked.id}>
-                  <h2 className="title-md">{worked.title}</h2>
+                  <h2 className="aside-title">{worked.title}</h2>
                   <div className="prose">{renderRich(worked.body)}</div>
                   {worked.table ? <TableFigure table={worked.table} /> : null}
                   {worked.aside ? <p className="fine">{renderRich(worked.aside)}</p> : null}
