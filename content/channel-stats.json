@@ -145,6 +145,71 @@
       ]
     },
     {
+      "id": "worked-example",
+      "title": "A worked example: MrBeast, checked by hand",
+      "body": "Every definition above lands better on a real channel you can recheck yourself, so here is the platform's largest one. MrBeast's public profile shows all three inputs the arithmetic needs, read on 2026-12-20 through the [public data interface](https://developers.google.com/youtube/v3/getting-started) - the same source the analyzer uses. Totals rise every day, so your own check will read larger than these; the divisions are what stay the same. One caution first: YouTube rounds public subscriber counts to three figures, so 531,000,000 is YouTube's own rounded report rather than a live tally. Then redo the arithmetic on whatever the profile shows today: divide total views by uploads for the average, divide that average by the subscriber count for views per subscriber, and divide uploads by the months since February 2012 for the pace. The 0.28 views per subscriber is the instructive result. It sits below the 1.0 rule of thumb on the biggest channel there is, because even an average of 147 million views per video cannot reach all 531 million subscribers once, let alone each month - which is exactly why the definitions above say to read that stat beside similar channels, never as a grade on its own. To see this same arithmetic run on any channel, paste its link into the [free analyzer](/), and [how to analyze a YouTube channel](/how-to-analyze-a-youtube-channel/) walks the full method step by step.",
+      "table": {
+        "caption": "MrBeast: the public numbers and the divisions they feed",
+        "lastCheckedAt": "2026-12-20",
+        "columns": [
+          "Number",
+          "Value",
+          "The division behind it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Subscribers",
+              "531,000,000",
+              "As YouTube reports it - the public figure is rounded to three figures"
+            ]
+          },
+          {
+            "cells": [
+              "Total views",
+              "150,800,331,599",
+              "As the channel's public profile reports it"
+            ]
+          },
+          {
+            "cells": [
+              "Uploads",
+              "1,024",
+              "Videos on the public profile; channel opened 2012-02-20"
+            ]
+          },
+          {
+            "cells": [
+              "Average views per video",
+              "≈ 147,265,949",
+              "150,800,331,599 ÷ 1,024 = 147,265,948.8"
+            ]
+          },
+          {
+            "cells": [
+              "Views per subscriber",
+              "≈ 0.28",
+              "147,265,949 ÷ 531,000,000 = 0.277"
+            ]
+          },
+          {
+            "cells": [
+              "Upload pace",
+              "≈ 5.8 a month",
+              "1,024 ÷ 178 months ≈ one video every 5 days"
+            ]
+          },
+          {
+            "cells": [
+              "Average subscriber growth",
+              "≈ 35.8 million a year",
+              "531,000,000 ÷ 14.8 years"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "faq",
       "title": "Questions about channel stats",
       "body": "Four things visitors ask that the definitions above do not settle."
