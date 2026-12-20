@@ -30,7 +30,10 @@
   --bad-soft: #f6dfdb;
   --radius: 14px;
   --radius-control: 8px;
-  --measure: 66ch;
+  /* Prose measure in rendered characters: 66ch of this face measures ~78 body
+     characters per line, above the 45–75 comfort band, so the column is set
+     narrower in ch to land at ~65–70 rendered characters a line. */
+  --measure: 58ch;
   --measure-head: 44rem;
   --max-width: 1120px;
   --space-related: 16px;
@@ -617,7 +620,8 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 .hero-head h1 {
   margin: 0 auto;
   text-align: center;
-  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  /* The kit's standard display size for the page's h1, not a smaller local clamp. */
+  font-size: var(--text-display);
   max-width: var(--measure-head);
 }
 .hero-under { text-align: center; }
