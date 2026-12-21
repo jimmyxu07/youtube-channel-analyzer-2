@@ -46,6 +46,9 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
     (s) => !["worked-example", "faq", "start-estimating"].includes(s.id),
   );
   const sideCta = (copy.ctas ?? []).find((c) => c.href !== "/youtube-money-calculator/");
+  // These two carry short term/definition trios: they read as a ruled list,
+  // not another equal-card grid (design-tell finding on the money page).
+  const listItems = new Set(["estimate-limits", "social-blade-rpm"]);
 
   return (
     <SiteChrome config={chrome}>
@@ -100,6 +103,24 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
                   {worked.table ? <TableFigure table={worked.table} /> : null}
                   {worked.aside ? <p className="fine">{renderRich(worked.aside)}</p> : null}
                 </div>
+              ) : null}
+            </div>
+          </section>
+        ) : listItems.has(section.id) ? (
+          <section className="section" id={section.id} key={section.id}>
+            <div className="container prose-lead">
+              <h2 className="title-md">{section.title}</h2>
+              <div className="prose">{renderRich(section.body)}</div>
+              {section.aside ? <p className="fine">{renderRich(section.aside)}</p> : null}
+              {section.items?.length ? (
+                <ul className="fact-list">
+                  {section.items.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong>
+                      <p>{renderRich(item.body)}</p>
+                    </li>
+                  ))}
+                </ul>
               ) : null}
             </div>
           </section>

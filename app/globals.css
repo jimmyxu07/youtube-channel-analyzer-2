@@ -661,6 +661,21 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 }
 .row-aside { background: var(--surface-alt); border-radius: var(--radius); padding: 24px; }
 .aside-title { font-family: "Schibsted Grotesk", sans-serif; font-size: var(--type-heading); margin: 0 0 12px; }
+/* The limits note as a full-width callout: led as a 1fr aside beside the
+   2fr steps it left 225px of empty column (1440 finding), so the short note
+   now shares one wide strip with the title instead. */
+.row-aside-wide {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 12px 48px;
+  align-items: center;
+}
+.row-aside-wide .prose { max-width: none; margin: 0; }
+.row-aside-wide .aside-title { margin: 0; }
+@media (max-width: 860px) {
+  .row-aside-wide { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
 
 /* The closing row returns the visitor to the tool (draft: .ss-closing).
    Same two tracks as .row-split, so the second column sits on the same
@@ -730,6 +745,23 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 .item-glyph { display: block; margin-bottom: 12px; color: var(--accent); }
 .item-card h3 { font-size: var(--type-heading); margin-bottom: 8px; }
 .item-card p { margin: 0; color: var(--text-muted); }
+/* The ruled-list form for short item trios (design-tell finding: four
+   sections of the money page were equal-card grids; two keep their facts
+   but lead with the term over a ruled list instead of another card). */
+.fact-list {
+  list-style: none;
+  margin: 24px auto 0;
+  padding: 0;
+  max-width: calc(76ch + 44px);
+}
+.fact-list li {
+  margin: 0;
+  padding: 14px 0 14px 22px;
+  border-top: 1px solid var(--line);
+}
+.fact-list li:last-child { border-bottom: 1px solid var(--line); }
+.fact-list strong { display: block; font-size: var(--type-heading); margin-bottom: 4px; }
+.fact-list p { margin: 0; color: var(--text-muted); }
 
 .rpm-figure { margin: 40px 0 0; }
 .rpm-figure figcaption { font-weight: 600; }

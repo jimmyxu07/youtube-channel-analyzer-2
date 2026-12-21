@@ -30,8 +30,16 @@
     {
       "id": "what-refunds-do-not-cover",
       "title": "What a refund does not cover",
-      "body": "Cancelling a plan stops the next charge and keeps your remaining analyses until the paid period ends; that is not a refund situation and needs no request. A refund also cannot undo results you already received: the tool's numbers come from public channel data, and the estimated earnings range is a labelled unofficial estimate based on public RPM ranges, not a promise of what a channel is paid. An estimate that differs from a channel's actual revenue is not grounds for a refund.",
+      "body": "Cancelling a plan stops the next charge and keeps your remaining analyses until the paid period ends; that is not a refund situation and needs no request.",
       "items": [
+        {
+          "title": "Results you already received",
+          "body": "A refund cannot undo results you already received: the tool's numbers come from public channel data."
+        },
+        {
+          "title": "The estimate is not a promise",
+          "body": "The estimated earnings range is a labelled unofficial estimate based on public RPM ranges, not a promise of what a channel is paid. An estimate that differs from a channel's actual revenue is not grounds for a refund."
+        },
         {
           "title": "Cancelling instead",
           "body": "You can cancel any time from your account; the plan stays active to the end of the period you paid for."

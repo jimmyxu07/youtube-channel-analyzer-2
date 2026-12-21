@@ -105,28 +105,28 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         </section>
       ) : null}
 
-      {/* How it works (steps) beside the limits note — one split row. */}
+      {/* How it works (steps), with the limits note as a full-width callout
+          beneath: as a 1fr aside beside the 2fr steps it left 225px of empty
+          column (1440 finding), so the short note now leads its own row. */}
       {how ? (
         <section className="section-tight" id={how.id}>
-          <div className={limits ? "container row-split" : "container"}>
-            <div>
-              <h2 className="title-md">{how.title}</h2>
-              <div className="prose">{renderRich(how.body)}</div>
-              {how.steps?.length ? (
-                <ol className="steps">
-                  {how.steps.map((step) => (
-                    <li key={step.title}>
-                      <div>
-                        <strong>{step.title}</strong>
-                        <p>{renderRich(step.body)}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              ) : null}
-            </div>
+          <div className="container">
+            <h2 className="title-md">{how.title}</h2>
+            <div className="prose">{renderRich(how.body)}</div>
+            {how.steps?.length ? (
+              <ol className="steps">
+                {how.steps.map((step) => (
+                  <li key={step.title}>
+                    <div>
+                      <strong>{step.title}</strong>
+                      <p>{renderRich(step.body)}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
             {limits ? (
-              <aside className="row-aside" id={limits.id}>
+              <aside className="row-aside row-aside-wide" id={limits.id}>
                 <h2 className="aside-title">{limits.title}</h2>
                 <div className="prose prose-quiet">{renderRich(limits.body)}</div>
               </aside>
