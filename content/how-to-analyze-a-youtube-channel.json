@@ -1,6 +1,6 @@
 {
   "title": "How to Analyze a YouTube Channel (Free, No Sign-Up)",
-    "description": "Get a step-by-step YouTube channel analysis with the free analyzer: health card, upload cadence, outlier videos and an earnings range. No sign-up.",
+  "description": "Get a step-by-step YouTube channel analysis with the free analyzer: health card, upload cadence, outlier videos and an earnings range. No sign-up.",
   "h1": "How to Analyze a YouTube Channel",
   "lastUpdated": "2026-12-14",
   "heroText": "Analyzing a YouTube channel means reading several numbers together - reach, engagement, growth and earnings signals - and ending with a verdict you can act on: is this channel rising, stalling or declining, and what is worth learning from it. This guide walks through each signal in order, then shows you how to run the whole analysis on any channel in a few seconds with the free analyzer.",
@@ -75,6 +75,29 @@
         {
           "title": "Act on the verdict",
           "body": "Use the card to make the call: study a rising channel's recent uploads, note what a declining one stopped doing, or rerun the card in a month to see which way your own channel is moving. For where YouTube's own reports live and how to read a competitor's channel from its public numbers, see the [YouTube analytics guide](/youtube-analytics/)."
+        }
+      ]
+    },
+    {
+      "id": "from-readings-to-fixes",
+      "title": "From health-card readings to fixes",
+      "body": "A reading only earns its place once it names a change. The analyzer's health card does not stop at a verdict: each of its readings - upload cadence, outlier videos, growth, similar channels - points at one concrete move. This is the part most guides skip: they tell you how to analyze a YouTube channel, then leave you holding numbers with no next step. Below, the readings that most often need action are translated into the actionable improvements they call for, in the order you should run them.",
+      "steps": [
+        {
+          "title": "Upload cadence slipping? Set a pace you can hold",
+          "body": "The card's upload-cadence reading flags a broken publishing rhythm: uploads that stopped, doubled up, or stretch longer apart each time. The fix is not more volume - it is a schedule you will actually keep. Look back over the last three months and pick the busiest cadence you never broke - one video a week, or one every two weeks - and commit to that for the next eight weeks. Batch-record two videos before you publish anything, so one busy week cannot break the streak. A pace you hold beats an ambitious one you abandon, for the audience and for the algorithm alike."
+        },
+        {
+          "title": "Per-video views falling? Mine the outliers for topics and titles",
+          "body": "When the card's outlier-videos reading shows recent uploads sitting under the channel's own average, the fix is already in the data: the uploads that once broke the range. Open each high-side outlier and write down what it shares - the topic, the promise in the title, the thumbnail, the format - then make the next four uploads from that pattern instead of from fresh guesses. Outliers are the only topic research already proven on your own audience, and reshaping new videos in their image is the fastest way to lift a falling per-video average."
+        },
+        {
+          "title": "Subscribers rising while views stall? Check the old videos and your funnels",
+          "body": "The card's growth reading puts subscribers and total views side by side, and the combination is the tell: a subscriber count that climbs while per-video views stay flat means new people are arriving without watching. Find where they land - usually an old video or one breakout upload still collecting subscribers. Open those entry videos and make sure what a viewer sees next leads somewhere: end screens pointing at your best recent upload, a pinned comment with a next step, playlists that group the topic together. Fixing the funnel turns the subscribers the channel already gains into the views the card says are missing."
+        },
+        {
+          "title": "Two weeks after the fix, run the analysis again and compare",
+          "body": "Growth strategies only prove themselves with a before-and-after, and the card gives you one: run the same analysis again after two weeks and put the new readings next to the old card. Cadence keeps its streak or breaks it; the per-video average moves toward or away from the outlier band; the growth line shows whether the fixed funnel turned subscribers into views. Where a reading still flags the channel, compare your trajectory against the similar channels the card lists at your size, and change one thing at a time rather than all of them at once. When you are ready to start, run a free [youtube channel analysis](/) on the home tool and follow the card."
         }
       ]
     }
