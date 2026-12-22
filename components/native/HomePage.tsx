@@ -129,6 +129,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <aside className="row-aside row-aside-wide" id={limits.id}>
                 <h2 className="aside-title">{limits.title}</h2>
                 <div className="prose prose-quiet">{renderRich(limits.body)}</div>
+                {limits.table ? <TableFigure table={limits.table} /> : null}
               </aside>
             ) : null}
           </div>

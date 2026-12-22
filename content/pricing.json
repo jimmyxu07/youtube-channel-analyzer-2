@@ -133,8 +133,8 @@
     },
     {
       "id": "trust",
-      "title": "Paid plans, coming soon",
-      "body": "Buying is not open yet: paid plans are marked Coming soon on this page and no charge can be made today. The [refund policy](/refund/) already sets the terms that will apply once checkout opens."
+      "title": "Clear terms, honest numbers",
+      "body": "Checkout is live on this page: the plan buttons open a hosted checkout, and the [refund policy](/refund/) states when money comes back."
     }
   ],
   "faq": [
@@ -144,7 +144,7 @@
     },
     {
       "question": "Can I cancel my subscription?",
-      "answer": "Yes, anytime, from your account. Cancelling stops the next charge and keeps your plan active until the end of the period you already paid for. The [refund policy](/refund/) spells out when a cancelled period is refunded."
+      "answer": "Yes, anytime. Sign in on this page and open Manage subscription under the plans — the billing portal for this site — where you can view invoices and cancel. Cancelling stops the next charge and keeps your plan active until the end of the period you already paid for. The [refund policy](/refund/) spells out when a cancelled period is refunded."
     },
     {
       "question": "Do I get a refund?",
@@ -156,7 +156,7 @@
     },
     {
       "question": "Which payment methods work?",
-      "answer": "None yet — buying is not open, so no payment can be made today. When checkout opens it will take card, Apple Pay, Google Pay and Link through a hosted checkout: yearly plans charging once for twelve months, monthly plans on the same date each month."
+      "answer": "Card, Apple Pay, Google Pay and Link, through a hosted checkout: yearly plans charging once for twelve months, monthly plans on the same date each month."
     }
   ],
   "schema": {

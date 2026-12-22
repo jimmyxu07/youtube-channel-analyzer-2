@@ -43,12 +43,18 @@ export const TIERS = {
 // Checkout ladder ids the pages link: /api/pay/checkout?plan=<ladder id>
 export const LADDER = ["pro", "pro-annual", "studio", "studio-annual"];
 
-// plan=pro&billing=annual ≡ plan=pro-annual. billing: monthly (default) |
-// annual | yearly. Returns {tier, period} or null for an unknown plan.
+// plan=pro&billing=annual ≡ plan=pro-annual: a -annual ladder id already
+// implies the yearly period, so the pricing page's /api/pay/checkout?plan=pro-annual
+// link charges the yearly product with no billing parameter at all.
+// billing: monthly (default) | annual | yearly; it can upgrade but never
+// downgrade a -annual id. Returns {tier, period} or null for an unknown plan.
 export function resolveCheckoutTier(plan, billing) {
   const raw = String(plan ?? "").trim();
   const bill = String(billing ?? "monthly").trim();
-  const period = bill === "annual" || bill === "yearly" ? "yearly" : "monthly";
+  const period =
+    raw === "pro-annual" || raw === "studio-annual" || bill === "annual" || bill === "yearly"
+      ? "yearly"
+      : "monthly";
   if (raw === "pro" || raw === "pro-annual") return { tier: "pro", period };
   if (raw === "studio" || raw === "studio-annual") return { tier: "studio", period };
   return null;

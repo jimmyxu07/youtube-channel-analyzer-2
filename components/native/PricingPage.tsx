@@ -90,6 +90,20 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
       })
       .catch(() => {});
   }, []);
+  // Buying is open only while the payment platform's keys and this site's
+  // product catalog are both bound: the Worker's /api/pay/status says so.
+  // Null until the answer comes back, so the served HTML always carries the
+  // checkout links; hydration only disables them when buying is not
+  // connected yet (no navigation, no charge can start).
+  const [payReady, setPayReady] = useState<boolean | null>(null);
+  useEffect(() => {
+    fetch("/api/pay/status")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { keysBound?: boolean; productsReady?: boolean } | null) => {
+        if (d) setPayReady(Boolean(d.keysBound && d.productsReady));
+      })
+      .catch(() => {});
+  }, []);
   // Sections render in the content file's own order; each block maps to its
   // position so a Studio reorder moves the page with it.
   const [plansSec, billingSec, comparison, trust] = copy.sections;
@@ -174,17 +188,44 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                           {strings.pricingFreeCta}
                         </a>
                       ) : (
-                        // Buying is not open yet (the payment platform's live
-                        // keys are not saved), so a paid card carries no
-                        // checkout control or /api/pay link; the plan stays
-                        // visible as "Coming soon" until buying turns on.
-                        <span className="plan-note plan-soon">Coming soon</span>
+                        // Both billing sets stay in the HTML; the toggle only
+                        // switches which one shows. The ladder id (plan=pro-annual)
+                        // charges the yearly product directly.
+                        (["monthly", "annual"] as const).map((period) => {
+                          const planId = period === "annual" ? `${tier.id}-annual` : tier.id;
+                          const disabled = payReady === false;
+                          return (
+                            <a
+                              key={planId}
+                              className={disabled ? "btn btn-outline" : "btn btn-primary"}
+                              href={`/api/pay/checkout?plan=${planId}`}
+                              data-shipsite-checkout
+                              data-product={planId}
+                              data-pay-ready={disabled ? "false" : "true"}
+                              hidden={billing !== period}
+                              aria-disabled={disabled || undefined}
+                              onClick={disabled ? (e) => e.preventDefault() : undefined}
+                            >
+                              {tier.id === "pro" ? strings.pricingCardCtaPro : strings.pricingCardCtaStudio}
+                            </a>
+                          );
+                        })
                       )}
                     </p>
                   </article>
                 );
               })}
             </div>
+            {/* Every subscriber must be able to find the cancel path without
+                signing in first: /api/pay/portal signs the visitor in itself
+                and opens the billing portal (QA: checkout-manage-missing). */}
+            <p className="fine manage-sub">
+              Already on a paid plan?{" "}
+              <a href="/api/pay/portal" data-shipsite-billing-portal>
+                Manage subscription
+              </a>{" "}
+              opens the billing portal — sign in, then view invoices or cancel your plan there.
+            </p>
           </div>
         </section>
       ) : null}

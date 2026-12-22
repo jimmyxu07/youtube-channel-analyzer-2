@@ -70,7 +70,7 @@
       "steps": [
         {
           "title": "RPM, not CPM",
-          "body": "CPM is what advertisers bid; RPM is what lands with the creator per thousand monetized views. The calculator works in RPM because that is the number a creator actually sees."
+          "body": "CPM is what advertisers bid before YouTube's cut; RPM is the number the calculator works in, because it is the one a payout plan actually needs."
         },
         {
           "title": "Ranges, not single figures",
@@ -122,6 +122,16 @@
       "id": "how-to-use",
       "title": "Four steps with the calculator",
       "body": "Nothing to configure — the calculator has one input and one result. Run it once for a single upload or once for the whole channel: the youtube view to money calculator arithmetic is the same either way. Four steps and the range is on screen.",
+      "table": {
+        "caption": "Where the views you type in come from",
+        "columns": ["The number you need", "Where to read it"],
+        "rows": [
+          { "cells": ["Your channel, last 28 days", "YouTube Studio → Analytics → Overview → Views"] },
+          { "cells": ["Another public channel", "Average views on its recent uploads × uploads per month"] },
+          { "cells": ["A single video's take", "Views on that video × your uploads per month"] },
+          { "cells": ["A closer range", "Count only views on monetized uploads"] }
+        ]
+      },
       "steps": [
         { "title": "Find your monthly views", "body": "YouTube Studio → Analytics → Overview shows Views for the last 28 days. For another channel, read the average views on its recent uploads and multiply by uploads per month." },
         { "title": "Type the number in", "body": "Paste it into the Monthly views box above — commas are fine. Any count works, from one video's views to a year of channel traffic." },
@@ -143,19 +153,23 @@
       "id": "social-blade-what",
       "title": "What Social Blade gives you",
       "body": "Social Blade is the best-known public stats site for YouTube channels: paste a channel's handle and it shows subscriber history, daily view gains, a letter grade and — the part creators look for — a social blade youtube money calculator reading: an estimated earnings range for the channel. That range comes from a wide public CPM bracket, roughly $0.25 to $4.00 per 1,000 views, applied to the channel's monthly views. It answers one question fast — how big is this channel, roughly, in dollars — for any public channel, without signing in. What it does not do is narrow the number for your niche: one band covers finance channels and vlogs alike, because it reads the view count, not what the videos are about.",
-      "items": [
-        { "title": "Public stats", "body": "Subscriber and view history for any public channel, no sign-in needed." },
-        { "title": "A letter grade", "body": "Channels are graded on growth consistency — a quick feel for cadence, not for money." },
-        { "title": "One earnings range", "body": "An estimate built from roughly $0.25–$4.00 CPM — one band for every niche on the platform." }
-      ]
+      "table": {
+        "caption": "What Social Blade shows, and what each part is for",
+        "columns": ["What it shows", "What it is for"],
+        "rows": [
+          { "cells": ["Public stats", "Subscriber and view history for any public channel, no sign-in needed."] },
+          { "cells": ["A letter grade", "A quick feel for growth cadence — not for money."] },
+          { "cells": ["One earnings range", "An estimate built from roughly $0.25–$4.00 CPM — one band for every niche on the platform."] }
+        ]
+      }
     },
     {
       "id": "social-blade-rpm",
       "title": "The same question, our way: RPM bands",
-      "body": "This social blade money calculator alternative answers the same question with RPM instead of CPM. CPM is what advertisers bid before YouTube's cut; RPM is what lands with the creator per thousand monetized views — the number a payout plan actually needs. Paste your monthly views into the calculator above — or a single video's views multiplied by your uploads per month — and the calculator returns monthly and yearly income ranges from the public RPM bands, stamped as an unofficial estimate, with the result downloadable as CSV for your planning sheet.",
+      "body": "This social blade money calculator alternative answers the same question with RPM instead of CPM. Paste your monthly views into the calculator above — or a single video's views multiplied by your uploads per month — and the calculator returns monthly and yearly income ranges from the public RPM bands, stamped as an unofficial estimate, with the result downloadable as CSV for your planning sheet.",
       "items": [
-        { "title": "RPM bands, not CPM", "body": "The creator-side number: what your channel keeps per 1,000 monetized views, after YouTube's share." },
-        { "title": "Your niche narrows it", "body": "Finance, business and tech read near the top of the band; vlogs and entertainment near the bottom." },
+        { "title": "RPM bands, not CPM", "body": "What your channel keeps after YouTube's share, low to high — not the advertiser's bid." },
+        { "title": "Your niche narrows it", "body": "Slide the range toward the niche table above before you budget against it." },
         { "title": "CSV out", "body": "The estimate downloads as a standard CSV file, so the range and its RPM basis travel with your plan." }
       ]
     },
@@ -177,11 +191,15 @@
     {
       "id": "social-blade-planning",
       "title": "Which number to plan with",
-      "body": "Use each reading for what it is good at. A social blade earnings estimate is a scale check: fast, handle-only, and good for telling whether a channel's ad money runs in the tens, hundreds or thousands of dollars a month. It is too wide to budget against — the same 100,000 monthly views can read as $300 a year or $4,800. For planning — when the channel can quit the day job, what a sponsorship is worth, whether an upload cadence pays — enter the views in the calculator above, slide the RPM range toward your niche with the table higher up the page, and download the CSV so the range and its assumptions sit in your own planning sheet.",
-      "items": [
-        { "title": "Scale check: Social Blade", "body": "Right tool when the question is how big the channel is, not what it pays the rent." },
-        { "title": "Budget line: the RPM range", "body": "Right tool when the question is a decision — quit, sponsor, cadence — and the range needs to be tight." }
-      ]
+      "body": "Use each reading for what it is good at. A social blade earnings estimate is a scale check: fast, handle-only, and good for telling whether a channel's ad money runs in the tens, hundreds or thousands of dollars a month. It is too wide to budget against — one wide CPM band turned loose on your views can move the answer by thousands of dollars a year. For planning — when the channel can quit the day job, what a sponsorship is worth, whether an upload cadence pays — enter the views in the calculator above, slide the RPM range toward your niche with the table higher up the page, and download the CSV so the range and its assumptions sit in your own planning sheet.",
+      "table": {
+        "caption": "Which reading for which job",
+        "columns": ["The question you are answering", "Reach for"],
+        "rows": [
+          { "cells": ["How big is this channel?", "Social Blade's estimate — a fast scale check that runs on the handle alone"] },
+          { "cells": ["A decision: quit, sponsorship, upload cadence", "The RPM range from the calculator above, slid toward your niche and tight enough to budget against"] }
+        ]
+      }
     },
     {
       "id": "faq",
