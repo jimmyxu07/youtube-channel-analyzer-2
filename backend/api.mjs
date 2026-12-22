@@ -291,30 +291,41 @@ export async function handleApi(request, env) {
     return json({ ok: true, limit });
   }
 
-  // --- Plans: the numbers the site states, the caller's own meter, and
-  // ?session_id= for the checkout's return lookup. ---
+  // --- Plans: the public catalog, the caller's own meter, and ?session_id=
+  // for the checkout's return lookup. A caller without a verified session
+  // (a cookie-free visitor) is told only the free plan and the public
+  // limits; buyer identity and private grants stay behind verification. ---
   if (path === "/api/pay/plan" && method === "GET") {
+    // The public catalog: every tier's numbers, the same ones the pricing
+    // page states. Public for every caller; nothing in it names a buyer.
+    const plans = Object.values(TIERS).map((t) => ({
+      id: t.id,
+      label: t.label,
+      price: { monthly: t.priceMonthly, annual: t.priceYearly },
+      analyses: { limit: t.analysesPerMonth, period: "month" },
+      limits: {
+        analyses_per_month: t.analysesPerMonth,
+        tracked_channels: t.trackedChannels,
+        report_cards_per_month: t.reportCardsPerMonth,
+        csv_export: t.csvExport,
+      },
+    }));
+
+    // The checkout return's lookup: answers only whether that checkout was
+    // paid and which tier it grants (the same answer on any device) — never
+    // the buyer's identity, meter or other private entitlement.
     const sessionId = url.searchParams.get("session_id") ?? "";
     if (sessionId && env.DB) {
       try {
         const order = await env.DB.prepare("SELECT status, tier_id FROM orders WHERE provider_ref = ?").bind(sessionId).first();
         const tierId = String(order?.tier_id ?? "").split(":")[0];
-        const paidTier = order && order.status === "completed" ? TIERS[tierId] : null;
-        if (paidTier) {
-          // The webhook may not have landed yet: the just-paid buyer's own
-          // meter answers with the new tier and a fresh month period.
-          const now = new Date();
-          return json({
-            tier: paidTier.id,
-            analyze_remaining: paidTier.analysesPerMonth,
-            analyze_allowance: paidTier.analysesPerMonth,
-            resets_at: new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toISOString(),
-          });
-        }
+        const paid = Boolean(order && order.status === "completed" && TIERS[tierId]);
+        return json({ ok: true, status: paid ? "active" : "unpaid", paid, plan: paid ? tierId : null }, 200);
       } catch {
         return errorJson(503, "storage_unavailable", "The plan record is not connected right now.");
       }
     }
+
     const gate = await checkAllowance(env, request);
     const { account, tier } = await callerPlan(env, request);
     const limit = account ? tier.analysesPerMonth : ANONYMOUS.analysesPerDay;
@@ -333,11 +344,26 @@ export async function handleApi(request, env) {
     const resetsAt = account
       ? new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toISOString()
       : new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1)).toISOString();
+    const planTier = account ? tier : TIERS.free;
     return json({
-      tier: account ? tier.id : "anonymous",
+      ok: true,
+      paid: Boolean(account && tier && tier.id !== "free"),
+      plan: planTier.id,
+      tier: planTier.id,
       analyze_remaining: Math.max(0, limit - used),
       analyze_allowance: limit,
       resets_at: resetsAt,
+      period: account ? "month" : "day",
+      used: { analyses: used },
+      limits: account
+        ? {
+            analyses_per_month: planTier.analysesPerMonth,
+            tracked_channels: planTier.trackedChannels,
+            report_cards_per_month: planTier.reportCardsPerMonth,
+            csv_export: planTier.csvExport,
+          }
+        : { analyses_per_day: ANONYMOUS.analysesPerDay },
+      plans,
     }, 200, gate.headers);
   }
 
