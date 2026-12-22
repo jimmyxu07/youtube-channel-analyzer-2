@@ -296,6 +296,60 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/youtube-analytics/",
+      "contentKey": "youtube-analytics",
+      "title": "YouTube Analytics: Where to Look & What Metrics Mean",
+      "description": "Where YouTube's own analytics live, what each metric really measures, and how to read any competitor channel's public data — free, no sign up.",
+      "index": true,
+      "canonical": "/youtube-analytics/",
+      "navLabel": "Analytics guide",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/youtube-analytics/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/youtube-subscriber-count/",
+      "contentKey": "youtube-subscriber-count",
+      "title": "YouTube Subscriber Count Checker – Free, No Sign Up",
+      "description": "Paste a YouTube channel link and see its current subscriber count instantly — free, no sign-up, no extension — plus how rounding and update delays work.",
+      "index": true,
+      "canonical": "/youtube-subscriber-count/",
+      "navLabel": "Subscriber count",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/youtube-subscriber-count/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-14"
     }
   ],
   "nav": [
@@ -1256,6 +1310,14 @@
         {
           "label": "YouTube stats explained",
           "href": "/youtube-channel-stats/"
+        },
+        {
+          "label": "YouTube analytics guide",
+          "href": "/youtube-analytics/"
+        },
+        {
+          "label": "Subscriber count checker",
+          "href": "/youtube-subscriber-count/"
         }
       ]
     },
