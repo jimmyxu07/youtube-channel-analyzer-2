@@ -56,6 +56,10 @@ export default function YoutubeChannelStatsPage({
       <section className="band hero-band" id="guide">
         <div className="container">
           <h1>{copy.h1}</h1>
+          <p className="ss-hint">
+            Free youtube channel stats: enter a channel on the{' '}
+            <a href="/">youtube channel analyzer</a> and read out subscribers, total views, video count and recent growth — public data.
+          </p>
           <p className="lede">{renderRich(copy.heroText)}</p>
           <p>
             {primaryCta ? (

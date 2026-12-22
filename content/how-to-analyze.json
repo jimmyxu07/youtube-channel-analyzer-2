@@ -14,7 +14,7 @@
     {
       "id": "method-overview",
       "title": "What analyzing a channel means",
-      "body": "A channel shows four public numbers — subscriber count, total views, upload dates and per-video views — and each one answers a different question. Analyzing a channel is reading them together: how fast it grows, how steadily it publishes, and roughly what it earns. The [stats guide](/youtube-channel-stats/) explains each metric in depth; this page shows how to read them in order. The method is how to analyze a YouTube channel from the outside — no Studio access or owner login, only the numbers anyone can already see on the channel's public page.",
+      "body": "A channel shows four public numbers — subscriber count, total views, upload dates and per-video views — and each one answers a different question. Analyzing a channel is reading them together: how fast it grows, how steadily it publishes, and roughly what it earns. The [youtube channel stats](/youtube-channel-stats/) guide explains each metric in depth; this page shows how to read them in order. The method is how to analyze a YouTube channel from the outside — no Studio access or owner login, only the numbers anyone can already see on the channel's public page.",
       "items": [
         {
           "title": "The channel health card",

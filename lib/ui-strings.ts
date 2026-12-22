@@ -134,7 +134,7 @@ const primary = {
   sampleCta: "Analyze any channel free",
 
   // home composition: the closing row that returns the visitor to the tool
-  homeCloseTitle: "Ready when you are",
+  homeCloseTitle: "Back to the tool: enter a channel and start analyzing",
   homeCloseProse:
     "Every number on the card comes from YouTube's public data, read fresh when you press the button.",
 

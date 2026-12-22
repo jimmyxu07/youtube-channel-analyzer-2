@@ -52,11 +52,12 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const chrome = config as unknown as ChromeConfig;
 
   const byId = new Map(copy.sections.map((s) => [s.id, s]));
+  const direct = byId.get("direct-answer");
   const tool = byId.get("tool");
   const how = byId.get("how-it-works");
   const limits = byId.get("limits");
   const faqSection = byId.get("faq");
-  const composed = new Set(["tool", "how-it-works", "limits", "faq"]);
+  const composed = new Set(["direct-answer", "tool", "how-it-works", "limits", "faq"]);
   const rest = copy.sections.filter((s) => !composed.has(s.id));
   const ctas = copy.ctas ?? [];
 
@@ -67,6 +68,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <div className="container hero-grid">
           <div className="hero-head">
             <h1>{copy.h1}</h1>
+            <p className="ss-hint">On-site analyzer: paste any channel link and read out subscribers, views, video performance and growth — public data.</p>
           </div>
           <ChannelHealthTool strings={strings} />
           <div className="hero-under">
@@ -83,6 +85,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </div>
       </section>
+
+      {/* Answers below the tool: the direct answer first, then the worked
+          example (tool section), then the rest in content order. */}
+      {direct ? <SectionProse section={direct} /> : null}
 
       {/* What the health card shows: the fields it reads and what each means. */}
       {tool ? (
@@ -104,6 +110,12 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </section>
       ) : null}
+
+      {/* Required section order: direct answer, worked example (tool), then
+          the remaining prose sections (normal ranges) in content order. */}
+      {rest.map((section) => (
+        <SectionProse key={section.id} section={section} />
+      ))}
 
       {/* How it works (steps), with the limits note as a full-width callout
           beneath: as a 1fr aside beside the 2fr steps it left 225px of empty
@@ -134,10 +146,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </section>
       ) : null}
-
-      {rest.map((section) => (
-        <SectionProse key={section.id} section={section} />
-      ))}
 
       {/* FAQ */}
       {faqSection && copy.faq?.length ? (

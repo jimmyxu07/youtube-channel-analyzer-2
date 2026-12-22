@@ -271,7 +271,7 @@
     },
     {
       "path": "/youtube-channel-stats/",
-      "contentKey": "channel-stats",
+      "contentKey": "youtube-channel-stats",
       "title": "YouTube Channel Stats Explained – Metrics That Matter",
       "description": "Which YouTube channel stats matter and what a healthy number looks like: subscribers, views, growth rate, outliers. Then run the free analyzer on any channel.",
       "index": true,
