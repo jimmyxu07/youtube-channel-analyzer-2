@@ -138,9 +138,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 const planItem = plansSec.items?.[i];
                 const billItem = billingSec?.items?.[i];
                 const price = billing === "monthly" ? tier.monthlyPrice : tier.annualPrice;
-                const tagline = planItem
-                  ? planItem.title.split(/[–—]/).slice(1).join("–").trim()
-                  : "";
                 return (
                   <article
                     className={tier.featured ? "plan-card featured" : "plan-card"}
@@ -149,7 +146,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   >
                     {tier.featured ? <p className="plan-badge">{strings.pricingRecommended}</p> : null}
                     <h3>{tier.name}</h3>
-                    {tagline ? <p className="plan-tagline">{tagline}</p> : null}
                     <p className="price-row">
                       <span className="price">{price}</span>
                       {!tier.free ? <span className="per">{strings.pricingPerMonth}</span> : null}

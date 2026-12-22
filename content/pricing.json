@@ -17,15 +17,15 @@
       "body": "Every plan runs the same analyzer. The difference is how many analyses a month you get, and whether the site keeps your history and exports for you.",
       "items": [
         {
-          "title": "Free — for a first look",
+          "title": "Free",
           "body": "Full health card for any channel: subscribers, total views, recent uploads and cadence. Unofficial estimated earnings range and similar channels list included. 2 full analyses per day without signing in."
         },
         {
-          "title": "Pro — for creators tracking their own channel",
+          "title": "Pro",
           "body": "Your channels' daily history tracked from the day you subscribe, plus 1 shareable PDF report card a month to send to brands. 500 full analyses a month and 10 tracked channels."
         },
         {
-          "title": "Studio — for small teams comparing many channels",
+          "title": "Studio",
           "body": "Track up to 50 channels and compare them side by side in one screen. 4 PDF report cards a month, CSV export of tracked-channel history, 2000 analyses a month and priority queue."
         }
       ]
