@@ -216,6 +216,16 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 );
               })}
             </div>
+            {/* Every subscriber must be able to find the cancel path without
+                signing in first: /api/pay/portal signs the visitor in itself
+                and opens the billing portal (QA: checkout-manage-missing). */}
+            <p className="fine manage-sub">
+              Already on a paid plan?{" "}
+              <a href="/api/pay/portal" data-shipsite-billing-portal>
+                Manage subscription
+              </a>{" "}
+              opens the billing portal — sign in, then view invoices or cancel your plan there.
+            </p>
           </div>
         </section>
       ) : null}

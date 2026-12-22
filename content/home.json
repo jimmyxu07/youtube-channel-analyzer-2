@@ -66,7 +66,16 @@
     {
       "id": "limits",
       "title": "Free to use, honestly metered",
-      "body": "You get 2 full analyses a day without signing in. Sign in with Google free and that becomes 60 analyses a month. Pro at $9 a month raises it to 500 and adds tracked history and exportable report cards — the [pricing page](/pricing/) has the details."
+      "body": "You get 2 full analyses a day without signing in. Sign in with Google free and that becomes 60 analyses a month. Pro at $9 a month raises it to 500 and adds tracked history and exportable report cards — the [pricing page](/pricing/) has the details.",
+      "table": {
+        "caption": "What an analysis costs on each tier",
+        "columns": ["You", "Analyses", "Saved history"],
+        "rows": [
+          { "cells": ["Not signed in", "2 a day", "—"] },
+          { "cells": ["Signed in with Google (free)", "60 a month", "—"] },
+          { "cells": ["Pro — $9 a month", "500 a month", "Tracked, exportable report cards"] }
+        ]
+      }
     },
     {
       "id": "faq",

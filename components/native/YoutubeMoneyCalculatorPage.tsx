@@ -106,6 +106,54 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
               ) : null}
             </div>
           </section>
+        ) : section.id === "tool" ? (
+          <section className="section" id={section.id} key={section.id}>
+            <div className="container prose-lead has-aside">
+              <div>
+                <h2 className="title-md">{section.title}</h2>
+                <div className="prose">{renderRich(section.body)}</div>
+                {(section.items ?? []).slice(0, 2).map((item) => (
+                  <div key={item.title} className="item-card">
+                    <h3>{item.title}</h3>
+                    <p>{renderRich(item.body)}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="section-aside">
+                {section.table ? <TableFigure table={section.table} /> : null}
+                {(section.items ?? [])[2] ? (
+                  <div className="item-card">
+                    <h3>{section.items![2].title}</h3>
+                    <p>{renderRich(section.items![2].body)}</p>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          </section>
+        ) : section.id === "how-to-use" ? (
+          <section className="section" id={section.id} key={section.id}>
+            <div className="container prose-lead has-aside">
+              <div>
+                <h2 className="title-md">{section.title}</h2>
+                <div className="prose">{renderRich(section.body)}</div>
+                {section.table ? <TableFigure table={section.table} /> : null}
+              </div>
+              <div className="section-aside">
+                {section.steps?.length ? (
+                  <ol className="steps">
+                    {section.steps.map((step) => (
+                      <li key={step.title}>
+                        <div>
+                          <strong>{step.title}</strong>
+                          <p>{renderRich(step.body)}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
+              </div>
+            </div>
+          </section>
         ) : listItems.has(section.id) ? (
           <section className="section" id={section.id} key={section.id}>
             <div className="container prose-lead">
