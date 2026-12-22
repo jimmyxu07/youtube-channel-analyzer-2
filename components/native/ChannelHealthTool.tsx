@@ -73,10 +73,10 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
   const paywallShownFor = useRef<HealthCard | null>(null);
   const paywallRef = useRef<HTMLDivElement | null>(null);
 
-  // Buying opens only when the payment platform's live keys are saved and the
-  // product catalog is registered: the Worker's /api/pay/status says so. Until
-  // then this tool renders no checkout control and no /api/pay link anywhere
-  // (paid plans stay "Coming soon" on /pricing/).
+  // Buying opens only when the payment platform's keys are saved and the
+  // product catalog is registered: the Worker's /api/pay/status says so.
+  // Until then this tool renders no checkout control and no /api/pay link
+  // anywhere (the /pricing/ checkout links disable after hydration).
   useEffect(() => {
     let live = true;
     fetch("/api/pay/status")

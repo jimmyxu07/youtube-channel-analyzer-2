@@ -69,7 +69,9 @@ export function paymentReady(env) {
 function waffoClient(env) {
   return new WaffoPancake({
     merchantId: merchantId(env),
-    privateKey: loadPrivateKey(privateKeyPem(env)),
+    // The SDK wants the PEM/base64 string and normalizes it itself
+    // (normalizePrivateKey); a KeyObject throws `raw.trim is not a function`.
+    privateKey: privateKeyPem(env),
     environment: mode(env) === "live" ? "prod" : "test",
   });
 }

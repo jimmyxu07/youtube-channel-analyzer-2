@@ -946,9 +946,9 @@
       "Estimate a YouTube channel's monthly and yearly earnings from typed view counts, using public RPM ranges, shown as a labelled unofficial estimate."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1348,12 +1348,6 @@
     }
   ],
   "footerNote": "Youtube Channel Analyzer is an independent site run by its owner — a small, self-funded project with no affiliation to YouTube or Google. Earnings figures are unofficial estimates, not financial advice.",
-  "freeFirstLaunch": {
-    "reason": "live_keys_missing",
-    "deferred": [
-      "live_payment_keys"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-H1XW8D6E4F",
     "clarity": "zrrl2cixbv",
