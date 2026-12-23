@@ -1,7 +1,7 @@
 // /api routes for Youtube Channel Analyzer (backend contract). Fixed paths the
 // platform contract names: /api/analyze, /api/tracked, /api/pay/*, /api/auth/*,
 // and the site's contact store at POST /api/_site/contact.
-import { analyzeChannel, basisFromChannelCard, resolveChannelInput, videoCard } from "./analyze.mjs";
+import { analyzeChannel, basisFromChannelCard, displayTitle, resolveChannelInput, videoCard } from "./analyze.mjs";
 import { handleEvent } from "./events.mjs";
 import { handleGoogleStart, handleGoogleCallback, googleClientReady, currentAccount } from "./auth.mjs";
 import { ANONYMOUS, TIERS } from "./plans.mjs";
@@ -284,7 +284,7 @@ export async function handleApi(request, env) {
     try {
       await env.DB.prepare(
         "INSERT INTO tracked_channels (account_id, channel_id, title, tracked_since) VALUES (?, ?, ?, ?) ON CONFLICT (account_id, channel_id) DO NOTHING"
-      ).bind(account.id, channelId, String(body.title ?? "").slice(0, 200), new Date().toISOString()).run();
+      ).bind(account.id, channelId, displayTitle(String(body.title ?? "").slice(0, 200)) ?? "", new Date().toISOString()).run();
     } catch {
       return errorJson(503, "storage_unavailable", "The channel could not be tracked right now.");
     }
