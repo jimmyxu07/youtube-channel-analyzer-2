@@ -14,7 +14,7 @@
     {
       "id": "method-overview",
       "title": "What analyzing a channel means",
-      "body": "A channel shows four public numbers — subscriber count, total views, upload dates and per-video views — and each one answers a different question. Analyzing a channel is reading them together: how fast it grows, how steadily it publishes, and roughly what it earns. The [stats guide](/youtube-channel-stats/) explains each metric in depth; this page shows how to read them in order. The method is how to analyze a YouTube channel from the outside — no Studio access or owner login, only the numbers anyone can already see on the channel's public page.",
+      "body": "A channel shows four public numbers — subscriber count, total views, upload dates and per-video views — and each one answers a different question. Analyzing a channel is reading them together: how fast it grows, how steadily it publishes, and roughly what it earns. The [youtube channel stats](/youtube-channel-stats/) guide explains each metric in depth; this page shows how to read them in order. The method is how to analyze a YouTube channel from the outside — no Studio access or owner login, only the numbers anyone can already see on the channel's public page.",
       "items": [
         {
           "title": "The channel health card",
@@ -26,7 +26,7 @@
         },
         {
           "title": "Where the data comes from",
-          "body": "Every figure is public channel data, fetched through the [official YouTube Data API](https://developers.google.com/youtube/v3/getting-started) under [YouTube's API terms](https://developers.google.com/youtube/terms/api-services-terms-of-service). Private and deleted channels cannot be analyzed, and earnings figures are labelled estimates, not reported income."
+          "body": "Every figure is public channel data, fetched through the [official YouTube Data API](https://developers.google.com/youtube/v3/getting-started) under [YouTube's API terms](https://developers.google.com/youtube/terms/api-services-terms-of-service). Private and deleted channels cannot be analyzed, and earnings figures are labelled estimates, not reported income. Which of these numbers sit on the public page and which only in the owner's Studio is what the [youtube stats](/youtube-analytics/) guide separates."
         }
       ],
       "table": {
@@ -100,7 +100,7 @@
         },
         {
           "title": "Weigh views against subscribers",
-          "body": "Compare average views per video with the subscriber count. Views close to or above the subscriber count mean an audience that still watches and a channel that reaches beyond its list; views far below it mean a large but inactive subscriber base. This ratio is the single most revealing pair on the card."
+          "body": "Compare average views per video with the subscriber count. Views close to or above the subscriber count mean an audience that still watches and a channel that reaches beyond its list; views far below it mean a large but inactive subscriber base. This ratio is the single most revealing pair on the card. When you need the exact figure behind YouTube's rounded display, the [youtube subscriber count](/youtube-subscriber-count/) checker returns it for any public channel."
         },
         {
           "title": "Look for outlier videos",
@@ -108,7 +108,7 @@
         },
         {
           "title": "Compare similar channels",
-          "body": "Similar channels on the card give you the fair comparison the raw numbers cannot. A channel with 30,000 subscribers looks small until you place it beside channels of the same size and topic — then its views-per-video and cadence either look normal or stand out."
+          "body": "Similar channels on the card give you the fair comparison the raw numbers cannot. A channel with 30,000 subscribers looks small until you place it beside channels of the same size and topic — then its views-per-video and cadence either look normal or stand out. For where the owner-only numbers live, the [youtube analytics](/youtube-analytics/) guide maps Studio's reports against the public ones."
         },
         {
           "title": "Estimate the earnings range",
