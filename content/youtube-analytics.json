@@ -1,8 +1,8 @@
 {
   "title": "YouTube Analytics: Where to Look & What Metrics Mean",
-  "description": "Where YouTube's own analytics live, what each metric really measures, and how to read any competitor channel's public data — free, no sign up.",
+  "description": "Where YouTube's own analytics live, which youtube stats any public channel page exposes, and how to read a competitor's numbers — free, no sign up.",
   "h1": "YouTube Analytics: Read Your Channel — and Your Competitors'",
-  "heroText": "YouTube's own analytics tell you everything about your channel and nothing about anyone else's. This guide shows where those reports live, what each metric actually measures, and how to read the six signals anyone can compute from a public channel page — then hands you the free analyzer that does the public-half reading for you.",
+  "heroText": "YouTube's own analytics tell you everything about your channel and nothing about anyone else's. This guide answers where YouTube analytics live, which youtube stats any public channel page exposes, what each Studio metric actually measures, and how to read the public signals for a competitor — then hands you the free analyzer that does the public-half reading for you.",
   "ctas": [
     {
       "label": "Analyze a channel now",
@@ -16,88 +16,151 @@
   ],
   "sections": [
     {
-      "id": "where-analytics-live",
-      "title": "Where YouTube's own analytics live — and who can see them",
-      "body": "YouTube's analytics live in the creator dashboard: sign in, open YouTube Studio, and the Analytics tab sits in the left sidebar. There you'll find the channel-level overview plus a per-video view for every upload. Access is simple and strict: only the channel owner can see it. No tool, link or export opens another channel's Studio — the reports are tied to the account that owns the videos. That single fact decides how channel analysis works everywhere: your own numbers come from this tab, and every other channel on the platform has to be read from what it shows publicly."
+      "id": "quick-answer",
+      "title": "Quick answer: your own channel's numbers live in Studio; other channels only show public pages",
+      "body": "The short answer to where YouTube analytics live: sign in, open YouTube Studio, and the Analytics tab in the left sidebar holds every report about your own channel — views, watch time, subscriber changes, traffic sources and revenue. Access is strict as well as simple: only the channel owner can see that tab. No tool, link or export opens another channel's Studio; the reports are tied to the account that owns the videos, and that single fact decides how channel analysis works everywhere. Your own numbers come from the Analytics tab. Every other channel has to be read from what its public page shows — and a public page exposes a short, fixed list worth knowing by name: the subscriber count, the channel's total views, the view count on each upload, and whatever the About tab puts on display (the description, linked sites, join date and country). That boundary is also the right way to judge any youtube stats tool: if it claims watch time, click-through rate or revenue figures for a channel you don't own, it is estimating from public data, not reading Studio. Run the free [channel analyzer](/) on any channel link and the public half of the picture comes back computed for you in one health card."
     },
     {
-      "id": "metrics-that-matter",
-      "title": "The metrics that matter, and what each really measures",
-      "body": "Four metrics carry most of the signal in the Analytics tab, and each one measures something different from its neighbours. Definitions here are for your own channel only — the dashboard's numbers have no meaning for a channel you don't own. For the numbers that are visible to everyone, the [channel stats guide](/youtube-channel-stats/) covers them in the same depth.",
+      "id": "public-data-checklist",
+      "title": "The public data checklist: subscriber count, total views, per-video views and what the About tab shows",
+      "body": "These are the youtube stats anyone can check on any public channel, in one pass, without signing in. Each answers a different question, and the ratios that follow later in this guide are all built from them. Three cautions keep the list honest. YouTube rounds the displayed subscriber count to three significant figures, so read it for scale and fetch the exact number only when a ratio or a report needs it. Total views reward age as much as skill — an older channel always looks stronger on the lifetime figure, so use it for scale, never to compare two channels of different ages. And per-video views mean the recent uploads: old hits flatter the average, so the checklist counts the last twenty or so uploads rather than the channel's whole history. Shorts deserve their own caution — a channel built on short clips can inflate view totals and subscriber counts quickly while its long-form reach behaves completely differently, so split the two when you compare.",
+      "table": {
+        "caption": "Where each public number sits, and what it tells you",
+        "columns": [
+          "Public number",
+          "Where you read it",
+          "What it tells you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Subscriber count",
+              "Under the channel name, and on the About tab",
+              "Audience size — rounded by YouTube, so read it for scale"
+            ]
+          },
+          {
+            "cells": [
+              "Total views",
+              "The About tab",
+              "Lifetime scale — it rewards longevity as much as skill"
+            ]
+          },
+          {
+            "cells": [
+              "Per-video views",
+              "Each upload's thumbnail and watch page",
+              "What a typical recent release actually reaches"
+            ]
+          },
+          {
+            "cells": [
+              "Upload dates",
+              "Under each video on the Videos tab",
+              "The publishing rhythm — steady or broken"
+            ]
+          },
+          {
+            "cells": [
+              "Likes and comments",
+              "On each watch page",
+              "Whether the people who watch actually respond"
+            ]
+          },
+          {
+            "cells": [
+              "About-tab items",
+              "Description, links, country, join date",
+              "Positioning, affiliations and how long the channel has run"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "studio-only",
+      "title": "Numbers only YouTube Studio has: watch time, traffic sources and click-through rate",
+      "body": "Four families of metrics carry most of the signal inside the Analytics tab, and each measures something different from its neighbours. Views measure reach per upload — a view counts a casual browser the same as a devoted subscriber. Watch time measures how well your videos hold attention, and YouTube's recommendation system weighs it heavily when deciding what to suggest. Subscriber changes measure whether your recent content is winning or losing the audience it reaches, not just the running total. Traffic sources measure why a video performed the way it did — a search hit and a suggested-video spike call for completely different follow-ups. Alongside them sit impressions and click-through rate, which measure how often the thumbnail was shown and how often it was clicked, and the revenue tab, which reports what ads actually paid per thousand monetized views. The Analytics tab shows one channel: yours. Anything about channels you don't own is simply not in any owner-facing report — not behind a setting, not in an export, not at a higher tier — so competitor watch time, growth curves over past months, upload rhythm and earnings are all invisible from inside YouTube. Any tool claiming another channel's Studio figures is showing an estimate at best. For your own channel, read the families together rather than one at a time: views without watch time can mean thumbnails that over-deliver on a video that under-holds; subscriber gains without growing views can mean a viral one-off attracted people the regular content doesn't serve. Reach says how many people arrived, engagement says what they did once they got there, and growth says whether they stayed — a flat view count with rising watch time reads as consolidation, not decline.",
       "items": [
         {
-          "title": "Views",
-          "body": "How many times people watched your videos. It measures reach per upload, not audience size — a view counts a casual browser the same as a devoted subscriber."
-        },
-        {
           "title": "Watch time",
-          "body": "The total hours people spent watching. It measures how well your videos hold attention, and YouTube's recommendation system weighs it heavily when deciding what to suggest."
-        },
-        {
-          "title": "Subscriber changes",
-          "body": "How many people joined and left over a period, not just the running total. It measures whether your recent content is winning or losing the audience it reaches."
+          "body": "Total hours viewers spent watching. It is the Studio metric the recommendation system weighs most heavily, and the one a public page never shows."
         },
         {
           "title": "Traffic sources",
-          "body": "Where viewers came from: browse, search, suggested videos, external links. It measures why a video performed the way it did — a search hit and a suggested-video spike call for completely different follow-ups."
+          "body": "Browse, search, suggested videos, external links. It explains why a video performed the way it did, and only the owner sees it."
+        },
+        {
+          "title": "Impressions and CTR",
+          "body": "How often YouTube showed the thumbnail and how often viewers clicked it — the pull of your packaging, private to the channel."
+        },
+        {
+          "title": "Revenue tab",
+          "body": "Actual RPM on monetized views. Public earnings estimates approximate it from view counts and niche rates; only this tab states it."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Studio-only reports, and the best public substitute for each",
+        "columns": [
+          "Studio-only report",
+          "What it measures",
+          "Best public substitute"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Watch time and retention",
+              "How long viewers stay with a video",
+              "Average views per video read beside the engagement rate"
+            ]
+          },
+          {
+            "cells": [
+              "Traffic sources",
+              "Why a video performed the way it did",
+              "No direct substitute — read how the video is framed, titled and shared"
+            ]
+          },
+          {
+            "cells": [
+              "Impressions and CTR",
+              "How strongly the thumbnail pulls clicks",
+              "Views on a new upload relative to the channel's own average"
+            ]
+          },
+          {
+            "cells": [
+              "Revenue tab",
+              "What ads actually paid",
+              "An unofficial estimate from view count and niche RPM ranges"
+            ]
+          }
+        ]
+      }
     },
     {
-      "id": "reading-together",
-      "title": "Reading reach, engagement and growth together",
-      "body": "One metric in isolation misleads more often than it informs. Views without watch time can mean thumbnails that over-deliver on a video that under-holds. Subscriber gains without growing views can mean a viral one-off attracted people the regular content doesn't serve. The three families answer one story in three parts: reach says how many people arrived, engagement says what they did once they got there, and growth says whether they stayed. Read a month's report by asking all three in order, and a flat view count with rising watch time reads as a healthy consolidation rather than a decline. Every chart in the Analytics tab is one of those three parts — the tab never hands you the synthesis, which is why a fixed habit of reading them together beats staring at any single graph."
-    },
-    {
-      "id": "what-analytics-wont-tell",
-      "title": "What YouTube analytics won't tell you",
-      "body": "The Analytics tab shows one channel: yours. Anything about channels you don't own is simply not in any owner-facing report — not behind a setting, not in an export, not at a higher tier. That means competitor subscriber counts, their growth curves over past months, their upload rhythm, and their earnings are all invisible from inside YouTube. Third-party numbers you see for other channels come from public data, not from YouTube's analytics, and any tool claiming to show another channel's Studio figures is showing an estimate at best. This is the boundary the rest of this page works within: for everyone else's channel, you read the public layer."
-    },
-    {
-      "id": "benchmarking-public-data",
-      "title": "Benchmarking competitor channels with public data",
-      "body": "A public channel page gives up six signals, and none of them require access to anything private. Compute them by hand and you have a fair read of any competitor; the definitions below are the same ones this site's analyzer uses.",
+      "id": "benchmark-in-three-steps",
+      "title": "Benchmark a competitor with the public checklist: three steps",
+      "body": "Compute the checklist by hand and you have a fair read of any competitor; the [channel stats guide](/youtube-channel-stats/) defines every metric in depth, and the analyzer computes the same set automatically. Three steps take you from a raw channel page to a verdict.",
       "items": [
         {
-          "title": "Subscriber count",
-          "body": "The channel's audience size as the page displays it — the starting point for every ratio that follows."
+          "title": "Pull the public checklist",
+          "body": "Open the channel page and its About tab. Read the subscriber count, the total views, the view count on each of the last twenty or so uploads, the upload dates, and the likes and comments on a handful of recent videos. Nothing here needs access to anything private."
         },
         {
-          "title": "Average views per video",
-          "body": "Total views across the recent uploads divided by how many uploads you counted. Recent uploads only — old hits will flatter the number."
+          "title": "Turn the raw numbers into ratios",
+          "body": "Average views per video is the recent uploads' total views divided by how many uploads you counted. Views per subscriber is that average divided by the subscriber count — near or above 1.0 means the audience still watches. Engagement is likes plus comments divided by views. Pace is uploads divided by the months in your window."
         },
         {
-          "title": "Upload consistency",
-          "body": "How the publishing dates of the recent videos are spaced. A steady rhythm matters more than raw volume."
-        },
-        {
-          "title": "Growth trend",
-          "body": "Whether the average views of the newest uploads sit above or below the channel's longer-run average — direction, not a precise percentage."
-        },
-        {
-          "title": "Outlier videos",
-          "body": "Uploads far above the channel's own average. They show what the audience responds to beyond the baseline."
-        },
-        {
-          "title": "Engagement rate",
-          "body": "Likes plus comments divided by views on recent videos — whether the people who watch actually respond."
+          "title": "Read direction against a similar-size peer",
+          "body": "Check whether the newest uploads sit above or below the channel's longer-run average, whether the rhythm held, and whether two or three outliers explain most of the growth. Then repeat the ratios on one or two similar channels — the only fair benchmark — before you call the channel rising, stalling or declining."
         }
       ]
     },
     {
       "id": "worked-example",
-      "title": "A worked example you can recompute on the spot",
-      "body": "Open any real channel page and follow along with these illustrative figures. Say the page shows 48,000 subscribers and the last 20 uploads total 250,000 views. Average views per video: 250,000 ÷ 20 = 12,500. Upload dates fall one week apart, so the rhythm is about four uploads a month and holds. If the subscriber count stood near 41,000 six months ago, the trend adds roughly 1,200 subscribers a month — steady growth. Two uploads sit at 90,000+ views against that 12,500 average: clear outliers worth studying for topic and packaging. If those videos average 500 likes and 25 comments, engagement is 525 ÷ 12,500 ≈ 4% of viewers responding. One read across all six: a mid-size channel, publishing reliably, growing steadily, with two proven formats to double down on. Notice the example needed no private data anywhere — every input sat on the public page."
-    },
-    {
-      "id": "run-it-through-the-tool",
-      "title": "Skip the arithmetic: the health card",
-      "body": "When it's someone else's channel and you'd rather not compute six signals by hand, paste any channel link into the [health card analyzer](/) on this site's home page. No sign up, and one screen returns subscribers, average views, upload rhythm, the growth curve, similar channels and an unofficial estimated-earnings range — the same six signals above, fetched and weighed together, with each number's source labeled on the card. For the deeper method behind a full channel read, [how to analyze a YouTube channel](/how-to-analyze-a-youtube-channel/) walks the whole process step by step."
-    },
-    {
-      "id": "which-tool-for-which-channel",
-      "title": "The boundary, in one line",
-      "body": "YouTube's own Analytics tab for your channel; public data — computed by hand or through the health card — for everyone else's. Keep the two straight and no dashboard or competitor page can mislead you."
+      "title": "A worked example you can recompute on the spot — and the health card",
+      "body": "Open any real channel page and follow along with these illustrative figures, input to checked output. Input: the page shows 48,000 subscribers and the last 20 uploads total 250,000 views. Computation: average views per video is 250,000 ÷ 20 = 12,500. Upload dates fall one week apart, so the rhythm is about four uploads a month and holds. If the subscriber count stood near 41,000 six months ago, the trend adds roughly 1,200 subscribers a month — steady growth. Two uploads sit at 90,000+ views against that 12,500 average: clear outliers worth studying for topic and packaging. If those videos average 500 likes and 25 comments, engagement is 525 ÷ 12,500 ≈ 4% of viewers responding. One read across all six: a mid-size channel, publishing reliably, growing steadily, with two proven formats to double down on. Checked output: paste the same channel link into the [health card analyzer](/) on this site's home page and the card returns the same figures fetched fresh — subscriber count with its exact value, average views per upload, the upload rhythm, the growth curve, similar channels and an unofficial estimated-earnings range — with each number's source and fetch time labelled on the card, so you can verify the hand computation against it instead of trusting either one alone. The choices in the example are deliberate. The window is the last twenty uploads because old hits flatter the average; the outlier check comes before the verdict because one viral hit can mask months of decline; and engagement divides by views, not by subscribers, because it measures whether watchers respond. The mistakes to avoid are the mirror image: dividing by the channel's lifetime upload count, reading the rounded subscriber count as an exact tally, comparing raw views across channels of different sizes instead of ratios, and averaging Shorts in with long-form uploads. Notice the example needed no private data anywhere — every input sat on the public page, and every division can be redone in a calculator in under a minute."
     }
   ],
   "faq": [
@@ -108,6 +171,14 @@
     {
       "question": "How fresh are the numbers on a health card?",
       "answer": "Each card labels where every figure came from and the time it was fetched, so you always know how current the read is."
+    },
+    {
+      "question": "Can I see another channel's watch time, traffic sources or click-through rate?",
+      "answer": "No. Those reports are private to the channel's owner inside YouTube Studio: a public page never shows them, and no permission, tool or export exposes them. When a site publishes watch-time or click-through figures for a channel it doesn't own, the numbers are estimates modelled from public data — read them as such. For other channels, the honest read is the public checklist above."
+    },
+    {
+      "question": "Why do the youtube stats I read on public pages differ from my own Studio reports?",
+      "answer": "Because the two layers measure differently. Public counts are rounded, updated with a lag, and mix Shorts views in with long-form ones; your Studio reports are exact, near-real-time and split by format. Neither layer is wrong — they answer different questions. Read your own channel in Studio and other channels through the public layer, and the numbers stop contradicting each other."
     }
   ]
 }

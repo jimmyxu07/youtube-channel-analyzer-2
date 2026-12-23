@@ -59,7 +59,7 @@
         },
         {
           "title": "3. Read the card",
-          "body": "Go deeper: the [stats guide](/youtube-channel-stats/) explains what each metric means, and the [step-by-step guide](/how-to-analyze-a-youtube-channel/) shows how to turn the card into a plan for your next ten uploads."
+          "body": "Go deeper: the [youtube channel stats](/youtube-channel-stats/) guide explains what each metric means, and the [step-by-step guide](/how-to-analyze-a-youtube-channel/) shows how to turn the card into a plan for your next ten uploads. The [youtube stats](/youtube-analytics/) guide separates what any public page shows from what only the channel owner's Studio reports."
         }
       ]
     },
@@ -106,7 +106,7 @@
     },
     {
       "question": "Can I compare two channels side by side?",
-      "answer": "Run each channel through the analyzer and read the two cards against each other: similar channels on the card already point you to peers worth checking. The [stats guide](/youtube-channel-stats/) explains which numbers to weigh first when the two channels are close in size."
+      "answer": "Run each channel through the analyzer and read the two cards against each other: similar channels on the card already point you to peers worth checking. The [youtube analytics](/youtube-analytics/) guide explains which numbers to weigh first when the two channels are close in size."
     }
   ],
   "schema": {

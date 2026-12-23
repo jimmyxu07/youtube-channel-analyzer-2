@@ -19,7 +19,7 @@
     {
       "id": "method-overview",
       "title": "The method: four signals, one verdict",
-      "body": "A channel analysis looks at four things together: how far the channel's videos reach (what YouTube reports as [thumbnail impressions and click-through rate](https://support.google.com/youtube/answer/9314486)), how engaged the audience is, how fast the channel is growing, and what its monetization signals look like. No single number settles the question. A channel with a huge subscriber count but weak per-video reach is coasting on its past; a channel with a small audience but strong engagement and steady growth is on the way up. The point of the analysis is not a pile of numbers - it is a plain conclusion about the channel's direction that tells you whether to learn from it, compete with it, or move on. Work through the signals below in order, and the verdict falls out of them. The exact definition of every metric in this method sits in the [YouTube channel stats](/youtube-channel-stats/) guide."
+      "body": "A channel analysis looks at four things together: how far the channel's videos reach (what YouTube reports as [thumbnail impressions and click-through rate](https://support.google.com/youtube/answer/9314486)), how engaged the audience is, how fast the channel is growing, and what its monetization signals look like. No single number settles the question. A channel with a huge subscriber count but weak per-video reach is coasting on its past; a channel with a small audience but strong engagement and steady growth is on the way up. The point of the analysis is not a pile of numbers - it is a plain conclusion about the channel's direction that tells you whether to learn from it, compete with it, or move on. Work through the signals below in order, and the verdict falls out of them. The exact definition of every metric in this method sits in the [youtube channel stats](/youtube-channel-stats/) guide."
     },
     {
       "id": "what-to-look-at-first",
@@ -28,7 +28,7 @@
       "items": [
         {
           "title": "Subscriber count",
-          "body": "The total audience that has ever chosen to follow the channel. It is useful as a sense of scale, but it counts everyone the channel has accumulated over its whole life, including people who no longer watch. To grab the exact count for any channel in seconds, paste its link into the [YouTube subscriber count checker](/youtube-subscriber-count/) - free, no sign-up."
+          "body": "The total audience that has ever chosen to follow the channel. It is useful as a sense of scale, but it counts everyone the channel has accumulated over its whole life, including people who no longer watch. To grab the exact count for any channel in seconds, paste its link into the [youtube subscriber count](/youtube-subscriber-count/) checker - free, no sign-up."
         },
         {
           "title": "Average views per video",
@@ -48,7 +48,7 @@
     {
       "id": "growth-trend",
       "title": "Growth trend: rising, stalling or declining",
-      "body": "The growth trend is where the verdict forms. Look at how recent videos perform against the channel's average, and at the growth rate of the audience over recent months. Recent uploads matching or beating the channel's average views means momentum; every recent upload underperforming means decay that the lifetime numbers are hiding. One caution dominates this step: outlier videos. A single viral hit can lift the average, spike the totals and mask months of decline, so before you call a channel rising, check that its strength comes from a consistent run of videos rather than one exception. Steady, repeatable growth is the pattern that separates a channel worth studying from one that got lucky once."
+      "body": "The growth trend is where the verdict forms. Look at how recent videos perform against the channel's average, and at the growth rate of the audience over recent months. Recent uploads matching or beating the channel's average views means momentum; every recent upload underperforming means decay that the lifetime numbers are hiding. One caution dominates this step: outlier videos. A single viral hit can lift the average, spike the totals and mask months of decline, so before you call a channel rising, check that its strength comes from a consistent run of videos rather than one exception. Steady, repeatable growth is the pattern that separates a channel worth studying from one that got lucky once. Every number in these steps is public or a ratio of public numbers; the [youtube stats](/youtube-analytics/) guide separates that public layer from what only Studio reports."
     },
     {
       "id": "monetization-signals",
@@ -74,7 +74,7 @@
         },
         {
           "title": "Act on the verdict",
-          "body": "Use the card to make the call: study a rising channel's recent uploads, note what a declining one stopped doing, or rerun the card in a month to see which way your own channel is moving. For where YouTube's own reports live and how to read a competitor's channel from its public numbers, see the [YouTube analytics guide](/youtube-analytics/)."
+          "body": "Use the card to make the call: study a rising channel's recent uploads, note what a declining one stopped doing, or rerun the card in a month to see which way your own channel is moving. For where YouTube's own reports live and how to read a competitor's channel from its public numbers, see the [youtube analytics](/youtube-analytics/) guide."
         }
       ]
     },

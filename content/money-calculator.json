@@ -89,7 +89,7 @@
     {
       "id": "worked-example",
       "title": "What 100,000 views are worth: low, mid and high RPM",
-      "body": "Put a concrete number in. 100,000 monthly views is the calculator's default, and three RPM bands bracket what those views clear from ads in a month and a year: the low band near $2.50 per 1,000 views, a mid band around $10, and the high band near $40. The tool itself answers the low-to-high range for whatever count you type; the table shows how far apart the tiers sit. To read growth and cadence alongside these figures, follow the [full analysis guide](/how-to-analyze-a-youtube-channel/).",
+      "body": "Put a concrete number in. 100,000 monthly views is the calculator's default, and three RPM bands bracket what those views clear from ads in a month and a year: the low band near $2.50 per 1,000 views, a mid band around $10, and the high band near $40. The tool itself answers the low-to-high range for whatever count you type; the table shows how far apart the tiers sit. To read growth and cadence alongside these figures, follow the [full analysis guide](/how-to-analyze-a-youtube-channel/), and for which of the youtube stats feeding the estimate sit on the public page versus only in Studio, see the [youtube stats](/youtube-analytics/) guide.",
       "table": {
         "caption": "100,000 monthly views across low, mid and high RPM",
         "columns": ["RPM band", "Rate per 1,000 views", "Monthly", "Yearly"],
