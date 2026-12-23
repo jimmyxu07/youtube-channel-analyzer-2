@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Subscriber count",
-          "body": "How many people chose to follow the channel. It measures audience size, not attention: a channel with many subscribers but low views is coasting on past popularity. Always read it next to recent views, never on its own."
+          "body": "How many people chose to follow the channel. It measures audience size, not attention: a channel with many subscribers but low views is coasting on past popularity. Always read it next to recent views, never on its own. When you need the exact figure behind YouTube's rounded display, the [youtube subscriber count](/youtube-subscriber-count/) checker returns it for any public channel."
         },
         {
           "title": "Total views",
@@ -124,7 +124,7 @@
     {
       "id": "reading-guide",
       "title": "How to read a channel, step by step",
-      "body": "You do not need all twelve numbers on every check. This order gets you a judgment fast. Read this way, the youtube channel stats stop being a wall of twelve figures and become a short chain of checks, each one narrowing what the next can mean.",
+      "body": "You do not need all twelve numbers on every check. This order gets you a judgment fast. Read this way, the youtube channel stats stop being a wall of twelve figures and become a short chain of checks, each one narrowing what the next can mean. Which of these numbers sit on the public page and which live only in the owner's Studio is what the [youtube stats](/youtube-analytics/) guide separates.",
       "steps": [
         {
           "title": "Start with size and pace",
@@ -147,7 +147,7 @@
     {
       "id": "worked-example",
       "title": "A worked example: MrBeast, checked by hand",
-      "body": "Every definition above lands better on a real channel you can recheck yourself, so here is the platform's largest one. MrBeast's public profile shows all three inputs the arithmetic needs, read on 2026-12-20 through the [public data interface](https://developers.google.com/youtube/v3/getting-started) - the same source the analyzer uses. Totals rise every day, so your own check will read larger than these; the divisions are what stay the same. One caution first: YouTube rounds public subscriber counts to three figures, so 531,000,000 is YouTube's own rounded report rather than a live tally. Then redo the arithmetic on whatever the profile shows today: divide total views by uploads for the average, divide that average by the subscriber count for views per subscriber, and divide uploads by the months since February 2012 for the pace. The 0.28 views per subscriber is the instructive result. It sits below the 1.0 rule of thumb on the biggest channel there is, because even an average of 147 million views per video cannot reach all 531 million subscribers once, let alone each month - which is exactly why the definitions above say to read that stat beside similar channels, never as a grade on its own. To see this same arithmetic run on any channel, paste its link into the [free analyzer](/), and [how to analyze a YouTube channel](/how-to-analyze-a-youtube-channel/) walks the full method step by step.",
+      "body": "Every definition above lands better on a real channel you can recheck yourself, so here is the platform's largest one. MrBeast's public profile shows all three inputs the arithmetic needs, read on 2026-12-20 through the [public data interface](https://developers.google.com/youtube/v3/getting-started) - the same source the analyzer uses. Totals rise every day, so your own check will read larger than these; the divisions are what stay the same. One caution first: YouTube rounds public subscriber counts to three figures, so 531,000,000 is YouTube's own rounded report rather than a live tally. Then redo the arithmetic on whatever the profile shows today: divide total views by uploads for the average, divide that average by the subscriber count for views per subscriber, and divide uploads by the months since February 2012 for the pace. The 0.28 views per subscriber is the instructive result. It sits below the 1.0 rule of thumb on the biggest channel there is, because even an average of 147 million views per video cannot reach all 531 million subscribers once, let alone each month - which is exactly why the definitions above say to read that stat beside similar channels, never as a grade on its own. To see this same arithmetic run on any channel, paste its link into the [free analyzer](/), and [how to analyze a YouTube channel](/how-to-analyze-a-youtube-channel/) walks the full method step by step. For where the owner-only numbers live, the [youtube analytics](/youtube-analytics/) guide maps Studio's reports against the public ones.",
       "table": {
         "caption": "MrBeast: the public numbers and the divisions they feed",
         "lastCheckedAt": "2026-12-20",
