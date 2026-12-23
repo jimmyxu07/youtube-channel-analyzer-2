@@ -38,6 +38,25 @@ async function api(path, key) {
   return data;
 }
 
+// YouTube titles and channel names often carry decorative characters from
+// other writing systems (a CJK suffix like "Marques Brownlee シ"). An en page
+// must not render text in a script the page does not use, so display titles
+// keep only Latin text: strip non-Latin script characters and CJK
+// decorations, then collapse the spacing they leave behind.
+const NON_LATIN_DISPLAY =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Cyrillic}\p{Script=Greek}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Thai}\p{Script=Devanagari}\p{Script=Bengali}\p{Script=Tamil}\p{Script=Telugu}\p{Script=Kannada}\p{Script=Malayalam}\p{Script=Gujarati}\p{Script=Gurmukhi}\u3000-\u303F\u3200-\u33FF\uF900-\uFAFF\uFE00-\uFE0F\uFEFF\uFF01-\uFF60\uFFE0-\uFFE6\u{1F100}-\u{1F2FF}]/gu;
+
+export function displayTitle(raw, fallback = null) {
+  const cleaned = String(raw ?? "")
+    .replace(NON_LATIN_DISPLAY, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^[\s\-–—|·:.,~*"']+(?=[A-Za-z0-9])/, "")
+    .replace(/[|:~]+$/, "")
+    .trim();
+  return cleaned || fallback;
+}
+
 // RPM bands the money calculator states: $2 low, $5 typical, $11 high per
 // 1,000 views. Health-card earnings use the same bands.
 const RPM = { low: 2, typical: 5, high: 11 };
@@ -52,7 +71,7 @@ function buildCard(meta, videos, source) {
   const outliers = videos.length >= 4
     ? [...videos].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 2)
         .filter((v) => avgViews && v.views >= avgViews * 2.5)
-        .map((v) => ({ videoId: v.videoId, title: v.title, views: v.views }))
+        .map((v) => ({ videoId: v.videoId, title: displayTitle(v.title), views: v.views }))
     : [];
   // Views per month for the last 12 calendar months (from the sample we have).
   const monthMap = new Map();
@@ -82,7 +101,7 @@ function buildCard(meta, videos, source) {
     source,
     fetchedAt: new Date().toISOString(),
     dataGaps,
-    title: meta.title,
+    title: displayTitle(meta.title),
     channelId: meta.channelId,
     avatar: meta.avatar,
     subscribers: meta.subscribers,
@@ -107,7 +126,7 @@ async function similarChannels(title, selfId, key) {
       .slice(0, 4);
     if (!ids.length) return [];
     const names = await api(`channels?part=snippet&id=${ids.join(",")}`, key);
-    return (names.items ?? []).map((c) => ({ channelId: c.id, title: c.snippet?.title ?? c.id }));
+    return (names.items ?? []).map((c) => ({ channelId: c.id, title: displayTitle(c.snippet?.title ?? c.id, c.id) }));
   } catch {
     return [];
   }
@@ -213,7 +232,7 @@ export async function analyzeChannel(input, env) {
         const vData = await api(`videos?part=snippet,statistics&id=${ids}`, key);
         videos = (vData.items ?? []).map((v) => ({
           videoId: v.id,
-          title: v.snippet?.title ?? "",
+          title: displayTitle(v.snippet?.title ?? ""),
           published: v.snippet?.publishedAt ?? null,
           views: Number(v.statistics?.viewCount ?? 0),
         }));
@@ -221,7 +240,7 @@ export async function analyzeChannel(input, env) {
     }
     const card = buildCard(
       {
-        title: ch.snippet?.title ?? null,
+        title: displayTitle(ch.snippet?.title ?? null),
         channelId: ch.id,
         avatar: ch.snippet?.thumbnails?.medium?.url ?? null,
         subscribers: Number(ch.statistics?.subscriberCount ?? 0) || null,
@@ -290,10 +309,11 @@ export async function videoCard(videoId) {
     (html.match(/itemprop="datePublished" content="([\d-]{10})/) ??
       html.match(/"publishDate":"([\d-]{10})/) ??
       [])[1] ?? null;
-  let channel =
+  let channel = displayTitle(
     decodeHtmlEntities(
       (html.match(/"ownerChannelName":"((?:[^"\\]|\\.)*)"/) ?? html.match(/"author":"((?:[^"\\]|\\.)*)"/) ?? [])[1] ?? "",
-    ).trim() || oembed?.author_name || null;
+    ).trim() || oembed?.author_name || null,
+  );
   // No exact views from the watch page (it is often bot-walled): the channel's
   // public uploads feed still carries this video's views and date when it is
   // among the recent uploads.
@@ -324,9 +344,11 @@ export async function videoCard(videoId) {
     linkError("link_unreadable", "Couldn't read public views from that video link. Type your monthly views instead.");
   }
   const title =
-    decodeHtmlEntities(
-      ((html.match(/<meta name="title" content="([^"]*)"/) ?? [])[1] || "") || oembed?.title || "",
-    ).trim() || "This video";
+    displayTitle(
+      decodeHtmlEntities(
+        ((html.match(/<meta name="title" content="([^"]*)"/) ?? [])[1] || "") || oembed?.title || "",
+      ).trim(),
+    ) || "This video";
   const ageDays = published ? Math.max(1, (Date.now() - new Date(published).getTime()) / 86400000) : null;
   const monthlyViews = ageDays ? Math.round((lifetimeViews / ageDays) * 30.44) : null;
   return {

@@ -169,7 +169,6 @@
       "body": "This social blade money calculator alternative answers the same question with RPM instead of CPM. Paste your monthly views into the calculator above — or a single video's views multiplied by your uploads per month — and the calculator returns monthly and yearly income ranges from the public RPM bands, stamped as an unofficial estimate, with the result downloadable as CSV for your planning sheet.",
       "items": [
         { "title": "RPM bands, not CPM", "body": "What your channel keeps after YouTube's share, low to high — not the advertiser's bid." },
-        { "title": "Your niche narrows it", "body": "Slide the range toward the niche table above before you budget against it." },
         { "title": "CSV out", "body": "The estimate downloads as a standard CSV file, so the range and its RPM basis travel with your plan." }
       ]
     },
@@ -191,13 +190,13 @@
     {
       "id": "social-blade-planning",
       "title": "Which number to plan with",
-      "body": "Use each reading for what it is good at. A social blade earnings estimate is a scale check: fast, handle-only, and good for telling whether a channel's ad money runs in the tens, hundreds or thousands of dollars a month. It is too wide to budget against — one wide CPM band turned loose on your views can move the answer by thousands of dollars a year. For planning — when the channel can quit the day job, what a sponsorship is worth, whether an upload cadence pays — enter the views in the calculator above, slide the RPM range toward your niche with the table higher up the page, and download the CSV so the range and its assumptions sit in your own planning sheet.",
+      "body": "Use each reading for what it is good at. A social blade earnings estimate is a scale check: fast, handle-only, and good for telling whether a channel's ad money runs in the tens, hundreds or thousands of dollars a month. It is too wide to budget against — one wide CPM band turned loose on your views can move the answer by thousands of dollars a year. For planning — when the channel can quit the day job, what a sponsorship is worth, whether an upload cadence pays — enter the views in the calculator above and download the CSV so the range and its assumptions sit in your own planning sheet.",
       "table": {
         "caption": "Which reading for which job",
         "columns": ["The question you are answering", "Reach for"],
         "rows": [
           { "cells": ["How big is this channel?", "Social Blade's estimate — a fast scale check that runs on the handle alone"] },
-          { "cells": ["A decision: quit, sponsorship, upload cadence", "The RPM range from the calculator above, slid toward your niche and tight enough to budget against"] }
+          { "cells": ["A decision: quit, sponsorship, upload cadence", "The RPM range from the calculator above — narrow enough to budget against"] }
         ]
       }
     },
