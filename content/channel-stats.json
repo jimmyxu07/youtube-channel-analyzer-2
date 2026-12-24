@@ -30,7 +30,7 @@
         },
         {
           "title": "Views per subscriber",
-          "body": "Average views divided by subscriber count. Near or above 1.0 means the audience actually watches. Well below it means subscribers signed up once and stopped paying attention, a quiet warning for sponsors and collaborators."
+          "body": "Average views divided by [subscriber count](/youtube-subscriber-count/). Near or above 1.0 means the audience actually watches. Well below it means subscribers signed up once and stopped paying attention, a quiet warning for sponsors and collaborators."
         },
         {
           "title": "Engagement rate",
@@ -38,7 +38,7 @@
         },
         {
           "title": "Channel growth rate",
-          "body": "How fast the subscriber count is changing, usually per month. Growth direction matters more than size: a channel adding viewers steadily is healthier than a bigger one that has flattened. Sharp jumps usually trace back to one breakout video."
+          "body": "How fast the subscriber count is changing, usually per month. Growth direction matters more than size: a channel adding viewers steadily is healthier than a bigger one that has flattened. Sharp jumps usually trace back to one breakout video. The [youtube channel analysis](/how-to-analyze-a-youtube-channel/) guide reads all of these numbers together in one pass."
         },
         {
           "title": "Upload consistency",
