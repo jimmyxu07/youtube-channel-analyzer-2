@@ -16,6 +16,7 @@ type Status = { kind: "info" | "error"; text: string } | null;
 type Blocker = "login_required" | "quota_exhausted" | "site_daily_cap" | "api_key_missing" | null;
 
 const STORAGE_KEY = "channel-analyzer-input";
+const ALLOWANCE_KEY = "channel-analyzer-allowance";
 
 // The result's own download: the card as CSV, built here so nothing leaves
 // the visitor's device. Fields with a comma, quote or newline are quoted.
@@ -122,6 +123,33 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
     } catch {
       /* storage unavailable */
     }
+    // Show the remaining-free-count before the visitor submits anything:
+    // restore the last allowance the server reported.
+    try {
+      const savedAllowance = localStorage.getItem(ALLOWANCE_KEY);
+      if (savedAllowance) {
+        const raw = JSON.parse(savedAllowance) as {
+          left?: unknown;
+          limit?: unknown;
+          period?: unknown;
+        };
+        if (
+          typeof raw.left === "number" &&
+          typeof raw.limit === "number" &&
+          typeof raw.period === "string"
+        ) {
+          setAllowance(
+            formatMessage(strings.chAllowanceLeft, {
+              left: raw.left,
+              limit: raw.limit,
+              period: raw.period,
+            }),
+          );
+        }
+      }
+    } catch {
+      /* storage unavailable or corrupt */
+    }
     return () => {
       if (timer.current) clearInterval(timer.current);
     };
@@ -184,6 +212,14 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
       const lim = res.headers.get("X-Allowance-Limit");
       const period = res.headers.get("X-Allowance-Period");
       if (rem !== null && lim !== null && period !== null) {
+        try {
+          localStorage.setItem(
+            ALLOWANCE_KEY,
+            JSON.stringify({ left: Number(rem), limit: Number(lim), period }),
+          );
+        } catch {
+          /* storage unavailable */
+        }
         setAllowance(formatMessage(strings.chAllowanceLeft, { left: rem, limit: lim, period }));
       }
       data = await res.json().catch(() => null);
@@ -336,7 +372,7 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
         </div>
       ) : null}
 
-      {allowance && state !== "error" ? <p className="allowance-line">{allowance}</p> : null}
+      {allowance ? <p className="allowance-line">{allowance}</p> : null}
 
       <div data-tool-output>
         {state === "idle" ? (

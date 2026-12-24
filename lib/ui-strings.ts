@@ -25,8 +25,9 @@ const primary = {
   chAnalyzeAnother: "Analyze another channel",
   chCopyCard: "Copy card",
   chCopied: "Copied",
-  chQuotaTitle: "You have used today's free analyses",
-  chQuotaDetail: "Each visitor gets 2 free analyses a day. Sign in with Google — the free plan gives 60 analyses a month.",
+  chQuotaTitle: "Today's free analyses are used up",
+  chQuotaDetail:
+    "Each visitor gets 2 free analyses a day, and the next 2 come back tomorrow at 00:00 UTC. Sign in with Google — the free plan gives 60 analyses a month.",
   chApiKeyMissing: "The analysis service is not connected yet. Please try again later.",
   chSubscribers: "Subscribers",
   chUploads: "Uploads per week",
