@@ -143,11 +143,15 @@
       "id": "estimate-limits",
       "title": "What the estimate cannot know",
       "body": "A range built from public RPM bands is honest about its own edges. Three things a view count alone cannot tell the calculator — and what they do to the number:",
-      "items": [
-        { "title": "Shorts views", "body": "Shorts pay from a separate creator-pool revenue share, far below long-form RPM. A Shorts-heavy channel earns well below the top of the range." },
-        { "title": "Where viewers live", "body": "The same views earn different rates by country. A US-heavy audience pushes toward the top of the band; other mixes pull the real figure down." },
-        { "title": "Season and demand swings", "body": "Advertiser budgets rise and fall through the year — Q4 tends to pay more than January. The range absorbs some of that, not all." }
-      ]
+      "table": {
+        "caption": "What a view count cannot tell the calculator",
+        "columns": ["The calculator cannot know", "What it does to the number"],
+        "rows": [
+          { "cells": ["Shorts views", "A separate creator-pool revenue share, far below long-form RPM — a Shorts-heavy channel earns well below the top of the range"] },
+          { "cells": ["Where viewers live", "A US-heavy audience pushes toward the top of the band; other mixes pull the real figure down"] },
+          { "cells": ["Season and demand swings", "Q4 tends to pay more than January — the range absorbs some of it, not all"] }
+        ]
+      }
     },
     {
       "id": "social-blade-what",
@@ -203,7 +207,17 @@
     {
       "id": "faq",
       "title": "Calculator questions",
-      "body": "Short answers on accuracy, Shorts and how to enter your views."
+      "body": "Short answers on accuracy, Shorts and how to enter your views.",
+      "table": {
+        "caption": "The estimate at a glance",
+        "columns": ["What it is", "What it does"],
+        "rows": [
+          { "cells": ["Input", "Monthly views — type any count"] },
+          { "cells": ["Output", "Monthly and yearly income ranges"] },
+          { "cells": ["Basis", "A public RPM band — pick your niche in the table above"] },
+          { "cells": ["Label", "An unofficial estimate: planning help, not accounting"] }
+        ]
+      }
     },
     {
       "id": "start-estimating",

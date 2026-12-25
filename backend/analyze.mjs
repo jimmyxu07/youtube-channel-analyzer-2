@@ -151,17 +151,20 @@ function rssUrl(resolved) {
 // Resolve a modern @handle to its channel ID from the public channel page's
 // canonical link. Returns null when the page cannot be read.
 async function resolveHandleId(handle) {
+  let res;
   try {
-    const res = await fetch(`https://www.youtube.com/@${encodeURIComponent(handle)}`, {
+    res = await fetch(`https://www.youtube.com/@${encodeURIComponent(handle)}`, {
       headers: { "User-Agent": VIDEO_UA, "Accept-Language": "en-US,en;q=0.9" },
       redirect: "follow",
     });
-    if (!res.ok) return null;
-    const html = await res.text();
-    return (html.match(/rel="canonical" href="https:\/\/www\.youtube\.com\/channel\/(UC[\w-]{22})"/) ?? [])[1] ?? null;
   } catch {
-    return null;
+    // The channel page itself could not be reached; that is a temporary
+    // network failure, not proof the handle is wrong.
+    throw Object.assign(new Error("upstream_unavailable"), { status: 503, detail: "YouTube could not be reached just now. Try again in a moment." });
   }
+  if (!res.ok) return null;
+  const html = await res.text();
+  return (html.match(/rel="canonical" href="https:\/\/www\.youtube\.com\/channel\/(UC[\w-]{22})"/) ?? [])[1] ?? null;
 }
 
 function parseFeedVideos(xml) {

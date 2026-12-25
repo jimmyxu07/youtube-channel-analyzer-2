@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { renderRich } from "./copy";
+import TableFigure from "./TableFigure";
 import type { NativeRouteProps } from "./registry";
 
 type Cta = { label: string; href: string; primary: boolean; action?: string; product?: string };
@@ -298,6 +299,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           <div className="container narrow">
             <h2 className="title-md">{trust.title}</h2>
             <p className="prose">{renderRich(trust.body)}</p>
+            {trust.table ? <TableFigure table={trust.table} /> : null}
             {weekCount !== null ? (
               <p className="fine" data-results-count="7d">
                 {weekCount > 0

@@ -134,7 +134,17 @@
     {
       "id": "trust",
       "title": "Clear terms, honest numbers",
-      "body": "Checkout is live on this page: the plan buttons open a hosted checkout, and the [refund policy](/refund/) states when money comes back."
+      "body": "Checkout is live on this page: the plan buttons open a hosted checkout, and the [refund policy](/refund/) states when money comes back.",
+      "table": {
+        "caption": "The terms in one place",
+        "columns": ["Term", "What it says"],
+        "rows": [
+          { "cells": ["Analyses", "One completed health-card run uses one analysis from your plan's monthly allowance"] },
+          { "cells": ["Refunds", "The refund window is 14 days; the refund policy page sets the terms in full"] },
+          { "cells": ["Downgrades", "Tracked history stops updating when the paid period ends; followed channels are not deleted"] },
+          { "cells": ["Payment", "Card, Apple Pay, Google Pay and Link through a hosted checkout"] }
+        ]
+      }
     }
   ],
   "faq": [

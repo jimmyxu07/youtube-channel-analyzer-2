@@ -3,6 +3,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import ChannelHealthTool from "./ChannelHealthTool";
 import TableFigure from "./TableFigure";
 import SampleHealthCard from "./SampleHealthCard";
+import SignalGlyph from "./SignalGlyph";
 import type { NativeRouteProps } from "./registry";
 
 type Cta = { label: string; href: string; primary: boolean };
@@ -25,6 +26,20 @@ type HomeContent = {
 
 import { renderRich } from "./copy";
 
+// One glyph per signal card, matched to what the card describes (the
+// GLYPHS order in SignalGlyph.tsx); unmatched titles fall back to position.
+const GLYPH_BY_TITLE: Record<string, number> = {
+  "Subscriber count": 0,
+  "Total views": 0,
+  "Average views per video": 1,
+  "Upload cadence": 2,
+  "Growth": 3,
+  "Outlier videos": 4,
+  "Similar channels": 5,
+  "Earnings range": 5,
+};
+const glyphIndex = (title: string, i: number) => GLYPH_BY_TITLE[title] ?? i;
+
 function SectionProse({ section }: { section: HomeSection }) {
   const besideProse = Boolean(section.items?.length) && !section.table;
   return (
@@ -33,8 +48,9 @@ function SectionProse({ section }: { section: HomeSection }) {
         <h2 className="title-md">{section.title}</h2>
         <div className="prose">{renderRich(section.body)}</div>
         <div className="section-aside">
-          {section.items?.map((item) => (
+          {section.items?.map((item, i) => (
             <div key={item.title} className="item-card">
+              <SignalGlyph index={glyphIndex(item.title, i)} />
               <h3>{item.title}</h3>
               <p>{renderRich(item.body)}</p>
             </div>
@@ -92,8 +108,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <h2 className="title-md">{tool.title}</h2>
               <div className="prose">{renderRich(tool.body)}</div>
               <div className="item-grid">
-                {tool.items?.map((item) => (
+                {tool.items?.map((item, i) => (
                   <div key={item.title} className="item-card">
+                    <SignalGlyph index={glyphIndex(item.title, i)} />
                     <h3>{item.title}</h3>
                     <p>{renderRich(item.body)}</p>
                   </div>
