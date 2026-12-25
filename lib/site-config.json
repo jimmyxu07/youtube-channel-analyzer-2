@@ -350,6 +350,17 @@
       ],
       "verdict": "not_applicable",
       "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/youtube-channel-analysis/",
+      "contentKey": "youtube-channel-analysis",
+      "role": "landing_variant",
+      "title": "YouTube Channel Analysis Example Using Public Data",
+      "description": "See a real YouTube channel analysis done with public data: subscribers, views, growth, cadence and more — then run the same check on any channel yourself.",
+      "index": true,
+      "navLabel": "Analysis example",
+      "lastModified": "2026-12-25",
+      "canonical": "/youtube-channel-analysis/"
     }
   ],
   "nav": [
@@ -1316,9 +1327,13 @@
           "href": "/youtube-analytics/"
         },
         {
-          "label": "Subscriber count checker",
-          "href": "/youtube-subscriber-count/"
-        }
+    "label": "Subscriber count checker",
+    "href": "/youtube-subscriber-count/"
+   },
+   {
+    "label": "Analysis example",
+    "href": "/youtube-channel-analysis/"
+   }
       ]
     },
     {

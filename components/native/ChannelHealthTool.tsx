@@ -58,8 +58,17 @@ function cardText(card: HealthCard): string {
   ].join("\n");
 }
 
-export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
-  const [value, setValue] = useState("");
+export default function ChannelHealthTool({
+  strings,
+  defaultChannel,
+}: {
+  strings: UiStrings;
+  defaultChannel?: string;
+}) {
+  // A page can preset the input with a channel (the analysis example page
+  // presets its worked-example channel); a value the visitor saved for
+  // sign-in still wins over the preset below.
+  const [value, setValue] = useState(defaultChannel ?? "");
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [blocker, setBlocker] = useState<Blocker>(null);
   const [status, setStatus] = useState<Status>(null);

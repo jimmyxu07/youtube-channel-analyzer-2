@@ -14,6 +14,7 @@ import TermsPage from "./TermsPage";
 import YoutubeMoneyCalculatorPage from "./YoutubeMoneyCalculatorPage";
 import YoutubeChannelStatsPage from "./YoutubeChannelStatsPage";
 import HowToAnalyzeChannelPage from "./HowToAnalyzeChannelPage";
+import YoutubeChannelAnalysisPage from "./YoutubeChannelAnalysisPage";
 import BrandLogoPage from "./BrandLogoPage";
 import YoutubeSubscriberCountPage from "./YoutubeSubscriberCountPage";
 
@@ -43,6 +44,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/youtube-analytics/": YoutubeChannelStatsPage,
   "/how-to-analyze-a-youtube-channel/": HowToAnalyzeChannelPage,
   "/youtube-subscriber-count/": YoutubeSubscriberCountPage,
+  "/youtube-channel-analysis/": YoutubeChannelAnalysisPage,
   "/brand/logo-page/": BrandLogoPage,
 };
 

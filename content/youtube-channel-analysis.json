@@ -1,0 +1,85 @@
+{
+  "title": "YouTube Channel Analysis Example Using Public Data",
+  "description": "See a real YouTube channel analysis done with public data: subscribers, views, growth, cadence and more — then run the same check on any channel yourself.",
+  "h1": "YouTube Channel Analysis: A Real Example From Public Data",
+  "heroText": "A YouTube channel analysis reads a channel's public numbers as one picture — how fast it grows, how steadily it publishes, roughly what it earns — and you can run one on any public channel, including ones you do not own. This page proves it: below is a real analysis of a well-known channel, produced with this site's own analyzer from public data only, and the same analyzer sits on this page so you can repeat the check yourself. No sign-up needed to start.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-channel-analysis-is",
+      "title": "What a channel analysis tells you",
+      "body": "An analysis takes the numbers anyone can already see on a channel's public page and reads them together. Subscriber count alone says little; subscriber count next to upload cadence, per-video views and growth direction says whether the channel is healthy. That is the whole job, and it works for channels you do not own — a competitor, a channel you consider collaborating with, or your own channel read from the outside. Everything on this page comes from public data: the same figures visible on the channel page, fetched through the [official YouTube Data API](https://developers.google.com/youtube/v3/getting-started) under [YouTube's API terms](https://developers.google.com/youtube/terms/api-services-terms-of-service). No owner login is involved at any step."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: Kurzgesagt – In a Nutshell",
+      "body": "The card below is the output of this site's analyzer run on [Kurzgesagt – In a Nutshell](https://www.youtube.com/@kurzgesagt), the science explainer channel, fetched through the analyzer's public-data path on 9 December 2026. Every figure here is what the tool returns for that channel on a normal day — no special access, no owner input.",
+      "items": [
+        {
+          "title": "What the card shows",
+          "body": "Read together, the numbers describe a channel in good health: a subscriber base in the tens of millions, lifetime views far above the subscriber count, and a production rhythm steady enough that the audience knows when to expect a video. This is the verdict a single number cannot give you — which is the point of running the analysis instead of glancing at the channel page. What each field measures in detail is what the [youtube channel stats](/youtube-channel-stats/) guide explains."
+        },
+        {
+          "title": "Outliers and similar channels",
+          "body": "The card also surfaces the channel's outlier videos — a handful of older explainers that drew many multiples of the recent norm, the kind of viral back-catalogue that explains why lifetime views run so high — and a set of similar channels such as Veritasium, Vsauce and SciShow, which is the fair comparison group for a channel this size. Those two fields are what turn a card into a benchmark rather than a scoreboard."
+        },
+        {
+          "title": "About that earnings line",
+          "body": "The earnings figure carries its label with it on the card: it is an unofficial estimate range derived from public view counts and typical RPM ranges, not a number Kurzgesagt has reported anywhere. Keep that framing whenever you see a channel earnings estimate — yours or anyone else's. The next section draws the line between what public data can and cannot show."
+        }
+      ]
+    },
+    {
+      "id": "public-checklist",
+      "title": "The public data anyone can check",
+      "body": "Everything the analysis uses is visible on any public channel page, to anyone, without an account anywhere. Before running a tool, you can confirm these five things by hand:",
+      "items": [
+        {
+          "title": "Subscriber count",
+          "body": "Shown on the channel page, rounded to a coarse figure for large channels."
+        },
+        {
+          "title": "Total views",
+          "body": "Lifetime view count, displayed in the channel's about section."
+        },
+        {
+          "title": "Video count",
+          "body": "The number of public uploads, next to the total views."
+        },
+        {
+          "title": "Recent uploads with view counts",
+          "body": "The videos tab lists the latest uploads and the views each has drawn so far."
+        },
+        {
+          "title": "Publish dates",
+          "body": "Each video shows when it went up, which is what upload cadence is calculated from."
+        }
+      ]
+    },
+    {
+      "id": "reproduce-it",
+      "title": "Run the same analysis on any channel",
+      "body": "The analyzer below is this page's own copy of the tool that produced the worked example, preset with the Kurzgesagt channel — change the input to analyze any channel you want. The flow is the same three steps as the [full guide](/how-to-analyze-a-youtube-channel/): paste a channel URL, handle or channel ID into the tool, let it fetch the public numbers, then read the one-screen health card. It takes a short wait while the numbers are fetched — the page stays usable meanwhile. Your first analyses need no account; signing in with Google extends the monthly allowance, and the paid plans add longer history and batch comparison for when one card at a time is not enough."
+    },
+    {
+      "id": "limits",
+      "title": "Where public data ends",
+      "body": "The worked example above is complete as an outside view, and it is honest about where that view stops. Three things no public-data tool can show: watch time, traffic sources and true revenue exist only in the channel owner's Studio, and a card built from the outside estimates around them. That is also why the earnings line is always an estimate range — built from public views and typical RPM ranges, never reported income — and why the unofficial-estimate label stays fixed beside the figure wherever it appears. Private and deleted channels cannot be analyzed at all, because they have no public surface to read. For the full map of which reports live owner-side and which are public, the [youtube analytics](/youtube-analytics/) guide separates the two."
+    },
+    {
+      "id": "go-deeper",
+      "title": "Read the numbers deeper",
+      "body": "Each field on the health card has a method behind it: the [youtube channel stats](/youtube-channel-stats/) guide explains what every metric means and its common traps, the [youtube subscriber count](/youtube-subscriber-count/) checker returns the exact live count behind YouTube's rounded display, and the [youtube analytics](/youtube-analytics/) guide shows where owner-side reporting diverges from everything on this page. When you have read what you need, the tool is still right above — paste a channel and get its card."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will the channel owner know I analyzed their channel?",
+      "answer": "No. The analysis reads only the data on the channel's public page and sends nothing to the channel or its owner — from their side, an analysis looks the same as any visitor opening the page."
+    },
+    {
+      "question": "Why does the card's subscriber count differ from the channel page?",
+      "answer": "YouTube rounds and sometimes freezes the publicly displayed count for larger channels. The analyzer reports the live count returned by the official data interface, so small differences from the rounded on-page figure are expected."
+    }
+  ]
+}

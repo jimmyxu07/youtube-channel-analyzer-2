@@ -1,6 +1,6 @@
 {
   "title": "How to Analyze a YouTube Channel (Free, No Sign-Up)",
-    "description": "Get a step-by-step YouTube channel analysis with the free analyzer: health card, upload cadence, outlier videos and an earnings range. No sign-up.",
+  "description": "Get a step-by-step YouTube channel analysis with the free analyzer: health card, upload cadence, outlier videos and an earnings range. No sign-up.",
   "h1": "How to Analyze a YouTube Channel",
   "heroText": "Analyzing a channel means reading its public numbers as one picture, not one figure at a time. This guide walks through the whole job, and every step works with the free analyzer on the [home page](/) — your first two analyses a day need no sign up.",
   "ctas": [
@@ -14,7 +14,7 @@
     {
       "id": "method-overview",
       "title": "What analyzing a channel means",
-      "body": "A channel shows four public numbers — subscriber count, total views, upload dates and per-video views — and each one answers a different question. Analyzing a channel is reading them together: how fast it grows, how steadily it publishes, and roughly what it earns. The [youtube channel stats](/youtube-channel-stats/) guide explains each metric in depth; this page shows how to read them in order. The method is how to analyze a YouTube channel from the outside — no Studio access or owner login, only the numbers anyone can already see on the channel's public page.",
+      "body": "A channel shows four public numbers — subscriber count, total views, upload dates and per-video views — and each one answers a different question. Analyzing a channel is reading them together: how fast it grows, how steadily it publishes, and roughly what it earns. The [youtube channel stats](/youtube-channel-stats/) guide explains each metric in depth; this page shows how to read them in order. For the method already run end to end on a real channel, the [YouTube channel analysis example](/youtube-channel-analysis/) shows the finished card — growth, outliers, trend — from one pasted link. The method is how to analyze a YouTube channel from the outside — no Studio access or owner login, only the numbers anyone can already see on the channel's public page.",
       "items": [
         {
           "title": "The channel health card",
