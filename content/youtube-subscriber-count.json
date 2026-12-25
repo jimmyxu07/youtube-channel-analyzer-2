@@ -86,7 +86,7 @@
     },
     {
       "id": "no-public-realtime",
-      "title": "Direct answer: a public real-time subscriber count doesn't exist",
+      "title": "Why no public real-time subscriber count exists",
       "body": "No public real-time subscriber count exists. YouTube itself never publishes a live subscriber ticker for any channel: the number shown on a public channel page is rounded — from around ten thousand subscribers upward it appears as 1.2M rather than 1,247,390 — and it refreshes on a delay YouTube does not schedule. Every third-party site, including the checker on this page, reads those same public sources, so none of them can show a truly live figure either. What a good tool can show instead is the current exact count behind the rounding, fetched fresh and stamped with the moment it was true — which is what this checker does."
     },
     {
