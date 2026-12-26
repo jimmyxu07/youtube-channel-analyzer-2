@@ -55,7 +55,7 @@ export default function YoutubeChannelStatsPage({
           with the analyzer as the primary path and the calculator as the quiet one. */}
       <section className="band hero-band" id="guide">
         <div className="container">
-          <h1>{copy.h1}</h1>
+          <h1 className="hero-h1">{copy.h1}</h1>
           <p className="lede">{renderRich(copy.heroText)}</p>
           <p>
             {primaryCta ? (
@@ -72,6 +72,7 @@ export default function YoutubeChannelStatsPage({
         </div>
       </section>
 
+      <article>
       {/* The guide's sections: the prose leads at full container width, the
           section's figure (table or diagram) and any short item list follow
           beneath it spanning the container — a prose section never leaves an
@@ -175,6 +176,7 @@ export default function YoutubeChannelStatsPage({
           </div>
         </section>
       ) : null}
+      </article>
 
       {/* The page ends back at the analyzer, the way the calculator page does. */}
       <section className="closing-band" id="start">

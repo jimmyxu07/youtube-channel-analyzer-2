@@ -101,10 +101,12 @@ export default function HealthCardView({ card, strings, footer }: { card: Health
             <div className="est-figures">
               <strong>
                 {money(card.earningsEstimate.monthlyLow, lang)}–{money(card.earningsEstimate.monthlyHigh, lang)}
+                {" "}
                 <span className="est-unit">{strings.chEstimateMonthly}</span>
               </strong>
               <strong>
                 {money(card.earningsEstimate.yearlyLow, lang)}–{money(card.earningsEstimate.yearlyHigh, lang)}
+                {" "}
                 <span className="est-unit">{strings.chEstimateYearly}</span>
               </strong>
             </div>

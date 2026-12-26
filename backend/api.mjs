@@ -2,6 +2,7 @@
 // platform contract names: /api/analyze, /api/tracked, /api/pay/*, /api/auth/*,
 // and the site's contact store at POST /api/_site/contact.
 import { analyzeChannel, basisFromChannelCard, displayTitle, resolveChannelInput, videoCard } from "./analyze.mjs";
+import { buildCsv, buildPdf } from "./export.mjs";
 import { handleEvent } from "./events.mjs";
 import { settleTrialTask } from "./trial-task.mjs";
 import { handleGoogleStart, handleGoogleCallback, googleClientReady, currentAccount } from "./auth.mjs";
@@ -36,14 +37,32 @@ function errorJson(status, code, detail, headers = {}) {
   return json({ ok: false, error: { code, detail } }, status, headers);
 }
 
+// The anonymous visitor's meter token: a first-party, strictly-necessary
+// cookie the Worker sets on the visitor's first metered request. The free
+// allowance then follows the visitor's own browser, not their address — a
+// whole office behind one IP shares that address but every visitor keeps
+// their own two analyses a day. It carries a random id and nothing else.
+const VISITOR_COOKIE = "yca_v";
+
+function readVisitorToken(request) {
+  const cookie = request.headers.get("cookie") ?? "";
+  const match = cookie.match(new RegExp(`(?:^|;\\s*)${VISITOR_COOKIE}=([A-Za-z0-9_-]+)`));
+  return match ? match[1] : "";
+}
+
 function clientKey(request) {
   // QA's browsers all leave from one address, and their requests carry an
   // x-shipsite-qa-visit header naming the visit: rate limits key on that
-  // header when it is present, never on the address alone.
+  // header when it is present, never on the address or a cookie alone.
   const visit = request.headers.get("x-shipsite-qa-visit");
-  if (visit) return `visit:${visit}`;
-  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
-  return `ip:${ip}`;
+  if (visit) return { key: `visit:${visit}`, setCookie: null };
+  const visitor = readVisitorToken(request);
+  if (visitor) return { key: `v:${visitor}`, setCookie: null };
+  const token = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
+  return {
+    key: `v:${token}`,
+    setCookie: `${VISITOR_COOKIE}=${token}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`,
+  };
 }
 
 // The plan a signed-in visitor is on: their account_plans row while it is
@@ -69,7 +88,8 @@ async function callerPlan(env, request) {
 async function checkAllowance(env, request) {
   const { account, tier } = await callerPlan(env, request);
   const now = new Date();
-  const key = account ? `acc:${account.id}` : clientKey(request);
+  const { key: anonKey, setCookie } = clientKey(request);
+  const key = account ? `acc:${account.id}` : anonKey;
   const period = account ? `month:${now.toISOString().slice(0, 7)}` : `day:${now.toISOString().slice(0, 10)}`;
   const limit = account ? tier.analysesPerMonth : ANONYMOUS.analysesPerDay;
   const periodName = account ? "month" : "day";
@@ -93,11 +113,14 @@ async function checkAllowance(env, request) {
     "X-Allowance-Period": periodName,
     "X-Allowance-Plan": account ? tier.id : "anonymous",
     "X-Allowance-Reset": resetsAt,
+    // First contact binds this browser to its own anonymous meter (above), so
+    // the free allowance follows the visitor, not their shared address.
+    ...(setCookie && !account ? { "Set-Cookie": setCookie } : {}),
   };
   if (used >= limit) {
     const planLine = account
       ? `Your ${tier.label} plan allows ${limit} analyses a month and they are used up. Your meter resets at ${resetsAt.slice(0, 10)}.`
-      : `Today's free analyses are used up. Sign in for 60 analyses a month, or come back tomorrow for 2 more.`;
+      : `Today's free analyses are used up. Sign in for 15 analyses a month, or come back tomorrow for 2 more.`;
     return {
       blocked: json({ ok: false, error: { code: "quota_exceeded", detail: planLine, resets_at: resetsAt }, resets_at: resetsAt }, 429, headers),
       headers,
@@ -143,7 +166,7 @@ async function readJson(request) {
 
 async function contactRateLimited(env, request) {
   if (!env.DB) return false;
-  const key = clientKey(request);
+  const { key } = clientKey(request);
   const period = `contact:${new Date().toISOString().slice(0, 10)}`;
   try {
     const row = await env.DB.prepare("SELECT analyses_used FROM usage_counters WHERE visitor_or_account_key=? AND period=?").bind(key, period).first();
@@ -194,8 +217,23 @@ export async function handleApi(request, env, ctx) {
     try {
       const card = await analyzeChannel(rawInput, env, cost);
       await recordUse(env, gate.key, gate.period);
+      // The stored analysis (kept 7 days, migrations/0005) is what POST
+      // /api/export turns into CSV/PDF; without DB the card still answers and
+      // export answers storage_unavailable instead.
+      let analysisId = null;
+      if (env.DB) {
+        try {
+          analysisId = crypto.randomUUID().replace(/-/g, "").slice(0, 24);
+          await env.DB
+            .prepare("INSERT INTO analysis_cache (analysis_id, payload, created_at) VALUES (?, ?, ?)")
+            .bind(analysisId, JSON.stringify(card), new Date().toISOString())
+            .run();
+        } catch {
+          analysisId = null;
+        }
+      }
       settleTrial(env, ctx, request, { route: path, gate, input: jobInput, outcome: "ok", apiUnits: cost.units });
-      return json({ ok: true, card }, 200, gate.headers);
+      return json({ ok: true, card, ...(analysisId ? { analysisId } : {}) }, 200, gate.headers);
     } catch (error) {
       settleTrial(env, ctx, request, { route: path, gate, input: jobInput, outcome: "error", apiUnits: cost.units });
       const status = error.status ?? 500;
@@ -234,7 +272,7 @@ export async function handleApi(request, env, ctx) {
           );
         }
         basis = resolved.videoId
-          ? await videoCard(resolved.videoId)
+          ? await videoCard(resolved.videoId, env?.YOUTUBE_DATA_API_KEY, cost)
           : basisFromChannelCard(await analyzeChannel(link, env, cost));
       } catch (error) {
         settleTrial(env, ctx, request, { route: path, gate, input: jobInput, outcome: "error", apiUnits: cost.units });
@@ -290,7 +328,7 @@ export async function handleApi(request, env, ctx) {
     }, 200, gate.headers);
   }
 
-  // --- Tracked channels: signed-in visitors on Pro (10) or Studio (50);
+  // --- Tracked channels: signed-in visitors on Pro (20) or Studio (100);
   // Free tracks none (the pricing contract's limits, enforced here). ---
   if (path === "/api/tracked" && (method === "GET" || method === "POST" || method === "DELETE")) {
     const account = await currentAccount(request, env);
@@ -356,10 +394,13 @@ export async function handleApi(request, env, ctx) {
       price: { monthly: t.priceMonthly, annual: t.priceYearly },
       analyses: { limit: t.analysesPerMonth, period: "month" },
       limits: {
-        analyses_per_month: t.analysesPerMonth,
-        tracked_channels: t.trackedChannels,
-        report_cards_per_month: t.reportCardsPerMonth,
-        csv_export: t.csvExport,
+        analyses: t.analysesPerMonth,
+        exports: t.exportFormats.length ? t.analysesPerMonth : 0,
+        compare: t.compareLimit,
+        watchlist: t.trackedChannels,
+        batch: t.batchSize,
+        digest: t.weeklyDigest,
+        formats: t.exportFormats,
       },
     }));
 
@@ -409,14 +450,132 @@ export async function handleApi(request, env, ctx) {
       used: { analyses: used },
       limits: account
         ? {
-            analyses_per_month: planTier.analysesPerMonth,
-            tracked_channels: planTier.trackedChannels,
-            report_cards_per_month: planTier.reportCardsPerMonth,
-            csv_export: planTier.csvExport,
+            analyses: planTier.analysesPerMonth,
+            exports: planTier.exportFormats.length ? planTier.analysesPerMonth : 0,
+            compare: planTier.compareLimit,
+            watchlist: planTier.trackedChannels,
+            batch: planTier.batchSize,
+            digest: planTier.weeklyDigest,
+            formats: planTier.exportFormats,
           }
-        : { analyses_per_day: ANONYMOUS.analysesPerDay },
+        : { analyses: ANONYMOUS.analysesPerDay, exports: 0, compare: 0, watchlist: 0 },
       plans,
     }, 200, gate.headers);
+  }
+
+  // --- Export (backend contract): a signed-in paid tier exports a stored
+  // analysis as CSV or PDF. Signed-out answers 401; free answers 402
+  // tier_upgrade_required; an over-quota month answers 429. Exports share the
+  // analyses counter (contract rate_limit), and the download link opens only
+  // for the signed-in browser that asked for it. ---
+  if (path === "/api/export") {
+    if (method !== "POST") return errorJson(400, "bad_request", "POST {analysisId, format} to export.");
+    const account = await currentAccount(request, env);
+    if (!account) return errorJson(401, "unauthorized", "Sign in to export an analysis.");
+    if (!env.DB) return errorJson(503, "storage_unavailable", "Exports are not connected right now.");
+    const body = await readJson(request);
+    const format = String(body.format ?? "").toLowerCase();
+    if (format !== "csv" && format !== "pdf") return errorJson(400, "bad_request", "Choose format csv or pdf.");
+    const analysisId = String(body.analysisId ?? "").trim();
+    if (!analysisId) return errorJson(400, "bad_request", "Which analysis? Run an analysis first.");
+    const { tier } = await callerPlan(env, request);
+    const planTier = tier ?? TIERS.free;
+    if (!planTier.exportFormats.length) {
+      return json(
+        {
+          ok: false,
+          error: {
+            code: "tier_upgrade_required",
+            detail: `CSV and PDF export come with Pro. ${planTier.label} keeps the full analysis on screen.`,
+            free_limit: 0,
+            paid_limit: TIERS.pro.analysesPerMonth,
+            unit: "exports",
+            upgrade: "pro",
+          },
+        },
+        402,
+      );
+    }
+    const row = await env.DB
+      .prepare("SELECT payload, created_at FROM analysis_cache WHERE analysis_id = ?")
+      .bind(analysisId)
+      .first()
+      .catch(() => null);
+    if (!row || Date.now() - Date.parse(row.created_at) > 7 * 86400000) {
+      return errorJson(404, "not_found", "That analysis has expired — results are kept for 7 days. Run it again.");
+    }
+    const period = `month:${new Date().toISOString().slice(0, 7)}`;
+    const usedRow = await env.DB
+      .prepare("SELECT analyses_used FROM usage_counters WHERE visitor_or_account_key=? AND period=?")
+      .bind(`acc:${account.id}`, period)
+      .first()
+      .catch(() => null);
+    const used = usedRow?.analyses_used ?? 0;
+    if (used >= planTier.analysesPerMonth) {
+      return json(
+        {
+          ok: false,
+          error: {
+            code: "rate_limited",
+            detail: `Your ${planTier.label} plan's ${planTier.analysesPerMonth} monthly runs are used up. It resets at the start of next month.`,
+            free_limit: planTier.analysesPerMonth,
+            paid_limit: planTier.analysesPerMonth,
+            unit: "exports",
+          },
+        },
+        429,
+      );
+    }
+    await env.DB
+      .prepare(
+        "INSERT INTO usage_counters (visitor_or_account_key, period, analyses_used) VALUES (?, ?, 1) ON CONFLICT (visitor_or_account_key, period) DO UPDATE SET analyses_used = analyses_used + 1",
+      )
+      .bind(`acc:${account.id}`, period)
+      .run()
+      .catch(() => {});
+    const origin = new URL(request.url).origin;
+    return json({ ok: true, downloadUrl: `${origin}/api/export/${analysisId}.${format}`, expiresIn: 3600, format });
+  }
+  const exportFile = path.match(/^\/api\/export\/([A-Za-z0-9_-]+)\.(csv|pdf)$/);
+  if (exportFile && method === "GET") {
+    const account = await currentAccount(request, env);
+    if (!account) return errorJson(401, "unauthorized", "Sign in to download your export.");
+    const { tier } = await callerPlan(env, request);
+    const planTier = tier ?? TIERS.free;
+    if (!planTier.exportFormats.length) {
+      return json({ ok: false, error: { code: "tier_upgrade_required", detail: "Exporting needs Pro or Studio.", upgrade: "pro" } }, 402);
+    }
+    if (!env.DB) return errorJson(503, "storage_unavailable", "Exports are not connected right now.");
+    const row = await env.DB
+      .prepare("SELECT payload, created_at FROM analysis_cache WHERE analysis_id = ?")
+      .bind(exportFile[1])
+      .first()
+      .catch(() => null);
+    if (!row || Date.now() - Date.parse(row.created_at) > 7 * 86400000) {
+      return errorJson(404, "not_found", "That analysis has expired. Run it again.");
+    }
+    let card = {};
+    try {
+      card = JSON.parse(row.payload);
+    } catch {
+      /* an unreadable payload exports an empty report rather than crashing */
+    }
+    if (exportFile[2] === "csv") {
+      return new Response(buildCsv(card), {
+        headers: {
+          "Content-Type": "text/csv; charset=utf-8",
+          "Content-Disposition": `attachment; filename="channel-analysis-${exportFile[1]}.csv"`,
+          "Cache-Control": "no-store",
+        },
+      });
+    }
+    return new Response(buildPdf(card), {
+      headers: {
+        "Content-Type": "application/pdf",
+        "Content-Disposition": `attachment; filename="channel-analysis-${exportFile[1]}.pdf"`,
+        "Cache-Control": "no-store",
+      },
+    });
   }
 
   // --- Payments on Waffo (backend/payments.mjs): checkout, return, portal,
@@ -496,6 +655,13 @@ export async function handleApi(request, env, ctx) {
       }
     }
     return json({ ok: true, count, window_days: 7 });
+  }
+
+  // --- Review-invitation feed (components/ToolResults.tsx): the site keeps
+  // no reviews table, so the honest answer is an empty list and the
+  // invitation stays hidden until real, moderated, retractable reviews exist. ---
+  if (path === "/api/conversion-proof" && method === "GET") {
+    return json({ ok: true, testimonials: [] });
   }
 
   // --- Shipsite's event record (the site's measurement) ---

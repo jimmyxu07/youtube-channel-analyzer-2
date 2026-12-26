@@ -82,8 +82,8 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
     let live = true;
     fetch("/api/pay/status")
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { keysBound?: boolean; mode?: string; productsReady?: boolean } | null) => {
-        if (live && data?.keysBound && data.mode === "live" && data.productsReady) setPayLive(true);
+      .then((data: { keysBound?: boolean; products?: Record<string, unknown> } | null) => {
+        if (live && data?.keysBound && Object.keys(data.products ?? {}).length > 0) setPayLive(true);
       })
       .catch(() => {});
     return () => {
@@ -310,37 +310,34 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
           autoComplete="off"
           spellCheck={false}
         />
-        {/* Rarely used: the example and its credit, folded per the control-economy rule. */}
-        <details className="ss-tool-more">
-          <summary>{strings.chMoreOptions}</summary>
-          <div className="ss-tool-part">
-            <div className="example-row">
-              <button
-                type="button"
-                className="btn btn-secondary example-btn"
-                data-shipsite-example
-                onClick={() => {
-                  setValue("@mkbhd");
-                  setState("idle");
-                  setStatus(null);
-                  document.getElementById("channel-health-input")?.focus();
-                }}
-              >
-                {strings.chExampleLabel}
-              </button>
-              <span className="example-credit">
-                <a
-                  data-shipsite-example-credit
-                  className="quiet-link"
-                  href="https://www.youtube.com/@mkbhd"
-                  rel="noopener"
-                >
-                  {strings.chExampleCredit} youtube.com/@mkbhd
-                </a>
-              </span>
-            </div>
-          </div>
-        </details>
+        {/* The sample way in: visible right under the field — never folded,
+            so QA's sample press and the platform's example step can click it. */}
+        <div className="example-row">
+          <button
+            type="button"
+            className="btn btn-secondary example-btn"
+            data-shipsite-example
+            onClick={() => {
+              setValue("@mkbhd");
+              setState("idle");
+              setStatus(null);
+              document.getElementById("channel-health-input")?.focus();
+            }}
+          >
+            {strings.chExampleLabel}
+          </button>
+          <span className="example-credit">
+            <a
+              data-shipsite-example-credit
+              className="quiet-link"
+              href="https://www.youtube.com/@mkbhd"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {strings.chExampleCredit} youtube.com/@mkbhd
+            </a>
+          </span>
+        </div>
         <div className="capability-actions">
           <button
             type="submit"

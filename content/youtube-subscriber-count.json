@@ -39,7 +39,7 @@
     {
       "id": "update-frequency",
       "title": "How often YouTube updates subscriber counts",
-      "body": "Subscriber counts are not live tickers. When someone subscribes or unsubscribes, that change reaches the public count after a delay that YouTube does not commit to a fixed schedule for — on busy channels the number can hold still for a while and then move in a batch, because subcribing and unsubcribing events settle against each other before the public figure moves. That is why a channel can gain subscribers during the day and show the same count in the evening. The analyzer pulls figures from the official YouTube Data API or official public subscriber feeds and shows you the fetch time next to the result, so the number you see is honest about when it was true rather than pretending to be a live counter."
+      "body": "Subscriber counts are not live tickers. When someone subscribes or unsubscribes, that change reaches the public count after a delay that YouTube does not commit to a fixed schedule for — on busy channels the number can hold still for a while and then move in a batch, because subscribing and unsubscribing events settle against each other before the public figure moves. That is why a channel can gain subscribers during the day and show the same count in the evening. The analyzer pulls figures from the official YouTube Data API or official public subscriber feeds and shows you the fetch time next to the result, so the number you see is honest about when it was true rather than pretending to be a live counter."
     },
     {
       "id": "why-counts-differ",

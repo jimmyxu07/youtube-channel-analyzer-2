@@ -53,10 +53,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
   const byId = new Map(copy.sections.map((s) => [s.id, s]));
   const tool = byId.get("tool");
+  const healthCard = byId.get("health-card");
   const how = byId.get("how-it-works");
   const limits = byId.get("limits");
   const faqSection = byId.get("faq");
-  const composed = new Set(["tool", "how-it-works", "limits", "faq"]);
+  const composed = new Set(["tool", "how-it-works", "limits", "faq", "health-card"]);
   const rest = copy.sections.filter((s) => !composed.has(s.id));
   const ctas = copy.ctas ?? [];
 
@@ -84,23 +85,27 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         </div>
       </section>
 
-      {/* What the health card shows: the fields it reads and what each means. */}
-      {tool ? (
-        <section className="section" id={`health-card-${tool.id}`}>
+      {/* What the health card shows: a real sample card — the outcome the
+          tool above produces — beside the prose, then the field set as a
+          full-width grid beneath. */}
+      {healthCard ? (
+        <section className="section" id={healthCard.id}>
           <div className="container prose-lead has-aside">
-            <div>
-              <h2 className="title-md">{tool.title}</h2>
-              <div className="prose">{renderRich(tool.body)}</div>
-              <div className="item-grid">
-                {tool.items?.map((item) => (
-                  <div key={item.title} className="item-card">
-                    <h3>{item.title}</h3>
-                    <p>{renderRich(item.body)}</p>
-                  </div>
-                ))}
-              </div>
+            <h2 className="title-md">{healthCard.title}</h2>
+            <div className="prose">{renderRich(healthCard.body)}</div>
+            <div className="section-aside">
+              <SampleHealthCard strings={strings} />
             </div>
-            <SampleHealthCard strings={strings} />
+          </div>
+          <div className="container">
+            <div className="item-grid">
+              {healthCard.items?.map((item) => (
+                <div key={item.title} className="item-card">
+                  <h3>{item.title}</h3>
+                  <p>{renderRich(item.body)}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       ) : null}
@@ -129,6 +134,16 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <aside className="row-aside row-aside-wide" id={limits.id}>
                 <h2 className="aside-title">{limits.title}</h2>
                 <div className="prose prose-quiet">{renderRich(limits.body)}</div>
+                {limits.items?.length ? (
+                  <ul className="plain-list">
+                    {limits.items.map((item) => (
+                      <li key={item.title}>
+                        <strong>{item.title}</strong>
+                        <p>{renderRich(item.body)}</p>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
                 {limits.table ? <TableFigure table={limits.table} /> : null}
               </aside>
             ) : null}

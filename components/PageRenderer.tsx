@@ -11,8 +11,13 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+// A missing hashed chunk from an older deploy: reload once to pick up the new
+// files — but only before the visitor has interacted (capture-phase listeners
+// are registered first, so their mark precedes any tool handler). After an
+// interaction a reload would wipe their input, edits and results, so instead
+// both chunk-error paths keep the page as it is and show a visible error with
+// an in-place retry.
+const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;var interacted=false;function mark(){interacted=true}["input","change","paste","drop","keydown","pointerdown"].forEach(function(t){addEventListener(t,mark,true)});function fail(){try{if(!interacted&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload();return}}catch(e){}if(document.getElementById("shipsite-chunk-error"))return;var b=document.createElement("div");b.id="shipsite-chunk-error";b.setAttribute("role","alert");b.style.cssText="position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#7f1d1d;color:#fff;padding:12px 16px;border-radius:8px;font:14px/1.4 system-ui,sans-serif;max-width:560px;margin:0 auto;box-shadow:0 8px 24px rgba(0,0,0,.35)";var s=document.createElement("span");s.textContent="This page could not load one of its files. Your work is untouched — check your connection, then retry.";b.appendChild(s);var btn=document.createElement("button");btn.textContent="Retry";btn.style.cssText="margin-left:12px;background:#fff;color:#111;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer";btn.onclick=function(){location.reload()};b.appendChild(btn);(document.body||document.documentElement).appendChild(b)}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)fail()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))fail()})}catch(e){}})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");

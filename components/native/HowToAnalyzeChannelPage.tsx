@@ -51,7 +51,7 @@ export default function HowToAnalyzeChannelPage({ content, config }: NativeRoute
           with the analyzer as the primary path and the stats guide as the quiet one. */}
       <section className="band hero-band" id="guide">
         <div className="container">
-          <h1>{copy.h1}</h1>
+          <h1 className="hero-h1">{copy.h1}</h1>
           <p className="lede">{renderRich(copy.heroText)}</p>
           <p>
             {primaryCta ? (
@@ -81,6 +81,7 @@ export default function HowToAnalyzeChannelPage({ content, config }: NativeRoute
         </div>
       </section>
 
+      <article>
       {/* The guide's sections. method-overview keeps its four-row table beside
           the prose (the kit's short-aside rule) with its card grid beneath;
           steps reads as prose, then its numbered walkthrough, then its photo;
@@ -161,6 +162,7 @@ export default function HowToAnalyzeChannelPage({ content, config }: NativeRoute
           </div>
         </section>
       ) : null}
+      </article>
 
       {/* The page ends back at the analyzer, the way the guide pages do. */}
       <section className="closing-band" id="start">

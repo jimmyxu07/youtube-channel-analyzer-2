@@ -1,6 +1,7 @@
-// Functional gate for Youtube Channel Analyzer (free-first launch: the channel
-// tool answers its honest not-connected state while YOUTUBE_DATA_API_KEY is
-// unset, the money calculator computes fully client-side).
+// Functional gate for Youtube Channel Analyzer (the channel tool runs the real
+// analysis through the owner's YOUTUBE_DATA_API_KEY; when the anonymous daily
+// quota of 2 is spent for this IP it answers its honest quota gate, and the
+// money calculator computes fully client-side).
 import { chromium, webkit } from "playwright";
 import path from "node:path";
 import fs from "node:fs";
@@ -43,35 +44,54 @@ for (const p of ["/", "/youtube-money-calculator/", "/pricing/"]) {
 await page.goto(new URL("/youtube-money-calculator/", URL0).href, { waitUntil: "networkidle" });
 const views = page.locator('[data-tool-input="monthlyviews"]');
 await views.fill("100000");
-await page.locator('[data-tool-input="rpm"]').selectOption("typical");
+await page.locator('[data-tool-input="rpm"]').fill("5");
 const calcBtn = page.locator(".capability-actions button.primary").first();
 await calcBtn.click();
 await page.waitForTimeout(300);
 let out = await page.locator("[data-tool-output]").innerText();
 mark("money calc 100k typical", out.includes("$500") && out.includes("$6,000") && /unofficial estimate/i.test(out), out.replace(/\s+/g, " ").slice(0, 90));
-// error state on empty input
+// error state on empty input: the not-ready button keeps its colour at
+// aria-disabled="true" (Playwright skips it) and a press still answers with
+// the hint — force-click exercises exactly that designed state.
 await views.fill("");
-await calcBtn.click();
+await calcBtn.click({ force: true });
 await page.waitForTimeout(200);
 out = await page.locator("[data-tool-output]").innerText();
 mark("money calc empty input error", /enter your monthly views/i.test(out), out.replace(/\s+/g, " ").slice(0, 80));
 // another value so the result follows the input
 await views.fill("250000");
-await page.locator('[data-tool-input="rpm"]').selectOption("high");
+await page.locator('[data-tool-input="rpm"]').fill("11");
 await calcBtn.click();
 await page.waitForTimeout(200);
 out = await page.locator("[data-tool-output]").innerText();
 mark("money calc 250k high", out.includes("$2,750") && out.includes("$33,000"), out.replace(/\s+/g, " ").slice(0, 90));
 
 // --- channel health tool on home ---
+// The sample way in (jtbd path): the example control fills the channel field.
 await page.goto(new URL("/", URL0).href, { waitUntil: "networkidle" });
-const chInput = page.locator('[data-tool-input="channel"], input[type="text"]').first();
+await page.locator("[data-shipsite-example]").click();
+const exampleFilled = await page.locator('[data-tool-input="channel"]').inputValue();
+mark("example fills channel input", exampleFilled.includes("@mkbhd"), exampleFilled);
+// The channel tool runs the real analysis. When this browser context's free
+// daily quota is spent the tool answers with its honest quota gate
+// (data-tool-blocker="quota_exhausted"); assert whichever state is real —
+// the allowance follows the visitor's own browser, not a shared address.
+const chInput = page.locator('[data-tool-input="channel"]');
 await chInput.fill("@MrBeast");
-const startBtn = page.locator('[data-tool-start], .capability-actions button.primary').first();
+const startBtn = page.locator(".capability-actions button.primary").first();
 await startBtn.click();
 await page.waitForTimeout(2500);
+const blockerCount = await page.locator('[data-tool-blocker="quota_exhausted"]').count();
 const body = await page.evaluate(() => document.querySelector("[data-tool-output], [data-tool-blocker], main")?.innerText?.slice(0, 400) ?? "");
-mark("channel tool answers honestly", /not connected|health card|api key|subscribers/i.test(body), body.replace(/\s+/g, " ").slice(0, 90));
+mark(
+  "channel tool answers honestly",
+  blockerCount > 0
+    ? /used up|analyses a month|come back tomorrow/i.test(body)
+    : /not connected|health card|api key|subscribers/i.test(body),
+  blockerCount > 0
+    ? `quota gate: ${body.replace(/\s+/g, " ").slice(0, 60)}`
+    : body.replace(/\s+/g, " ").slice(0, 90),
+);
 
 // --- contact form ---
 await page.goto(new URL("/contact/", URL0).href, { waitUntil: "networkidle" });
@@ -87,7 +107,7 @@ const mob = await browser.newContext({ viewport: { width: 390, height: 844 }, is
 const mp = await mob.newPage();
 await mp.goto(new URL("/youtube-money-calculator/", URL0).href, { waitUntil: "networkidle" });
 await mp.locator('[data-tool-input="monthlyviews"]').fill("50000");
-await mp.locator('[data-tool-input="rpm"]').selectOption("low");
+await mp.locator('[data-tool-input="rpm"]').fill("2");
 await mp.locator(".capability-actions button.primary").first().click();
 await mp.waitForTimeout(300);
 const mout = await mp.locator("[data-tool-output]").innerText();

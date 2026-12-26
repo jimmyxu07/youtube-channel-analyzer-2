@@ -1,33 +1,25 @@
 {
-  "title": "Refund & Cancellation Policy – Youtube Channel Analyzer",
-  "h1": "Refund and cancellation policy",
-  "heroText": "How to cancel a paid plan and when a refund is given.",
-  "ctas": [
-    {
-      "label": "Request a refund via the contact page",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Refund Policy — Youtube Channel Analyzer",
+  "description": "Refund Policy for Youtube Channel Analyzer: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Youtube Channel Analyzer. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling",
-      "body": "Cancel any time from your account settings. Your plan stays active until the end of the period you already paid for, and it does not renew after that."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "when-refunded",
-      "title": "When we refund",
-      "body": "A refund is given when a charge was made in error, when a renewal landed after you meant to cancel, or when the paid service materially failed to work for you. Ask within 14 days of the charge through [the contact page](/contact/), naming the account email and the charge date. Refunds go back to the original payment method within 5 to 10 business days."
-    },
-    {
-      "id": "when-not",
-      "title": "When we do not",
-      "body": "No refund is owed for a period already used as intended, or for an account closed for breaking the terms of service."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article"
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-26"
   }
 }

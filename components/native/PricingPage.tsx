@@ -29,11 +29,11 @@ type PageContent = {
 };
 
 // The tier prices state each plan's own amount (backend/payments.mjs):
-// pro $9/mo, pro-annual $90/yr
-// ($7.50/mo), studio $29/mo, studio-annual $290/yr (about $24/mo). An annual
-// card shows the monthly equivalent as its big figure with the billed-yearly
-// sentence beside it, so the big figure always matches what the checkout
-// collects per month and the yearly charge is stated beside it.
+// pro $9/mo, pro-annual $84/yr ($7/mo), studio $19/mo, studio-annual
+// $190/yr (about $15.83/mo). An annual card shows the monthly equivalent as
+// its big figure with the billed-yearly sentence beside it, so the big
+// figure always matches what the checkout collects per month and the yearly
+// charge is stated beside it.
 type Tier = {
   id: string;
   name: string;
@@ -60,17 +60,17 @@ const TIERS: Tier[] = [
     name: "Pro",
     featured: true,
     monthlyPrice: "$9",
-    annualPrice: "$7.50",
-    annualTotal: "$90",
-    saved: "$18",
+    annualPrice: "$7",
+    annualTotal: "$84",
+    saved: "$24",
   },
   {
     id: "studio",
     name: "Studio",
-    monthlyPrice: "$29",
-    annualPrice: "$24",
-    annualTotal: "$290",
-    saved: "$58",
+    monthlyPrice: "$19",
+    annualPrice: "$15.83",
+    annualTotal: "$190",
+    saved: "$38",
   },
 ];
 
@@ -99,14 +99,17 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   useEffect(() => {
     fetch("/api/pay/status")
       .then((r) => (r.ok ? r.json() : null))
-      .then((d: { keysBound?: boolean; productsReady?: boolean } | null) => {
-        if (d) setPayReady(Boolean(d.keysBound && d.productsReady));
+      .then((d: { keysBound?: boolean; products?: Record<string, unknown> } | null) => {
+        if (d) setPayReady(Boolean(d.keysBound && Object.keys(d.products ?? {}).length > 0));
       })
       .catch(() => {});
   }, []);
   // Sections render in the content file's own order; each block maps to its
   // position so a Studio reorder moves the page with it.
-  const [plansSec, billingSec, comparison, trust] = copy.sections;
+  const byId = new Map(copy.sections.map((s) => [s.id, s]));
+  const plansSec = byId.get("plans");
+  const comparison = byId.get("comparison");
+  const faqSec = byId.get("faq");
   const ctas = copy.ctas ?? [];
   const toolsCta = ctas.find((c) => !c.action);
 
@@ -150,7 +153,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 // Each card carries one plans item (what the plan is for) and
                 // one plans-cards item (its billing sentence).
                 const planItem = plansSec.items?.[i];
-                const billItem = billingSec?.items?.[i];
                 const price = billing === "monthly" ? tier.monthlyPrice : tier.annualPrice;
                 return (
                   <article
@@ -158,18 +160,19 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     key={tier.id}
                     data-plan={tier.id}
                   >
-                    {tier.featured ? <p className="plan-badge">{strings.pricingRecommended}</p> : null}
                     <h3>{tier.name}</h3>
                     <p className="price-row">
                       <span className="price">{price}</span>
                       {!tier.free ? <span className="per">{strings.pricingPerMonth}</span> : null}
                     </p>
+                    {/* The recommendation is a caption under the price, never a
+                        label above a heading or the number itself. */}
+                    {tier.featured ? <p className="plan-note">{strings.pricingRecommended}</p> : null}
                     {!tier.free && billing === "annual" ? (
                       <p className="billed-yearly">
                         {strings.pricingBilledYearly.replace("{amount}", tier.annualTotal)}
                       </p>
                     ) : null}
-                    {billItem ? <p className="plan-note">{billItem.body}</p> : null}
                     {planItem ? (
                       <div className="prose prose-quiet plan-body">{renderRich(planItem.body)}</div>
                     ) : null}
@@ -201,6 +204,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                               href={`/api/pay/checkout?plan=${planId}`}
                               data-shipsite-checkout
                               data-product={planId}
+                              data-shipsite-cta
+                              data-shipsite-moment="page"
+                              data-shipsite-offer={planId}
                               data-pay-ready={disabled ? "false" : "true"}
                               hidden={billing !== period}
                               aria-disabled={disabled || undefined}
@@ -216,6 +222,15 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 );
               })}
             </div>
+            {/* The trust line beside the offer is the real 7-day analysis count
+                from the site's own metered total — never a marketing number. */}
+            {weekCount !== null ? (
+              <p className="fine" data-results-count="7d">
+                {weekCount > 0
+                  ? strings.pricingResultsLine.replace("{count}", String(weekCount))
+                  : strings.pricingResultsZero}
+              </p>
+            ) : null}
             {/* Every subscriber must be able to find the cancel path without
                 signing in first: /api/pay/portal signs the visitor in itself
                 and opens the billing portal (QA: checkout-manage-missing). */}
@@ -224,7 +239,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               <a href="/api/pay/portal" data-shipsite-billing-portal>
                 Manage subscription
               </a>{" "}
-              opens the billing portal — sign in, then view invoices or cancel your plan there.
+              opens the billing portal: sign in, then view invoices or cancel your plan there.
             </p>
           </div>
         </section>
@@ -277,7 +292,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     {comparison.table!.columns.map((col, ci) => (
                       <div className="pair" key={col}>
                         <dt>{col}</dt>
-                        <dd>{row.cells[ci + 1] ?? "—"}</dd>
+                        <dd>{row.cells[ci + 1] ?? strings.cmpEmptyCell}</dd>
                       </div>
                     ))}
                   </dl>
@@ -293,25 +308,15 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         </section>
       ) : null}
 
-      {trust ? (
-        <section className="section-tight" id={trust.id}>
-          <div className="container narrow">
-            <h2 className="title-md">{trust.title}</h2>
-            <p className="prose">{renderRich(trust.body)}</p>
-            {weekCount !== null ? (
-              <p className="fine" data-results-count="7d">
-                {weekCount > 0
-                  ? strings.pricingResultsLine.replace("{count}", String(weekCount))
-                  : strings.pricingResultsZero}
-              </p>
-            ) : null}
-          </div>
-        </section>
-      ) : null}
-
       {copy.faq?.length ? (
-        <section className="section-tight" id="faq">
+        <section className="section-tight" id={faqSec?.id ?? "faq"}>
           <div className="container narrow">
+            {faqSec ? (
+              <div className="doc-col">
+                <h2 className="title-md">{faqSec.title}</h2>
+                <p className="prose">{renderRich(faqSec.body)}</p>
+              </div>
+            ) : null}
             <div className="faq">
               {copy.faq.map((item) => (
                 <details key={item.question}>

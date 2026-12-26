@@ -7,14 +7,53 @@
       "method": "GET",
       "path": "/api/health",
       "implementation": "handler",
-      "responseKeys": ["ok"]
+      "responseKeys": [
+        "ok"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/allowance",
+      "implementation": "handler",
+      "responseKeys": [
+        "ok",
+        "left",
+        "limit",
+        "period",
+        "resets_at"
+      ]
     },
     {
       "method": "POST",
       "path": "/api/analyze",
       "implementation": "handler",
       "samples": [
-        { "label": "empty input is an honest 400, never a 5xx", "request": { "body": { "input": "" } } }
+        {
+          "label": "empty input is an honest 400, never a 5xx",
+          "request": {
+            "body": {
+              "input": ""
+            }
+          }
+        },
+        {
+          "label": "with YOUTUBE_DATA_API_KEY unset the route answers 503 api_key_missing, never a scrape fallback"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/estimate",
+      "implementation": "handler",
+      "samples": [
+        {
+          "label": "a pasted channel link resolves a real view basis; a typed monthly-views number needs no key",
+          "request": {
+            "body": {
+              "monthly_views": "500000"
+            }
+          }
+        }
       ]
     },
     {
@@ -23,20 +62,84 @@
       "implementation": "handler"
     },
     {
+      "method": "POST",
+      "path": "/api/tracked",
+      "implementation": "handler"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/tracked",
+      "implementation": "handler"
+    },
+    {
       "method": "GET",
       "path": "/api/pay/plan",
       "implementation": "handler",
-      "responseKeys": ["ok", "paid", "plan", "tier", "analyze_remaining", "analyze_allowance", "resets_at", "period", "used", "limits", "plans"]
+      "responseKeys": [
+        "ok",
+        "paid",
+        "plan",
+        "tier",
+        "analyze_remaining",
+        "analyze_allowance",
+        "resets_at",
+        "period",
+        "used",
+        "limits",
+        "plans"
+      ]
     },
     {
       "method": "POST",
-      "path": "/api/pay/checkout",
+      "path": "/api/export",
+      "implementation": "handler",
+      "samples": [
+        {
+          "label": "signed-out answers 401; free answers 402 tier_upgrade_required; an over-quota month answers 429; Pro/Studio get a 7-day download URL"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/export/:id.csv",
       "implementation": "handler"
     },
     {
-      "method": "POST",
+      "method": "GET",
+      "path": "/api/export/:id.pdf",
+      "implementation": "handler"
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/checkout",
+      "implementation": "handler",
+      "samples": [
+        {
+          "label": "signed-out browsers redirect to Google sign-in, then on to the provider checkout"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/return",
+      "implementation": "handler"
+    },
+    {
+      "method": "GET",
       "path": "/api/pay/portal",
       "implementation": "handler"
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/status",
+      "implementation": "handler",
+      "responseKeys": [
+        "ok",
+        "keysBound",
+        "mode",
+        "project",
+        "products"
+      ]
     },
     {
       "method": "POST",
@@ -47,16 +150,82 @@
       "method": "GET",
       "path": "/api/auth/config",
       "implementation": "handler",
-      "responseKeys": ["ok", "sign_in_ready"]
+      "responseKeys": [
+        "ok",
+        "sign_in_ready"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/google/start",
+      "implementation": "handler"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/google/callback",
+      "implementation": "handler"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "implementation": "handler"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "implementation": "handler"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversion-proof",
+      "implementation": "handler",
+      "responseKeys": [
+        "ok",
+        "testimonials"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/_site/results-week",
+      "implementation": "handler",
+      "responseKeys": [
+        "ok",
+        "count",
+        "window_days"
+      ]
     },
     {
       "method": "POST",
       "path": "/api/_site/events",
       "implementation": "handler",
       "samples": [
-        { "label": "page_view is recorded", "request": { "body": { "name": "page_view", "path": "/" } } },
-        { "label": "a Worker-owned name is refused", "request": { "body": { "name": "purchase", "path": "/" } } },
-        { "label": "an unknown name is refused", "request": { "body": { "name": "made_up_event", "path": "/" } } }
+        {
+          "label": "page_view is recorded",
+          "request": {
+            "body": {
+              "name": "page_view",
+              "path": "/"
+            }
+          }
+        },
+        {
+          "label": "a Worker-owned name is refused",
+          "request": {
+            "body": {
+              "name": "purchase",
+              "path": "/"
+            }
+          }
+        },
+        {
+          "label": "an unknown name is refused",
+          "request": {
+            "body": {
+              "name": "made_up_event",
+              "path": "/"
+            }
+          }
+        }
       ]
     },
     {
@@ -66,9 +235,22 @@
       "samples": [
         {
           "label": "a real message is stored",
-          "request": { "body": { "email": "smoke@example.com", "message": "Please tell me when Pro plans go live." } }
+          "request": {
+            "body": {
+              "email": "smoke@example.com",
+              "message": "Please tell me when Pro plans go live."
+            }
+          }
         },
-        { "label": "a bad email is refused", "request": { "body": { "email": "not-an-email", "message": "hello there friend" } } }
+        {
+          "label": "a bad email is refused",
+          "request": {
+            "body": {
+              "email": "not-an-email",
+              "message": "hello there friend"
+            }
+          }
+        }
       ]
     }
   ]

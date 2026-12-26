@@ -49,16 +49,19 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
     }
   }
 
-  // Sections render in the content file's own order; the form sits above
-  // them all because a contact page's job is the form itself.
-  const [whatToWrite, limits, whoReads] = copy.sections;
+  // Sections render in the content file's own order: the writing tips lead,
+  // the form card with its reply/privacy aside follows.
+  const byId = new Map(copy.sections.map((s) => [s.id, s]));
+  const whatToWrite = byId.get("what-to-write");
+  const whoReads = byId.get("billing-and-privacy");
+  const limits = byId.get("limits");
 
   return (
     <SiteChrome config={chrome}>
       <section className="band hero-band" id="contact">
         <div className="container narrow">
           <h1>{copy.h1}</h1>
-          <p className="lede">{copy.heroText}</p>
+          <p className="lede">{renderRich(copy.heroText)}</p>
           {copy.lastUpdated ? (
             <p className="doc-updated">
               Last updated{" "}
@@ -74,6 +77,28 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
           ) : null}
         </div>
       </section>
+
+      <article>
+      {whatToWrite ? (
+        <section className="section-tight" id={whatToWrite.id}>
+          <div className="container">
+            <div className="doc-col">
+              <h2 className="title-md">{whatToWrite.title}</h2>
+              <div className="prose">{renderRich(whatToWrite.body)}</div>
+            </div>
+            {whatToWrite.items?.length ? (
+              <div className="tips-grid">
+                {whatToWrite.items.map((item) => (
+                  <div key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{renderRich(item.body)}</p>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
 
       <section className="section" id="reach-us">
         <div className="container contact-grid">
@@ -121,43 +146,22 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
               {strings.contactOrEmail}{" "}
               <a href={`mailto:${strings.contactEmailAddress}`}>{strings.contactEmailAddress}</a>
             </p>
-            {limits ? (
-              <section id={limits.id}>
-                <h2 className="title-sm">{limits.title}</h2>
-                <div className="prose prose-quiet">{renderRich(limits.body)}</div>
-              </section>
-            ) : null}
             {whoReads ? (
               <section id={whoReads.id}>
                 <h2 className="title-sm">{whoReads.title}</h2>
                 <div className="prose prose-quiet">{renderRich(whoReads.body)}</div>
               </section>
             ) : null}
+            {limits ? (
+              <section id={limits.id}>
+                <h2 className="title-sm">{limits.title}</h2>
+                <div className="prose prose-quiet">{renderRich(limits.body)}</div>
+              </section>
+            ) : null}
           </aside>
 
         </div>
       </section>
-
-      {whatToWrite ? (
-        <section className="section-tight" id={whatToWrite.id}>
-          <div className="container">
-            <div className="doc-col">
-              <h2 className="title-md">{whatToWrite.title}</h2>
-              <div className="prose">{renderRich(whatToWrite.body)}</div>
-            </div>
-            {whatToWrite.items?.length ? (
-              <div className="tips-grid">
-                {whatToWrite.items.map((item) => (
-                  <div key={item.title}>
-                    <h3>{item.title}</h3>
-                    <p>{renderRich(item.body)}</p>
-                  </div>
-                ))}
-              </div>
-            ) : null}
-          </div>
-        </section>
-      ) : null}
 
       {copy.faq?.length ? (
         <section className="section-tight" id="faq">
@@ -174,6 +178,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
           </div>
         </section>
       ) : null}
+      </article>
 
       {copy.ctas?.length ? (
         <section className="closing-band">

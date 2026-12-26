@@ -1,9 +1,11 @@
 "use client";
 
-// YouTube money calculator — server-run tool (POST /api/estimate).
+// YouTube money calculator — typed views + RPM compute in-browser; a pasted
+// channel link estimates server-side (POST /api/estimate).
 // DOM contract: data-capability="money-calculator" data-operation="tool-spec",
-// data-tool-input="monthly-views", .capability-actions button.primary,
-// data-tool-output, data-tool-blocker on the error state.
+// data-tool-input="monthlyviews", data-tool-input="rpm",
+// .capability-actions button.primary, data-tool-output,
+// data-tool-blocker on the error state.
 // Every word comes from the strings prop (lib/ui-strings), never inline.
 
 import { useState } from "react";
@@ -71,6 +73,7 @@ function estimateCsv(est: Estimate, views: number): string {
 export default function MoneyCalculatorTool({ strings }: { strings: UiStrings }) {
   const [views, setViews] = useState("100000");
   const [link, setLink] = useState("");
+  const [rpm, setRpm] = useState("");
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [status, setStatus] = useState<string | null>(null);
   const [result, setResult] = useState<Estimate | null>(null);
@@ -88,6 +91,45 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
       setState("error");
       setResult(null);
       setStatus(strings.mcEmptyInput);
+      return;
+    }
+    if (!usingLink && parsed < 0) {
+      track("task_error", { tool: "money-calculator", attempt_id: attempt.id, reason: "invalid_input" });
+      // Input feedback is the tool's answer, not a tool failure: the
+      // acceptance contract (calc-negative-rejected) expects the answered
+      // state with the hint inside data-tool-output.
+      setState("success");
+      setResult(null);
+      setStatus(strings.mcNegativeViews);
+      return;
+    }
+    // Typed views + a typed RPM compute on the visitor's device (tool spec:
+    // execution client, privacy in-browser). An RPM of 0 is a real answer.
+    const rpmText = rpm.trim();
+    const rpmParsed = Number(rpmText);
+    const hasRpm = rpmText.length > 0 && Number.isFinite(rpmParsed);
+    if (!usingLink && hasRpm) {
+      if (rpmParsed < 0) {
+        track("task_error", { tool: "money-calculator", attempt_id: attempt.id, reason: "invalid_input" });
+        setState("success");
+      setResult(null);
+      setStatus(strings.mcNegativeRpm);
+      return;
+      }
+      const monthly = (parsed / 1000) * rpmParsed;
+      const est: Estimate = {
+        monthly_low: monthly,
+        monthly_high: monthly,
+        yearly_low: monthly * 12,
+        yearly_high: monthly * 12,
+        rpm_basis: formatMessage(strings.mcRpmUsedLine, { rpm: String(rpmParsed) }),
+        label: strings.mcUnofficial,
+        basis: null,
+      };
+      setResult(est);
+      setEntered(parsed);
+      track("task_complete", { tool: "money-calculator", attempt_id: attempt.id });
+      setState("success");
       return;
     }
     setState("working");
@@ -169,10 +211,26 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
             type="number"
             min={0}
             inputMode="numeric"
-            data-tool-input="monthly-views"
+            data-tool-input="monthlyviews"
             value={views}
             onChange={(e) => setViews(e.target.value)}
             placeholder={strings.mcViewsPlaceholder}
+            autoComplete="off"
+          />
+          <label className="field-label" htmlFor="money-rpm">
+            {strings.mcRpmInputLabel}
+          </label>
+          <input
+            id="money-rpm"
+            className="input"
+            type="number"
+            min={0}
+            step="any"
+            inputMode="decimal"
+            data-tool-input="rpm"
+            value={rpm}
+            onChange={(e) => setRpm(e.target.value)}
+            placeholder={strings.mcRpmPlaceholder}
             autoComplete="off"
           />
           <div className="capability-actions">
@@ -197,7 +255,7 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
 
         <div className="mc-out" data-tool-output>
           {status ? (
-            <p className="tool-status" data-kind="error" role="status">
+            <p className="tool-status" data-kind={state === "error" ? "error" : "hint"} role="status">
               {status}
             </p>
           ) : null}
@@ -208,14 +266,20 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
                 <div className="est-figures">
                   <div>
                     <strong>
-                      {money(result.monthly_low)} – {money(result.monthly_high)}
+                      {result.monthly_low === result.monthly_high
+                        ? money(result.monthly_low)
+                        : `${money(result.monthly_low)} – ${money(result.monthly_high)}`}
                     </strong>
+                    {" "}
                     <span className="est-unit">{strings.mcPerMonth}</span>
                   </div>
                   <div>
                     <strong>
-                      {money(result.yearly_low)} – {money(result.yearly_high)}
+                      {result.yearly_low === result.yearly_high
+                        ? money(result.yearly_low)
+                        : `${money(result.yearly_low)} – ${money(result.yearly_high)}`}
                     </strong>
+                    {" "}
                     <span className="est-unit">{strings.mcPerYear}</span>
                   </div>
                 </div>

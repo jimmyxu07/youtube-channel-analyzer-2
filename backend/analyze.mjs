@@ -1,7 +1,8 @@
-// Channel data for the health card, from the YouTube Data API (www.googleapis.com)
-// with the owner's key. While the key is not bound, or when its daily quota is
-// spent, the route answers 200 from the channel's public uploads feed with
-// data_source "rss_fallback" (backend contract). Nothing about the analyzed
+// Channel data for the health card, from the YouTube Data API
+// (www.googleapis.com) with the owner's key. The key is required: without it
+// /api/analyze answers 503 api_key_missing, and when the key's quota is spent
+// or Google answers 5xx the error is rethrown — this module never scrapes
+// youtube.com pages or feeds (backend contract). Nothing about the analyzed
 // channel is stored.
 
 export function resolveChannelInput(raw) {
@@ -140,223 +141,82 @@ async function similarChannels(title, selfId, key, cost) {
   }
 }
 
-// --- RSS fallback (backend contract): while the YouTube Data API key is not
-// bound, or when its daily quota is spent, /api/analyze still answers 200,
-// built from the channel's public uploads feed with data_source
-// "rss_fallback". Subscriber count and total views are not in that feed: they
-// stay null and the card's data_gaps say so.
-
-function rssUrl(resolved) {
-  if (resolved.channelId) return `https://www.youtube.com/feeds/videos.xml?channel_id=${resolved.channelId}`;
-  if (resolved.legacy) return `https://www.youtube.com/feeds/videos.xml?user=${encodeURIComponent(resolved.legacy)}`;
-  // No handle branch here: the feed's ?user= param only answers for true
-  // legacy usernames; a modern @handle fed to it can return an unrelated
-  // channel (verified: @MrBeast resolved to a 2006 channel with 3 videos).
-  // rssCard resolves a handle to its channel ID first.
-  return null;
-}
-
-// Resolve a modern @handle to its channel ID from the public channel page's
-// canonical link. Returns null when the page cannot be read.
-async function resolveHandleId(handle) {
-  try {
-    const res = await fetch(`https://www.youtube.com/@${encodeURIComponent(handle)}`, {
-      headers: { "User-Agent": VIDEO_UA, "Accept-Language": "en-US,en;q=0.9" },
-      redirect: "follow",
-    });
-    if (!res.ok) return null;
-    const html = await res.text();
-    return (html.match(/rel="canonical" href="https:\/\/www\.youtube\.com\/channel\/(UC[\w-]{22})"/) ?? [])[1] ?? null;
-  } catch {
-    return null;
-  }
-}
-
-function parseFeedVideos(xml) {
-  return xml
-    .split("<entry>")
-    .slice(1)
-    .map((entry) => ({
-      videoId: (entry.match(/<yt:videoId>([^<]+)</) ?? [])[1] ?? null,
-      title: ((entry.match(/<title[^>]*>([^<]+)</) ?? [])[1] ?? "").trim(),
-      published: (entry.match(/<published>([^<]+)</) ?? [])[1] ?? null,
-      views: Number((entry.match(/views="(\d+)"/) ?? [])[1] ?? 0),
-    }))
-    .filter((v) => v.videoId);
-}
-
-async function rssCard(resolved) {
-  if (resolved.handle && !resolved.channelId) {
-    const channelId = await resolveHandleId(resolved.handle);
-    if (!channelId) {
-      throw Object.assign(new Error("channel_not_found"), { status: 404, code: "channel_not_found", detail: "No channel answers to that handle. Check the spelling, or paste the channel ID." });
-    }
-    resolved = { channelId };
-  }
-  const url = rssUrl(resolved);
-  if (!url) {
-    throw Object.assign(new Error("channel_not_found"), { status: 404, code: "channel_not_found", detail: "This channel cannot be read without the YouTube Data API key." });
-  }
-  const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; YoutubeChannelAnalyzer/1.0)" } });
-  if (!res.ok) {
-    throw Object.assign(new Error("channel_not_found"), { status: 404, code: "channel_not_found", detail: "No public uploads feed answered for this channel." });
-  }
-  const xml = await res.text();
-  const channelId = (xml.match(/<yt:channelId>([^<]+)<\/yt:channelId>/) ?? [])[1] ?? resolved.channelId ?? null;
-  const title = ((xml.match(/<title[^>]*>([^<]+)<\/title>/) ?? [])[1] ?? "").replace(/^Uploads from /, "").trim() || null;
-  const videos = parseFeedVideos(xml);
-  if (!videos.length && !channelId) {
-    throw Object.assign(new Error("channel_not_found"), { status: 404, code: "channel_not_found", detail: "The uploads feed did not name a channel." });
-  }
-  const card = buildCard(
-    { title, channelId, avatar: null, subscribers: null, subscribersText: null },
-    videos,
-    "rss_fallback",
-  );
-  card.data_source = "rss_fallback";
-  card.dataGaps = ["subscriber_count", "total_views"];
-  card.similarChannels = [];
-  return card;
-}
-
 export async function analyzeChannel(input, env, cost = null) {
   const resolved = resolveChannelInput(input);
   if (!resolved) {
     throw Object.assign(new Error("invalid_channel"), { status: 400, code: "invalid_channel", detail: "Paste a channel URL, @handle or channel ID" });
   }
   const key = env?.YOUTUBE_DATA_API_KEY;
-  if (!key) return await rssCard(resolved);
-  try {
-    const part = resolved.channelId ? `id=${resolved.channelId}` : resolved.handle ? `forHandle=@${resolved.handle}` : `forUsername=${resolved.legacy}`;
-    const data = await api(`channels?part=snippet,statistics,contentDetails&${part}`, key, cost);
-    const ch = data.items?.[0];
-    if (!ch) throw Object.assign(new Error("channel_not_found"), { status: 404, code: "channel_not_found" });
-    const uploadsId = ch.contentDetails?.relatedPlaylists?.uploads;
-    let videos = [];
-    if (uploadsId) {
-      const pData = await api(`playlistItems?part=contentDetails&maxResults=15&playlistId=${uploadsId}`, key, cost);
-      const ids = (pData.items ?? []).map((i) => i.contentDetails.videoId).join(",");
-      if (ids) {
-        const vData = await api(`videos?part=snippet,statistics&id=${ids}`, key, cost);
-        videos = (vData.items ?? []).map((v) => ({
-          videoId: v.id,
-          title: displayTitle(v.snippet?.title ?? ""),
-          published: v.snippet?.publishedAt ?? null,
-          views: Number(v.statistics?.viewCount ?? 0),
-        }));
-      }
-    }
-    const card = buildCard(
-      {
-        title: displayTitle(ch.snippet?.title ?? null),
-        channelId: ch.id,
-        avatar: ch.snippet?.thumbnails?.medium?.url ?? null,
-        subscribers: Number(ch.statistics?.subscriberCount ?? 0) || null,
-        subscribersText: ch.statistics?.hiddenSubscriberCount ? null : `${Number(ch.statistics?.subscriberCount ?? 0).toLocaleString("en-US")} subscribers`,
-      },
-      videos,
-      "api",
-    );
-    card.similarChannels = await similarChannels(card.title, card.channelId, key, cost);
-    return card;
-  } catch (error) {
-    if (error && (error.code === "quota_exceeded" || error.code === "upstream_500" || error.code === "upstream_503")) {
-      return await rssCard(resolved);
-    }
-    throw error;
+  if (!key) {
+    throw Object.assign(new Error("api_key_missing"), {
+      status: 503,
+      code: "api_key_missing",
+      detail: "The analyzer's data key is not connected yet. The health card needs it to read a channel — please try again later.",
+    });
   }
+  const part = resolved.channelId ? `id=${resolved.channelId}` : resolved.handle ? `forHandle=@${resolved.handle}` : `forUsername=${resolved.legacy}`;
+  const data = await api(`channels?part=snippet,statistics,contentDetails&${part}`, key, cost);
+  const ch = data.items?.[0];
+  if (!ch) throw Object.assign(new Error("channel_not_found"), { status: 404, code: "channel_not_found" });
+  const uploadsId = ch.contentDetails?.relatedPlaylists?.uploads;
+  let videos = [];
+  if (uploadsId) {
+    const pData = await api(`playlistItems?part=contentDetails&maxResults=15&playlistId=${uploadsId}`, key, cost);
+    const ids = (pData.items ?? []).map((i) => i.contentDetails.videoId).join(",");
+    if (ids) {
+      const vData = await api(`videos?part=snippet,statistics&id=${ids}`, key, cost);
+      videos = (vData.items ?? []).map((v) => ({
+        videoId: v.id,
+        title: displayTitle(v.snippet?.title ?? ""),
+        published: v.snippet?.publishedAt ?? null,
+        views: Number(v.statistics?.viewCount ?? 0),
+      }));
+    }
+  }
+  const card = buildCard(
+    {
+      title: displayTitle(ch.snippet?.title ?? null),
+      channelId: ch.id,
+      avatar: ch.snippet?.thumbnails?.medium?.url ?? null,
+      subscribers: Number(ch.statistics?.subscriberCount ?? 0) || null,
+      subscribersText: ch.statistics?.hiddenSubscriberCount ? null : `${Number(ch.statistics?.subscriberCount ?? 0).toLocaleString("en-US")} subscribers`,
+    },
+    videos,
+    "api",
+  );
+  card.similarChannels = await similarChannels(card.title, card.channelId, key, cost);
+  return card;
 }
 
 // --- Money-calculator link basis: turn a pasted video link into a public
-// views basis the estimator can use. Reads the public watch page only; nothing
-// about the video is stored. ---
-
-const VIDEO_UA =
-  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
+// views basis the estimator can use. Reads the video from the YouTube Data
+// API like everything else (no public-page scraping, backend contract);
+// nothing about the video is stored. ---
 
 function linkError(code, detail, status = 422) {
   throw Object.assign(new Error(code), { status, code, detail });
 }
 
-function decodeHtmlEntities(s) {
-  return s
-    .replace(/\\u0026/g, "&")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">");
-}
-
-export async function videoCard(videoId) {
-  // oEmbed answers without a bot wall and names the video and its channel.
-  let oembed = null;
-  try {
-    const res = await fetch(
-      `https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D${encodeURIComponent(videoId)}&format=json`,
-      { headers: { "User-Agent": "Mozilla/5.0 (compatible; YoutubeChannelAnalyzer/1.0)" } },
-    );
-    if (res.ok) oembed = await res.json();
-  } catch {
-    // fall through to the public pages
-  }
-  let html = "";
-  try {
-    const res = await fetch(`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}&hl=en`, {
-      headers: { "User-Agent": VIDEO_UA, "Accept-Language": "en-US,en;q=0.9" },
-      redirect: "follow",
+export async function videoCard(videoId, key = null, cost = null) {
+  if (!key) {
+    throw Object.assign(new Error("api_key_missing"), {
+      status: 503,
+      code: "api_key_missing",
+      detail: "The estimator's data key is not connected yet, so it cannot read a link's public views — type your monthly views instead.",
     });
-    if (res.ok) html = await res.text();
-  } catch {
-    // fall through: nothing readable from the public page
   }
-  const viewsMatch =
-    html.match(/itemprop="interactionCount" content="(\d+)"/) ?? html.match(/"viewCount":"(\d+)"/);
-  let lifetimeViews = viewsMatch ? Number(viewsMatch[1]) : null;
-  let published =
-    (html.match(/itemprop="datePublished" content="([\d-]{10})/) ??
-      html.match(/"publishDate":"([\d-]{10})/) ??
-      [])[1] ?? null;
-  let channel = displayTitle(
-    decodeHtmlEntities(
-      (html.match(/"ownerChannelName":"((?:[^"\\]|\\.)*)"/) ?? html.match(/"author":"((?:[^"\\]|\\.)*)"/) ?? [])[1] ?? "",
-    ).trim() || oembed?.author_name || null,
-  );
-  // No exact views from the watch page (it is often bot-walled): the channel's
-  // public uploads feed still carries this video's views and date when it is
-  // among the recent uploads.
-  if (!lifetimeViews || !published) {
-    const authorUrl = typeof oembed?.author_url === "string" ? oembed.author_url : null;
-    const handleFromUrl = authorUrl ? (authorUrl.match(/\/@([\w.-]+)/) ?? [])[1] ?? null : null;
-    const channelId =
-      (authorUrl?.match(/channel\/(UC[\w-]{22})/) ?? [])[1] ??
-      (handleFromUrl ? await resolveHandleId(handleFromUrl) : null);
-    if (channelId) {
-      try {
-        const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`, {
-          headers: { "User-Agent": "Mozilla/5.0 (compatible; YoutubeChannelAnalyzer/1.0)" },
-        });
-        if (res.ok) {
-          const entry = parseFeedVideos(await res.text()).find((v) => v.videoId === videoId);
-          if (entry) {
-            lifetimeViews = lifetimeViews || (entry.views > 0 ? entry.views : null);
-            published = published || entry.published;
-          }
-        }
-      } catch {
-        // fall through
-      }
-    }
+  const data = await api(`videos?part=snippet,statistics&id=${encodeURIComponent(videoId)}`, key, cost);
+  const v = data.items?.[0];
+  if (!v) {
+    linkError("link_unreadable", "Couldn't read public views from that video link. Type your monthly views instead.");
   }
+  const lifetimeViews = Number(v.statistics?.viewCount ?? 0) || null;
   if (!lifetimeViews || lifetimeViews <= 0) {
     linkError("link_unreadable", "Couldn't read public views from that video link. Type your monthly views instead.");
   }
-  const title =
-    displayTitle(
-      decodeHtmlEntities(
-        ((html.match(/<meta name="title" content="([^"]*)"/) ?? [])[1] || "") || oembed?.title || "",
-      ).trim(),
-    ) || "This video";
+  const published = (v.snippet?.publishedAt ?? "").slice(0, 10) || null;
+  const title = displayTitle(v.snippet?.title ?? "") || "This video";
+  const channel = displayTitle(v.snippet?.channelTitle ?? "") || null;
   const ageDays = published ? Math.max(1, (Date.now() - new Date(published).getTime()) / 86400000) : null;
   const monthlyViews = ageDays ? Math.round((lifetimeViews / ageDays) * 30.44) : null;
   return {
@@ -367,6 +227,7 @@ export async function videoCard(videoId) {
     lifetimeViews,
     published,
     monthlyViews,
+    source: "api",
   };
 }
 
@@ -396,6 +257,6 @@ export function basisFromChannelCard(card) {
     kind: "channel",
     title: card.title ?? "This channel",
     monthlyViews: monthly,
-    source: card.data_source === "rss_fallback" ? "rss_fallback" : card.source ?? "api",
+    source: card.source ?? "api",
   };
 }

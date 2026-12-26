@@ -8,7 +8,7 @@
 
 import { createHash, createPrivateKey, createSign } from "node:crypto";
 import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
-import { resolveCheckoutTier, productFor, productCatalog } from "./plans.mjs";
+import { TIERS, resolveCheckoutTier, productFor, productCatalog } from "./plans.mjs";
 import { currentAccount } from "./auth.mjs";
 
 function isBrowser(request) {
@@ -209,14 +209,14 @@ export async function handlePayCheckout(request, env, ctx) {
   const sessionId = result?.sessionId ?? "";
   if (env.DB && sessionId) {
     try {
-      const monthly = tier.tier === "studio" ? 29 : 9;
+      const amount = tier.period === "yearly" ? TIERS[tier.tier].priceYearly : TIERS[tier.tier].priceMonthly;
       await env.DB.prepare(
         "INSERT INTO orders (id, account_id, tier_id, amount_usd, status, provider, provider_ref, created_at) VALUES (?, ?, ?, ?, 'pending', 'waffo', ?, ?)"
       ).bind(
         `ord_${crypto.randomUUID().replaceAll("-", "").slice(0, 20)}`,
         account.id,
         `${tier.tier}:${tier.period}`,
-        tier.period === "yearly" ? monthly * 10 : monthly,
+        amount,
         sessionId,
         new Date().toISOString(),
       ).run();
@@ -231,35 +231,47 @@ export async function handlePayCheckout(request, env, ctx) {
 export async function handlePayReturn(request, env, ctx) {
   const url = new URL(request.url);
   const origin = url.origin;
-  // A browser must always land on a page, never on an error.
+  const browser = isBrowser(request);
+  // A browser must always land on a page, never on an error; a script's call
+  // (fetch, Accept: application/json) gets the same fact as JSON.
+  const land = (state, planId = "") => {
+    const planQuery = planId ? `&plan=${encodeURIComponent(planId)}` : "";
+    return browser
+      ? redirect(`${origin}/pricing/?purchase=${state}${planQuery}`)
+      : json({ ok: state === "success", purchase: state, ...(planId ? { plan: planId } : {}) });
+  };
   const sessionId =
     url.searchParams.get("session_id") ??
     url.searchParams.get("sessionId") ??
     url.searchParams.get("checkoutSessionId") ??
     url.searchParams.get("cs") ??
     "";
-  if (!sessionId) return redirect(`${origin}/pricing/?purchase=unknown`);
-  const order = await findOrder(env, sessionId);
-  if (!order) return redirect(`${origin}/pricing/?purchase=unknown`);
-  if (order.status === "completed") {
-    return redirect(`${origin}/pricing/?purchase=success&plan=${encodeURIComponent(order.tier_id)}`);
+  if (!sessionId) return land("unknown");
+  let order = null;
+  try {
+    order = await findOrder(env, sessionId);
+  } catch {
+    /* no database bound or read failed: the browser still lands on a page */
+    return land("unknown");
   }
+  if (!order) return land("unknown");
+  if (order.status === "completed") return land("success", order.tier_id);
   // Still pending in our record: ask the provider once, then trust its answer.
   try {
     const data = await waffoGraphql(env, "query($id: String!) { checkoutSession(id: $id) { id status orderId } }", { id: sessionId });
     const session = data?.checkoutSession;
     if (session?.status === "completed") {
       await completeOrder(env, order, session.orderId ?? "");
-      return redirect(`${origin}/pricing/?purchase=success&plan=${encodeURIComponent(order.tier_id)}`);
+      return land("success", order.tier_id);
     }
     if (session?.status === "expired" || session?.status === "canceled") {
       await env.DB.prepare("UPDATE orders SET status = 'canceled' WHERE id = ? AND status = 'pending'").bind(order.id).run();
-      return redirect(`${origin}/pricing/?purchase=canceled`);
+      return land("canceled");
     }
   } catch {
     /* provider read failed: send the visitor back with the pending state */
   }
-  return redirect(`${origin}/pricing/?purchase=pending`);
+  return land("pending");
 }
 
 export async function handlePayPortal(request, env, ctx) {
@@ -294,7 +306,6 @@ export function handlePayStatus(env) {
   return json({
     ok: true,
     keysBound: Boolean(env.WAFFO_STORE_ID && merchantId(env) && privateKeyPem(env)),
-    productsReady: ready.ready,
     mode: mode(env) === "live" ? "live" : "test",
     project: env.SHIPSITE_PROJECT_ID,
     products: Object.fromEntries(productCatalog(env).map((entry) => [entry.period === "yearly" ? `${entry.tier}-annual` : entry.tier, entry.id])),

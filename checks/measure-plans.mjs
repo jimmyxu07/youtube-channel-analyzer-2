@@ -18,8 +18,10 @@ const res = await fetch(new URL("/api/pay/plan", URL0));
 const plans = (await res.json()).plans ?? [];
 const pro = plans.find((p) => p.id === "pro");
 const studio = plans.find((p) => p.id === "studio");
-line({ name: "plans endpoint pro $9/$90, 500/mo", ok: pro?.price?.monthly === 9 && pro?.price?.annual === 90 && pro?.analyses?.limit === 500, value: JSON.stringify(pro ?? null) });
-line({ name: "plans endpoint studio $29/$290, 2000/mo", ok: studio?.price?.monthly === 29 && studio?.price?.annual === 290 && studio?.analyses?.limit === 2000, value: JSON.stringify(studio ?? null) });
+// Pricing contract (backend/plans.mjs is its source): pro $9/mo, $84/yr,
+// 200 analyses; studio $19/mo, $190/yr, 1000 analyses.
+line({ name: "plans endpoint pro $9/$84, 200/mo", ok: pro?.price?.monthly === 9 && pro?.price?.annual === 84 && pro?.analyses?.limit === 200, value: JSON.stringify(pro ?? null) });
+line({ name: "plans endpoint studio $19/$190, 1000/mo", ok: studio?.price?.monthly === 19 && studio?.price?.annual === 190 && studio?.analyses?.limit === 1000, value: JSON.stringify(studio ?? null) });
 
 // indexnow key served
 const key = await (await fetch(new URL("/indexnow-key.txt", URL0))).text();
