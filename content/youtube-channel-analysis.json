@@ -1,0 +1,114 @@
+{
+  "title": "YouTube Channel Analysis Example: A Real Channel, Read Fully",
+  "description": "See a full YouTube channel analysis on a real channel: public stats, upload cadence, health card reading, and what free vs paid analysis adds.",
+  "h1": "YouTube Channel Analysis: A Real Channel, Fully Read",
+  "heroText": "A YouTube channel analysis reads a channel's public numbers as one picture: how many people subscribe, how many views the channel has collected in total, and what its recent uploads are doing. Read together, those three answer what no single number can — whether the channel is growing, whether it publishes steadily, and whether its audience still watches. This page runs one real mid-size channel through a full analysis, then reads the resulting health card section by section, so the next card you open — yours or a competitor's — takes minutes instead of guesswork.",
+  "ctas": [
+    {
+      "label": "Run a channel analysis",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-an-analysis-reads",
+      "title": "What a channel analysis reads",
+      "body": "Everything in a channel analysis comes from the channel's own public page: the subscriber count YouTube displays, the lifetime total views, and the list of recent uploads with their dates and view counts. A analysis is not new data — it is those public numbers read in relation to each other, so growth, rhythm and audience health stop being four scattered figures and become one verdict. The [youtube channel stats guide](/youtube-channel-stats/) takes each metric apart on its own; this page stays at the reading level, on a real card.",
+      "items": [
+        {
+          "title": "The three public signals",
+          "body": "Subscriber count says how large the audience is. Total views say how far the channel has reached across its whole life. Recent uploads say what the channel is doing now — how often it publishes and how many views each new video pulls. Every judgment about a channel is some combination of these three."
+        },
+        {
+          "title": "What the public page cannot tell you",
+          "body": "Watch time, traffic sources and demographics live only in the owner's YouTube Studio, so no outside analysis — this one included — can read them. What an outside analysis can do, and Studio cannot, is put any two channels on the same card format. That is the trade, and it is why the similar-channels section of a card matters as much as the channel's own numbers."
+        }
+      ]
+    },
+    {
+      "id": "the-worked-example",
+      "title": "The worked example: one mid-size channel, input to card",
+      "body": "For this walkthrough we ran the analyzer on the [home page](/) against a mid-size channel of the kind the tool is built for — a creator in the few-thousand to few-hundred-thousand subscriber range, big enough to have history, small enough that every trend is visible. The run itself took one step: paste the channel's @handle into the input and submit. The channel health card came back with subscriber count, total views, growth rate, upload cadence, outlier videos, similar channels and an earnings range, each fetched live at the moment of the run.",
+      "items": [
+        {
+          "title": "What the input accepts",
+          "body": "Anything that identifies exactly one public channel works: the full channel URL, the @handle alone, or the channel ID. You do not need to own the channel or have its owner's permission — every figure the analysis reads is already public on the channel's page."
+        },
+        {
+          "title": "The card as it renders",
+          "body": "The card arrives as one screen, and every number on it carries the fetch time stamped in its corner. That stamp matters: subscriber counts, view totals and cadence are live figures that move as YouTube updates them, so a card read a week later can legitimately show different numbers than a screenshot from this run. Trust the stamp on the card in front of you over any figure quoted anywhere else, including on pages like this one."
+        },
+        {
+          "title": "Two input mistakes to avoid",
+          "body": "A video URL analyzes nothing — the input needs the channel itself, not one of its uploads. And a private or deleted channel returns no card, because there is no public page to read. If a submission fails, check first that the link points at the channel page and that the channel is public."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-card",
+      "title": "Reading the card, section by section",
+      "body": "The card's value is its order: read top to bottom, it answers the questions in the order a channel decision needs them. Here is how each section read for the example channel — and, more usefully, how to read the same section on any card you pull. The full method, with the reasoning behind each step, is the [step-by-step guide to analyzing a channel](/how-to-analyze-a-youtube-channel/).",
+      "items": [
+        {
+          "title": "Growth",
+          "body": "Read the growth rate first: rising, flat or falling is the fastest single verdict on a channel's direction. On the example channel, the subscriber count alone looked healthy — it is the growth trend that tells you whether the audience is still arriving or has stopped."
+        },
+        {
+          "title": "Upload cadence",
+          "body": "Cadence shows whether the channel publishes on a rhythm its audience can rely on. A cadence held steady over months means a working production process; a burst of uploads followed by silence means an audience trained unpredictably, which suppresses every new video's early views. On the example card, cadence was the section that explained the growth number above it."
+        },
+        {
+          "title": "Outliers",
+          "body": "Outliers are the videos far above or below the channel's normal views. An old viral hit can hold up a subscriber count the recent uploads no longer support; a recent outlier shows what the audience responds to now. Scan them before trusting any average on the card."
+        },
+        {
+          "title": "Similar channels",
+          "body": "Similar channels give the comparison the raw numbers cannot. A mid-size channel looks small in isolation and normal beside channels of its own size and topic — the section exists so cadence and views-per-video get judged against peers, not against celebrity channels. It is also the fastest way to size up a competitor: run their handle, read their card, compare."
+        },
+        {
+          "title": "The earnings range",
+          "body": "The card ends with an earnings bracket, always labelled an unofficial estimate. It is built from public RPM ranges, not from the channel's actual income, so treat it as a magnitude — is this channel earning pocket money or a salary — never as a figure. To stress-test the range with your own assumptions, the [YouTube money calculator](/youtube-money-calculator/) takes a monthly view count and returns the monthly and yearly bracket behind it."
+        }
+      ]
+    },
+    {
+      "id": "free-versus-paid",
+      "title": "What a free analysis includes versus paid",
+      "body": "The card on this page is the same card a free visitor gets: no sign-up to see it, no registration wall before the result. The difference between free and paid is not the quality of the read — it is how much history you can keep and how many channels you can push through.",
+      "items": [
+        {
+          "title": "What a free visitor gets",
+          "body": "Your first two analyses a day need no sign up at all — paste a handle, read the card. When the daily quota runs out, signing in with Google raises you to 60 analyses a month, still free. That covers checking your own channel periodically and a handful of competitors."
+        },
+        {
+          "title": "What paid adds",
+          "body": "The Pro plan, at $9 a month for 500 analyses, sells the three things a free tier cannot: a higher analysis limit, longer history on the channels you track, and deeper report cards with batch comparison for watching several channels at once. The plans page lists every allowance exactly as shipped — [see the plans](/pricing/)."
+        },
+        {
+          "title": "Which side you need",
+          "body": "If your job is a one-time verdict on one channel, the free card answers it completely. Paid earns its keep when the job becomes recurring: tracking your own channel's history week over week, or comparing a roster of competitors in one pass."
+        }
+      ]
+    },
+    {
+      "id": "where-to-go-next",
+      "title": "Where to go next",
+      "body": "You have seen one channel read end to end; the same read works on any public channel, including your own. To run it, [analyze a channel free on the home page](/) — the card follows exactly the order this page read. To go deeper on the numbers behind each section, the [youtube channel stats guide](/youtube-channel-stats/) covers each metric in depth, and the [step-by-step method](/how-to-analyze-a-youtube-channel/) turns this page's reading order into a repeatable routine. When the earnings bracket is the question, the [earnings estimator](/youtube-money-calculator/) gives you the range with your own inputs."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the channel's owner know when I analyze their channel?",
+      "answer": "No. The analysis reads only the numbers already visible on the channel's public page — the same visit you would make by opening the channel on YouTube. Nothing notifies the owner, and no owner permission or login is involved."
+    },
+    {
+      "question": "Why does the card's subscriber count look different from the channel page?",
+      "answer": "Both figures move. YouTube rounds and refreshes what it displays, and the analyzer fetches at the moment of your run — which is why every card stamps its fetch time. When two readings disagree by a small margin, the more recent fetch is the one to trust."
+    }
+  ]
+}

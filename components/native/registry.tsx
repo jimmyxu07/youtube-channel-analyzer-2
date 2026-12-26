@@ -42,6 +42,9 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/youtube-channel-stats/": YoutubeChannelStatsPage,
   "/youtube-analytics/": YoutubeChannelStatsPage,
   "/how-to-analyze-a-youtube-channel/": HowToAnalyzeChannelPage,
+  // The analysis example shares the how-to guide's structure: same sections,
+  // items and FAQ blocks over the example page's own approved copy.
+  "/youtube-channel-analysis/": HowToAnalyzeChannelPage,
   "/youtube-subscriber-count/": YoutubeSubscriberCountPage,
   "/brand/logo-page/": BrandLogoPage,
 };

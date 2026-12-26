@@ -350,6 +350,17 @@
       ],
       "verdict": "not_applicable",
       "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/youtube-channel-analysis/",
+      "contentKey": "youtube-channel-analysis",
+      "role": "article",
+      "title": "YouTube Channel Analysis Example: A Real Channel, Read Fully",
+      "description": "See a full YouTube channel analysis on a real channel: public stats, upload cadence, health card reading, and what free vs paid analysis adds.",
+      "index": true,
+      "navLabel": "Channel analysis example",
+      "lastModified": "2026-12-26",
+      "canonical": "/youtube-channel-analysis/"
     }
   ],
   "nav": [
@@ -1318,6 +1329,10 @@
         {
           "label": "Subscriber count checker",
           "href": "/youtube-subscriber-count/"
+        },
+        {
+          "label": "Channel analysis example",
+          "href": "/youtube-channel-analysis/"
         }
       ]
     },
