@@ -150,6 +150,24 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
     } catch {
       /* storage unavailable or corrupt */
     }
+    // Ask the server for the current allowance too: a first-time visitor has
+    // nothing saved yet, and the saved count may be stale after a reset.
+    fetch("/api/allowance")
+      .then(async (res) => {
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok) return;
+        const { left, limit, period } = data as { left?: unknown; limit?: unknown; period?: unknown };
+        if (typeof left !== "number" || typeof limit !== "number" || typeof period !== "string") return;
+        try {
+          localStorage.setItem(ALLOWANCE_KEY, JSON.stringify({ left, limit, period }));
+        } catch {
+          /* storage unavailable */
+        }
+        setAllowance(formatMessage(strings.chAllowanceLeft, { left, limit, period }));
+      })
+      .catch(() => {
+        /* offline or backend down: the saved allowance stands */
+      });
     return () => {
       if (timer.current) clearInterval(timer.current);
     };

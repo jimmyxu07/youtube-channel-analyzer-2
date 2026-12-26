@@ -104,7 +104,7 @@ async function checkAllowance(env, request) {
       periodName,
     };
   }
-  return { headers, key, period, account, tier, limit, periodName };
+  return { headers, key, period, account, tier, limit, periodName, used, resetsAt };
 }
 
 async function recordUse(env, key, period) {
@@ -144,6 +144,24 @@ export async function handleApi(request, env) {
 
   // --- Liveness: the smoke and monitors ping this first ---
   if (path === "/api/health" && method === "GET") return json({ ok: true });
+
+  // --- Read-only allowance probe: the tool shows a first-time visitor the
+  // remaining free count before they submit. Mirrors checkAllowance's meter
+  // without recording use — POST /api/analyze is untouched.
+  if (path === "/api/allowance" && method === "GET") {
+    const gate = await checkAllowance(env, request);
+    return json(
+      {
+        ok: true,
+        left: Math.max(0, gate.limit - gate.used),
+        limit: gate.limit,
+        period: gate.periodName,
+        resets_at: gate.resetsAt,
+      },
+      200,
+      gate.headers,
+    );
+  }
 
   // --- The health card ---
   if (path === "/api/analyze" && method === "POST") {
