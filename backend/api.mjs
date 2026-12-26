@@ -3,6 +3,7 @@
 // and the site's contact store at POST /api/_site/contact.
 import { analyzeChannel, basisFromChannelCard, displayTitle, resolveChannelInput, videoCard } from "./analyze.mjs";
 import { handleEvent } from "./events.mjs";
+import { settleTrialTask } from "./trial-task.mjs";
 import { handleGoogleStart, handleGoogleCallback, googleClientReady, currentAccount } from "./auth.mjs";
 import { ANONYMOUS, TIERS } from "./plans.mjs";
 // One RPM range for the money calculator, shared with the site's own pages
@@ -100,8 +101,14 @@ async function checkAllowance(env, request) {
     return {
       blocked: json({ ok: false, error: { code: "quota_exceeded", detail: planLine, resets_at: resetsAt }, resets_at: resetsAt }, 429, headers),
       headers,
+      key,
+      period,
+      account,
+      tier,
       limit,
       periodName,
+      used,
+      resetsAt,
     };
   }
   return { headers, key, period, account, tier, limit, periodName, used, resetsAt };
@@ -114,6 +121,16 @@ async function recordUse(env, key, period) {
       "INSERT INTO usage_counters (visitor_or_account_key, period, analyses_used) VALUES (?, ?, 1) ON CONFLICT (visitor_or_account_key, period) DO UPDATE SET analyses_used = analyses_used + 1",
     ).bind(key, period).run();
   } catch { /* metering must never break the tool */ }
+}
+
+// Server-only trial_task settlement for one logical data job. It runs in the
+// background (ctx.waitUntil) so it never delays or changes the tool's answer;
+// settleTrialTask catches everything, so even without a context the returned
+// promise never rejects.
+function settleTrial(env, ctx, request, job) {
+  const run = settleTrialTask(env, { request, ...job });
+  if (ctx?.waitUntil) ctx.waitUntil(run);
+  return run;
 }
 
 async function readJson(request) {
@@ -136,7 +153,7 @@ async function contactRateLimited(env, request) {
   }
 }
 
-export async function handleApi(request, env) {
+export async function handleApi(request, env, ctx) {
   const url = new URL(request.url);
   const path = url.pathname;
   if (!path.startsWith("/api/")) return null;
@@ -165,14 +182,22 @@ export async function handleApi(request, env) {
 
   // --- The health card ---
   if (path === "/api/analyze" && method === "POST") {
-    const gate = await checkAllowance(env, request);
-    if (gate.blocked) return gate.blocked;
     const body = await readJson(request);
+    const rawInput = typeof body.input === "string" ? body.input : typeof body.channel === "string" ? body.channel : "";
+    const jobInput = rawInput.trim().toLowerCase();
+    const gate = await checkAllowance(env, request);
+    if (gate.blocked) {
+      settleTrial(env, ctx, request, { route: path, gate, input: jobInput, outcome: "error", blocked: true });
+      return gate.blocked;
+    }
+    const cost = { units: 0 };
     try {
-      const card = await analyzeChannel(body.input ?? body.channel ?? "", env);
+      const card = await analyzeChannel(rawInput, env, cost);
       await recordUse(env, gate.key, gate.period);
+      settleTrial(env, ctx, request, { route: path, gate, input: jobInput, outcome: "ok", apiUnits: cost.units });
       return json({ ok: true, card }, 200, gate.headers);
     } catch (error) {
+      settleTrial(env, ctx, request, { route: path, gate, input: jobInput, outcome: "error", apiUnits: cost.units });
       const status = error.status ?? 500;
       const code = error.code ?? (status === 404 ? "channel_not_found" : status === 400 ? "invalid_channel" : "analyze_failed");
       const detail = error.detail ?? (code === "channel_not_found" ? "No channel answers to that link. Check the spelling, or paste the channel ID." : "Something went wrong reading the channel. Try again in a moment.");
@@ -186,15 +211,21 @@ export async function handleApi(request, env) {
   // hammer it) but records nothing: an estimate is not a completed analysis
   // and must not eat metered quota — the link path is unmetered the same way.
   if (path === "/api/estimate" && method === "POST") {
-    const gate = await checkAllowance(env, request);
-    if (gate.blocked) return gate.blocked;
     const body = await readJson(request);
     const link = typeof body.link === "string" ? body.link.trim() : "";
+    const jobInput = link ? link.toLowerCase() : `views:${String(body.monthly_views ?? body.views ?? "")}`;
+    const gate = await checkAllowance(env, request);
+    if (gate.blocked) {
+      settleTrial(env, ctx, request, { route: path, gate, input: jobInput, outcome: "error", blocked: true });
+      return gate.blocked;
+    }
+    const cost = { units: 0 };
     let basis = null;
     if (link) {
       try {
         const resolved = resolveChannelInput(link);
         if (!resolved) {
+          settleTrial(env, ctx, request, { route: path, gate, input: jobInput, outcome: "error" });
           return errorJson(
             422,
             "link_unreadable",
@@ -204,8 +235,9 @@ export async function handleApi(request, env) {
         }
         basis = resolved.videoId
           ? await videoCard(resolved.videoId)
-          : basisFromChannelCard(await analyzeChannel(link, env));
+          : basisFromChannelCard(await analyzeChannel(link, env, cost));
       } catch (error) {
+        settleTrial(env, ctx, request, { route: path, gate, input: jobInput, outcome: "error", apiUnits: cost.units });
         const status = !error.status || error.status === 500 || error.status === 502 ? 422 : error.status;
         const code = error.code === "channel_not_found" ? "channel_not_found" : error.code ?? "link_unreadable";
         const detail =
@@ -218,6 +250,7 @@ export async function handleApi(request, env) {
     }
     const views = basis ? basis.monthlyViews : Number(body.monthly_views ?? body.views);
     if (!Number.isFinite(views) || views < 0 || views > 1e12) {
+      settleTrial(env, ctx, request, { route: path, gate, input: jobInput, outcome: "error", apiUnits: cost.units });
       return errorJson(
         400,
         basis ? "no_view_basis" : "invalid_views",
@@ -229,6 +262,7 @@ export async function handleApi(request, env) {
     }
     const monthlyLow = Math.round((views / 1000) * bands.low);
     const monthlyHigh = Math.round((views / 1000) * bands.high);
+    settleTrial(env, ctx, request, { route: path, gate, input: jobInput, outcome: "ok", apiUnits: cost.units });
     return json({
       ok: true,
       estimate: {

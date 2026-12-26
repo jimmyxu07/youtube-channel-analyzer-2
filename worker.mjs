@@ -196,7 +196,7 @@ export default {
     const domainUrl = domainRedirectFor(request.url, env);
     if (domainUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: domainUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname.startsWith("/api/")) {
-      const apiResponse = await handleApi(request, env);
+      const apiResponse = await handleApi(request, env, ctx);
       if (apiResponse) {
         apiResponse.headers.set("X-Content-Type-Options", "nosniff");
         apiResponse.headers.set("Referrer-Policy", referrerPolicyFor(request.url));
