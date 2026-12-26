@@ -8,7 +8,10 @@
 const NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 const KEY_RE = /^[a-z_][a-z0-9_]{0,39}$/i;
 const SID_RE = /^[0-9a-f]{1,64}$/;
-const WORKER_OWNED = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+// The Worker-owned names (purchase, refund, checkout_started,
+// checkout_completed and the measurement name trial_task) are refused with
+// 400 — only this Worker writes those rows, with "evs_" ids, never "evt_".
+const WORKER_OWNED = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "trial_task"]);
 
 // Per-visitor rate limit, in memory (per isolate): 120 events a minute is far
 // above any real visit and stops a runaway loop. QA's visit rides

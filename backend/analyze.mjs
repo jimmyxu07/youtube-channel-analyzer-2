@@ -22,7 +22,15 @@ export function resolveChannelInput(raw) {
   return null;
 }
 
-async function api(path, key) {
+// Quota cost of every YouTube Data API method this module calls, per Google's
+// cost table (developers.google.com/youtube/data/determine_quota_cost): read
+// operations cost 1 unit, search.list costs 1 unit, every request at least 1.
+const API_UNITS = { search: 1, channels: 1, playlistItems: 1, videos: 1 };
+
+async function api(path, key, cost) {
+  // The attempt is charged even when it fails, so a job's cost includes
+  // failed calls and retries — measurement never undercounts.
+  if (cost) cost.units += API_UNITS[path.split("?")[0]] ?? 1;
   const res = await fetch(`https://www.googleapis.com/youtube/v3/${path}${path.includes("?") ? "&" : "?"}key=${key}`);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -116,16 +124,16 @@ function buildCard(meta, videos, source) {
   };
 }
 
-async function similarChannels(title, selfId, key) {
+async function similarChannels(title, selfId, key, cost) {
   if (!title) return [];
   try {
-    const data = await api(`search?part=snippet&type=channel&maxResults=5&q=${encodeURIComponent(title)}`, key);
+    const data = await api(`search?part=snippet&type=channel&maxResults=5&q=${encodeURIComponent(title)}`, key, cost);
     const ids = (data.items ?? [])
       .map((i) => i.snippet?.channelId || i.id?.channelId)
       .filter((id) => id && id !== selfId)
       .slice(0, 4);
     if (!ids.length) return [];
-    const names = await api(`channels?part=snippet&id=${ids.join(",")}`, key);
+    const names = await api(`channels?part=snippet&id=${ids.join(",")}`, key, cost);
     return (names.items ?? []).map((c) => ({ channelId: c.id, title: displayTitle(c.snippet?.title ?? c.id, c.id) }));
   } catch {
     return [];
@@ -211,7 +219,7 @@ async function rssCard(resolved) {
   return card;
 }
 
-export async function analyzeChannel(input, env) {
+export async function analyzeChannel(input, env, cost = null) {
   const resolved = resolveChannelInput(input);
   if (!resolved) {
     throw Object.assign(new Error("invalid_channel"), { status: 400, code: "invalid_channel", detail: "Paste a channel URL, @handle or channel ID" });
@@ -220,16 +228,16 @@ export async function analyzeChannel(input, env) {
   if (!key) return await rssCard(resolved);
   try {
     const part = resolved.channelId ? `id=${resolved.channelId}` : resolved.handle ? `forHandle=@${resolved.handle}` : `forUsername=${resolved.legacy}`;
-    const data = await api(`channels?part=snippet,statistics,contentDetails&${part}`, key);
+    const data = await api(`channels?part=snippet,statistics,contentDetails&${part}`, key, cost);
     const ch = data.items?.[0];
     if (!ch) throw Object.assign(new Error("channel_not_found"), { status: 404, code: "channel_not_found" });
     const uploadsId = ch.contentDetails?.relatedPlaylists?.uploads;
     let videos = [];
     if (uploadsId) {
-      const pData = await api(`playlistItems?part=contentDetails&maxResults=15&playlistId=${uploadsId}`, key);
+      const pData = await api(`playlistItems?part=contentDetails&maxResults=15&playlistId=${uploadsId}`, key, cost);
       const ids = (pData.items ?? []).map((i) => i.contentDetails.videoId).join(",");
       if (ids) {
-        const vData = await api(`videos?part=snippet,statistics&id=${ids}`, key);
+        const vData = await api(`videos?part=snippet,statistics&id=${ids}`, key, cost);
         videos = (vData.items ?? []).map((v) => ({
           videoId: v.id,
           title: displayTitle(v.snippet?.title ?? ""),
@@ -249,7 +257,7 @@ export async function analyzeChannel(input, env) {
       videos,
       "api",
     );
-    card.similarChannels = await similarChannels(card.title, card.channelId, key);
+    card.similarChannels = await similarChannels(card.title, card.channelId, key, cost);
     return card;
   } catch (error) {
     if (error && (error.code === "quota_exceeded" || error.code === "upstream_500" || error.code === "upstream_503")) {
