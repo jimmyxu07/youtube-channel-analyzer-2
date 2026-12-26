@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Check another channel",
-      "href": "/",
+      "href": "#tool",
       "primary": true
     },
     {
@@ -37,7 +37,17 @@
           "title": "Live-counter quirks",
           "body": "The live subscriber counter on a channel page animates and can pause; a static read at that moment is a snapshot, not a fault. For trend questions, compare today's snapshot with last month's, not with a second one from the same minute."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Why two reads of the same count can disagree",
+        "columns": ["Reason", "What you will see"],
+        "rows": [
+          { "cells": ["Rounded displays", "The public count is rounded and moves every few minutes"] },
+          { "cells": ["Update lag", "Third-party reads trail the live page by minutes to hours"] },
+          { "cells": ["Hidden counts", "When the creator hides the count, no site has an exact figure"] },
+          { "cells": ["Live-counter quirks", "A static read is a snapshot; compare month to month, not minute to minute"] }
+        ]
+      }
     },
     {
       "id": "beyond-the-count",

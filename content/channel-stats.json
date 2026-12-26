@@ -130,7 +130,28 @@
           "title": "Study the outliers",
           "body": "One video far above the average usually marks a format or topic worth copying — that is where the next upload idea hides."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Where the numbers come from — and what stays untouched",
+        "columns": [
+          "What it touches",
+          "Detail"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Public channel data",
+              "The same numbers any visitor sees on YouTube, plus recent uploads. Ratios are computed locally."
+            ]
+          },
+          {
+            "cells": [
+              "Your password",
+              "Never needed — the analyzer only reads channels that are public."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "research-demand",

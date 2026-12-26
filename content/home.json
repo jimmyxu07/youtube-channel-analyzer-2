@@ -55,7 +55,46 @@
           "title": "Going deeper",
           "body": "The step-by-step guide to [analyzing a YouTube channel](/how-to-analyze-a-youtube-channel/) walks through the same numbers with worked examples."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The health card at a glance",
+        "columns": [
+          "Card field",
+          "The question it answers"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Health score",
+              "How healthy the channel looks at a glance"
+            ]
+          },
+          {
+            "cells": [
+              "Subscriber count and growth",
+              "Is the audience growing or stalled?"
+            ]
+          },
+          {
+            "cells": [
+              "Views and cadence",
+              "Do uploads land often enough, and convert?"
+            ]
+          },
+          {
+            "cells": [
+              "Outliers",
+              "Which video brought the audience in?"
+            ]
+          },
+          {
+            "cells": [
+              "Earnings estimate",
+              "What might the views be worth, unofficially?"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "limitations",

@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Analyze a channel now",
-      "href": "/",
+      "href": "#tool",
       "primary": true
     },
     {
@@ -20,6 +20,18 @@
       "id": "what-you-get",
       "title": "What the health card shows",
       "body": "One card, the numbers a full channel analysis actually turns on.",
+      "table": {
+        "caption": "The health card at a glance",
+        "columns": ["Card field", "What it answers"],
+        "rows": [
+          { "cells": ["Reach", "Subscriber count and total view count, from the channel's public stats"] },
+          { "cells": ["Growth", "Recent subscriber and view movement"] },
+          { "cells": ["Upload frequency", "How often new videos land"] },
+          { "cells": ["Outliers", "Recent videos that beat the channel's norm"] },
+          { "cells": ["Similar channels", "Comparable size and topic, for a fair comparison"] },
+          { "cells": ["Earnings range", "Unofficial monthly and yearly estimate from public RPM ranges"] }
+        ]
+      },
       "items": [
         {
           "title": "Reach",

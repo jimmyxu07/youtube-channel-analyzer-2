@@ -106,6 +106,7 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
                   <h2 className="title-md">{section.title}</h2>
                   <div className="prose">{renderRich(section.body)}</div>
                   {section.aside ? <p className="fine">{renderRich(section.aside)}</p> : null}
+                  {section.table ? <TableFigure table={section.table} /> : null}
                   {section.items?.length ? (
                     <ul className="fact-list">
                       {section.items.map((item) => (

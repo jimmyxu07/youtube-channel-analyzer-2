@@ -106,6 +106,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 </div>
               ))}
             </div>
+            {healthCard.table ? <TableFigure table={healthCard.table} /> : null}
           </div>
         </section>
       ) : null}

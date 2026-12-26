@@ -39,33 +39,83 @@
       "id": "cpm-factors",
       "title": "What moves the rate",
       "body": "The same view count earns very different amounts depending on four things. The calculator's range is wide enough to cover all of them; reading them tells you where in the range a channel sits.",
-      "items": [
-        {
-          "title": "Niche",
-          "body": "Finance, business and software topics attract higher-paying ads than entertainment or gaming, so the same million views earns more in those niches."
-        },
-        {
-          "title": "Audience country",
-          "body": "Advertisers pay more per view in countries with high ad rates. A channel whose viewers are spread across lower-rate regions earns less per 1,000 views."
-        },
-        {
-          "title": "Ad formats and watch time",
-          "body": "Longer videos can carry more ad breaks, and viewers who watch most of a video see more ads. Shorts monetize at far lower rates than long-form videos."
-        },
-        {
-          "title": "The advertiser season",
-          "body": "Ad rates rise and fall through the year. A month in a strong advertising season estimates higher than a quiet one at the same view count."
-        },
-        {
-          "title": "Why a range, not a number",
-          "body": "Because of all four, the calculator shows a range with a clear unofficial-estimate label, never a single exact figure."
-        }
-      ]
+      "table": {
+        "caption": "What moves the estimate",
+        "columns": [
+          "Factor",
+          "How it moves the estimate"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Niche",
+              "Finance, business and software topics attract higher-paying ads than entertainment or gaming, so the same million views earns more in those niches."
+            ]
+          },
+          {
+            "cells": [
+              "Audience country",
+              "Advertisers pay more per view in countries with high ad rates. A channel whose viewers are spread across lower-rate regions earns less per 1,000 views."
+            ]
+          },
+          {
+            "cells": [
+              "Ad formats and watch time",
+              "Longer videos can carry more ad breaks, and viewers who watch most of a video see more ads. Shorts monetize at far lower rates than long-form videos."
+            ]
+          },
+          {
+            "cells": [
+              "The advertiser season",
+              "Ad rates rise and fall through the year. A month in a strong advertising season estimates higher than a quiet one at the same view count."
+            ]
+          },
+          {
+            "cells": [
+              "Why a range, not a number",
+              "Because of all four, the calculator shows a range with a clear unofficial-estimate label, never a single exact figure."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "worked-example",
       "title": "A worked example",
-      "body": "Say a channel draws 1,000,000 views a month in a mid-rate niche. At an illustrative RPM range of $1 to $5 per 1,000 views, the estimate comes out between $1,000 and $5,000 for the month, or roughly $12,000 to $60,000 a year before the channel's own costs. Change the niche or the audience mix and the same views move across that spread, which is exactly why the tool gives you a range and shows the assumptions beside it."
+      "body": "Say a channel draws 1,000,000 views a month in a mid-rate niche. At an illustrative RPM range of $1 to $5 per 1,000 views, the estimate comes out between $1,000 and $5,000 for the month, or roughly $12,000 to $60,000 a year before the channel's own costs. Change the niche or the audience mix and the same views move across that spread, which is exactly why the tool gives you a range and shows the assumptions beside it.",
+      "table": {
+        "caption": "The same views, worked through",
+        "columns": [
+          "Step",
+          "Figure"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Monthly views",
+              "1,000,000"
+            ]
+          },
+          {
+            "cells": [
+              "Illustrative RPM range",
+              "$1 to $5 per 1,000 views"
+            ]
+          },
+          {
+            "cells": [
+              "Estimated month",
+              "$1,000 to $5,000"
+            ]
+          },
+          {
+            "cells": [
+              "Estimated year",
+              "roughly $12,000 to $60,000, before the channel's own costs"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "start",

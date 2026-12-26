@@ -3,6 +3,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import ChannelHealthTool from "./ChannelHealthTool";
 import type { NativeRouteProps } from "./registry";
 import { renderRich } from "./copy";
+import TableFigure from "./TableFigure";
 
 type Cta = { label: string; href: string; primary?: boolean };
 type Section = {
@@ -10,6 +11,7 @@ type Section = {
   title: string;
   body: string;
   items?: { title: string; body: string }[];
+  table?: { caption: string; columns: string[]; rows: { cells: string[] }[] };
 };
 type PageContent = {
   h1: string;
@@ -92,6 +94,7 @@ export default function YoutubeSubscriberCountPage({ content, config }: NativeRo
                 ))}
               </div>
             ) : null}
+            {section.table ? <TableFigure table={section.table} /> : null}
           </div>
         </section>
       ))}
