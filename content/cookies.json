@@ -1,57 +1,28 @@
 {
   "title": "Cookie Policy – Youtube Channel Analyzer",
-  "description": "How Youtube Channel Analyzer uses cookies: a short sign-in session, secure checkout, and no tracking or advertising cookies on any page.",
   "h1": "Cookie policy",
-  "lastUpdated": "2026-12-16",
-  "heroText": "This page lists every cookie Youtube Channel Analyzer can set in your browser. The list is short: the site runs one free tool and carries no advertising and no third-party trackers.",
+  "heroText": "What this site keeps in your browser, and why.",
   "ctas": [
     {
-      "label": "Analyze a channel",
-      "href": "/",
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "Cookies this site sets",
-      "body": "When you sign in with Google to reach your monthly allowance of 60 analyses, the site sets one session cookie so the next page knows you are signed in. It holds no name, email or channel data; it is deleted when you sign out or after 30 days.",
-      "items": [
-        {
-          "title": "Sign-in session",
-          "body": "One cookie set after you sign in with Google. It keeps you signed in across pages and is removed when you sign out."
-        },
-        {
-          "title": "Checkout",
-          "body": "During checkout for Pro or Studio, Stripe may set its own cookies to process the payment securely. Those cookies belong to Stripe and follow Stripe's own policy, not this one."
-        }
-      ]
+      "id": "what-we-use",
+      "title": "What we use",
+      "body": "The site keeps your interface preferences and recent analyses in your browser's local storage, not in cookies. No advertising or cross-site tracking cookies are set."
     },
     {
-      "id": "what-we-do-not-set",
-      "title": "Cookies this site does not set",
-      "body": "No advertising cookies, no cross-site tracking, no profile built about you. Your allowance counter and every number the tool returns — subscribers, growth rate, views per subscriber, the estimated earnings range — are read fresh from the YouTube Data API each time you run an analysis and are not stored in a cookie.",
-      "items": [
-        {
-          "title": "No tracking pixels",
-          "body": "No page on this site embeds a social network's pixel or an ad network's script."
-        },
-        {
-          "title": "No stored results",
-          "body": "A channel's health card exists for the analysis you ran. It is not written to a cookie and not kept in a profile."
-        }
-      ]
+      "id": "control",
+      "title": "Your control",
+      "body": "Clearing your browser's site data removes everything stored. Because the free tools need no account, clearing it costs you nothing but your preferences."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy – Youtube Channel Analyzer",
-    "url": "https://youtubechannelanalyzer.com/cookies/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Youtube Channel Analyzer",
-      "url": "https://youtubechannelanalyzer.com/"
-    }
+    "@type": "Article"
   }
 }

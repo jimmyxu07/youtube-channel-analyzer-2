@@ -1,162 +1,86 @@
 {
-  "title": "How to Analyze a YouTube Channel (Free, No Sign-Up)",
-    "description": "Get a step-by-step YouTube channel analysis with the free analyzer: health card, upload cadence, outlier videos and an earnings range. No sign-up.",
-  "h1": "How to Analyze a YouTube Channel",
-  "heroText": "Analyzing a channel means reading its public numbers as one picture, not one figure at a time. This guide walks through the whole job, and every step works with the free analyzer on the [home page](/) — your first two analyses a day need no sign up.",
+  "title": "How to Analyze a YouTube Channel (Step by Step) | Youtube Channel Analyzer",
+  "description": "A repeatable method for analyzing any YouTube channel: the five steps, what to read in each, and a free tool that assembles the public numbers for you.",
+  "h1": "How to analyze a YouTube channel, step by step",
+  "heroText": "Analyzing a channel means answering five questions: how big is it, is it growing, how often does it publish, which videos overperform, and what does it likely earn. This guide walks through each with worked numbers, then hands the counting to a free tool that reads the channel's public channel data for you.",
   "ctas": [
     {
       "label": "Analyze a channel now",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "Check any subscriber count",
+      "href": "/youtube-subscriber-count/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "method-overview",
-      "title": "What analyzing a channel means",
-      "body": "A channel shows four public numbers — subscriber count, total views, upload dates and per-video views — and each one answers a different question. Analyzing a channel is reading them together: how fast it grows, how steadily it publishes, and roughly what it earns. The [youtube channel stats](/youtube-channel-stats/) guide explains each metric in depth; this page shows how to read them in order. The method is how to analyze a YouTube channel from the outside — no Studio access or owner login, only the numbers anyone can already see on the channel's public page.",
-      "items": [
-        {
-          "title": "The channel health card",
-          "body": "The analyzer turns the raw numbers into one card: subscriber count, total views, growth rate, upload cadence, outlier videos, similar channels and an unofficial earnings range. You read one screen instead of four scattered figures."
-        },
-        {
-          "title": "Why single numbers mislead",
-          "body": "A big subscriber count says nothing on its own. A channel with 200,000 subscribers and 5,000 views per video is shrinking; one with 20,000 subscribers and 40,000 views per video is compounding. Context between the numbers is the whole point of the analysis."
-        },
-        {
-          "title": "Where the data comes from",
-          "body": "Every figure is public channel data, fetched through the [official YouTube Data API](https://developers.google.com/youtube/v3/getting-started) under [YouTube's API terms](https://developers.google.com/youtube/terms/api-services-terms-of-service). Private and deleted channels cannot be analyzed, and earnings figures are labelled estimates, not reported income. Which of these numbers sit on the public page and which only in the owner's Studio is what the [youtube stats](/youtube-analytics/) guide separates."
-        }
-      ],
-      "table": {
-        "caption": "What each public number tells you",
-        "columns": [
-          "Number",
-          "What it answers",
-          "Watch out for"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Subscriber count",
-              "How large the audience is",
-              "Counts people who may have stopped watching"
-            ],
-            "status": "working",
-            "recordKey": "metric-subscriber-count",
-            "observedAt": "2026-12-09"
-          },
-          {
-            "cells": [
-              "Total views",
-              "Lifetime audience reach",
-              "Weights old hits as much as recent work"
-            ],
-            "status": "working",
-            "recordKey": "metric-total-views",
-            "observedAt": "2026-12-09"
-          },
-          {
-            "cells": [
-              "Average views per video",
-              "Whether the audience still watches",
-              "One viral outlier can distort the average"
-            ],
-            "status": "working",
-            "recordKey": "metric-avg-views",
-            "observedAt": "2026-12-09"
-          },
-          {
-            "cells": [
-              "Upload cadence",
-              "How consistently the channel publishes",
-              "A gap may be a break, not a decline"
-            ],
-            "status": "working",
-            "recordKey": "metric-upload-cadence",
-            "observedAt": "2026-12-09"
-          }
-        ],
-        "lastCheckedAt": "2026-12-09"
-      }
-    },
-    {
       "id": "steps",
-      "title": "The steps, in order",
-      "body": "Each step takes one pass at the data. Do them in order and the picture is complete by the last one.",
+      "title": "The five steps",
+      "body": "The same order works whether you are vetting a collaboration, studying a competitor or pricing a sponsorship.",
       "steps": [
         {
-          "title": "Find the channel's link",
-          "body": "Open the channel page on YouTube and copy its URL, or paste just the handle such as @channelname. The analyzer also accepts a channel ID. Anything that identifies one public channel works — you do not need to own the channel or have its owner's permission, because all the data it reads is public."
+          "title": "1. Confirm the channel's size",
+          "body": "Read the subscriber count and total view count together. A channel with 200,000 subscribers but 30 million views averages 150 total views per subscriber, which tells you how much of the audience actually watches."
         },
         {
-          "title": "Read the health card's top line",
-          "body": "Paste the link into the [analyzer](/) and the channel health card comes back in seconds. Start with subscriber count and total views, then growth rate: rising, flat or falling growth is the fastest single verdict on a channel's direction."
+          "title": "2. Check the growth trend",
+          "body": "Compare this month's subscriber and view counts against three months ago. Flat total views with rising subscribers often means old hits carry the channel."
         },
         {
-          "title": "Check upload consistency",
-          "body": "Upload consistency shows whether the channel publishes on a steady rhythm. A weekly cadence held for two years is a channel with a working production process; three uploads in one month followed by silence usually means the audience is trained unpredictably, which suppresses each video's early views."
+          "title": "3. Read the upload frequency",
+          "body": "Count uploads over the last eight weeks. Consistency matters more than volume: a weekly schedule kept for two years beats five videos one month and silence the next."
         },
         {
-          "title": "Weigh views against subscribers",
-          "body": "Compare average views per video with the subscriber count. Views close to or above the subscriber count mean an audience that still watches and a channel that reaches beyond its list; views far below it mean a large but inactive subscriber base. This ratio is the single most revealing pair on the card. When you need the exact figure behind YouTube's rounded display, the [youtube subscriber count](/youtube-subscriber-count/) checker returns it for any public channel."
+          "title": "4. Find the outliers",
+          "body": "Sort recent videos by views and look for the ones far above the channel's norm. Outliers show what the audience rewards now, and they are the ideas worth studying."
         },
         {
-          "title": "Look for outlier videos",
-          "body": "Outliers are the videos that drew far more or fewer views than the channel's norm. One old viral hit explains a subscriber count the recent uploads no longer support; a recent outlier shows what the audience responds to now. Scan the recent uploads on the card before you trust the averages."
-        },
-        {
-          "title": "Compare similar channels",
-          "body": "Similar channels on the card give you the fair comparison the raw numbers cannot. A channel with 30,000 subscribers looks small until you place it beside channels of the same size and topic — then its views-per-video and cadence either look normal or stand out. For where the owner-only numbers live, the [youtube analytics](/youtube-analytics/) guide maps Studio's reports against the public ones."
-        },
-        {
-          "title": "Estimate the earnings range",
-          "body": "Type the channel's monthly view count into the [youtube money calculator](/youtube-money-calculator/) to get an estimated monthly and yearly earnings range, built from public RPM ranges. YouTube itself documents how partner earnings are reported and shared in its [partner earnings overview](https://support.google.com/youtube/answer/72902). Treat it as a bracket, not a salary: real income depends on the channel's niche, ad formats and sponsorships."
+          "title": "5. Estimate the money",
+          "body": "Apply public RPM ranges to recent monthly views for an earnings estimate. Treat it as a range, not a salary: niche, audience country and format move the real number a lot. [The money calculator](/youtube-money-calculator/) does the arithmetic for you."
         }
-      ],
-      "image": {
-        "src": "/images/creator-planning-notebook.png",
-        "alt": "A laptop and notebook on a desk set up for planning a content review",
-        "credit": "Mikhail Nilov via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/silver-and-black-laptop-on-the-table-6893340/"
-      }
+      ]
     },
     {
-      "id": "try-it",
-      "title": "Run your first analysis",
-      "body": "Pick a channel you follow, paste its link into the analyzer, and read its channel health card against these steps. That single pass is also how to analyze a YouTube channel on your own: the card follows the same order as this guide, so the method transfers to every channel you check. When you are ready to try, [run a free channel analysis](/) on the home page and read your first card against these steps. For one pass already done for you, the [channel analysis example](/youtube-channel-analysis/) reads a real channel's health card line by line."
+      "id": "worked",
+      "title": "A quick worked example",
+      "body": "A tech review channel: 610,000 subscribers, 140 million total views.",
+      "items": [
+        {
+          "title": "Reading it",
+          "body": "Uploads every Tuesday and Friday without a gap, growth of about 1.5% a month, and one outlier with 4 times the usual views, a budget-versus-flagship comparison."
+        },
+        {
+          "title": "The verdict",
+          "body": "Healthy and steady: a real schedule, real growth, one repeatable winning format worth copying."
+        }
+      ]
     },
     {
-      "id": "faq",
-      "title": "Questions people ask",
-      "body": "The questions below come up most when people analyze a channel for the first time — what the tool costs, where its data comes from, and how far an earnings estimate can be trusted."
+      "id": "faster",
+      "title": "Do all five steps in one card",
+      "body": "Paste the channel's URL, handle or ID into [the analyzer](/) and the health card assembles size, growth, upload frequency, outliers, similar channels and an unofficial earnings range in one view, so the five steps become one read."
+    },
+    {
+      "id": "benchmarks",
+      "title": "What counts as healthy",
+      "body": "Benchmarks depend on niche, but three signals travel well across topics: uploads kept on a predictable schedule, month-over-month growth that has not gone negative for a quarter, and at least one recurring format that keeps overperforming. A channel missing all three usually needs a format change, not more uploads."
     }
   ],
   "faq": [
     {
-      "question": "Is the analyzer free to use?",
-      "answer": "Yes. When the free daily quota on the home page is used up, signing in with Google gives you 60 analyses a month free. Beyond that, Pro costs $9 a month for 500 analyses — the [plans](/pricing/) list every allowance."
+      "question": "How long does a proper channel analysis take?",
+      "answer": "By hand, twenty minutes of clicking through public stats. With the analyzer, about a minute: the card gathers the same public channel data and the five steps become one read."
     },
     {
-      "question": "Where does the data come from?",
-      "answer": "Every card is fetched live through the [official YouTube Data API](https://developers.google.com/youtube/v3/getting-started) at the moment you analyze — not from a cached snapshot. Owner-only figures from YouTube Studio — watch time, revenue and audience demographics — never appear in a card, whatever link you paste in."
+      "question": "Can I analyze a channel without signing in to YouTube?",
+      "answer": "Yes. Everything in this method uses public channel data, which is visible without an account, and the tool needs no sign-in either."
     },
     {
-      "question": "How accurate are the earnings estimates?",
-      "answer": "They are labelled unofficial estimates, not reported income. The range comes from public RPM ranges per view, so it is useful for comparing channels or sizing a niche, but real income depends on the niche, formats, sponsors and season. Never treat one number as what a channel actually earns."
-    },
-    {
-      "question": "Why use this instead of reading the numbers on the channel page myself?",
-      "answer": "You can, and it works. The analyzer saves the arithmetic: it computes growth rate, upload cadence, views per video, flags outliers and finds similar channels in one pass, so you compare ten channels in the time it takes to do two by hand. It is also the most repeatable answer to how to analyze a YouTube channel, because it applies the same rules to every link you paste instead of leaving the judgement to each sitting."
-    },
-    {
-      "question": "What can I do with the result?",
-      "answer": "Check a channel before you sponsor it, benchmark your own channel against similar ones, or study what a growing channel in your niche publishes and how often. The earnings range helps you decide whether a niche is worth entering before you commit to it."
-    },
-    {
-      "question": "Do I need a YouTube account to analyze a channel?",
-      "answer": "No. You analyze any channel without signing in to YouTube — the site fetches the public data itself, and an account is only asked for once the free analyses run out."
+      "question": "What can analysis never tell me?",
+      "answer": "Private numbers. Watch time, retention and revenue are visible only in the creator's own YouTube Studio, so outside analysis estimates where it cannot measure."
     }
   ],
   "schema": {
@@ -164,71 +88,15 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "How to Analyze a YouTube Channel (Free, No Sign-Up)",
-        "description": "Get a step-by-step YouTube channel analysis with the free analyzer: health card, upload cadence, outlier videos and an earnings range. No sign-up.",
-        "author": {
-          "@type": "Organization",
-          "name": "Youtube Channel Analyzer"
-        },
+        "headline": "How to analyze a YouTube channel, step by step",
         "publisher": {
           "@type": "Organization",
           "name": "Youtube Channel Analyzer"
-        },
-        "url": "https://youtubechannelanalyzer.com/how-to-analyze-a-youtube-channel/",
-        "mainEntityOfPage": "https://youtubechannelanalyzer.com/how-to-analyze-a-youtube-channel/"
+        }
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is the analyzer free to use?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. When the free daily quota is used up, signing in with Google gives you 60 analyses a month free. Beyond that, Pro costs $9 a month for 500 analyses."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where does the data come from?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Every card is fetched live through the official YouTube Data API at the moment you analyze, not from a cached snapshot. Owner-only figures from YouTube Studio never appear in a card."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How accurate are the earnings estimates?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "They are labelled unofficial estimates, not reported income. The range comes from public RPM ranges per view and is useful for comparing channels, but real income depends on niche, formats, sponsors and season."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why use this instead of reading the numbers on the channel page myself?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You can. The analyzer saves the arithmetic: it computes growth rate, upload cadence, views per video, flags outliers and finds similar channels in one pass."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What can I do with the result?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Check a channel before you sponsor it, benchmark your own channel against similar ones, or study what a growing channel in your niche publishes and how often."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need a YouTube account to analyze a channel?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The tool reads public data with its own access; your first two analyses a day run with no sign up at all."
-            }
-          }
-        ]
+        "mainEntity": []
       }
     ]
   }

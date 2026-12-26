@@ -1,77 +1,38 @@
 {
   "title": "Privacy Policy – Youtube Channel Analyzer",
-  "description": "What Youtube Channel Analyzer collects, how long it keeps it, and how to have it deleted. Written in plain language.",
   "h1": "Privacy policy",
-  "lastUpdated": "2026-12-16",
-  "heroText": "This site is an independent site run by its owner — a small, self-funded project with no affiliation to YouTube or Google. This page says what it collects and why, in plain language.",
+  "heroText": "Youtube Channel Analyzer is built to need as little of your data as possible.",
   "ctas": [
     {
-      "label": "Contact the owner",
+      "label": "Contact the site owner",
       "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "collected",
-      "title": "What the site collects",
-      "body": "Using the analyzer sends the channel URL, handle or ID you paste to the site's server, so it can fetch the channel's public stats. The server stores that lookup briefly to serve your result and to count it against the daily allowance. Nothing about your browsing is profiled or sold."
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "The free tools need no account. When you analyze a channel, your input is used to fetch that channel's public channel data and is not sold or shared. Paid accounts keep only the email and billing details the payment processor requires to run the subscription."
     },
     {
-      "id": "accounts",
-      "title": "Accounts and payments",
-      "body": "If you sign in with Google, the site receives your Google account identifier and email address to recognize your account and your monthly allowance. If you buy a plan, payment is handled by Stripe; the site never sees your card details. Emails you write through the [contact form](/contact/) are kept so your question can be answered."
+      "id": "storage",
+      "title": "What stays in your browser",
+      "body": "Recent analyses and interface preferences are kept in your browser's local storage. Clearing your browser data removes them. Nothing is written to our servers unless you create a paid account."
     },
     {
-      "id": "youtube-api",
-      "title": "YouTube API services disclosure",
-      "body": "This site uses YouTube API Services. Content fetched from YouTube is used only to produce the analysis you asked for, and this site is not endorsed by or affiliated with YouTube or Google. The applicable terms are the [YouTube API Services Terms of Service](https://developers.google.com/youtube/terms/api-services-terms-of-service)."
+      "id": "payments",
+      "title": "Payments",
+      "body": "Payments are handled by our payment processor. We never see or store your full card details."
     },
     {
-      "id": "retention",
-      "title": "Keeping and deleting data",
-      "body": "Lookup records are kept only as long as needed to run the service and its allowances. Ask for deletion of your account data or contact messages through the [contact form](/contact/) and it will be done."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "This site takes no file uploads: the analyzer works from the channel URL, handle or ID you paste, and the calculator from the numbers you type.",
-      "items": [
-        {
-          "title": "Where your input goes",
-          "body": "Both go only to the site's own server, are used solely to produce the analysis you asked for, and are shared with no one else."
-        },
-        {
-          "title": "What is kept",
-          "body": "Nothing you type is kept as a file — the lookup record holds only what the allowance counting needs, is kept no longer than the schedule above, and is deleted automatically."
-        },
-        {
-          "title": "What is recorded",
-          "body": "The site records only an anonymous summary of each job (such as whether it succeeded and against which allowance), never the content you entered or a channel's data beyond the public stats shown to you."
-        }
-      ]
+      "id": "contact",
+      "title": "Questions",
+      "body": "Write to us through [the form on the contact page](/contact/) and we will answer. If you have a paid account, ask there and we will delete it and its data."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Privacy policy",
-        "datePublished": "2026-12-13",
-        "dateModified": "2026-12-16",
-        "author": {
-          "@type": "Organization",
-          "name": "Youtube Channel Analyzer",
-          "url": "https://youtubechannelanalyzer.com/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Youtube Channel Analyzer",
-          "url": "https://youtubechannelanalyzer.com/"
-        },
-        "mainEntityOfPage": "https://youtubechannelanalyzer.com/privacy/"
-      }
-    ]
+    "@type": "Article"
   }
 }

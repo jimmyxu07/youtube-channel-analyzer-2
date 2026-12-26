@@ -1,66 +1,33 @@
 {
-  "title": "Refund Policy – Youtube Channel Analyzer",
-  "description": "Refund terms for Pro and Studio plans on Youtube Channel Analyzer: request a refund within 14 days of a payment, how to ask, and what a refund does not cover.",
-  "h1": "Refund policy",
-  "heroText": "If a paid plan does not do what you expected, you can ask for your money back. This page says when we refund, how to ask, and what a refund does not undo.",
+  "title": "Refund & Cancellation Policy – Youtube Channel Analyzer",
+  "h1": "Refund and cancellation policy",
+  "heroText": "How to cancel a paid plan and when a refund is given.",
   "ctas": [
     {
-      "label": "See plans and prices",
-      "href": "/pricing/",
+      "label": "Request a refund via the contact page",
+      "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "when-we-refund",
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "Cancel any time from your account settings. Your plan stays active until the end of the period you already paid for, and it does not renew after that."
+    },
+    {
+      "id": "when-refunded",
       "title": "When we refund",
-      "body": "Request a refund within 14 days of a payment and we return it in full, no questions asked. This covers a first Pro payment ($9 a month for 500 analyses a month) and any renewal, as well as Studio ($29 a month for 2000 analyses a month) and the yearly options ($90 and $290 a year). After 14 days from the payment date, refunds are discretionary: write through the contact form and we will look at the case.",
-      "items": [
-        {
-          "title": "Yearly plans",
-          "body": "A yearly plan can also be refunded pro rata after the first 14 days for the unused whole months remaining, if you ask within the first half of the term."
-        }
-      ]
+      "body": "A refund is given when a charge was made in error, when a renewal landed after you meant to cancel, or when the paid service materially failed to work for you. Ask within 14 days of the charge through [the contact page](/contact/), naming the account email and the charge date. Refunds go back to the original payment method within 5 to 10 business days."
     },
     {
-      "id": "how-to-request",
-      "title": "How to request a refund",
-      "body": "Use the form on the contact page. Include the email address you paid with and the date of the charge. We reply within three business days, and refunds go back through Stripe to the original payment method, usually within five business days after we confirm them."
-    },
-    {
-      "id": "what-refunds-do-not-cover",
-      "title": "What a refund does not cover",
-      "body": "Cancelling a plan stops the next charge and keeps your remaining analyses until the paid period ends; that is not a refund situation and needs no request.",
-      "items": [
-        {
-          "title": "Results you already received",
-          "body": "A refund cannot undo results you already received: the tool's numbers come from public channel data."
-        },
-        {
-          "title": "The estimate is not a promise",
-          "body": "The estimated earnings range is a labelled unofficial estimate based on public RPM ranges, not a promise of what a channel is paid. An estimate that differs from a channel's actual revenue is not grounds for a refund."
-        },
-        {
-          "title": "Cancelling instead",
-          "body": "You can cancel any time from your account; the plan stays active to the end of the period you paid for."
-        }
-      ]
-    },
-    {
-      "id": "disputes",
-      "title": "Disputes",
-      "body": "Please contact us before opening a payment dispute. We answer every refund request, and a dispute filed first only slows the same outcome. What each plan includes is on the pricing page."
+      "id": "when-not",
+      "title": "When we do not",
+      "body": "No refund is owed for a period already used as intended, or for an account closed for breaking the terms of service."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy – Youtube Channel Analyzer",
-    "url": "https://youtubechannelanalyzer.com/refund/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Youtube Channel Analyzer",
-      "url": "https://youtubechannelanalyzer.com/"
-    }
+    "@type": "Article"
   }
 }

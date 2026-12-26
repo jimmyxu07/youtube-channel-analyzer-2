@@ -1,61 +1,59 @@
 {
   "title": "Youtube Channel Analyzer Pricing – Free & Pro Plans",
-  "description": "Plans for Youtube Channel Analyzer: free daily analyses, Pro with tracked history and report cards, Studio for larger workloads. Monthly or yearly.",
+  "description": "Free channel analysis for everyone. Pro adds exports, watchlists and comparisons from $9 a month; Studio adds batch analysis and weekly digests from $19 a month.",
   "h1": "Youtube Channel Analyzer pricing",
-  "heroText": "For creators who check channels every week. Start free with no sign-up; a paid plan adds tracked history, report cards and a bigger monthly allowance.",
+  "heroText": "For creators and small teams who check channels before they invest time or money. Start free, upgrade only when you need to take results with you or screen channels in bulk.",
   "ctas": [
     {
-      "label": "Start analyzing free",
+      "label": "Start free",
       "href": "/",
       "primary": false
+    },
+    {
+      "label": "Get Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every plan runs the same analyzer. The difference is how many analyses a month you get, and whether the site keeps your history and exports for you.",
+      "body": "Every plan includes the full analyzer: no result is ever held back from a free visitor. Yearly billing is one click away on each card.",
       "items": [
         {
           "title": "Free",
-          "body": "Full health card for any channel: subscribers, total views, recent uploads and cadence. Unofficial estimated earnings range and similar channels list included. 2 full analyses per day without signing in."
+          "body": "For occasional checks. $0. Full channel health card with source dates, the earnings range estimator, on-screen results with no account. 15 analyses a month."
         },
         {
           "title": "Pro",
-          "body": "Your channels' daily history tracked from the day you subscribe, plus 1 shareable PDF report card a month to send to brands. 500 full analyses a month and 10 tracked channels."
+          "body": "Recommended for creators who review channels weekly. $9 a month, or $7 a month billed $84 yearly (save 22%). Everything in Free, CSV and PDF exports of any result, a watchlist of 20 channels, and side-by-side comparison of up to 3 channels. 200 analyses a month, 50 exports a month."
         },
         {
           "title": "Studio",
-          "body": "Track up to 50 channels and compare them side by side in one screen. 4 PDF report cards a month, CSV export of tracked-channel history, 2000 analyses a month and priority queue."
-        }
-      ]
-    },
-    {
-      "id": "plans-cards",
-      "title": "Pick your billing",
-      "body": "",
-      "items": [
-        {
-          "title": "Free",
-          "body": "$0 — no account needed for the first look"
-        },
-        {
-          "title": "Pro",
-          "body": "$9 a month, or about $7.50 a month billed $90 yearly"
-        },
-        {
-          "title": "Studio",
-          "body": "$29 a month, or about $24 a month billed $290 yearly"
+          "body": "For teams managing several channels or client evaluations. $19 a month, or about $15.83 a month billed $190 yearly (save 17%). Everything in Pro, batch analysis of up to 25 channels at once, comparison of up to 10 channels, a watchlist of 100 channels, and a weekly email digest. 1,000 analyses and 300 exports a month."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "One glance at the rows that actually differ.",
+      "body": "The limits that differ between the plans, in one table.",
       "table": {
-        "caption": "Plan comparison",
+        "caption": "What separates the plans",
         "columns": [
+          "What you get",
           "Free",
           "Pro",
           "Studio"
@@ -64,141 +62,139 @@
           {
             "cells": [
               "Analyses per month",
-              "60 signed in (2/day anonymous)",
-              "500",
-              "2000"
-            ],
-            "status": "working",
-            "recordKey": "cmp-analyses",
-            "observedAt": "2026-12-16"
+              "15",
+              "200",
+              "1,000"
+            ]
           },
           {
             "cells": [
-              "Tracked channels",
-              "0",
-              "10",
-              "50"
-            ],
-            "status": "working",
-            "recordKey": "cmp-tracked",
-            "observedAt": "2026-12-16"
-          },
-          {
-            "cells": [
-              "PDF report cards",
-              "0",
-              "1 / month",
-              "4 / month"
-            ],
-            "status": "working",
-            "recordKey": "cmp-reports",
-            "observedAt": "2026-12-16"
-          },
-          {
-            "cells": [
-              "Daily tracked history",
+              "CSV & PDF exports",
               "—",
-              "from subscribe day",
-              "from subscribe day"
-            ],
-            "status": "working",
-            "recordKey": "cmp-history",
-            "observedAt": "2026-12-16"
+              "50 a month",
+              "300 a month"
+            ]
           },
           {
             "cells": [
-              "CSV export",
+              "Watchlist channels",
+              "—",
+              "20",
+              "100"
+            ]
+          },
+          {
+            "cells": [
+              "Compare channels side by side",
+              "—",
+              "Up to 3",
+              "Up to 10"
+            ]
+          },
+          {
+            "cells": [
+              "Batch analysis",
               "—",
               "—",
-              "Tracked history"
-            ],
-            "status": "working",
-            "recordKey": "cmp-csv",
-            "observedAt": "2026-12-16"
+              "Up to 25 channels"
+            ]
           },
           {
             "cells": [
-              "Priority queue",
+              "Weekly email digest",
               "—",
               "—",
               "Included"
-            ],
-            "status": "working",
-            "recordKey": "cmp-queue",
-            "observedAt": "2026-12-16"
+            ]
           }
         ],
-        "lastCheckedAt": "2026-12-16"
+        "lastCheckedAt": "2026-12-26"
       }
     },
     {
-      "id": "trust",
-      "title": "Clear terms, honest numbers",
-      "body": "Checkout is live on this page: the plan buttons open a hosted checkout, and the [refund policy](/refund/) states when money comes back."
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Short answers on paying, cancelling and refunds. Full terms are on the [refund and cancellation policy](/refund/) page."
     }
   ],
   "faq": [
     {
+      "question": "Can I cancel anytime?",
+      "answer": "Yes. Cancel from your account and your plan stays active until the end of the period you already paid for, then you drop back to Free. No cancellation fee."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "Refund conditions, how to request one and the timelines are stated in full on the refund and cancellation policy page, linked above. If a paid feature does not work as described, write through the contact page and we will make it right."
+    },
+    {
       "question": "What counts as one analysis?",
-      "answer": "One full health card run for one channel — subscribers, views, growth, cadence, outliers, similar channels and the earnings estimate. Every completed run uses one analysis from your allowance, whether free or paid."
+      "answer": "One complete run of the analyzer on one channel. Re-reading a result you already produced does not use your quota. The Free plan's 15 per month resets at the start of each month."
     },
     {
-      "question": "Can I cancel my subscription?",
-      "answer": "Yes, anytime. Sign in on this page and open Manage subscription under the plans — the billing portal for this site — where you can view invoices and cancel. Cancelling stops the next charge and keeps your plan active until the end of the period you already paid for. The [refund policy](/refund/) spells out when a cancelled period is refunded."
+      "question": "Which payment methods do you take?",
+      "answer": "Card payments through a hosted checkout. Your card details are handled by the payment provider and never touch this site. The checkout states any tax that applies."
     },
     {
-      "question": "Do I get a refund?",
-      "answer": "The refund policy sets the terms in full. If a charge went through in error or the product failed you in a way the tool cannot fix, write through the form on the [contact page](/contact/) with the email on the receipt and it gets sorted."
-    },
-    {
-      "question": "What happens to my tracked channels when I downgrade?",
-      "answer": "Your tracked history stops updating when the paid period ends. The channels you follow are not deleted with your account; resuming a plan picks the tracking back up from that day."
-    },
-    {
-      "question": "Which payment methods work?",
-      "answer": "Card, Apple Pay, Google Pay and Link, through a hosted checkout: yearly plans charging once for twelve months, monthly plans on the same date each month."
+      "question": "What happens to my results when I downgrade?",
+      "answer": "You keep every export you already downloaded. Saved watchlist channels beyond the Free plan's on-screen results stop syncing, and your quota returns to 15 analyses a month."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Youtube Channel Analyzer Pro",
-    "description": "Channel analysis plans: free daily analyses, Pro and Studio subscriptions with tracked history and report cards.",
-    "brand": {
-      "@type": "Brand",
-      "name": "Youtube Channel Analyzer"
-    },
-    "url": "https://youtubechannelanalyzer.com/pricing/",
-    "offers": [
+    "@graph": [
       {
-        "@type": "Offer",
-        "name": "Free",
-        "price": "0",
-        "priceCurrency": "USD"
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://youtubechannelanalyzer.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://youtubechannelanalyzer.com/pricing/"
+          }
+        ]
       },
       {
-        "@type": "Offer",
-        "name": "Pro monthly",
-        "price": "9.00",
-        "priceCurrency": "USD"
-      },
-      {
-        "@type": "Offer",
-        "name": "Pro yearly",
-        "price": "90.00",
-        "priceCurrency": "USD"
-      },
-      {
-        "@type": "Offer",
-        "name": "Studio monthly",
-        "price": "29.00",
-        "priceCurrency": "USD"
-      },
-      {
-        "@type": "Offer",
-        "name": "Studio yearly",
-        "price": "290.00",
-        "priceCurrency": "USD"
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I cancel anytime?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, and the plan stays active until the end of the paid period."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do refunds work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Conditions, process and timelines are on the refund and cancellation policy page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What counts as one analysis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One complete analyzer run on one channel; Free resets at 15 per month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which payment methods do you take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Card payments through a hosted checkout."
+            }
+          }
+        ]
       }
     ]
   }

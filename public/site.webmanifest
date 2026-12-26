@@ -1,11 +1,11 @@
 {
   "name": "Youtube Channel Analyzer",
   "short_name": "Youtube Channel Analyzer",
-  "description": "Analyze any YouTube channel free: subscribers, total views, growth, upload cadence, similar channels and an unofficial earnings estimate. No sign-up for your first card.",
+  "description": "Paste a YouTube channel URL, handle or ID and get a free health card in seconds: subscribers, views, growth, cadence, outliers, similar channels and an earnings estimate.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#e9edf0",
-  "theme_color": "#e9edf0",
+  "background_color": "#0d2230",
+  "theme_color": "#0d2230",
   "icons": [
     {
       "src": "/favicon.svg",
