@@ -2,6 +2,7 @@ import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import ChannelHealthTool from "./ChannelHealthTool";
 import SectionFigure from "./SectionFigure";
+import TableFigure from "./TableFigure";
 import type { NativeRouteProps } from "./registry";
 import { renderRich } from "./copy";
 
@@ -11,6 +12,12 @@ type Section = {
   title: string;
   body: string;
   items?: { title: string; body: string }[];
+  steps?: { title: string; body: string }[];
+  table?: {
+    caption: string;
+    columns: string[];
+    rows: { cells: string[] }[];
+  };
 };
 type PageContent = {
   h1: string;
@@ -99,7 +106,32 @@ export default function YoutubeChannelAnalysisPage({ content, config }: NativeRo
           <section className="section-tight" id={section.id} key={section.id}>
             <div className="container doc-col">
               <h2 className="title-md">{section.title}</h2>
-              <div className="prose prose-quiet">{renderRich(section.body)}</div>
+              <div className="prose prose-quiet">
+                {renderRich(section.body)}
+                {section.items?.length ? (
+                  <ul className="fact-list">
+                    {section.items.map((item) => (
+                      <li key={item.title}>
+                        <strong>{item.title}</strong>
+                        <p>{renderRich(item.body)}</p>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {section.steps?.length ? (
+                  <ol className="steps">
+                    {section.steps.map((step) => (
+                      <li key={step.title}>
+                        <div>
+                          <strong>{step.title}</strong>
+                          <p>{renderRich(step.body)}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
+                {section.table ? <TableFigure table={section.table} /> : null}
+              </div>
             </div>
           </section>
         );

@@ -30,7 +30,7 @@
     {
       "id": "assumptions",
       "title": "What the RPM range rests on",
-      "body": "Advertisers pay per thousand ad views; creators receive a share of that as revenue per mille. The estimate uses public RPM ranges because those rates vary far more between channels than most people expect, and the tool shows the range it applied next to every result.",
+      "body": "Advertisers pay per thousand ad views; creators receive a share of that as revenue per mille. The estimate uses public RPM ranges because those rates vary far more between channels than most people expect, and the tool shows the range it applied next to every result. For the whole-channel context behind the views, the [youtube channel analysis](/youtube-channel-analysis/) page reads growth, cadence and audience on the same card.",
       "items": [
         {
           "title": "Ad rates are not one number",
