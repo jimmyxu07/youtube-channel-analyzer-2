@@ -2,6 +2,8 @@ import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import MoneyCalculatorTool from "./MoneyCalculatorTool";
 import TableFigure from "./TableFigure";
+import SectionFigure from "./SectionFigure";
+import type { SectionImage } from "./SectionFigure";
 import type { NativeRouteProps } from "./registry";
 import { renderRich } from "./copy";
 
@@ -13,6 +15,7 @@ type Section = {
   aside?: string;
   items?: { title: string; body: string }[];
   steps?: { title: string; body: string }[];
+  image?: SectionImage;
   table?: {
     caption: string;
     columns: string[];
@@ -29,15 +32,19 @@ type PageContent = {
   lastUpdated?: string;
 };
 
+// The earnings-calculator page: the calculator leads the first screen (typed
+// views estimate in the browser), the lede sits under it, and the sections
+// read the assumptions and a worked example in the content's own order. The
+// closing band hands the visitor back to the calculator above.
 export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRouteProps) {
   const copy = content as unknown as PageContent;
   const strings = uiStringsFor(config.language);
   const chrome = config as unknown as ChromeConfig;
 
-  const sideCta = (copy.ctas ?? []).find((c) => c.href !== "/youtube-money-calculator/");
-  // Sections carrying titled factor/term items read as a ruled definition
-  // list (fact-list), not another equal-card grid.
-  const listItems = new Set(["estimate-limits", "social-blade-rpm", "cpm-factors"]);
+  const sideCtas = (copy.ctas ?? []).filter((c) => c.href !== "/youtube-money-calculator/");
+  // Titled factor items read as a ruled definition list (fact-list), not
+  // another equal-card grid.
+  const listItems = new Set(["assumptions"]);
 
   return (
     <SiteChrome config={chrome}>
@@ -50,11 +57,16 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
           <MoneyCalculatorTool strings={strings} />
           <div className="hero-under">
             <p className="lede">{renderRich(copy.heroText)}</p>
-            {sideCta ? (
+            {sideCtas.length ? (
               <p className="hero-aside">
-                <a className="quiet-link" href={sideCta.href}>
-                  {sideCta.label}
-                </a>
+                {sideCtas.map((cta, i) => (
+                  <span key={cta.href}>
+                    {i > 0 ? <span aria-hidden="true"> · </span> : null}
+                    <a className="quiet-link" href={cta.href}>
+                      {cta.label}
+                    </a>
+                  </span>
+                ))}
               </p>
             ) : null}
           </div>
@@ -65,13 +77,42 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
         {/* Sections render in the content file's own order, so a Studio
             reorder moves the page with it; each block maps to its shape. */}
         {copy.sections.map((section) => {
-          if (section.id === "how-estimates-work") {
+          if (listItems.has(section.id)) {
+            // Assumptions: prose, the ruled factor list, the section's
+            // picture beside on desktop.
             return (
               <section className="section" id={section.id} key={section.id}>
-                <div className="container prose-lead">
+                <div className="container prose-lead has-aside">
                   <h2 className="title-md">{section.title}</h2>
-                  <div className="prose">{renderRich(section.body)}</div>
-                  {section.steps?.length ? (
+                  <div className="prose">
+                    {renderRich(section.body)}
+                    {section.items?.length ? (
+                      <ul className="fact-list">
+                        {section.items.map((item) => (
+                          <li key={item.title}>
+                            <strong>{item.title}</strong>
+                            <p>{renderRich(item.body)}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                  <div className="section-aside">
+                    {section.image ? <SectionFigure image={section.image} strings={strings} /> : null}
+                  </div>
+                </div>
+              </section>
+            );
+          }
+          if (section.steps?.length) {
+            // A numbered method: steps in the reading column, the picture
+            // beside on desktop.
+            return (
+              <section className="section" id={section.id} key={section.id}>
+                <div className="container prose-lead has-aside">
+                  <h2 className="title-md">{section.title}</h2>
+                  <div className="prose">
+                    {renderRich(section.body)}
                     <ol className="steps">
                       {section.steps.map((step) => (
                         <li key={step.title}>
@@ -82,93 +123,31 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
                         </li>
                       ))}
                     </ol>
-                  ) : null}
+                  </div>
+                  <div className="section-aside">
+                    {section.image ? <SectionFigure image={section.image} strings={strings} /> : null}
+                  </div>
                 </div>
               </section>
             );
           }
-          if (section.id === "worked-example") {
-            return (
-              <section className="section" id={section.id} key={section.id}>
-                <div className="container prose-lead">
-                  <h2 className="title-md">{section.title}</h2>
-                  <div className="prose">{renderRich(section.body)}</div>
-                  {section.table ? <TableFigure table={section.table} /> : null}
-                  {section.aside ? <p className="fine">{renderRich(section.aside)}</p> : null}
-                </div>
-              </section>
-            );
-          }
-          if (listItems.has(section.id)) {
-            return (
-              <section className="section" id={section.id} key={section.id}>
-                <div className="container prose-lead">
-                  <h2 className="title-md">{section.title}</h2>
-                  <div className="prose">{renderRich(section.body)}</div>
-                  {section.aside ? <p className="fine">{renderRich(section.aside)}</p> : null}
-                  {section.table ? <TableFigure table={section.table} /> : null}
-                  {section.items?.length ? (
-                    <ul className="fact-list">
-                      {section.items.map((item) => (
-                        <li key={item.title}>
-                          <strong>{item.title}</strong>
-                          <p>{renderRich(item.body)}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-              </section>
-            );
-          }
-          if (section.id === "start") {
-            // The closing band renders at its content position: the page
-            // ends back at the calculator with the tool's own verb.
-            return (
-              <section className="closing-band" id={section.id} key={section.id}>
-                <div className="inner">
-                  <h2>{section.title}</h2>
-                  <p>{renderRich(section.body)}</p>
-                  <p>
-                    <a className="btn btn-on-dark" href="#tool">
-                      {strings.mcClosingCta}
-                    </a>
-                  </p>
-                </div>
-              </section>
-            );
-          }
-          // Fallback for any section the content file adds later: prose with
-          // whatever figure it carries.
+          // Prose section (and any shape the content adds later), with its
+          // figure beside on desktop when it carries one.
           return (
-            <section className="section" id={section.id} key={section.id}>
-              <div className="container prose-lead">
+            <section
+              className={section.image ? "section" : "section-tight"}
+              id={section.id}
+              key={section.id}
+            >
+              <div className={section.image ? "container prose-lead has-aside" : "container doc-col"}>
                 <h2 className="title-md">{section.title}</h2>
                 <div className="prose">{renderRich(section.body)}</div>
                 {section.table ? <TableFigure table={section.table} /> : null}
-                {section.steps?.length ? (
-                  <ol className="steps">
-                    {section.steps.map((step) => (
-                      <li key={step.title}>
-                        <div>
-                          <strong>{step.title}</strong>
-                          <p>{renderRich(step.body)}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                ) : null}
-                {section.items?.length ? (
-                  <div className="item-grid">
-                    {section.items.map((item) => (
-                      <div key={item.title} className="item-card">
-                        <h3>{item.title}</h3>
-                        <p>{renderRich(item.body)}</p>
-                      </div>
-                    ))}
+                {section.image ? (
+                  <div className="section-aside">
+                    <SectionFigure image={section.image} strings={strings} />
                   </div>
                 ) : null}
-                {section.aside ? <p className="fine">{renderRich(section.aside)}</p> : null}
               </div>
             </section>
           );
@@ -204,6 +183,18 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
           </section>
         ) : null}
       </article>
+
+      {/* The page ends back at the calculator with the tool's own verb. */}
+      <section className="closing-band">
+        <div className="inner">
+          <h2>{strings.mcClosingTitle}</h2>
+          <p>
+            <a className="btn btn-on-dark" href="#tool">
+              {strings.mcClosingCta}
+            </a>
+          </p>
+        </div>
+      </section>
     </SiteChrome>
   );
 }

@@ -120,7 +120,7 @@ async function checkAllowance(env, request) {
   if (used >= limit) {
     const planLine = account
       ? `Your ${tier.label} plan allows ${limit} analyses a month and they are used up. Your meter resets at ${resetsAt.slice(0, 10)}.`
-      : `Today's free analyses are used up. Sign in for 15 analyses a month, or come back tomorrow for 2 more.`;
+      : `Today's free analyses are used up. Sign in for ${TIERS.free.analysesPerMonth} analyses a month, or come back tomorrow for ${ANONYMOUS.analysesPerDay} more.`;
     return {
       blocked: json({ ok: false, error: { code: "quota_exceeded", detail: planLine, resets_at: resetsAt }, resets_at: resetsAt }, 429, headers),
       headers,

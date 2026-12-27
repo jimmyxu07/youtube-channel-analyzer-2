@@ -3,7 +3,6 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import ChannelHealthTool from "./ChannelHealthTool";
 import type { NativeRouteProps } from "./registry";
 import { renderRich } from "./copy";
-import TableFigure from "./TableFigure";
 
 type Cta = { label: string; href: string; primary?: boolean };
 type Section = {
@@ -22,11 +21,10 @@ type PageContent = {
   lastUpdated?: string;
 };
 
-// Tool landing preset in the same family as /youtube-money-calculator/ and
-// /youtube-channel-stats/: the shared chrome, the green hero band with the
-// analyzer embedded as the first screen, section grids and FAQ. Content only —
-// the analyzer itself (already live, free, no login) does the work; no new
-// tool, sign-in, upload or price.
+// The subscriber-count page: the analyzer leads, preset for the subscriber
+// question ("Check subscribers"), the lede sits under it, and the sections
+// read where the number comes from and how to read it. The closing band hands
+// the visitor back to the analyzer above.
 export default function YoutubeSubscriberCountPage({ content, config }: NativeRouteProps) {
   const copy = content as unknown as PageContent;
   const strings = uiStringsFor(config.language);
@@ -34,15 +32,6 @@ export default function YoutubeSubscriberCountPage({ content, config }: NativeRo
 
   const ctas = copy.ctas ?? [];
   const primaryCta = ctas.find((c) => c.primary) ?? ctas[0];
-  const secondaryCta = ctas.find((c) => c !== primaryCta);
-  const lastUpdatedLabel = copy.lastUpdated
-    ? new Intl.DateTimeFormat("en-GB", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        timeZone: "UTC",
-      }).format(new Date(`${copy.lastUpdated}T00:00:00Z`))
-    : null;
 
   return (
     <SiteChrome config={chrome}>
@@ -53,48 +42,37 @@ export default function YoutubeSubscriberCountPage({ content, config }: NativeRo
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1>{copy.h1}</h1>
-            {lastUpdatedLabel ? (
-              <p className="doc-updated">
-                Last updated{" "}
-                <time dateTime={copy.lastUpdated}>{lastUpdatedLabel}</time>
-              </p>
-            ) : null}
           </div>
-          <ChannelHealthTool strings={strings} />
+          <ChannelHealthTool strings={strings} actionLabel={strings.chActionSubscribers} />
           <div className="hero-under">
             <p className="lede">{copy.heroText}</p>
-            {secondaryCta ? (
-              <p className="hero-aside">
-                <a className="quiet-link" href={secondaryCta.href}>
-                  {secondaryCta.label}
-                </a>
-              </p>
-            ) : null}
           </div>
         </div>
       </section>
 
-      {/* The page's sections: heading, prose and one card grid per idea. */}
+      {/* The page's sections: heading, prose, and titled items as a ruled
+          definition list rather than another equal-card grid. */}
       {copy.sections.map((section) => (
         <section
           className={section.items?.length ? "section" : "section-tight"}
           id={section.id}
           key={section.id}
         >
-          <div className="container">
+          <div className={section.items?.length ? "container prose-lead" : "container doc-col"}>
             <h2 className="title-md">{section.title}</h2>
-            <div className="prose">{renderRich(section.body)}</div>
-            {section.items?.length ? (
-              <div className="item-grid">
-                {section.items.map((item) => (
-                  <div key={item.title} className="item-card">
-                    <h3>{item.title}</h3>
-                    <p>{renderRich(item.body)}</p>
-                  </div>
-                ))}
-              </div>
-            ) : null}
-            {section.table ? <TableFigure table={section.table} /> : null}
+            <div className="prose">
+              {renderRich(section.body)}
+              {section.items?.length ? (
+                <ul className="fact-list">
+                  {section.items.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong>
+                      <p>{renderRich(item.body)}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
           </div>
         </section>
       ))}
@@ -116,13 +94,13 @@ export default function YoutubeSubscriberCountPage({ content, config }: NativeRo
         </section>
       ) : null}
 
-      {/* The page ends back at the tool, the way the guide pages do. */}
-      <section className="closing-band" id="start">
+      {/* The page ends back at the analyzer with the tool's own verb. */}
+      <section className="closing-band">
         <div className="inner">
           <h2>{strings.csClosingTitle}</h2>
           {primaryCta ? (
             <p>
-              <a className="btn btn-on-dark" href={primaryCta.href}>
+              <a className="btn btn-on-dark" href="#tool">
                 {primaryCta.label}
               </a>
             </p>

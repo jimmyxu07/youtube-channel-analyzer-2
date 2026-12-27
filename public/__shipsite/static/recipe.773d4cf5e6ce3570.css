@@ -1,0 +1,22 @@
+:root{
+  --background:#161a18;
+  --surface:#202523;
+  --surface-alt:#282e2b;
+  --text:#eef0ec;
+  --text-muted:#a6aea8;
+  --accent:#d64035;
+  --accent-deep:#b02e26;
+  --on-accent:#ffffff;
+  --secondary:#6fae9c;
+  --line:#3a423e;
+  --radius:12px;
+  --radius-sm:8px;
+}
+html{background:var(--background);color:var(--text)}
+body{font-family:'Hanken Grotesk','Segoe UI',sans-serif;font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:'Sora','Segoe UI',sans-serif;font-weight:600;letter-spacing:-0.01em}
+button.ss-primary{background:var(--accent);color:var(--on-accent)}
+button.ss-primary:hover{background:var(--accent-deep)}
+button.ss-primary[aria-disabled="true"]{background:var(--accent);opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}

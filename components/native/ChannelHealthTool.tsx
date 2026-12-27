@@ -32,6 +32,7 @@ function cardCsv(card: HealthCard): string {
     ["channel_id", card.channelId],
     ["source", card.source],
     ["subscribers", card.subscribers],
+    ["total_views", card.totalViews],
     ["uploads_per_week", card.uploadsPerWeek],
     ["recent_videos", card.recentVideos],
     ["recent_views_total", card.totalRecentViews],
@@ -51,6 +52,7 @@ function cardText(card: HealthCard): string {
   return [
     card.title ?? card.channelId ?? "Channel",
     `subscribers: ${card.subscribers ?? "not public"}`,
+    `total views: ${card.totalViews ?? "—"}`,
     `upload cadence: ${card.uploadsPerWeek ?? "—"} videos / week`,
     `recent videos: ${card.recentVideos}`,
     `avg views / video: ${card.avgViewsPerVideo ?? "—"}`,
@@ -58,7 +60,13 @@ function cardText(card: HealthCard): string {
   ].join("\n");
 }
 
-export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
+export default function ChannelHealthTool({
+  strings,
+  actionLabel,
+}: {
+  strings: UiStrings;
+  actionLabel?: string;
+}) {
   const [value, setValue] = useState("");
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [blocker, setBlocker] = useState<Blocker>(null);
@@ -353,7 +361,11 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
               }
             }}
           >
-            {state === "working" ? strings.chStartWorking : ready ? strings.chStartReady : strings.chStartWaiting}
+            {state === "working"
+              ? strings.chStartWorking
+              : ready
+                ? (actionLabel ?? strings.chStartReady)
+                : strings.chStartWaiting}
           </button>
         </div>
       </form>

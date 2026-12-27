@@ -16,6 +16,7 @@ export type HealthCard = {
   channelId: string;
   avatar: string | null;
   subscribers: number | null;
+  totalViews: number | null;
   subscribersText: string | null;
   uploadsPerWeek: number | null;
   recentVideos: number;
@@ -87,7 +88,7 @@ export default function HealthCardView({ card, strings, footer }: { card: Health
         </div>
         <div className="vital">
           <dt>{strings.chTotalViews}</dt>
-          <dd>{fmt(card.totalRecentViews, lang)}</dd>
+          <dd>{card.totalViews != null ? fmt(card.totalViews, lang) : "—"}</dd>
         </div>
         <div className="vital">
           <dt>{strings.chAvgViews}</dt>

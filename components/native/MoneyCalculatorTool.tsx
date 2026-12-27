@@ -3,7 +3,7 @@
 // YouTube money calculator — typed views + RPM compute in-browser; a pasted
 // channel link estimates server-side (POST /api/estimate).
 // DOM contract: data-capability="money-calculator" data-operation="tool-spec",
-// data-tool-input="monthlyviews", data-tool-input="rpm",
+// data-tool-input="monthly-views", data-tool-input="rpm",
 // .capability-actions button.primary, data-tool-output,
 // data-tool-blocker on the error state.
 // Every word comes from the strings prop (lib/ui-strings), never inline.
@@ -71,9 +71,9 @@ function estimateCsv(est: Estimate, views: number): string {
 }
 
 export default function MoneyCalculatorTool({ strings }: { strings: UiStrings }) {
-  const [views, setViews] = useState("100000");
+  const [views, setViews] = useState("500000");
   const [link, setLink] = useState("");
-  const [rpm, setRpm] = useState("");
+  const [rpm, setRpm] = useState("4");
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [status, setStatus] = useState<string | null>(null);
   const [result, setResult] = useState<Estimate | null>(null);
@@ -211,7 +211,7 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
             type="number"
             min={0}
             inputMode="numeric"
-            data-tool-input="monthlyviews"
+            data-tool-input="monthly-views"
             value={views}
             onChange={(e) => setViews(e.target.value)}
             placeholder={strings.mcViewsPlaceholder}

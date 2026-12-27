@@ -28,12 +28,12 @@ type PageContent = {
   faq?: { question: string; answer: string }[];
 };
 
-// The tier prices state each plan's own amount (backend/payments.mjs):
-// pro $9/mo, pro-annual $84/yr ($7/mo), studio $19/mo, studio-annual
-// $190/yr (about $15.83/mo). An annual card shows the monthly equivalent as
-// its big figure with the billed-yearly sentence beside it, so the big
-// figure always matches what the checkout collects per month and the yearly
-// charge is stated beside it.
+// The tier prices state each plan's own amount (backend/payments.mjs, the
+// pricing contract): pro $9/mo, pro-annual $90/yr ($7.50/mo), studio $19/mo,
+// studio-annual $190/yr ($15.83/mo). An annual card shows the monthly
+// equivalent as its big figure with the billed-yearly sentence beside it, so
+// the big figure always matches what the checkout collects per month and the
+// yearly charge is stated beside it.
 type Tier = {
   id: string;
   name: string;
@@ -60,9 +60,9 @@ const TIERS: Tier[] = [
     name: "Pro",
     featured: true,
     monthlyPrice: "$9",
-    annualPrice: "$7",
-    annualTotal: "$84",
-    saved: "$24",
+    annualPrice: "$7.50",
+    annualTotal: "$90",
+    saved: "$18",
   },
   {
     id: "studio",
@@ -115,7 +115,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
 
   return (
     <SiteChrome config={chrome}>
-      <section className="band hero-band pricing-hero">
+      <section className="pricing-hero">
         <div className="container narrow">
           <h1>{copy.h1}</h1>
           <p className="lede">{copy.heroText}</p>
@@ -147,7 +147,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 </button>
               </div>
             </div>
-            <p className="prose prose-quiet plans-lead">{renderRich(plansSec.body)}</p>
             <div className="plan-grid">
               {TIERS.map((tier, i) => {
                 // Each card carries one plans item (what the plan is for) and
@@ -176,13 +175,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     {planItem ? (
                       <div className="prose prose-quiet plan-body">{renderRich(planItem.body)}</div>
                     ) : null}
-                    {!tier.free ? (
+                    {!tier.free && billing === "annual" ? (
                       <p className="save-line">
-                        {billing === "annual"
-                          ? strings.pricingSaveLine.replace("{amount}", tier.saved)
-                          : tier.featured
-                            ? strings.pricingNoSaving
-                            : null}
+                        {strings.pricingSaveLine.replace("{amount}", tier.saved)}
                       </p>
                     ) : null}
                     <p className="plan-actions">
@@ -200,7 +195,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                           return (
                             <a
                               key={planId}
-                              className={disabled ? "btn btn-outline" : "btn btn-primary"}
+                              className={disabled || !tier.featured ? "btn btn-outline" : "btn btn-primary"}
                               href={`/api/pay/checkout?plan=${planId}`}
                               data-shipsite-checkout
                               data-product={planId}
@@ -222,6 +217,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 );
               })}
             </div>
+            <p className="prose prose-quiet plans-lead">{renderRich(plansSec.body)}</p>
             {/* The trust line beside the offer is the real 7-day analysis count
                 from the site's own metered total — never a marketing number. */}
             {weekCount !== null ? (

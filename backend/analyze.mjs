@@ -114,6 +114,7 @@ function buildCard(meta, videos, source) {
     channelId: meta.channelId,
     avatar: meta.avatar,
     subscribers: meta.subscribers,
+    totalViews: meta.totalViews ?? null,
     subscribersText: meta.subscribersText ?? null,
     uploadsPerWeek,
     recentVideos: videos.length,
@@ -154,7 +155,19 @@ export async function analyzeChannel(input, env, cost = null) {
       detail: "The analyzer's data key is not connected yet. The health card needs it to read a channel — please try again later.",
     });
   }
-  const part = resolved.channelId ? `id=${resolved.channelId}` : resolved.handle ? `forHandle=@${resolved.handle}` : `forUsername=${resolved.legacy}`;
+  // A pasted video link (watch?v=, youtu.be, /shorts/, /live/) names the
+  // channel behind it: read that video's channelId first, then analyze the
+  // channel — the same resolution the money calculator's link path uses.
+  let channel = resolved;
+  if (resolved.videoId) {
+    const vData = await api(`videos?part=snippet&id=${resolved.videoId}`, key, cost);
+    const video = vData.items?.[0];
+    if (!video?.snippet?.channelId) {
+      throw Object.assign(new Error("channel_not_found"), { status: 404, code: "channel_not_found" });
+    }
+    channel = { channelId: video.snippet.channelId };
+  }
+  const part = channel.channelId ? `id=${channel.channelId}` : channel.handle ? `forHandle=@${channel.handle}` : `forUsername=${channel.legacy}`;
   const data = await api(`channels?part=snippet,statistics,contentDetails&${part}`, key, cost);
   const ch = data.items?.[0];
   if (!ch) throw Object.assign(new Error("channel_not_found"), { status: 404, code: "channel_not_found" });
@@ -178,6 +191,7 @@ export async function analyzeChannel(input, env, cost = null) {
       title: displayTitle(ch.snippet?.title ?? null),
       channelId: ch.id,
       avatar: ch.snippet?.thumbnails?.medium?.url ?? null,
+      totalViews: Number(ch.statistics?.viewCount ?? 0) || null,
       subscribers: Number(ch.statistics?.subscriberCount ?? 0) || null,
       subscribersText: ch.statistics?.hiddenSubscriberCount ? null : `${Number(ch.statistics?.subscriberCount ?? 0).toLocaleString("en-US")} subscribers`,
     },

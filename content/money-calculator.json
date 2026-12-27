@@ -2,7 +2,7 @@
   "title": "YouTube Money Calculator – Estimate Channel Earnings",
   "description": "Convert YouTube views to money with public RPM ranges. Type any view count and get a labelled monthly and yearly estimate. Free, no sign-up to try.",
   "h1": "YouTube Money Calculator",
-  "heroText": "Type a view count below and the YouTube money calculator converts it into a monthly and yearly earnings estimate using public RPM (revenue per mille) ranges. Every result is labelled as an unofficial estimate, and your first 2 runs a day need no account.",
+  "heroText": "Type a view count below and the YouTube money calculator converts it into a monthly and yearly earnings estimate using public RPM (revenue per mille) ranges — the arithmetic runs in your browser, no account needed. Paste a channel link instead and the site estimates that channel's recent views for you, also free. Every result is labelled as an unofficial estimate.",
   "ctas": [
     {
       "label": "Analyze a whole channel instead",

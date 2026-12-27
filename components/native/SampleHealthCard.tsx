@@ -11,6 +11,7 @@ import type { UiStrings } from "@/lib/ui-strings";
 const SAMPLE_UPLOADS_PER_WEEK = 1.8;
 const SAMPLE_AVG_VIEWS = 214_000;
 const SAMPLE_RECENT_VIDEOS = 15;
+const SAMPLE_TOTAL_VIEWS = 61_400_000;
 const SAMPLE_MONTHLY_VIEWS = Math.round(SAMPLE_AVG_VIEWS * SAMPLE_UPLOADS_PER_WEEK * 4.33);
 const SAMPLE_MONTH_TREND: (number | null)[] = [
   1_280_000, 1_350_000, 1_420_000, 1_310_000, 1_490_000, 1_560_000,
@@ -29,6 +30,7 @@ function sampleCard(): HealthCard {
     channelId: "UCsolderandsignal-sample",
     avatar: null,
     subscribers: 843_000,
+    totalViews: SAMPLE_TOTAL_VIEWS,
     subscribersText: "843,000 subscribers",
     uploadsPerWeek: SAMPLE_UPLOADS_PER_WEEK,
     recentVideos: SAMPLE_RECENT_VIDEOS,
