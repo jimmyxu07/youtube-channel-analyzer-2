@@ -1,127 +1,361 @@
-// Functional gate for Youtube Channel Analyzer (the channel tool runs the real
-// analysis through the owner's YOUTUBE_DATA_API_KEY; when the anonymous daily
-// quota of 2 is spent for this IP it answers its honest quota gate, and the
-// money calculator computes fully client-side).
+// checks/verify-live.mjs — this site's own live-use test. verify_live runs it
+// on the deployed preview after the platform's real-use steps, in Chromium and
+// in WebKit (SHIPSITE_BROWSER). It drives the two tools and every control a
+// visitor can use with real inputs, checks the visible result of each, opens
+// each download and checks its bytes, repeats the core flow on a phone-size
+// context (WebGPU removed, as on most phones), measures overflow on every
+// published page, and prints one VERIFY_LIVE line.
 import { chromium, webkit } from "playwright";
-import path from "node:path";
-import fs from "node:fs";
+import { readFileSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
-const URL0 = process.env.SHIPSITE_URL || "http://localhost:4173/";
-const BROWSER = process.env.SHIPSITE_BROWSER || "chromium";
-const results = { controls: [], downloads: [], overflow: [], consoleErrors: [], failedRequests: [], pages: [] };
+const BASE = (process.env.SHIPSITE_URL || "http://localhost:4173/").replace(/\/+$/, "");
+const ENGINE = process.env.SHIPSITE_BROWSER || "chromium";
+const IS_WEBKIT = ENGINE === "webkit";
+const launch = IS_WEBKIT ? webkit : chromium;
+
+const PAGES = [
+  "/", "/pricing/", "/youtube-money-calculator/", "/youtube-channel-stats/",
+  "/contact/", "/privacy/", "/terms/", "/youtube-subscriber-count/",
+  "/youtube-channel-analysis/", "/youtube-analytics/",
+  "/how-to-analyze-a-youtube-channel/", "/refund/", "/cookies/",
+];
+
+const controls = [];
+const downloads = [];
+const overflow = [];
+const consoleErrors = [];
+const failedRequests = [];
+const designedApi = []; // /api/ 4xx the tool itself answers with (its honest states)
 let ok = true;
-const mark = (name, good, detail) => { results.controls.push({ name, ok: !!good, detail }); if (!good) ok = false; };
+const ctl = (name, cond, detail = "") => {
+  controls.push({ name, ok: !!cond, detail: String(detail).slice(0, 140) });
+  if (!cond) ok = false;
+};
 
-const PAGES = ["/", "/youtube-money-calculator/", "/pricing/", "/contact/", "/privacy/", "/terms/", "/cookies/", "/refund/"];
+const dlDir = mkdtempSync(join(tmpdir(), "yca-verify-dl-"));
 
-const browser = await (BROWSER === "webkit" ? webkit : chromium).launch();
+// Open the download the visitor gets. WebKit may not raise a download event
+// for a data: URI link; then the same bytes are read off the anchor itself.
+async function saveDownload(page, clickAction, hrefSel) {
+  try {
+    const [dl] = await Promise.all([
+      page.waitForEvent("download", { timeout: 15000 }),
+      clickAction(),
+    ]);
+    const path = join(dlDir, dl.suggestedFilename() || "file");
+    await dl.saveAs(path);
+    return { name: dl.suggestedFilename(), bytes: readFileSync(path) };
+  } catch (err) {
+    if (!hrefSel) throw err;
+    const href = await page.getAttribute(hrefSel, "href");
+    const payload = href.slice(href.indexOf(",") + 1);
+    return { name: hrefSel, bytes: Buffer.from(decodeURIComponent(payload), "utf8"), viaHref: true };
+  }
+}
+
+function watch(page) {
+  page.on("console", (msg) => {
+    if (msg.type() !== "error") return;
+    const t = msg.text();
+    if (t.includes("[Report Only]") || t.includes("delivered in report-only mode")) return;
+    consoleErrors.push(t.slice(0, 200));
+  });
+  page.on("pageerror", (err) => consoleErrors.push("pageerror: " + String(err).slice(0, 180)));
+  page.on("requestfailed", (req) => {
+    const u = req.url();
+    if (!u.startsWith(BASE)) return;
+    if (req.failure()?.errorText === "net::ERR_ABORTED") return; // left mid-navigation (checkout click)
+    failedRequests.push({ url: u.slice(BASE.length).split("?")[0].slice(0, 120), error: req.failure()?.errorText || "failed" });
+  });
+  page.on("response", (res) => {
+    const u = res.url();
+    if (!u.startsWith(BASE) || res.status() < 400) return;
+    const path = u.slice(BASE.length).split("?")[0];
+    if (path.startsWith("/api/") && res.status() < 500) {
+      designedApi.push(res.status() + " " + path);
+      return;
+    }
+    failedRequests.push({ url: path.slice(0, 120), status: res.status() });
+  });
+}
+
+const outputText = (p) =>
+  p.evaluate(() => document.querySelector("[data-tool-output]")?.textContent ?? "");
+const waitOutput = (p, test, timeout) =>
+  p.waitForFunction(
+    (t) => t.test(document.querySelector("[data-tool-output]")?.textContent ?? ""),
+    test,
+    { timeout },
+  );
+
+const browser = await launch.launch();
+
+// ---------- desktop 1440x900 ----------
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+if (!IS_WEBKIT) await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
 const page = await ctx.newPage();
-page.on("console", (m) => { if (m.type() === "error" && !m.text().includes("Report Only") && !m.text().includes("report-only")) results.consoleErrors.push(m.text().slice(0, 160)); });
-// The 503 from POST /api/analyze is the tool's own honest not-connected state
-// while YOUTUBE_DATA_API_KEY is unset (owner-side); its fetch logs a console
-// error line for the failed request. Track it, but it is not a defect.
-let apiNotConnected = 0;
-page.on("response", (r) => { if (r.url().includes("/api/analyze") && r.status() === 503) apiNotConnected++; });
-page.on("requestfailed", (r) => { if (r.url().includes(new URL(URL0).host)) results.failedRequests.push(r.url().slice(0, 160)); });
-page.on("response", (r) => { if (r.url().includes(new URL(URL0).host) && r.status() >= 400 && !r.url().includes("/api/")) results.failedRequests.push(`${r.status()} ${r.url().slice(0, 140)}`); });
+watch(page);
 
-// --- every page answers, no overflow at 390 ---
 for (const p of PAGES) {
-  const res = await page.goto(new URL(p, URL0).href, { waitUntil: "networkidle" });
-  results.pages.push({ page: p, status: res.status() });
-  if (!res.ok()) ok = false;
-}
-for (const p of ["/", "/youtube-money-calculator/", "/pricing/"]) {
-  const p3 = await ctx.browser().newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }).then((c) => c.newPage());
-  await p3.goto(new URL(p, URL0).href, { waitUntil: "networkidle" });
-  const over = await p3.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  if (over > 1) { results.overflow.push(`${p} +${over}px`); ok = false; }
-  await p3.context().close();
+  const res = await page.goto(BASE + p, { waitUntil: "load", timeout: 30000 });
+  ctl(`page ${p} opens`, !!res && res.ok(), `status ${res ? res.status() : "none"}`);
 }
 
-// --- money calculator: the real computation ---
-await page.goto(new URL("/youtube-money-calculator/", URL0).href, { waitUntil: "networkidle" });
-const views = page.locator('[data-tool-input="monthlyviews"]');
-await views.fill("100000");
-await page.locator('[data-tool-input="rpm"]').fill("5");
-const calcBtn = page.locator(".capability-actions button.primary").first();
-await calcBtn.click();
-await page.waitForTimeout(300);
-let out = await page.locator("[data-tool-output]").innerText();
-mark("money calc 100k typical", out.includes("$500") && out.includes("$6,000") && /unofficial estimate/i.test(out), out.replace(/\s+/g, " ").slice(0, 90));
-// error state on empty input: the not-ready button keeps its colour at
-// aria-disabled="true" (Playwright skips it) and a press still answers with
-// the hint — force-click exercises exactly that designed state.
-await views.fill("");
-await calcBtn.click({ force: true });
-await page.waitForTimeout(200);
-out = await page.locator("[data-tool-output]").innerText();
-mark("money calc empty input error", /enter your monthly views/i.test(out), out.replace(/\s+/g, " ").slice(0, 80));
-// another value so the result follows the input
-await views.fill("250000");
-await page.locator('[data-tool-input="rpm"]').fill("11");
-await calcBtn.click();
-await page.waitForTimeout(200);
-out = await page.locator("[data-tool-output]").innerText();
-mark("money calc 250k high", out.includes("$2,750") && out.includes("$33,000"), out.replace(/\s+/g, " ").slice(0, 90));
+// Home: the channel analyzer
+await page.goto(BASE + "/", { waitUntil: "load" });
+{
+  const geo = await page.evaluate(() => {
+    const r = (s) => document.querySelector(s)?.getBoundingClientRect();
+    const i = r('[data-tool-input="channel"]');
+    const b = r(".capability-actions button.primary");
+    const t = r('[data-capability="channel-analyzer"]');
+    return { iB: i?.bottom, bB: b?.bottom, tT: t?.top, vh: window.innerHeight };
+  });
+  ctl("home: input+start on first screen at 1440x900",
+    geo.iB <= geo.vh && geo.bB <= geo.vh && geo.tT <= geo.vh && geo.tT > 0, JSON.stringify(geo));
+}
+const start = page.locator(".capability-actions button.primary");
+ctl("home: start not-ready names what it waits for",
+  (await start.getAttribute("aria-disabled")) === "true" && /paste a channel/i.test(await start.textContent()),
+  (await start.textContent()).trim());
 
-// --- channel health tool on home ---
-// The sample way in (jtbd path): the example control fills the channel field.
-await page.goto(new URL("/", URL0).href, { waitUntil: "networkidle" });
-await page.locator("[data-shipsite-example]").click();
-const exampleFilled = await page.locator('[data-tool-input="channel"]').inputValue();
-mark("example fills channel input", exampleFilled.includes("@mkbhd"), exampleFilled);
-// The channel tool runs the real analysis. When this browser context's free
-// daily quota is spent the tool answers with its honest quota gate
-// (data-tool-blocker="quota_exhausted"); assert whichever state is real —
-// the allowance follows the visitor's own browser, not a shared address.
-const chInput = page.locator('[data-tool-input="channel"]');
-await chInput.fill("@MrBeast");
-const startBtn = page.locator(".capability-actions button.primary").first();
-await startBtn.click();
-await page.waitForTimeout(2500);
-const blockerCount = await page.locator('[data-tool-blocker="quota_exhausted"]').count();
-const body = await page.evaluate(() => document.querySelector("[data-tool-output], [data-tool-blocker], main")?.innerText?.slice(0, 400) ?? "");
-mark(
-  "channel tool answers honestly",
-  blockerCount > 0
-    ? /used up|analyses a month|come back tomorrow/i.test(body)
-    : /not connected|health card|api key|subscribers/i.test(body),
-  blockerCount > 0
-    ? `quota gate: ${body.replace(/\s+/g, " ").slice(0, 60)}`
-    : body.replace(/\s+/g, " ").slice(0, 90),
-);
+await start.click({ force: true }); // empty input: the hint is the answer, no call is made (aria-disabled is deliberate; force bypasses Playwright's enabled check)
+let hintOk = false, hintText = "";
+try {
+  // The hint renders in p.tool-status[data-kind=error] beside the form (the idle
+  // hint label sits inside [data-tool-output]; the error status is its sibling).
+  await page.waitForFunction(
+    () => /paste a channel/i.test((document.querySelector('.tool-status[data-kind="error"]') ?? document.querySelector("[data-tool-output]"))?.textContent || ""),
+    null, { timeout: 5000 },
+  );
+  hintText = ((await page.locator('.tool-status[data-kind="error"]').first().textContent()) || "").trim();
+  hintOk = /paste a channel/i.test(hintText);
+} catch { /* press answered with nothing -> reported below */ }
+ctl("home: empty press shows the paste hint", hintOk, hintText.slice(0, 60));
 
-// --- contact form ---
-await page.goto(new URL("/contact/", URL0).href, { waitUntil: "networkidle" });
-await page.locator('input[name="email"]').fill("verify@example.com");
-await page.locator('textarea[name="message"]').fill("Automated functional check: please store this message.");
-await page.locator('[data-shipsite-contact] button[type="submit"]').click();
-await page.waitForTimeout(2500);
-const status = await page.locator('[data-shipsite-status]').innerText();
-mark("contact stored", /stored|thank|received|sent/i.test(status) && status.trim().length > 0, status.slice(0, 90));
+await page.locator('[data-shipsite-example]').click();
+const filled = await page.inputValue('[data-tool-input="channel"]');
+ctl("home: example fills a channel", !!filled && filled.length > 1, `value ${filled}`);
 
-// --- phone: money calc core flow without WebGPU-ish mobile context ---
-const mob = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-const mp = await mob.newPage();
-await mp.goto(new URL("/youtube-money-calculator/", URL0).href, { waitUntil: "networkidle" });
-await mp.locator('[data-tool-input="monthlyviews"]').fill("50000");
-await mp.locator('[data-tool-input="rpm"]').fill("2");
-await mp.locator(".capability-actions button.primary").first().click();
-await mp.waitForTimeout(300);
-const mout = await mp.locator("[data-tool-output]").innerText();
-mark("money calc phone 50k low", mout.includes("$100") && mout.includes("$1,200"), mout.replace(/\s+/g, " ").slice(0, 80));
-await mob.close();
+// not found: a real reference that answers 404 -> the tool's honest error state
+await page.fill('[data-tool-input="channel"]', "@not-a-real-channel-xyz9");
+await start.click();
+try {
+  await waitOutput(page, /could not find that channel/i, 45000);
+  ctl("home: unknown channel shows the not-found state", true, (await outputText(page)).slice(0, 70));
+} catch {
+  ctl("home: unknown channel shows the not-found state", false, (await outputText(page)).slice(0, 70));
+}
+
+// the real path: a live channel returns its health card
+await page.fill('[data-tool-input="channel"]', "@mkbhd");
+await start.click();
+let cardText = "";
+try {
+  await waitOutput(page, /subscribers/i, 45000);
+  cardText = await outputText(page);
+  ctl("home: analyzer card shows Subscribers + cadence + unofficial",
+    /subscribers/i.test(cardText) && /uploads per week/i.test(cardText) && /unofficial estimate/i.test(cardText),
+    cardText.replace(/\s+/g, " ").slice(0, 110));
+} catch {
+  ctl("home: analyzer card shows Subscribers + cadence + unofficial", false,
+    (await outputText(page)).replace(/\s+/g, " ").slice(0, 110));
+}
+// the result and its actions sit together in view
+{
+  await page.locator('[data-shipsite-export="csv"]').scrollIntoViewIfNeeded().catch(() => {});
+  const vis = await page.evaluate(() => {
+    const el = document.querySelector('[data-shipsite-export="csv"]') ||
+      document.querySelector(".capability-actions");
+    if (!el) return { ok: false };
+    const r = el.getBoundingClientRect();
+    return { ok: r.bottom <= window.innerHeight && r.top >= 0 };
+  });
+  ctl("home: result actions visible with the card", vis.ok);
+}
+// download: the card's CSV
+try {
+  const dl = await saveDownload(page,
+    () => page.click('[data-shipsite-export="csv"]'), '[data-shipsite-export="csv"]');
+  const text = dl.bytes.toString("utf8");
+  const good = /^field,value/i.test(text) && text.length > 80 && /unofficial/i.test(text);
+  downloads.push({ name: "health card csv", ok: good, type: "CSV field,value", bytes: dl.bytes.length });
+  if (!good) ok = false;
+} catch (e) {
+  downloads.push({ name: "health card csv", ok: false, type: "-", bytes: 0 });
+  ok = false;
+}
+// copy: the card lands on the clipboard (Chromium carries clipboard permission)
+if (!IS_WEBKIT) {
+  const copyBtn = page.getByRole("button", { name: "Copy card" });
+  await copyBtn.click();
+  const flipped = await page.getByRole("button", { name: "Copied" }).count();
+  const clip = await page.evaluate(() => navigator.clipboard.readText()).catch(() => "");
+  ctl("home: copy card puts the card on the clipboard", flipped > 0 && /unofficial/i.test(clip),
+    (clip || "").replace(/\s+/g, " ").slice(0, 60));
+} else {
+  ctl("home: copy button present", (await page.getByRole("button", { name: "Copy card" }).count()) > 0, "webkit run");
+}
+// start again without leftover state
+await page.getByRole("button", { name: "Analyze another channel" }).click();
+const cleared = await page.inputValue('[data-tool-input="channel"]');
+ctl("home: analyze another clears the input",
+  cleared === "" && (await start.getAttribute("aria-disabled")) === "true",
+  `value "${cleared}"`);
+
+// Money calculator: typed mode computes on the device
+await page.goto(BASE + "/youtube-money-calculator/", { waitUntil: "load" });
+const mBtn = page.locator(".capability-actions button.primary");
+await mBtn.click(); // defaults on the tool: 500,000 views at $4 RPM
+try {
+  await waitOutput(page, /per month/i, 20000);
+  let out = await outputText(page);
+  ctl("money calc 500k@$4 -> $2,000 / $24,000", out.includes("$2,000") && out.includes("$24,000"),
+    out.replace(/\s+/g, " ").slice(0, 90));
+  // adjusting the settings must move the result
+  await page.fill('[data-tool-input="monthly-views"]', "100000");
+  await page.fill('[data-tool-input="rpm"]', "5");
+  await mBtn.click();
+  await waitOutput(page, /\$500/, 20000);
+  out = await outputText(page);
+  ctl("money calc edit 100k@$5 -> $500 / $6,000", out.includes("$500") && out.includes("$6,000"),
+    out.replace(/\s+/g, " ").slice(0, 90));
+  // CSV download of the edited estimate
+  const dl = await saveDownload(page,
+    () => page.click('[data-shipsite-export="csv"]'), '[data-shipsite-export="csv"]');
+  const csv = dl.bytes.toString("utf8");
+  const good = /^metric,value/i.test(csv) && csv.includes("monthly_low_usd,500") && csv.includes("yearly_low_usd,6000");
+  downloads.push({ name: "estimate csv", ok: good, type: "CSV metric,value", bytes: dl.bytes.length });
+  if (!good) ok = false;
+  // empty input: the tool asks for views instead of guessing
+  await page.fill('[data-tool-input="monthly-views"]', "");
+  await mBtn.click();
+  await waitOutput(page, /enter your monthly views/i, 10000);
+  ctl("money calc empty views asks for input", true, (await outputText(page)).slice(0, 50));
+  // link mode: reads the channel's own public numbers (server estimate)
+  await page.fill('[data-tool-input="link"]', "https://www.youtube.com/@mkbhd");
+  await mBtn.click();
+  await waitOutput(page, /\$[\d,]+/, 30000);
+  out = await outputText(page);
+  ctl("money calc link mode reads @mkbhd's public views", /\$[\d,]+/.test(out) && /per month/i.test(out),
+    out.replace(/\s+/g, " ").slice(0, 90));
+} catch (e) {
+  ctl("money calc flow completed", false, String(e).slice(0, 110));
+  ok = false;
+}
+
+// Pricing: both billing periods real, checkout leaves for that plan's gate
+await page.goto(BASE + "/pricing/", { waitUntil: "load" });
+ctl("pricing: pro checkout link present",
+  (await page.locator('[data-shipsite-checkout][data-product="pro"]').count()) > 0);
+let body = await page.locator("body").textContent();
+ctl("pricing: pro $9 shown in monthly view", body.includes("$9"));
+// Monthly view is the default: click the visible monthly pro CTA (the real visitor path).
+try {
+  await page.locator('[data-shipsite-checkout][data-product="pro"]:visible').first().click({ timeout: 15000 });
+  await page.waitForURL(/api\/auth\/|accounts\.google\.com|\/checkout/, { timeout: 25000 });
+  ctl("pricing: pro checkout leaves for its gate/checkout", true, page.url().slice(0, 90));
+} catch (e) {
+  ctl("pricing: pro checkout leaves for its gate/checkout", false, page.url().slice(0, 90) + " " + String(e).slice(0, 60));
+}
+await page.goBack({ timeout: 20000 }).catch(() => {});
+const annualBtn = page.locator(".billing-btn").nth(1);
+await annualBtn.click();
+ctl("pricing: annual toggle selects annual", (await annualBtn.getAttribute("aria-pressed")) === "true");
+body = await page.locator("body").textContent();
+ctl("pricing: annual shows $7.50 + billed yearly $90",
+  body.includes("$7.50") && /billed yearly \$90/i.test(body));
+ctl("pricing: pro-annual checkout link present",
+  (await page.locator('[data-shipsite-checkout][data-product="pro-annual"]').count()) > 0);
+
+// Contact form stores the message
+await page.goto(BASE + "/contact/", { waitUntil: "load" });
+await page.fill('input[name="email"]', "verify-live@example.com");
+await page.fill('textarea[name="message"]', "Automated end-to-end check from checks/verify-live.mjs — please ignore.");
+await page.locator('form[data-shipsite-contact] button').first().click();
+try {
+  await page.waitForFunction(
+    () => { const el = document.querySelector('[data-shipsite-status]'); return el && el.getAttribute("data-kind"); },
+    null, { timeout: 15000 });
+  const kind = await page.getAttribute('[data-shipsite-status]', "data-kind");
+  ctl("contact: message stored", kind === "ok", `status data-kind=${kind}`);
+} catch {
+  ctl("contact: message stored", false, (await page.locator('[data-shipsite-status]').textContent().catch(() => "")).slice(0, 60));
+}
+// header + footer navigation land where they say
+await page.goto(BASE + "/", { waitUntil: "load" });
+await page.getByRole("navigation").first().getByRole("link", { name: "Pricing" }).click();
+ctl("header: nav Pricing opens /pricing/", page.url().endsWith("/pricing/"), page.url().slice(0, 60));
+await page.locator('footer a[href="/youtube-money-calculator/"]').first().click();
+ctl("footer: money calculator link opens its page",
+  page.url().endsWith("/youtube-money-calculator/"), page.url().slice(0, 60));
+
+// ---------- phone 390x844, no WebGPU ----------
+const pctx = await browser.newContext({
+  viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+});
+if (!IS_WEBKIT) await pctx.addInitScript(() => { delete Navigator.prototype.gpu; });
+const ppage = await pctx.newPage();
+watch(ppage);
+for (const p of PAGES) {
+  const res = await ppage.goto(BASE + p, { waitUntil: "load", timeout: 30000 });
+  if (!res || !res.ok()) ctl(`phone page ${p} opens`, false, `status ${res ? res.status() : "none"}`);
+  const w = await ppage.evaluate(() => ({
+    sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
+  }));
+  if (w.sw > w.cw + 1) {
+    overflow.push({ page: p, scrollWidth: w.sw, clientWidth: w.cw });
+    ok = false;
+  }
+}
+// phone core flow: money calculator returns its estimate
+await ppage.goto(BASE + "/youtube-money-calculator/", { waitUntil: "load" });
+await ppage.fill('[data-tool-input="monthly-views"]', "50000");
+await ppage.fill('[data-tool-input="rpm"]', "2");
+await ppage.locator(".capability-actions button.primary").click();
+try {
+  await waitOutput(ppage, /\$100/, 20000);
+  const out = await outputText(ppage);
+  ctl("phone: money calc 50k@$2 -> $100 / $1,200", out.includes("$100") && out.includes("$1,200"),
+    out.replace(/\s+/g, " ").slice(0, 80));
+} catch {
+  ctl("phone: money calc 50k@$2 -> $100 / $1,200", false, (await outputText(ppage)).slice(0, 80));
+}
+// phone core flow: the analyzer still runs and returns its card
+await ppage.goto(BASE + "/youtube-subscriber-count/", { waitUntil: "load" });
+{
+  const geo = await ppage.evaluate(() => {
+    const r = (s) => document.querySelector(s)?.getBoundingClientRect();
+    const i = r('[data-tool-input="channel"]');
+    const b = r(".capability-actions button.primary");
+    return { iB: i?.bottom, bB: b?.bottom, vh: window.innerHeight };
+  });
+  ctl("phone: analyzer input+start on first screen", geo.iB <= geo.vh && geo.bB <= geo.vh, JSON.stringify(geo));
+}
+await ppage.fill('[data-tool-input="channel"]', "@mkbhd");
+await ppage.locator(".capability-actions button.primary").click();
+try {
+  await waitOutput(ppage, /subscribers/i, 45000);
+  const out = await outputText(ppage);
+  ctl("phone: analyzer returns the health card", /subscribers/i.test(out) && /unofficial estimate/i.test(out),
+    out.replace(/\s+/g, " ").slice(0, 90));
+} catch {
+  ctl("phone: analyzer returns the health card", false, (await outputText(ppage)).slice(0, 90));
+}
 
 await browser.close();
+
+// fetches the tool answers 404/429 on purpose log a console line each; drop
+// exactly as many matching lines as designed api states seen.
+let drop = designedApi.length;
+for (let i = consoleErrors.length - 1; i >= 0 && drop > 0; i--) {
+  if (/status of 4\d\d|\b4\d\d\b/.test(consoleErrors[i])) { consoleErrors.splice(i, 1); drop--; }
+}
+if (consoleErrors.length || failedRequests.length) ok = false;
+
 console.log("VERIFY_LIVE " + JSON.stringify({
-  controls: results.controls,
-  downloads: results.downloads,
-  overflow: results.overflow,
-  consoleErrors: results.consoleErrors.slice(0, 8),
-  failedRequests: results.failedRequests.slice(0, 8),
-  pages: results.pages,
+  controls, downloads, overflow, consoleErrors, failedRequests,
 }));
-const cleanErrors = results.consoleErrors.filter((e) => !(e.includes("503") && apiNotConnected > 0));
-process.exit(ok && cleanErrors.length === 0 && results.failedRequests.length === 0 ? 0 : 1);
+process.exit(ok ? 0 : 1);

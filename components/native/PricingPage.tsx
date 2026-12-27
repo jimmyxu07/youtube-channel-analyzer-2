@@ -308,10 +308,10 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         <section className="section-tight" id={faqSec?.id ?? "faq"}>
           <div className="container narrow">
             {faqSec ? (
-              <div className="doc-col">
+              <>
                 <h2 className="title-md">{faqSec.title}</h2>
                 <p className="prose">{renderRich(faqSec.body)}</p>
-              </div>
+              </>
             ) : null}
             <div className="faq">
               {copy.faq.map((item) => (

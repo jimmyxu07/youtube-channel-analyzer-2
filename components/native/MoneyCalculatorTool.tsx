@@ -158,13 +158,15 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
       setState("error");
       setResult(null);
       setStatus(
-        usingLink
-          ? data?.error?.code === "channel_not_found" || res.status === 404
-            ? strings.mcLinkNotFound
-            : strings.mcLinkUnreadable
-          : res.status === 400
-            ? strings.mcInvalidValue
-            : strings.mcErrorNetwork,
+        data?.error?.code === "quota_exceeded"
+          ? strings.mcQuotaLine
+          : usingLink
+            ? data?.error?.code === "channel_not_found" || res.status === 404
+              ? strings.mcLinkNotFound
+              : strings.mcLinkUnreadable
+            : res.status === 400
+              ? strings.mcInvalidValue
+              : strings.mcErrorNetwork,
       );
     } catch {
       track("task_error", { tool: "money-calculator", attempt_id: attempt.id, reason: "network_error" });

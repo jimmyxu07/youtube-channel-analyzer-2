@@ -21,10 +21,12 @@ type PageContent = {
   lastUpdated?: string;
 };
 
-// The Studio analytics guide: where the reports live (steps), the five
-// numbers that change decisions as a term/definition readout, what stays
-// private, then the action into the public checker. A guide, not a tool
-// page: the analyzer is linked by name, not carried again.
+// The Studio analytics guide: where the reports live (steps), the numbers
+// that change decisions as a term/definition readout, what stays private,
+// then the action into the public checker. A guide, not a tool page: the
+// analyzer is linked by name, not carried again. Sections render in the
+// content file's own order, each read from the container's shared edge, so
+// a Studio reorder moves the page with it.
 export default function YoutubeAnalyticsPage({
   content,
   config,
@@ -33,17 +35,8 @@ export default function YoutubeAnalyticsPage({
   const strings = uiStringsFor(config.language);
   const chrome = config as unknown as ChromeConfig;
 
-  const byId = new Map(copy.sections.map((s) => [s.id, s]));
-  const where = byId.get("where");
-  const whichMatter = byId.get("which-matter");
-  const publicPrivate = byId.get("public-vs-private");
-  const start = byId.get("start");
-  const composed = new Set(["where", "which-matter", "public-vs-private", "start"]);
-  const rest = copy.sections.filter((s) => !composed.has(s.id));
-
   const ctas = copy.ctas ?? [];
   const primaryCta = ctas.find((c) => c.primary) ?? ctas[0];
-  const secondaryCta = ctas.find((c) => c !== primaryCta);
   const lastUpdatedLabel = copy.lastUpdated
     ? new Intl.DateTimeFormat("en-GB", {
         day: "numeric",
@@ -81,15 +74,14 @@ export default function YoutubeAnalyticsPage({
         </div>
       </section>
 
-      {/* Where the reports live: the path through Studio, numbered. */}
-      {where ? (
-        <section className="section" id={where.id}>
+      {copy.sections.map((section) => (
+        <section className="section" id={section.id} key={section.id}>
           <div className="container">
-            <h2 className="title-md">{where.title}</h2>
-            <div className="prose">{renderRich(where.body)}</div>
-            {where.steps?.length ? (
+            <h2 className="title-md">{section.title}</h2>
+            <div className="prose">{renderRich(section.body)}</div>
+            {section.steps?.length ? (
               <ol className="steps">
-                {where.steps.map((step) => (
+                {section.steps.map((step) => (
                   <li key={step.title}>
                     <div>
                       <strong>{step.title}</strong>
@@ -99,21 +91,9 @@ export default function YoutubeAnalyticsPage({
                 ))}
               </ol>
             ) : null}
-          </div>
-        </section>
-      ) : null}
-
-      {/* The numbers that matter: a term/definition readout, one row per
-          number — space-separated rows on one filled panel, no divider
-          lines; the rows restack as labelled blocks on a phone. */}
-      {whichMatter ? (
-        <section className="section" id={whichMatter.id}>
-          <div className="container">
-            <h2 className="title-md">{whichMatter.title}</h2>
-            <div className="prose">{renderRich(whichMatter.body)}</div>
-            {whichMatter.items?.length ? (
+            {section.items?.length ? (
               <ul className="plain-list">
-                {whichMatter.items.map((item) => (
+                {section.items.map((item) => (
                   <li key={item.title}>
                     <strong>{item.title}</strong>
                     <p>{renderRich(item.body)}</p>
@@ -121,33 +101,6 @@ export default function YoutubeAnalyticsPage({
                 ))}
               </ul>
             ) : null}
-          </div>
-        </section>
-      ) : null}
-
-      {publicPrivate ? (
-        <section className="section-tight" id={publicPrivate.id}>
-          <div className="container doc-col">
-            <h2 className="title-md">{publicPrivate.title}</h2>
-            <div className="prose">{renderRich(publicPrivate.body)}</div>
-          </div>
-        </section>
-      ) : null}
-
-      {start ? (
-        <section className="section-tight" id={start.id}>
-          <div className="container doc-col">
-            <h2 className="title-md">{start.title}</h2>
-            <div className="prose">{renderRich(start.body)}</div>
-          </div>
-        </section>
-      ) : null}
-
-      {rest.map((section) => (
-        <section className="section-tight" id={section.id} key={section.id}>
-          <div className="container doc-col">
-            <h2 className="title-md">{section.title}</h2>
-            <div className="prose">{renderRich(section.body)}</div>
           </div>
         </section>
       ))}

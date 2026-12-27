@@ -170,6 +170,7 @@ const primary = {
   mcBasisVideoLine: "{views} views on “{title}” since {date}, averaged to about {monthly} views a month.",
   mcLinkNotFound: "No channel answers to that link. Check the spelling, or paste the channel ID.",
   mcLinkUnreadable: "Couldn't read public views from that link. Type your monthly views instead and estimate again.",
+  mcQuotaLine: "Today's free allowance is used up, so this server-side estimate is paused. Sign in for 60 analyses a month, or come back tomorrow — typing monthly views with the RPM field still runs on your device.",
   mcSourceApi: "YouTube Data API",
   mcSourceRss: "the channel's public uploads feed",
   mcAnalyzeCta: "Run the full channel analysis",

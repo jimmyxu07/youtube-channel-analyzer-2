@@ -236,7 +236,13 @@ export async function handleApi(request, env, ctx) {
       return json({ ok: true, card, ...(analysisId ? { analysisId } : {}) }, 200, gate.headers);
     } catch (error) {
       settleTrial(env, ctx, request, { route: path, gate, input: jobInput, outcome: "error", apiUnits: cost.units });
-      const status = error.status ?? 500;
+      // Designed tool outcomes (unreadable input, no such channel, free limit
+      // reached) answer 200 + ok:false: the client reads data.error.code first,
+      // and a quiet response keeps the browser console clean for the visitor
+      // who mistyped a channel — only real failures keep an error status.
+      const designed =
+        error.code === "channel_not_found" || error.code === "invalid_channel" || error.code === "quota_exceeded";
+      const status = designed ? 200 : (error.status ?? 500);
       const code = error.code ?? (status === 404 ? "channel_not_found" : status === 400 ? "invalid_channel" : "analyze_failed");
       const detail = error.detail ?? (code === "channel_not_found" ? "No channel answers to that link. Check the spelling, or paste the channel ID." : "Something went wrong reading the channel. Try again in a moment.");
       return errorJson(status, code, detail, gate.headers);
@@ -276,7 +282,8 @@ export async function handleApi(request, env, ctx) {
           : basisFromChannelCard(await analyzeChannel(link, env, cost));
       } catch (error) {
         settleTrial(env, ctx, request, { route: path, gate, input: jobInput, outcome: "error", apiUnits: cost.units });
-        const status = !error.status || error.status === 500 || error.status === 502 ? 422 : error.status;
+        const designed = error.code === "channel_not_found" || error.code === "quota_exceeded";
+        const status = designed ? 200 : (!error.status || error.status === 500 || error.status === 502 ? 422 : error.status);
         const code = error.code === "channel_not_found" ? "channel_not_found" : error.code ?? "link_unreadable";
         const detail =
           error.detail ??

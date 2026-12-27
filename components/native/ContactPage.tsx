@@ -49,13 +49,9 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
     }
   }
 
-  // Sections render in the content file's own order: the writing tips lead,
-  // the form card with its reply/privacy aside follows.
-  const byId = new Map(copy.sections.map((s) => [s.id, s]));
-  const whatToWrite = byId.get("what-to-write");
-  const whoReads = byId.get("billing-and-privacy");
-  const limits = byId.get("limits");
-
+  // Sections render in the content file's own order (the writing tips lead,
+  // what we cannot help with follows), then the form card with its reply
+  // aside — so a Studio reorder moves the page with it.
   return (
     <SiteChrome config={chrome}>
       <section className="band hero-band" id="contact">
@@ -79,105 +75,90 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
       </section>
 
       <article>
-      {whatToWrite ? (
-        <section className="section-tight" id={whatToWrite.id}>
-          <div className="container">
-            <div className="doc-col">
-              <h2 className="title-md">{whatToWrite.title}</h2>
-              <div className="prose">{renderRich(whatToWrite.body)}</div>
+        {copy.sections.map((section) => (
+          <section className="section-tight" id={section.id} key={section.id}>
+            <div className="container">
+              <h2 className="title-md">{section.title}</h2>
+              <div className="prose">{renderRich(section.body)}</div>
+              {section.items?.length ? (
+                <div className="tips-grid">
+                  {section.items.map((item) => (
+                    <div key={item.title}>
+                      <h3>{item.title}</h3>
+                      <p>{renderRich(item.body)}</p>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
             </div>
-            {whatToWrite.items?.length ? (
-              <div className="tips-grid">
-                {whatToWrite.items.map((item) => (
-                  <div key={item.title}>
-                    <h3>{item.title}</h3>
-                    <p>{renderRich(item.body)}</p>
+          </section>
+        ))}
+
+        <section className="section" id="reach-us">
+          <div className="container contact-grid">
+            <div className="contact-card">
+              <h2 className="title-md">{strings.contactTitle}</h2>
+              <form data-shipsite-contact onSubmit={submit} noValidate>
+                <div className="stack">
+                  <div>
+                    <label className="field-label" htmlFor="contact-name">
+                      {strings.contactNameLabel}
+                    </label>
+                    <input id="contact-name" name="name" type="text" autoComplete="name" className="input" />
                   </div>
+                  <div>
+                    <label className="field-label" htmlFor="contact-email">
+                      {strings.contactEmailLabel}
+                    </label>
+                    <input id="contact-email" name="email" type="email" autoComplete="email" required className="input" />
+                  </div>
+                  <div>
+                    <label className="field-label" htmlFor="contact-message">
+                      {strings.contactMessageLabel}
+                    </label>
+                    <textarea id="contact-message" name="message" rows={6} required className="textarea" />
+                  </div>
+                  <button className="btn btn-primary" type="submit" disabled={state === "sending"} aria-busy={state === "sending"}>
+                    {state === "sending" ? strings.contactSending : strings.contactSend}
+                  </button>
+                  <p
+                    className="form-status"
+                    data-shipsite-status
+                    role="status"
+                    aria-live="polite"
+                    data-kind={state === "stored" ? "ok" : state === "failed" ? "error" : undefined}
+                  >
+                    {state === "stored" ? strings.contactStored : state === "failed" ? strings.contactFailed : ""}
+                  </p>
+                </div>
+              </form>
+            </div>
+            <aside className="contact-aside">
+              <h2 className="title-sm">{strings.contactReplyTitle}</h2>
+              <p className="prose prose-quiet">{strings.contactReplyNote}</p>
+              <p className="fine">
+                {strings.contactOrEmail}{" "}
+                <a href={`mailto:${strings.contactEmailAddress}`}>{strings.contactEmailAddress}</a>
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        {copy.faq?.length ? (
+          <section className="section-tight" id="faq">
+            <div className="container">
+              <h2 className="title-md">{strings.faqTitle}</h2>
+              <div className="faq">
+                {copy.faq.map((item) => (
+                  <details key={item.question}>
+                    <summary>{item.question}</summary>
+                    <p>{renderRich(item.answer)}</p>
+                  </details>
                 ))}
               </div>
-            ) : null}
-          </div>
-        </section>
-      ) : null}
-
-      <section className="section" id="reach-us">
-        <div className="container contact-grid">
-          <div className="contact-card">
-            <h2 className="title-md">{strings.contactTitle}</h2>
-            <form data-shipsite-contact onSubmit={submit} noValidate>
-              <div className="stack">
-                <div>
-                  <label className="field-label" htmlFor="contact-name">
-                    {strings.contactNameLabel}
-                  </label>
-                  <input id="contact-name" name="name" type="text" autoComplete="name" className="input" />
-                </div>
-                <div>
-                  <label className="field-label" htmlFor="contact-email">
-                    {strings.contactEmailLabel}
-                  </label>
-                  <input id="contact-email" name="email" type="email" autoComplete="email" required className="input" />
-                </div>
-                <div>
-                  <label className="field-label" htmlFor="contact-message">
-                    {strings.contactMessageLabel}
-                  </label>
-                  <textarea id="contact-message" name="message" rows={6} required className="textarea" />
-                </div>
-                <button className="btn btn-primary" type="submit" disabled={state === "sending"} aria-busy={state === "sending"}>
-                  {state === "sending" ? strings.contactSending : strings.contactSend}
-                </button>
-                <p
-                  className="form-status"
-                  data-shipsite-status
-                  role="status"
-                  aria-live="polite"
-                  data-kind={state === "stored" ? "ok" : state === "failed" ? "error" : undefined}
-                >
-                  {state === "stored" ? strings.contactStored : state === "failed" ? strings.contactFailed : ""}
-                </p>
-              </div>
-            </form>
-          </div>
-          <aside className="contact-aside">
-            <h2 className="title-sm">{strings.contactReplyTitle}</h2>
-            <p className="prose prose-quiet">{strings.contactReplyNote}</p>
-            <p className="fine">
-              {strings.contactOrEmail}{" "}
-              <a href={`mailto:${strings.contactEmailAddress}`}>{strings.contactEmailAddress}</a>
-            </p>
-            {whoReads ? (
-              <section id={whoReads.id}>
-                <h2 className="title-sm">{whoReads.title}</h2>
-                <div className="prose prose-quiet">{renderRich(whoReads.body)}</div>
-              </section>
-            ) : null}
-            {limits ? (
-              <section id={limits.id}>
-                <h2 className="title-sm">{limits.title}</h2>
-                <div className="prose prose-quiet">{renderRich(limits.body)}</div>
-              </section>
-            ) : null}
-          </aside>
-
-        </div>
-      </section>
-
-      {copy.faq?.length ? (
-        <section className="section-tight" id="faq">
-          <div className="container narrow">
-            <h2 className="title-md">{strings.faqTitle}</h2>
-            <div className="faq">
-              {copy.faq.map((item) => (
-                <details key={item.question}>
-                  <summary>{item.question}</summary>
-                  <p>{renderRich(item.answer)}</p>
-                </details>
-              ))}
             </div>
-          </div>
-        </section>
-      ) : null}
+          </section>
+        ) : null}
       </article>
 
       {copy.ctas?.length ? (

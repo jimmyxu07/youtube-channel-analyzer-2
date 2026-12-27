@@ -19,7 +19,7 @@
     {
       "id": "calculator",
       "title": "Views in, an estimate out",
-      "body": "The calculator takes the view count you type and applies public RPM ranges to return an estimated monthly and yearly figure. A channel with steady views and a channel with spiky views earn differently, so treat the output as a planning range, not a payout promise. Your first 2 runs a day need no account; the typed count is sent to the site's server for the request only.",
+      "body": "The calculator takes the view count you type and applies an RPM (revenue per mille) rate to return a monthly and yearly estimate. Leave the RPM field at its default or type your own rate and the arithmetic runs in your browser — nothing is sent anywhere. Clear the RPM field and the site's server instead returns a low-to-high range built from public RPM figures. Paste a channel link and the server estimates that channel's recent monthly views for you from its public data. None of these paths need an account, and an estimate never uses your analysis allowance. Every result is labelled as an unofficial estimate and downloads as a CSV.",
       "image": {
         "src": "/images/creator-planning-notebook.png",
         "alt": "A laptop and notebook set up for planning channel earnings",
@@ -93,7 +93,7 @@
   "faq": [
     {
       "question": "Why does the answer come as a range, not one number?",
-      "answer": "Because the ad rates behind it vary by niche, audience country and season. A range states what the public RPM (revenue per mille) range supports; a single figure would hide that spread. The tool shows the exact range it applied beside each result so you can judge how wide the uncertainty is."
+      "answer": "Because the ad rates behind it vary by niche, audience country and season. A range states what the public RPM (revenue per mille) range supports; a single figure would hide that spread. The tool shows the exact rate or range it applied beside each result so you can judge how wide the uncertainty is."
     },
     {
       "question": "Is this estimate an official YouTube figure?",
@@ -105,7 +105,7 @@
     },
     {
       "question": "How many estimates can I run for free?",
-      "answer": "Each run is one use of the site's allowance: 2 a day without signing in, or 60 a month free once you sign in with Google. Paid plans raise that to 200 or 1,000 a month; the comparison of what each plan adds is on the [plans page](/pricing/)."
+      "answer": "As many as you like: an estimate is not a completed analysis, so it never uses your analysis allowance, and no account is needed. The site's rate limits still apply so one browser cannot hammer the endpoint. The allowance (2 checks a day signed out, 60 a month free once you sign in with Google, more on paid plans) is what the channel analyzer on the [home page](/) counts against."
     }
   ],
   "schema": {
