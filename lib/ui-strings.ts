@@ -58,6 +58,7 @@ const primary = {
   chExampleLabel: "Try an example",
   chExampleCredit: "Example channel: Marques Brownlee (MKBHD),",
   chDownloadLabel: "Download report (CSV)",
+  chDownloadFailed: "The download did not start. Use the Copy card button to take the report instead.",
   chFetchedStamp: "Source: YouTube Data API · fetched {time} UTC",
   chOfferTitle: "Keep this channel's history, and take the report with you",
   chOfferBullet1: "Your channels' daily history tracked from the day you subscribe",

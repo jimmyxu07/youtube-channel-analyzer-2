@@ -424,9 +424,28 @@ export default function ChannelHealthTool({ strings }: { strings: UiStrings }) {
                 <a
                   className="quiet-link"
                   data-shipsite-export="csv"
-                  href={`data:text/csv;charset=utf-8,${encodeURIComponent(cardCsv(card))}`}
-                  download={`channel-analyzer-${(card.channelId || "channel").replace(/[^A-Za-z0-9_-]+/g, "").slice(0, 40)}.csv`}
-                  onClick={() => track("export", { format: "csv", tool: "channel-analyzer" })}
+                  href="#download-card-csv"
+                  onClick={(event) => {
+                    // Chrome blocks top-frame data: URI downloads, so the
+                    // file is built as a Blob and handed to a temporary
+                    // anchor instead. The link element and the tracking
+                    // call stay the same.
+                    event.preventDefault();
+                    track("export", { format: "csv", tool: "channel-analyzer" });
+                    try {
+                      const blob = new Blob([cardCsv(card)], { type: "text/csv;charset=utf-8" });
+                      const url = URL.createObjectURL(blob);
+                      const link = document.createElement("a");
+                      link.href = url;
+                      link.download = `channel-analyzer-${(card.channelId || "channel").replace(/[^A-Za-z0-9_-]+/g, "").slice(0, 40)}.csv`;
+                      document.body.appendChild(link);
+                      link.click();
+                      link.remove();
+                      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    } catch {
+                      setStatus({ kind: "error", text: strings.chDownloadFailed });
+                    }
+                  }}
                 >
                   {strings.chDownloadLabel}
                 </a>
