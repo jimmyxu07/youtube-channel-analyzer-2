@@ -1,138 +1,90 @@
 {
-  "title": "YouTube Subscriber Count – Check Any Channel Free",
-  "description": "Check any YouTube channel's subscriber count free with Youtube Channel Analyzer. Paste a link or handle, see subscribers, views and growth instantly, no sign-up.",
-  "h1": "YouTube subscriber count checker",
-  "heroText": "Paste any YouTube channel URL, @handle or channel ID and see its subscriber count, total view count and recent-upload trend right here — free, no sign-up, nothing uploaded. The tool below is the same analyzer as the home page, preset to answer one question first: how many subscribers does this channel have, and which way is it moving?",
+  "title": "YouTube Subscriber Count – Check Any Channel's Subscribers",
+  "description": "Paste a channel URL or handle to see its subscriber count, total views and growth. The first 2 checks a day are free, no account needed.",
+  "h1": "Check any channel's subscriber count",
+  "heroText": "Paste a channel URL, a channel handle or a channel ID, and the tool returns the subscriber count the channel reports publicly, its total views and how both have moved. Your first 2 checks a day are free, no account needed.",
   "ctas": [
     {
-      "label": "Check another channel",
-      "href": "#tool",
+      "label": "Check a subscriber count now",
+      "href": "/",
       "primary": true
-    },
-    {
-      "label": "See what the stats mean",
-      "href": "/youtube-channel-stats/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "why-counts-differ",
-      "title": "Why counts differ between sites",
-      "body": "You may notice the subscriber count here differs slightly from another site, or from the number you remember. The reasons are normal, not errors.",
+      "id": "where-the-number-comes-from",
+      "title": "Where the number comes from",
+      "body": "YouTube publishes core stats for every public channel, and anyone may read them through the official YouTube Data API.",
       "items": [
         {
-          "title": "Rounded displays",
-          "body": "YouTube rounds the public count shown on channel pages, and some sites re-round it again. The underlying figure moves every few minutes as people subscribe and unsubscribe."
+          "title": "Public and exact",
+          "body": "YouTube's public channel page rounds large counts to figures like 1.2M. The public data feed carries the underlying figure, and that is what this tool shows you."
         },
         {
-          "title": "Update lag",
-          "body": "Third-party tools read YouTube's public data, which can trail the live page by minutes to hours. A count checked during a viral spike moves fastest."
-        },
-        {
-          "title": "Hidden counts",
-          "body": "Some creators hide their subscriber count. When YouTube withholds it, no site can show an exact figure — anything you see elsewhere is an inference, and we say so rather than guess."
-        },
-        {
-          "title": "Live-counter quirks",
-          "body": "The live subscriber counter on a channel page animates and can pause; a static read at that moment is a snapshot, not a fault. For trend questions, compare today's snapshot with last month's, not with a second one from the same minute."
+          "title": "What it returns",
+          "body": "The current subscriber count, total views across all uploads, and the movement of both over the recent period."
         }
-      ],
-      "table": {
-        "caption": "Why two reads of the same count can disagree",
-        "columns": ["Reason", "What you will see"],
-        "rows": [
-          { "cells": ["Rounded displays", "The public count is rounded and moves every few minutes"] },
-          { "cells": ["Update lag", "Third-party reads trail the live page by minutes to hours"] },
-          { "cells": ["Hidden counts", "When the creator hides the count, no site has an exact figure"] },
-          { "cells": ["Live-counter quirks", "A static read is a snapshot; compare month to month, not minute to minute"] }
-        ]
-      }
+      ]
     },
     {
-      "id": "beyond-the-count",
-      "title": "What the count does and does not tell you",
-      "body": "A subscriber count answers one question: how many people asked to see more. It does not tell you whether they still watch. Pair it with two checks on the card: average views per recent video, and upload frequency. A channel with 500,000 subscribers and 20,000 average views has a quieter present than its count suggests; one with 60,000 subscribers and 45,000 average views is compounding. The health card spells out both, and our guide to reading [channel numbers](/youtube-channel-stats/) explains every figure on it."
+      "id": "how-to-read-it",
+      "title": "How to read the number",
+      "body": "A subscriber count on its own says less than people assume. Read it next to these:",
+      "items": [
+        {
+          "title": "Growth, not size",
+          "body": "A channel at 40,000 gaining 5,000 a month is in better shape than a bigger one that is flat. The tool shows the recent direction, not just today's figure."
+        },
+        {
+          "title": "Average views per video",
+          "body": "Compare a channel's subscriber count with its average views. Views far below the count suggests an audience that stopped watching; views above it suggests reach beyond subscribers. Our [channel stats](/youtube-channel-stats/) page explains each of these figures in detail."
+        },
+        {
+          "title": "Not an income figure",
+          "body": "Subscribers do not pay a channel anything. What a channel earns follows views and the topics it covers, which you can test in our [money calculator](/youtube-money-calculator/)."
+        }
+      ]
     },
     {
-      "id": "start",
-      "title": "Check a subscriber count now",
-      "body": "The count is one paste away. Type the channel above, get the number with the trend beside it, free and anonymous."
+      "id": "handles-and-ids",
+      "title": "Handles, URLs and IDs",
+      "body": "Every channel has one handle (the @name in its web address), one channel URL and one channel ID that never changes. Any of the three identifies the channel, so you can paste whatever you copied from the channel page."
     }
   ],
   "faq": [
     {
-      "question": "Is this subscriber count check really free?",
-      "answer": "Yes. Checking a channel's public subscriber count, views and growth needs no account and has no daily limit on the free tier. Paid plans add watchlists, side-by-side comparisons and exports, not access to this check."
+      "question": "Is the subscriber count live?",
+      "answer": "It is the current public figure YouTube's data carries at the moment you run the check, not a snapshot from weeks ago. Counts move continuously as people subscribe and unsubscribe, so two checks hours apart can differ slightly."
     },
     {
-      "question": "How do I find a channel's ID if I only have a link?",
-      "answer": "You do not need to. Paste the link as it is — a standard watch or channel URL or a bare @handle all work. The channel ID form (UC followed by 22 characters) also works if you copied it from a page source or an API response."
+      "question": "Why does the number differ from the channel page?",
+      "answer": "YouTube rounds displayed counts on the public page, for example 1.2M. The data feed behind this tool carries the full figure, so small differences against the rounded display are expected and correct."
     },
     {
-      "question": "Can I track a subscriber count over time?",
-      "answer": "The free check shows the current snapshot with recent-upload trends. To watch a channel daily without re-pasting it, the Pro plan keeps a watchlist of up to 20 channels and records their movement between visits."
+      "question": "How often do subscriber counts update?",
+      "answer": "There is no fixed public schedule. Counts refresh as YouTube processes new subscribe and unsubscribe events, usually within a day. Treat any exact figure as a point-in-time reading, not a constant."
     },
     {
-      "question": "Why is a channel's subscriber count hidden?",
-      "answer": "The creator chose to hide it in their channel settings. YouTube honours that for every viewer and every third-party site. Where the count is hidden, we show what public data still allows — total views and uploads — instead of an invented number."
+      "question": "Can I see a private channel's subscribers?",
+      "answer": "No. A channel that hides its subscriber count exposes no such figure in public data, and no honest tool can show one. This tool reports only what the channel itself publishes."
     },
     {
-      "question": "How close is a subscriber count to real viewership?",
-      "answer": "Often not close at all. Subscribers are a stock of past interest; views are today's attention. Ratings communities, sponsors and media buyers weigh average views per video more heavily, which is why the card leads with both."
+      "question": "Do subscribers decide what a channel earns?",
+      "answer": "Not directly. Earnings follow views, watch time and the rates advertisers pay for the channel's topics. Estimate that side separately with our money calculator."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Youtube Channel Analyzer",
-        "applicationCategory": "WebApplication",
-        "operatingSystem": "Web",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is this subscriber count check really free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Checking a channel's public subscriber count, views and growth needs no account and has no daily limit on the free tier."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I find a channel's ID if I only have a link?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You do not need to. A standard channel URL, a watch URL or a bare @handle all work; the UC… channel ID form also works."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I track a subscriber count over time?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The Pro plan keeps a watchlist of up to 20 channels and records their movement between visits."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why is a channel's subscriber count hidden?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The creator hid it in their channel settings; YouTube honours that for every viewer and third-party site, so we show what public data still allows."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "SoftwareApplication",
+    "name": "Youtube Channel Analyzer",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "url": "https://youtubechannelanalyzer.com/youtube-subscriber-count/",
+    "description": "Check any YouTube channel's subscriber count, total views and growth from a pasted URL, handle or channel ID.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
   }
 }

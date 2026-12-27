@@ -1,200 +1,158 @@
 {
   "title": "Youtube Channel Analyzer Pricing – Free & Pro Plans",
-  "description": "Free channel analysis for everyone. Pro adds exports, watchlists and comparisons from $9 a month; Studio adds batch analysis and weekly digests from $19 a month.",
+  "description": "Free plan with 60 analyses a month after sign-in. Pro is $9 a month for 200 analyses; Studio adds 1,000. Cancel anytime.",
   "h1": "Youtube Channel Analyzer pricing",
-  "heroText": "For creators and small teams who check channels before they invest time or money. Start free, upgrade only when you need to take results with you or screen channels in bulk.",
+  "heroText": "Plans for people who check channels regularly: benchmarking your own channel, vetting collaborators, or comparing a batch of competitors. Every plan runs the same analyzer; the plans differ only in how many analyses you get each month.",
   "ctas": [
     {
-      "label": "Start free",
+      "label": "Start free with Google",
       "href": "/",
-      "primary": false
+      "primary": false,
+      "action": "google_login"
     },
     {
       "label": "Get Pro",
       "href": "/pricing/",
       "primary": true,
       "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "product": "pro"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual"
     },
     {
       "label": "Get Studio",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
+      "product": "studio"
+    },
+    {
+      "label": "Get Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-annual"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every plan includes the full analyzer: no result is ever held back from a free visitor. Yearly billing is one click away on each card.",
+      "body": "Pick by how many channels you check in a month. Every paid plan checks out through Waffo by card, and every plan keeps the full analyzer: same health card, same earnings range.",
       "items": [
         {
-          "title": "Free",
-          "body": "For occasional checks. $0. Full channel health card with source dates, the earnings range estimator, on-screen results with no account. 15 analyses a month."
+          "title": "Free – $0",
+          "body": "Try the tool with no account, 2 analyses a day. Sign in with Google for 60 analyses a month. For occasional checks of your own channel."
         },
         {
-          "title": "Pro",
-          "body": "Recommended for creators who review channels weekly. $9 a month, or $7 a month billed $84 yearly (save 22%). Everything in Free, CSV and PDF exports of any result, a watchlist of 20 channels, and side-by-side comparison of up to 3 channels. 200 analyses a month, 50 exports a month."
+          "title": "Pro – $9/month · 200 analyses/month",
+          "body": "For creators benchmarking a handful of channels weekly. Pro yearly is $90 a year, $7.50 a month."
         },
         {
-          "title": "Studio",
-          "body": "For teams managing several channels or client evaluations. $19 a month, or about $15.83 a month billed $190 yearly (save 17%). Everything in Pro, batch analysis of up to 25 channels at once, comparison of up to 10 channels, a watchlist of 100 channels, and a weekly email digest. 1,000 analyses and 300 exports a month."
+          "title": "Studio – $19/month · 1,000 analyses/month",
+          "body": "For heavy comparison work and audits. Studio yearly is $190 a year, $15.83 a month."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/pricing-creators-desk.png",
+        "alt": "A creator's desk with editing tools, where the analyzer fits into weekly work",
+        "credit": "Jakub Zerdzicki via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/modern-digital-workspace-with-editing-tools-29542363/"
+      }
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "The limits that differ between the plans, in one table.",
+      "body": "All plans run the same analyzer with the same health card; these rows are the whole difference.",
       "table": {
-        "caption": "What separates the plans",
+        "caption": "Plan comparison, checked 27 Dec 2026",
         "columns": [
-          "What you get",
-          "Free",
-          "Pro",
-          "Studio"
+          "Plan",
+          "Price",
+          "Analyses"
         ],
         "rows": [
           {
             "cells": [
-              "Analyses per month",
-              "15",
-              "200",
-              "1,000"
-            ]
+              "Free",
+              "$0",
+              "2 a day anonymous; 60 a month signed in"
+            ],
+            "status": "working",
+            "recordKey": "plan-free",
+            "observedAt": "2026-12-27"
           },
           {
             "cells": [
-              "CSV & PDF exports",
-              "—",
-              "50 a month",
-              "300 a month"
-            ]
+              "Pro",
+              "$9 a month or $90 a year",
+              "200 a month"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro",
+            "observedAt": "2026-12-27"
           },
           {
             "cells": [
-              "Watchlist channels",
-              "—",
-              "20",
-              "100"
-            ]
-          },
-          {
-            "cells": [
-              "Compare channels side by side",
-              "—",
-              "Up to 3",
-              "Up to 10"
-            ]
-          },
-          {
-            "cells": [
-              "Batch analysis",
-              "—",
-              "—",
-              "Up to 25 channels"
-            ]
-          },
-          {
-            "cells": [
-              "Weekly email digest",
-              "—",
-              "—",
-              "Included"
-            ]
+              "Studio",
+              "$19 a month or $190 a year",
+              "1,000 a month"
+            ],
+            "status": "working",
+            "recordKey": "plan-studio",
+            "observedAt": "2026-12-27"
           }
-        ],
-        "lastCheckedAt": "2026-12-26"
+        ]
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Short answers on paying, cancelling and refunds. Full terms are on the [refund and cancellation policy](/refund/) page."
+      "body": "Verified payment by card through Waffo. If a plan stops fitting, cancel in one step and keep what you paid for until the period ends. Refund conditions live on their own page: [refunds and cancellation](/refund/)."
     }
   ],
   "faq": [
     {
-      "question": "Can I cancel anytime?",
-      "answer": "Yes. Cancel from your account and your plan stays active until the end of the period you already paid for, then you drop back to Free. No cancellation fee."
+      "question": "How does the free plan work?",
+      "answer": "No account is needed for 2 analyses a day. When the day's allowance is gone, sign in with Google and the free plan gives 60 analyses a month instead of the daily count. Nothing is charged and no card is asked for on the free plan."
     },
     {
-      "question": "How do refunds work?",
-      "answer": "Refund conditions, how to request one and the timelines are stated in full on the refund and cancellation policy page, linked above. If a paid feature does not work as described, write through the contact page and we will make it right."
+      "question": "Can I cancel a paid plan?",
+      "answer": "Yes, anytime, in one step from your account. You keep the plan's analyses until the end of the period you already paid for, and nothing renews after that. Conditions and the full steps are on the [refunds and cancellation page](/refund/)."
+    },
+    {
+      "question": "Do unused analyses roll over?",
+      "answer": "No. Each month's allowance resets at the start of your billing period, whether you are on Pro at 200 or Studio at 1,000. Analyses you did not use do not carry into the next month."
+    },
+    {
+      "question": "Do you give refunds?",
+      "answer": "Refunds are handled through the account you bought with: ask from your account or write through the contact page, and the conditions, timelines and steps are set out on the [refund page](/refund/). Cancellation always works, and a cancelled plan keeps its allowance to the end of the paid period."
     },
     {
       "question": "What counts as one analysis?",
-      "answer": "One complete run of the analyzer on one channel. Re-reading a result you already produced does not use your quota. The Free plan's 15 per month resets at the start of each month."
-    },
-    {
-      "question": "Which payment methods do you take?",
-      "answer": "Card payments through a hosted checkout. Your card details are handled by the payment provider and never touch this site. The checkout states any tax that applies."
-    },
-    {
-      "question": "What happens to my results when I downgrade?",
-      "answer": "You keep every export you already downloaded. Saved watchlist channels beyond the Free plan's on-screen results stop syncing, and your quota returns to 15 analyses a month."
+      "answer": "One channel checked once, whether you paste a URL, a handle or an ID. Re-running the same channel later is a new analysis, so heavy benchmarking is what the larger plans are priced for."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "BreadcrumbList",
+    "itemListElement": [
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://youtubechannelanalyzer.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Pricing",
-            "item": "https://youtubechannelanalyzer.com/pricing/"
-          }
-        ]
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Youtube Channel Analyzer",
+        "item": "https://youtubechannelanalyzer.com/"
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can I cancel anytime?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, and the plan stays active until the end of the paid period."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do refunds work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Conditions, process and timelines are on the refund and cancellation policy page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What counts as one analysis?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "One complete analyzer run on one channel; Free resets at 15 per month."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which payment methods do you take?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Card payments through a hosted checkout."
-            }
-          }
-        ]
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Pricing",
+        "item": "https://youtubechannelanalyzer.com/pricing/"
       }
     ]
   }

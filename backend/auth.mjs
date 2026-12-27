@@ -109,10 +109,18 @@ export function googleClientReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
+// A sign-in or checkout opened by a browser click must always land on a page,
+// never on raw JSON (owner report orq_rq7ojpg1nt, preview Pro subscribe).
+function browserRequested(request) {
+  return (request.headers.get("Accept") ?? "").includes("text/html");
+}
+
 // GET /api/auth/google/start
 export async function handleGoogleStart(request, env) {
   if (!googleClientReady(env)) {
-    return errorJson409();
+    return browserRequested(request)
+      ? backTo(new URL(request.url).origin, "/pricing/?auth=error", [])
+      : errorJson409();
   }
   const url = new URL(request.url);
   const returnTo = safeReturnTo(url.searchParams.get("returnTo"));
@@ -167,14 +175,18 @@ export async function handleGoogleCallback(request, env) {
     if (!res.ok || !body.id_token) throw new AuthError(body.error_description ?? body.error ?? `token endpoint answered ${res.status}`);
     token = body;
   } catch (error) {
-    return errorJson(502, "google_token_exchange_failed", `Google did not answer the code exchange: ${error.detail ?? error.message ?? error}`);
+    return browserRequested(request)
+      ? backTo(url.origin, "/pricing/?auth=error", clearStateCookies())
+      : errorJson(502, "google_token_exchange_failed", `Google did not answer the code exchange: ${error.detail ?? error.message ?? error}`);
   }
 
   let claims;
   try {
     claims = await verifyIdToken(token.id_token, env.GOOGLE_CLIENT_ID, nonce);
   } catch (error) {
-    return errorJson(502, "google_id_token_invalid", `The id_token could not be trusted: ${error.detail ?? error.message}`);
+    return browserRequested(request)
+      ? backTo(url.origin, "/pricing/?auth=error", clearStateCookies())
+      : errorJson(502, "google_id_token_invalid", `The id_token could not be trusted: ${error.detail ?? error.message}`);
   }
 
   if (!env.DB) return errorJson(503, "storage_unavailable", "Sign-in storage is not connected right now. The analyzer still works without an account.");

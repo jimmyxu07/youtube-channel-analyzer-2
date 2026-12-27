@@ -1,36 +1,49 @@
 {
   "title": "Contact Youtube Channel Analyzer",
-  "description": "Report a wrong number, ask about billing or a paid plan, or request deletion of your data. Write through the form and we will reply by email.",
+  "description": "Contact Youtube Channel Analyzer about a wrong result, a billing question or deleting your data. Write through the message form and we reply by email.",
   "h1": "Contact Youtube Channel Analyzer",
-  "heroText": "Write to the site's owner through the form below. A short message with the right details gets answered fastest.",
+  "heroText": "Write to us through the message form on this page. Tell us what you were doing and what you expected, and we reply by email.",
   "ctas": [
     {
-      "label": "Write to us",
-      "href": "/contact/",
+      "label": "Back to the analyzer",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What people write about",
-      "body": "A result that looks wrong: paste the channel link you used, the number the tool showed, and the number you expected. A missing field or feature: tell us what you were trying to decide, so we know what would actually help."
+      "id": "what-to-write-about",
+      "title": "What you can write to us about",
+      "body": "Three kinds of messages reach us most. Whichever yours is, include the details listed so we can act on the first reply.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "If an analysis returns a number that does not match the channel, tell us the channel URL, handle or ID you used, the number the tool showed, and the number you expected. We can then reproduce and correct it."
+        },
+        {
+          "title": "A billing or plan question",
+          "body": "For a charge, a plan limit or cancelling, say which plan you are on and the date of the charge. The refund and cancellation steps are on the [refunds and cancellation page](/refund/)."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "To have your data deleted, send the email address you signed in with and what you want removed. What we store is described on the [privacy policy page](/privacy/)."
+        }
+      ]
     },
     {
-      "id": "billing-and-privacy",
-      "title": "Billing and your data",
-      "body": "Questions about a paid plan or a charge: include the email on the account and roughly when the charge happened. To have your account or data deleted, say so in the message and it will be removed. Anything about payments is easiest to trace with the date and amount."
-    },
-    {
-      "id": "limits",
-      "title": "What this site cannot help with",
-      "body": "We cannot analyze a private channel, provide keyword search volumes, guarantee a channel's growth, or act on behalf of YouTube. For what public data can and cannot tell you, the guide pages on this site go through it step by step."
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "Youtube Channel Analyzer is an independent site run by its owner, and it reads public YouTube data. We cannot recover a hacked channel, restore removed videos, or change anything on your YouTube account — for those, use YouTube's own support. We also cannot share private analytics of any channel, because we never receive them."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Contact Youtube Channel Analyzer",
-    "url": "https://youtubechannelanalyzer.com/contact/"
+    "mainEntityOfPage": "https://youtubechannelanalyzer.com/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Youtube Channel Analyzer"
+    }
   }
 }

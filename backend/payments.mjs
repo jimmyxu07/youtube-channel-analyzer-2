@@ -204,7 +204,12 @@ export async function handlePayCheckout(request, env, ctx) {
       },
     });
   } catch (error) {
-    return errorJson(502, "provider_error", "The checkout could not be created. Try again in a moment.");
+    // A browser click must land on a page, never on raw JSON (owner report
+    // orq_rq7ojpg1nt: Pro subscribe on the preview returned an exception).
+    console.warn(`checkout_create_failed: ${error?.message ?? error}`);
+    return browser
+      ? redirect(`${origin}/pricing/?payment=unavailable`)
+      : errorJson(502, "provider_error", "The checkout could not be created. Try again in a moment.");
   }
   const sessionId = result?.sessionId ?? "";
   if (env.DB && sessionId) {
@@ -294,7 +299,9 @@ export async function handlePayPortal(request, env, ctx) {
   const link = await waffoClient(env).auth.createCustomerPortalLink({ storeId: env.WAFFO_STORE_ID, buyerIdentity: account.id });
   const portalUrl = link?.portalUrl ?? link?.url ?? "";
   if (!portalUrl) {
-    return errorJson(502, "provider_error", "The billing portal could not be opened. Try again in a moment.");
+    return browser
+      ? redirect(`${origin}/pricing/?payment=unavailable`)
+      : errorJson(502, "provider_error", "The billing portal could not be opened. Try again in a moment.");
   }
   return browser ? redirect(portalUrl, 302) : json({ ok: true, portalUrl });
 }

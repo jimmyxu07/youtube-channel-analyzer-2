@@ -12,7 +12,7 @@ export const TIERS = {
     label: "Free",
     priceMonthly: 0,
     priceYearly: 0,
-    analysesPerMonth: 15,
+    analysesPerMonth: 60,
     trackedChannels: 0, // watchlist channels
     compareLimit: 0, // side-by-side compare columns
     batchSize: 0, // batch analysis
@@ -23,7 +23,7 @@ export const TIERS = {
     id: "pro",
     label: "Pro",
     priceMonthly: 9,
-    priceYearly: 84,
+    priceYearly: 90,
     analysesPerMonth: 200,
     trackedChannels: 20,
     compareLimit: 3,

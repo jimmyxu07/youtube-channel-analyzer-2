@@ -1,33 +1,55 @@
 {
   "title": "Terms of Service – Youtube Channel Analyzer",
-  "h1": "Terms of service",
-  "heroText": "The short terms for using Youtube Channel Analyzer and its paid plans.",
+  "description": "The terms that govern your use of Youtube Channel Analyzer: allowances, payments, acceptable use, violations and disclaimers.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of Youtube Channel Analyzer. By using the site you accept them.",
   "ctas": [
     {
-      "label": "Read the refund policy",
-      "href": "/refund/",
+      "label": "Back to the tool",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "service",
-      "title": "Using the service",
-      "body": "The free tools read public channel data and return estimates. Estimates are informational and not financial advice. You may use the results in your own work; you may not resell the service itself or run automated bulk scraping against it."
+      "id": "the-service",
+      "title": "The service",
+      "body": "Youtube Channel Analyzer is an independent site run by its owner. It reads publicly available YouTube data and returns a health card for a channel you identify, plus an unofficial earnings estimate built from public rate ranges. This site is not affiliated with, endorsed by or connected to YouTube or Google."
     },
     {
-      "id": "refunds",
-      "title": "Refunds",
-      "body": "Plans renew monthly or yearly and can be cancelled any time from your account; access runs to the end of the paid period. If a charge was made in error or the service materially failed to work, request a refund within 14 days of the charge through [the contact page](/contact/) and it will be processed to the original payment method. Full conditions and timelines sit on [the refund page](/refund/)."
+      "id": "allowances",
+      "title": "Accounts and allowances",
+      "body": "You may run 2 analyses a day without an account. Signing in with Google raises this to 60 analyses a month, free. Paid plans raise the monthly ceiling further, as stated on the pricing page. Allowances are per person; automated or shared abuse of them is a violation of these terms."
     },
     {
-      "id": "user-violations",
-      "title": "When the terms are broken",
-      "body": "Accounts used for abuse, resale, automated bulk scraping or attempts to bypass usage limits may be suspended without notice. Serious or repeated violations end the account, and no refund is owed for a period closed this way. We may take any measure needed to protect the service, and you remain responsible for charges incurred before the violation."
+      "id": "payments",
+      "title": "Payments and cancellation",
+      "body": "Paid plans are billed in US dollars, monthly or yearly, and cancel anytime; access continues to the end of the paid period. Refund conditions and the process for requesting one are stated on our [refunds and cancellation](/refund/) page."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use and violations",
+      "body": "You may not use the service to harass or defame anyone, to misrepresent affiliation with YouTube or any creator, to scrape or resell the service, or to circumvent allowances. If you break these terms, we may limit or close your access. We may also report use that appears unlawful to the relevant authorities."
+    },
+    {
+      "id": "disclaimers",
+      "title": "Disclaimers",
+      "body": "The service is provided as is. Public figures come from YouTube's published data and can change at any time. Earnings ranges are labelled estimates and are not statements about any channel's real income."
+    },
+    {
+      "id": "changes-and-contact",
+      "title": "Changes and contact",
+      "body": "We may update these terms; the current version always lives on this page. Questions or reports of misuse go through the message form on our [contact page](/contact/). See also our [privacy policy](/privacy/) and [cookie policy](/cookies/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article"
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Youtube Channel Analyzer",
+      "url": "https://youtubechannelanalyzer.com/"
+    }
   }
 }

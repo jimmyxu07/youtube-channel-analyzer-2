@@ -1,25 +1,40 @@
 {
-  "title": "Refund Policy — Youtube Channel Analyzer",
-  "description": "Refund Policy for Youtube Channel Analyzer: data practices, commitments, and how to reach the operator.",
-  "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for Youtube Channel Analyzer. Practices change only after this page is updated.",
-  "ctas": [],
+  "title": "Refunds & Cancellation – Youtube Channel Analyzer",
+  "description": "How to cancel a paid plan and how to request a refund from Youtube Channel Analyzer, with conditions and timelines.",
+  "h1": "Refunds and cancellation",
+  "heroText": "Paid plans are month-to-month or yearly and cancel anytime. If something went wrong with a charge, we make the refund process short and specific.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "refund",
-      "title": "Refund",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "id": "cancelling",
+      "title": "Cancelling your plan",
+      "body": "You can cancel anytime from your account. Cancellation stops the next charge; your plan keeps working to the end of the period you already paid for, and no further charge is made after it ends."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "refund-conditions",
+      "title": "When we refund",
+      "body": "Write to us within 14 days of a charge and we refund it if the tool did not work for you, if the charge was made in error, or if you were charged after cancelling. Beyond 14 days we review each case, but we do not refund periods you used."
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Send one message through the form on our contact page with the email address on the account, the date of the charge and the amount. We reply within 2 business days and refund approved cases to the original payment method within 10 business days."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-26"
+    "@type": "Article",
+    "headline": "Refunds and cancellation",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Youtube Channel Analyzer",
+      "url": "https://youtubechannelanalyzer.com/"
+    }
   }
 }

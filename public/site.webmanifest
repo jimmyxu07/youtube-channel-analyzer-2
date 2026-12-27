@@ -4,8 +4,8 @@
   "description": "Paste a YouTube channel URL, handle or ID and get a free health card in seconds: subscribers, views, growth, cadence, outliers, similar channels and an earnings estimate.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0d2230",
-  "theme_color": "#0d2230",
+  "background_color": "#161a18",
+  "theme_color": "#161a18",
   "icons": [
     {
       "src": "/favicon.svg",

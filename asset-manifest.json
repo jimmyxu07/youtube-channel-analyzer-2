@@ -8,17 +8,9 @@
     "/images/pricing-creators-desk.png",
     "/images/video-gear-shelf.png",
     "/images/vision-manifest.json",
-    "/images/entities/example-subs.svg",
-    "/images/entities/example-avg-views.svg",
-    "/images/entities/example-cadence.svg",
-    "/images/entities/example-engagement.svg",
-    "/images/entities/example-earnings.svg",
-    "/images/entities/analyses-per-month.svg",
-    "/images/entities/csv-pdf-exports.svg",
-    "/images/entities/watchlist-channels.svg",
-    "/images/entities/compare-channels-side-by-side.svg",
-    "/images/entities/batch-analysis.svg",
-    "/images/entities/weekly-email-digest.svg"
+    "/images/entities/plan-free.svg",
+    "/images/entities/plan-pro.svg",
+    "/images/entities/plan-studio.svg"
   ],
   "missing": []
 }

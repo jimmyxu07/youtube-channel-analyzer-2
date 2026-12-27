@@ -1,111 +1,97 @@
 {
-  "title": "Read the Numbers That Matter | Youtube Channel Analyzer",
-  "description": "Which YouTube Studio numbers matter and which to ignore: impressions, click-through rate, watch time, engagement rate and more, explained with plain examples.",
-  "h1": "Reading YouTube Studio: the numbers that matter",
-  "heroText": "YouTube Studio shows a creator dozens of numbers. This guide explains the ones that change decisions: impressions, click-through rate, average view duration, watch time, engagement rate and where your traffic comes from. Everything here is about your own channel's private data, which only you can see.",
+  "title": "Analytics Guide – Read Your Channel Dashboard Numbers",
+  "description": "A plain-language guide to the numbers inside your channel dashboard: impressions, click-through rate, watch time, retention and traffic sources, and what to do about each.",
+  "h1": "Analytics guide: read your dashboard numbers",
+  "heroText": "Your channel's own dashboard shows numbers no outside tool can see: impressions, click-through rate, watch time, retention and traffic sources. This guide explains each one and what to change when it looks wrong. To read another creator's public numbers, use [the analyzer](/) instead.",
   "ctas": [
     {
-      "label": "Check a channel's public numbers",
+      "label": "Run the free analyzer",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Estimate your earnings",
-      "href": "/youtube-money-calculator/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "where",
-      "title": "Where the reports live",
-      "body": "Open YouTube Studio, choose a video, and its Analytics tab shows that video's numbers; the channel dashboard rolls them up.",
+      "id": "reach",
+      "title": "Reach: impressions and click-through rate",
+      "body": "An impression is counted each time your thumbnail is shown. Click-through rate is the share of those impressions that became views.",
       "steps": [
         {
-          "title": "Open the Analytics tab",
-          "body": "On a video's page or on the channel dashboard. [Thumbnail impressions and watch time](https://support.google.com/youtube/answer/9314486) are the two reports YouTube itself points creators at first."
+          "title": "Find your click-through rate",
+          "body": "In your dashboard, open the Reach tab. The two numbers that matter sit at the top: impressions and impressions click-through rate."
         },
         {
-          "title": "Pick the reach stage",
-          "body": "Impressions and click-through rate live under Reach. They tell you whether the title and thumbnail get the video shown and clicked."
+          "title": "Read the pair together",
+          "body": "High impressions with a low rate means YouTube is offering your video and viewers decline it: the thumbnail or title is the problem. A high rate with few impressions means YouTube has not found your audience yet."
         },
         {
-          "title": "Pick the engagement stage",
-          "body": "Average view duration, watch time and the engagement rate signals (likes, comments, shares per view) live under Engagement."
-        },
-        {
-          "title": "Pick the audience stage",
-          "body": "Returning versus new viewers and when your audience is online. This is where upload frequency decisions come from."
+          "title": "Fix one variable at a time",
+          "body": "Change a thumbnail or a title, then wait for enough impressions before judging. Comparing across uploads with a similar audience works better than chasing a universal target rate."
         }
       ]
     },
     {
-      "id": "which-matter",
-      "title": "The five numbers that change decisions",
-      "body": "Most of the dashboard is context. These five decide what you do next.",
-      "items": [
+      "id": "attention",
+      "title": "Attention: watch time and retention",
+      "body": "Watch time is total minutes viewed; retention is how much of each video people actually watch before leaving.",
+      "steps": [
         {
-          "title": "Click-through rate",
-          "body": "Of the impressions YouTube served, the share that became a view. Low CTR means the packaging, not the video, is the problem."
+          "title": "Open the Audience tab",
+          "body": "Average view duration and the retention curve live here. The curve shows the exact second viewers leave."
         },
         {
-          "title": "Average view duration",
-          "body": "How long a typical viewer stays. Compare it against the video's length: half of a 4-minute video beats a tenth of a 20-minute one."
+          "title": "Read the shape, not just the number",
+          "body": "A steep early drop usually means the intro promised something the opening did not deliver. Drops at regular points often mark chapters viewers skip."
         },
         {
-          "title": "Watch time",
-          "body": "Total minutes watched, the number YouTube's recommendation system weighs most heavily."
-        },
-        {
-          "title": "Engagement rate",
-          "body": "Likes, comments and shares relative to views. It rises when a video fits the audience it actually reached."
-        },
-        {
-          "title": "Traffic sources",
-          "body": "Browse, suggested, search and external. A video carried by Browse is being recommended; one carried by Search has a keyword to build on."
+          "title": "Act on the first 30 seconds",
+          "body": "For most channels the biggest retention gain is in the opening. State the payoff of the video immediately and cut anything before it."
         }
       ]
     },
     {
-      "id": "public-vs-private",
-      "title": "Public channel data vs your Studio numbers",
-      "body": "Studio numbers are private. Anyone researching a channel from the outside sees only public channel data: subscriber count, total view count, video list and dates. [The health card on this site](/) is built from exactly that, so creators can benchmark against rivals and the numbers stay comparable."
+      "id": "audience",
+      "title": "Audience: who watches, and when",
+      "body": "The Audience tab shows when your viewers are on the platform, their languages and regions, and which formats they return for. Publish just before your viewers' active window, and let the returning-viewer share tell you whether new uploads are building a habit or renting attention each time."
     },
     {
-      "id": "start",
-      "title": "Put the outside numbers beside them",
-      "body": "Run your own channel through [the analyzer](/), then compare its outside view with what Studio tells you."
+      "id": "traffic",
+      "title": "Traffic sources: where views come from",
+      "body": "Browse features, search, suggested and external each behave differently. Search views are steady but slow to grow; suggested views come in bursts when a video earns a slot beside a bigger one. If one source dominates, a change to that source explains most swings in your numbers, so check it first when a video underperforms. To compare your outside numbers with a competitor's, follow the steps in [how to analyze a YouTube channel](/how-to-analyze-a-youtube-channel/)."
     }
   ],
   "faq": [
     {
-      "question": "What is a good click-through rate on YouTube?",
-      "answer": "It varies by topic and placement, but many creators treat a steady rate in the mid single digits as healthy. A number that collapses when impressions spike usually just means the video reached a colder audience."
+      "question": "What is a good click-through rate?",
+      "answer": "There is no universal target: rates depend on where impressions come from and how competitive the topic is. Compare a video against your own channel's recent uploads with a similar audience, and treat a clear drop from that baseline as the signal to test a new thumbnail or title."
     },
     {
-      "question": "Why do my Studio numbers differ from the analyzer's?",
-      "answer": "They measure different things. Studio shows your private performance data; the analyzer reads public channel data such as subscriber count and total views, which are rounded and lag slightly."
+      "question": "Why do my dashboard numbers differ from public stats?",
+      "answer": "Your dashboard reports every view YouTube counts for you, including short views and impressions data no public page shows. Public figures such as the subscriber count are rounded and narrower. Both are correct; they measure different things."
     },
     {
-      "question": "Which number should a new channel watch first?",
-      "answer": "Average view duration. It is the earliest honest signal of whether the video holds the people it reaches, before subscriber growth catches up."
+      "question": "Can I see another channel's dashboard numbers?",
+      "answer": "No. Watch time, retention and impressions are private to the channel owner. For another creator you can see public figures only: subscribers, total views, recent uploads and growth, which the analyzer on our homepage reports."
+    },
+    {
+      "question": "How soon after uploading should I judge a video?",
+      "answer": "Give it at least a few days of impressions before reading the click-through rate, and a week or more before judging retention. Early numbers skew toward your most loyal viewers, not the wider audience the video will eventually reach."
+    },
+    {
+      "question": "Which number should a small channel watch first?",
+      "answer": "Retention. Small channels get few impressions, so click-through data is thin, but retention works at any scale and it is the signal YouTube weighs when deciding to show a video to more people."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Reading YouTube Studio: the numbers that matter",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Youtube Channel Analyzer"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": []
-      }
-    ]
+    "@type": "Article",
+    "headline": "Analytics guide: read your dashboard numbers",
+    "description": "A plain-language guide to impressions, click-through rate, watch time, retention and traffic sources, and what to change when each looks wrong.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Youtube Channel Analyzer",
+      "url": "https://youtubechannelanalyzer.com/"
+    },
+    "about": "https://about.youtube/"
   }
 }

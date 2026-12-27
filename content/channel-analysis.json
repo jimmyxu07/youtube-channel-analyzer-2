@@ -1,126 +1,97 @@
 {
-  "title": "YouTube Channel Analysis – In-Depth, Free | Youtube Channel Analyzer",
-  "description": "Read a channel's full health card: subscribers, total views, growth, upload cadence, similar channels and an unofficial earnings range. Free, no sign-up.",
-  "h1": "Channel analysis: the full picture of any channel",
-  "heroText": "Paste a channel URL, handle or ID and Youtube Channel Analyzer pulls its public channel data into one health card: subscribers, total view count, recent growth, upload frequency, videos that overperformed, similar channels, and an unofficial earnings range. Nothing to install, no account needed.",
+  "title": "YouTube Channel Analysis – Deep Dive on Any Channel",
+  "description": "One health card per channel: subscribers, total views, growth, upload cadence, outliers, similar channels and an unofficial earnings range. 2 free checks a day.",
+  "h1": "Channel analysis: the full picture of one channel",
+  "heroText": "Paste a channel URL, handle or ID and the tool returns a health card: the subscriber count, total views, growth, upload cadence, outliers, similar channels and an unofficial estimated earnings range. Your first 2 analyses a day are free.",
   "ctas": [
     {
       "label": "Analyze a channel now",
-      "href": "#tool",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "See what the numbers mean",
-      "href": "/youtube-channel-stats/",
+      "label": "See what the paid plan adds",
+      "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-you-get",
-      "title": "What the health card shows",
-      "body": "One card, the numbers a full channel analysis actually turns on.",
-      "table": {
-        "caption": "The health card at a glance",
-        "columns": ["Card field", "What it answers"],
-        "rows": [
-          { "cells": ["Reach", "Subscriber count and total view count, from the channel's public stats"] },
-          { "cells": ["Growth", "Recent subscriber and view movement"] },
-          { "cells": ["Upload frequency", "How often new videos land"] },
-          { "cells": ["Outliers", "Recent videos that beat the channel's norm"] },
-          { "cells": ["Similar channels", "Comparable size and topic, for a fair comparison"] },
-          { "cells": ["Earnings range", "Unofficial monthly and yearly estimate from public RPM ranges"] }
-        ]
-      },
+      "id": "what-the-card-shows",
+      "title": "What the health card includes",
+      "body": "One card answers the questions people usually open five tabs to answer:",
       "items": [
         {
-          "title": "Reach",
-          "body": "Subscriber count and total view count, pulled straight from the channel's public stats the moment you run the check."
+          "title": "Subscribers and total views",
+          "body": "The current count and the lifetime figure, so you can judge size and history in one look."
         },
         {
           "title": "Growth",
-          "body": "Recent subscriber and view growth, so you can tell a channel that is climbing from one that has peaked."
+          "body": "The recent direction of subscribers and views, which tells you whether the channel is rising, flat or fading."
         },
         {
-          "title": "Upload frequency",
-          "body": "How often new videos land, read from the recent uploads. A cadence a small channel can keep beats one it cannot."
+          "title": "Upload cadence",
+          "body": "How often the channel publishes. A steady schedule is the habit behind most channels that keep growing."
         },
         {
           "title": "Outliers",
-          "body": "Recent videos that overperformed the channel's norm, the fastest way to spot what is working for it right now."
+          "body": "Videos that performed far above or below the channel's average views, and what set them apart."
         },
         {
           "title": "Similar channels",
-          "body": "Channels of comparable size and topic, so the comparison is fair instead of a giant channel against a new one."
+          "body": "Channels in the same space, for benchmarking what a normal trajectory looks like there."
         },
         {
           "title": "Earnings range",
-          "body": "An unofficial monthly and yearly earnings range from public RPM ranges, labelled as an estimate. For the math behind it, use [the money calculator](/youtube-money-calculator/)."
+          "body": "An unofficial estimate from public rate ranges. It is a labelled estimate, never a confirmed figure from the channel."
         }
       ]
     },
     {
-      "id": "worked-example",
-      "title": "A worked example",
-      "body": "Say you paste a cooking channel with 480,000 subscribers and 96 million total views.",
-      "items": [
-        {
-          "title": "What comes back",
-          "body": "The card shows it uploads twice a week, grew about 2% last month, and its three most recent outliers are 15-minute recipe videos. Two similar channels appear, both smaller and growing faster."
-        },
-        {
-          "title": "The earnings line",
-          "body": "The range reads roughly $2,300 to $9,600 a month, marked as an unofficial estimate based on typical RPM for its topic."
-        }
-      ]
+      "id": "how-the-estimate-works",
+      "title": "How the earnings estimate works",
+      "body": "The tool takes the channel's recent views and applies the public rate ranges advertisers pay per thousand views in that kind of content. The result is a monthly and yearly range, clearly marked as unofficial, because only the channel's own statements confirm what it actually earns."
     },
     {
-      "id": "limits",
-      "title": "What an outside analysis cannot see",
-      "body": "Every figure comes from public channel data. Watch time, retention, traffic sources and demographics stay private to the creator in YouTube Studio, so no third-party tool can read them. Growth and earnings are estimates, not audited numbers. To dig into the private side yourself, read [the guide to the numbers that matter](/youtube-analytics/)."
-    },
-    {
-      "id": "start",
-      "title": "Run one now",
-      "body": "The analyzer sits on the home page, ready for a URL, handle or ID, and [the step-by-step method](/how-to-analyze-a-youtube-channel/) tells you what to do with each card."
+      "id": "who-runs-this-check",
+      "title": "Who runs this check",
+      "body": "Creators benchmarking a competitor before they change their format. Sponsors and agencies vetting a channel before money changes hands. Buyers weighing a channel acquisition. Each needs the same numbers; this card gathers them in one run."
     }
   ],
   "faq": [
     {
-      "question": "Is the channel analysis free?",
-      "answer": "Yes. Paste any channel URL, handle or ID and read the full health card without an account. The paid plans add higher monthly usage, saved watchlists and CSV exports."
+      "question": "What counts as one analysis?",
+      "answer": "One channel, one run. Each analysis returns the full health card for that channel. You can analyze a different channel in the same session without extra steps."
     },
     {
-      "question": "How is this different from reading the numbers myself?",
-      "answer": "The tool assembles subscribers, growth, upload frequency, outliers and similar channels into one card in seconds, so you compare channels instead of clicking through pages of public stats."
+      "question": "How accurate is the earnings range?",
+      "answer": "It is honest arithmetic on public figures and published rate ranges, nothing more. Real income depends on the channel's own ad deals, sponsorships and memberships, so treat the range as an order of magnitude, not a payroll number."
     },
     {
-      "question": "Can I analyze my own channel before YouTube Studio shows anything?",
-      "answer": "Yes, the card reads the same public channel data anyone can see, so it works for brand-new channels and for channels you are researching, not only your own."
+      "question": "Does the channel know I analyzed it?",
+      "answer": "No. The tool reads the same public data any visitor could request, so no notification reaches the channel or its owner."
     },
     {
-      "question": "Where does the earnings range come from?",
-      "answer": "It applies public RPM ranges to the channel's view count, then labels the result as an unofficial estimate. Real payouts also depend on the creator's own mix of advertisers and formats."
+      "question": "How many channels can I check per day?",
+      "answer": "Without an account, 2 analyses a day. Signing in with Google gives 60 a month free, and the paid plans raise the ceiling when you need more."
+    },
+    {
+      "question": "What is an outlier and why does it matter?",
+      "answer": "A video whose views sit far outside the channel's usual range. Outliers show what the audience rewards beyond the routine, which is often the most actionable line on the whole card."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Youtube Channel Analyzer",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "WebPage",
-        "name": "YouTube Channel Analysis – In-Depth, Free"
-      }
-    ]
+    "@type": "SoftwareApplication",
+    "name": "Youtube Channel Analyzer",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "url": "https://youtubechannelanalyzer.com/youtube-channel-analysis/",
+    "description": "A full health card for any YouTube channel: subscribers, growth, upload cadence, outliers, similar channels and an unofficial earnings range.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
   }
 }

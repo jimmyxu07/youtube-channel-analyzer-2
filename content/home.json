@@ -1,208 +1,123 @@
 {
   "title": "Youtube Channel Analyzer – Analyze Any Channel Free",
-  "description": "Paste a YouTube channel URL and get a free channel health score, subscriber and view stats, upload cadence and an estimated channel earnings range. No sign-up.",
+  "description": "Paste any channel URL or handle and get a free health card: subscribers, growth, upload frequency and an unofficial earnings range. No account needed to start.",
   "h1": "Youtube Channel Analyzer",
-  "heroText": "Paste a YouTube channel URL, handle or ID and see its channel health score in seconds: subscriber count, total view count, growth, upload cadence, average views per video and an estimated channel earnings range. Your first 15 analyses each month are free, no account needed.",
+  "heroText": "Paste a channel URL, @handle or ID below. Youtube Channel Analyzer reads the channel's public numbers and returns a health card with subscribers, growth, upload frequency and an unofficial earnings range. Your first 2 checks a day need no account.",
   "ctas": [
     {
-      "label": "Analyze a channel",
-      "href": "/",
-      "primary": true
+      "label": "Estimate a channel's earnings",
+      "href": "/youtube-money-calculator/",
+      "primary": false
+    },
+    {
+      "label": "See plans and allowances",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How the analyzer works",
-      "body": "You give it one thing: a link to any public channel. Everything else comes from the channel's own public numbers, and the result lands on your screen in one step.",
-      "steps": [
-        {
-          "title": "Paste the channel",
-          "body": "A full URL, a @handle or a channel ID all work. The tool finds the exact channel, so a nickname that matches several channels is not a problem."
-        },
-        {
-          "title": "It reads the public stats",
-          "body": "The analyzer pulls the channel's public data: subscriber count, total view count, video count and its recent uploads, then computes growth and upload cadence from them."
-        },
-        {
-          "title": "You get a health card",
-          "body": "One screen shows the channel health score, average views per video, outlier videos, similar channels and an unofficial estimated channel earnings range. To turn the same views into money, the free [youtube money calculator](/youtube-money-calculator/) takes view counts directly."
-        }
-      ]
-    },
-    {
-      "id": "health-card",
-      "title": "What the health card shows",
-      "body": "Each field is there so you can judge a channel in one pass, before a collaboration, a purchase or a niche decision.",
+      "id": "tool-support",
+      "title": "What the health card tells you",
+      "body": "One check returns the whole picture of a public channel, from its official public data fetched through the YouTube Data API. Your input goes to the site's server for the request and is not kept afterwards.",
       "items": [
         {
-          "title": "Subscriber count and growth",
-          "body": "The current public subscriber count plus how it has moved recently, so a stalled channel is easy to spot. To check one number quickly, use the free [subscriber count lookup](/youtube-subscriber-count/)."
+          "title": "The core numbers",
+          "body": "Subscribers, total views and average views per recent upload, so you can see reach and consistency at a glance."
         },
         {
-          "title": "Views and cadence",
-          "body": "Total view count, average views per video and how often new uploads land. A channel that uploads rarely but converts well reads very differently from one that floods the feed."
+          "title": "Growth and cadence",
+          "body": "Recent growth and upload frequency, so you can tell an active channel from a stalled one without scrolling its feed."
         },
         {
-          "title": "Outliers",
-          "body": "Videos that far over- or under-perform the channel's average, which usually show where its audience actually came from."
+          "title": "Outliers and similar channels",
+          "body": "Uploads that over- or under-perform the channel's norm, plus comparable channels to benchmark against."
         },
         {
-          "title": "Earnings estimate",
-          "body": "An estimated channel earnings range, clearly labelled unofficial, calculated from the channel's views and public RPM ranges. For the full method, see what [channel stats](/youtube-channel-stats/) mean and how to read them."
+          "title": "An earnings range",
+          "body": "An unofficial monthly and yearly earnings range, always labelled as an estimate and shown beside the public CPM range behind it."
         },
         {
-          "title": "Going deeper",
-          "body": "The step-by-step guide to [analyzing a YouTube channel](/how-to-analyze-a-youtube-channel/) walks through the same numbers with worked examples."
+          "title": "Four allowance states",
+          "body": "2 checks a day without signing in; sign in with Google for 60 a month on the free plan; Pro adds 200 a month; Studio adds 1,000."
         }
       ],
-      "table": {
-        "caption": "The health card at a glance",
-        "columns": [
-          "Card field",
-          "The question it answers"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Health score",
-              "How healthy the channel looks at a glance"
-            ]
-          },
-          {
-            "cells": [
-              "Subscriber count and growth",
-              "Is the audience growing or stalled?"
-            ]
-          },
-          {
-            "cells": [
-              "Views and cadence",
-              "Do uploads land often enough, and convert?"
-            ]
-          },
-          {
-            "cells": [
-              "Outliers",
-              "Which video brought the audience in?"
-            ]
-          },
-          {
-            "cells": [
-              "Earnings estimate",
-              "What might the views be worth, unofficially?"
-            ]
-          }
-        ]
+      "image": {
+        "src": "/images/analytics-review-laptop.png",
+        "alt": "A person reviewing channel numbers on a laptop",
+        "credit": "Thirdman via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-person-using-silver-laptop-5961125/"
       }
     },
     {
-      "id": "limitations",
-      "title": "What it does not do",
-      "body": "The analyzer works from public channel data only. It does not open private videos, read comments or see anything the channel owner has not made public.",
-      "items": [
+      "id": "how-it-works",
+      "title": "How to analyze a channel here",
+      "body": "Four steps, and the check usually takes seconds.",
+      "steps": [
         {
-          "title": "No keyword research",
-          "body": "It does not return search volumes or keyword ideas. There is more on how we think about [keyword research](/how-to-analyze-a-youtube-channel/) tools in the guide."
+          "title": "Paste the channel",
+          "body": "A video URL, an @handle or a channel ID all work. The tool finds the channel from whichever you give it."
         },
         {
-          "title": "No rankings or leaderboards",
-          "body": "It analyzes the channel you name. It does not rank channels against each other or browse niches for you."
+          "title": "The server reads public stats",
+          "body": "It fetches the channel's public numbers and its recent uploads from YouTube's official public data."
         },
         {
-          "title": "Unofficial estimates",
-          "body": "The earnings range is an estimate from public RPM ranges, not a figure from the channel owner. Real payouts depend on deals YouTube never publishes."
+          "title": "Read the health card",
+          "body": "Subscribers, growth, upload frequency, average views, outliers and similar channels appear on one card."
         },
         {
-          "title": "Free cap",
-          "body": "Free use is capped at 15 analyses a month; the paid plans on the [pricing page](/pricing/) raise the cap and add exports."
+          "title": "Check the earnings range",
+          "body": "A labelled unofficial estimate of monthly and yearly earnings, so you know what the numbers are and are not."
         }
       ]
-    },
-    {
-      "id": "start",
-      "title": "Analyze a channel now",
-      "body": "Paste a link above and read the health card in one step."
     }
   ],
   "faq": [
     {
-      "question": "Is the analyzer really free?",
-      "answer": "Yes. Every visitor gets 15 full analyses a month with no account. Each result shows every field on screen. Only exports, bigger caps and batch analysis are part of the paid plans."
+      "question": "How fresh are the numbers on the health card?",
+      "answer": "They are the public counts YouTube reported at the moment of your check. Subscriber and view counts update throughout the day, so re-run the check right before you make a decision that depends on the current figure."
     },
     {
-      "question": "What exactly do I paste?",
-      "answer": "Any of three things works: the channel's URL, its @handle, or its channel ID (the string starting with UC). If you only have the channel's display name, open the channel on YouTube and copy the link from the address bar."
+      "question": "Does it work on any YouTube channel?",
+      "answer": "It works on public channels, whether you paste a URL, an @handle or a channel ID. It cannot read private videos, unlisted uploads or any data only the channel owner sees inside their own dashboard."
     },
     {
-      "question": "How accurate is the earnings estimate?",
-      "answer": "Treat it as a range, not a quote. It is calculated from the channel's public views and public RPM ranges, so it shows the realistic order of magnitude. Actual payouts vary with ad deals, viewer countries and the mix of videos."
+      "question": "What happens to the channel I paste in?",
+      "answer": "It is sent to the site's server to fetch that channel's public stats and is used for your request only. It is not kept afterwards, and the tool adds nothing about you to the analysis."
     },
     {
-      "question": "Can it analyze a private or deleted channel?",
-      "answer": "No. The tool reads public channel data, so a private, deleted or terminated channel returns no result. Everything it reports is already visible to anyone on YouTube."
-    },
-    {
-      "question": "Do you store the channels I analyze?",
-      "answer": "The analysis runs without an account and nothing is kept unless you save it yourself. Paid accounts keep only their own watchlist and settings."
+      "question": "Can I check several channels in one session?",
+      "answer": "Each channel is one check against your allowance. If you benchmark a batch of channels regularly, the paid plans exist for exactly that: [see what each plan includes](/pricing/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "SoftwareApplication",
+    "name": "Youtube Channel Analyzer",
+    "applicationCategory": "WebApplication",
+    "operatingSystem": "Web",
+    "url": "https://youtubechannelanalyzer.com/",
+    "offers": [
       {
-        "@type": "SoftwareApplication",
-        "name": "Youtube Channel Analyzer",
-        "url": "https://youtubechannelanalyzer.com/",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web",
-        "description": "Free analyzer that scores any public YouTube channel's health from public stats and estimates its earnings range.",
-        "offers": [
-          {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD",
-            "name": "Free"
-          }
-        ]
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD"
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is the analyzer really free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Every visitor gets 15 full analyses a month with no account."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What exactly do I paste?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The channel's URL, its @handle, or its channel ID."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How accurate is the earnings estimate?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Treat it as a range calculated from public views and public RPM ranges."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can it analyze a private or deleted channel?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The tool reads public channel data only."
-            }
-          }
-        ]
+        "@type": "Offer",
+        "name": "Pro",
+        "price": "9.00",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio",
+        "price": "19.00",
+        "priceCurrency": "USD"
       }
-    ]
+    ],
+    "description": "Paste a YouTube channel URL, handle or ID and get a health card with public stats, growth, upload frequency and an unofficial earnings range."
   }
 }

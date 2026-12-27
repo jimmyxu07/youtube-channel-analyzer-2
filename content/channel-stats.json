@@ -1,8 +1,8 @@
 {
   "title": "YouTube Channel Stats – What the Numbers Mean",
-  "description": "Youtube Channel Analyzer explains every YouTube channel stat: subscribers, views, upload frequency, engagement and earnings. Check any channel free, no sign-up.",
-  "h1": "YouTube channel stats, explained plainly",
-  "heroText": "Every public channel shows a handful of numbers, and each one means something different. This guide walks through the YouTube channel stats that matter, what healthy values look like, and how to read them for any channel you study. Paste a channel link into the free analyzer on our home page and you get the same numbers on one card.",
+  "description": "YouTube channel stats explained: subscribers, average views, engagement rate and upload cadence, and what each one really tells you about a channel.",
+  "h1": "YouTube channel stats: what the numbers mean",
+  "heroText": "Every public YouTube channel shows a handful of numbers, and most people read them wrong. This guide explains what each stat measures, what a healthy value looks like, and how to judge a channel in a few minutes — then check any channel yourself with the free analyzer on the homepage.",
   "ctas": [
     {
       "label": "Analyze a channel free",
@@ -10,233 +10,127 @@
       "primary": true
     },
     {
-      "label": "Estimate its earnings",
-      "href": "/youtube-money-calculator/",
+      "label": "See what the paid plans add",
+      "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "metrics-explained",
-      "title": "What each metric tells you",
-      "body": "A channel's public page reports the counts; the work is knowing which one answers your question. These are the six that carry most of the signal.",
+      "title": "The metrics, explained",
+      "body": "A channel's public page shows a few headline numbers, and an analysis tool turns them into a health data card. Here is what each card measures and where it misleads.",
       "items": [
         {
           "title": "Subscriber count",
-          "body": "How many people chose to see more of this channel. It signals reach, not attention: a large subscriber count with weak views per video means the audience moved on."
+          "body": "The number of people who chose to follow the channel. It is the least useful stat on its own: a large subscriber base built years ago can watch far less today than the count suggests."
         },
         {
-          "title": "Total view count",
-          "body": "Everything the channel has ever earned, summed across uploads. It rewards long track records, so compare it against channel age, not against another channel's raw number."
+          "title": "Total views",
+          "body": "Everything the channel's public uploads have ever watched, added together. Long channels stack up big totals, so a 10-year-old channel and a 1-year-old one are not comparable on this number."
         },
         {
           "title": "Average views per video",
-          "body": "Recent uploads divided by their views. This is the closest public proxy for how many people actually watch now, and the number advertisers and sponsors care about."
+          "body": "Recent uploads divided into their combined views. This is the closest public proxy for how many people a channel actually reaches now, and the first number to compare against the subscriber count."
         },
         {
-          "title": "Upload frequency",
-          "body": "Uploads per week or month. A steady cadence usually tracks with better average views, because both follow from a working production routine."
+          "title": "Upload cadence",
+          "body": "How often new videos appear, measured over recent uploads. A steady weekly or twice-weekly rhythm usually signals a working production process; long gaps make growth harder to read."
         },
         {
           "title": "Engagement rate",
-          "body": "Likes and comments per view. Rates near 2–4% are common on healthy channels; far below that on fresh uploads suggests a passive or bought audience."
+          "body": "Likes and comments divided by views. It shows whether viewers react to the video, not just watch it. Expect it to vary by niche, so compare a channel against similar channels, not a fixed target."
         },
         {
-          "title": "Estimated earnings",
-          "body": "A range, never a fact. Public data cannot see a channel's ad rates, so any earnings figure is an estimate built from view counts and typical rates per thousand views."
+          "title": "Growth trend",
+          "body": "Whether recent uploads reach more people than older ones. Rising average views on a steady cadence is the clearest public sign a channel is growing."
+        },
+        {
+          "title": "Outliers",
+          "body": "One video with many times the channel's usual views. Outliers are worth spotting because they often explain a subscriber spike — a viral hit can make a small channel look established."
+        },
+        {
+          "title": "Similar channels",
+          "body": "Channels in the same size and topic range. They give the fair comparison set for every stat above, which is why the analyzer lists them beside the numbers."
         }
       ]
     },
     {
-      "id": "worked-example",
-      "title": "A worked example",
-      "body": "Take an illustrative mid-sized channel and read its card the way the analyzer does.",
-      "table": {
-        "caption": "Illustrative channel health card",
-        "columns": [
-          "Metric",
-          "Value on the card",
-          "How to read it"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Subscribers",
-              "142,000",
-              "Mid-sized reach; check it against average views before trusting it"
-            ],
-            "status": "working",
-            "recordKey": "example-subs",
-            "observedAt": "2026-12-26"
-          },
-          {
-            "cells": [
-              "Average views per video",
-              "48,000",
-              "Roughly a third of subscribers watch a new upload — a normal ratio"
-            ],
-            "status": "working",
-            "recordKey": "example-avg-views",
-            "observedAt": "2026-12-26"
-          },
-          {
-            "cells": [
-              "Upload frequency",
-              "2 per week",
-              "Steady cadence; supports the view numbers"
-            ],
-            "status": "working",
-            "recordKey": "example-cadence",
-            "observedAt": "2026-12-26"
-          },
-          {
-            "cells": [
-              "Engagement rate",
-              "3.1%",
-              "Inside the common healthy band"
-            ],
-            "status": "working",
-            "recordKey": "example-engagement",
-            "observedAt": "2026-12-26"
-          },
-          {
-            "cells": [
-              "Estimated monthly earnings",
-              "$600–$2,400",
-              "Unofficial range from public RPM bands; not the channel's real income"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "example-earnings",
-            "observedAt": "2026-12-26"
-          }
-        ],
-        "lastCheckedAt": "2026-12-26"
-      }
-    },
-    {
-      "id": "public-data",
-      "title": "Where the numbers come from",
-      "body": "The analyzer reads the same public channel data any visitor sees on YouTube, plus recent uploads, and computes the ratios locally. It never needs your password, and it only reads channels that are public.",
+      "id": "how-to-read",
+      "title": "How to read the numbers together",
+      "body": "Single stats mislead; pairs of stats tell the story. Read them in this order.",
       "steps": [
         {
-          "title": "Paste a link, handle or ID",
-          "body": "Any channel URL works, and a bare handle like @channelname is enough."
+          "title": "Compare average views to subscribers",
+          "body": "If a channel has 500,000 subscribers but its recent videos average 5,000 views, the subscriber count is history, not reach. A healthy channel often reaches a noticeable fraction of its base; the exact share varies by niche."
         },
         {
-          "title": "Get the health card",
-          "body": "Subscribers, views, cadence, outliers, similar channels and an unofficial earnings range on one screen."
+          "title": "Check the cadence before judging growth",
+          "body": "Growth only means something on a steady schedule. Two uploads a month apart tell you little; twenty uploads at a steady weekly rhythm tell you whether reach is rising or falling."
         },
         {
-          "title": "Study the outliers",
-          "body": "One video far above the average usually marks a format or topic worth copying — that is where the next upload idea hides."
+          "title": "Read engagement rate against similar channels",
+          "body": "An engagement rate of a few percent is common and higher is good, but the fair benchmark is channels of the same size and topic. A cooking channel and a gaming channel should not share a target."
+        },
+        {
+          "title": "Look for the outlier before trusting the average",
+          "body": "One viral video can lift an average for months. Scan recent uploads, spot the outlier, and judge the rest of the slate on its own numbers."
+        },
+        {
+          "title": "Estimate earnings last",
+          "body": "Once reach is clear, an unofficial earnings range from typical ad rates per thousand views gives a rough monthly figure. Our [YouTube money calculator](/youtube-money-calculator/) does this with any typed view count. It is an estimate, not the channel's real revenue."
         }
-      ],
-      "table": {
-        "caption": "Where the numbers come from — and what stays untouched",
-        "columns": [
-          "What it touches",
-          "Detail"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Public channel data",
-              "The same numbers any visitor sees on YouTube, plus recent uploads. Ratios are computed locally."
-            ]
-          },
-          {
-            "cells": [
-              "Your password",
-              "Never needed — the analyzer only reads channels that are public."
-            ]
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "research-demand",
-      "title": "Demand is a different question",
-      "body": "Stats tell you how a channel performs; the YouTube research tab inside YouTube Studio tells creators what viewers search for. That tab is private to the signed-in creator, so third-party sites cannot read it — our keyword planning sits outside this site's scope for now. For competitive study, directory sites such as Playboard let you [search and filter millions of channels](https://playboard.co/en/) (read 26 Dec 2026), and tool suites like TubeBuddy bundle research into paid plans starting at $12 a month ([TubeBuddy pricing](https://www.tubebuddy.com/pricing), read 26 Dec 2026)."
+      "id": "try-analyzer",
+      "title": "Read a real data card",
+      "body": "The analyzer on the homepage takes any channel URL, handle or ID and returns a health data card with these stats side by side: subscribers, total views, growth, upload cadence, outliers, similar channels and an unofficial earnings range. Without signing in you can run 2 analyses a day; signing in with Google raises it to 60 a month. For a single number in a hurry, our [subscriber count lookup](/youtube-subscriber-count/) checks one channel fast, and the [step-by-step analysis guide](/how-to-analyze-a-youtube-channel/) walks a full review end to end."
     },
     {
-      "id": "start",
-      "title": "Read a channel now",
-      "body": "You now know what the numbers mean; the card puts them together for any channel in seconds. Paste a link and read the health card free — no sign-up needed."
+      "id": "faq",
+      "title": "Questions about channel stats",
+      "body": "Short answers to the questions this page gets most. Each one links to the page that goes deeper."
     }
   ],
   "faq": [
     {
-      "question": "What is a good average views per video?",
-      "answer": "There is no universal number. A common healthy pattern is average views between 10% and 30% of the subscriber count on recent uploads. Watch the trend, not the absolute figure: rising average views on a flat subscriber count means YouTube is recommending the videos to new viewers."
+      "question": "What are the most important YouTube channel stats?",
+      "answer": "Average views per recent video matters most, because it shows current reach. Read it against the subscriber count, then check upload cadence, growth trend and engagement rate. One number alone never describes a channel — the pairs do."
     },
     {
-      "question": "Can I see another channel's stats from YouTube Studio?",
-      "answer": "No. YouTube Studio shows detailed numbers only for channels you own or have been granted access to. For any other channel, the public counts (subscribers, total views, uploads) are the whole picture, and tools like this one compute ratios from them."
+      "question": "Where does the data come from?",
+      "answer": "From YouTube's public data. The analyzer reads channel statistics and recent uploads through the official [YouTube Data API overview](https://developers.google.com/youtube/v3/getting-started), the same interface Google documents for public channel information."
     },
     {
-      "question": "Are estimated earnings accurate?",
-      "answer": "They are labelled estimates and can be off by a wide margin. Two channels with the same views can earn several times apart because ad rates differ by topic, season and audience country. Treat the range as an order of magnitude, then use our youtube money calculator to test your own view counts."
+      "question": "Why does the subscriber count I see not match exactly?",
+      "answer": "YouTube publicly rounds subscriber counts once a channel grows large, showing figures like 1.2M. Exact counts are not shown publicly at that size, so any tool reports the same rounded figure or a close estimate."
     },
     {
-      "question": "Why does the subscriber count on the channel page look rounded?",
-      "answer": "YouTube rounds displayed counts on the channel page for large channels, and the live counter can lag. The analyzer reports the count as the public data gives it; small daily movements are normal and usually do not change the health reading."
+      "question": "What is a good engagement rate on YouTube?",
+      "answer": "There is no fixed good number: engagement varies widely by topic, audience and video length. A few percent of viewers liking or commenting is a common range, but the only fair benchmark is similar channels of the same size, which the analyzer lists for you."
     },
     {
-      "question": "Do I need an account to check a channel?",
-      "answer": "No. Checking a channel's public stats is free and anonymous. A paid plan only adds saved watchlists, comparisons and exports; the reading itself needs no sign-up."
+      "question": "How can I estimate what a channel earns?",
+      "answer": "Multiply recent average views by typical advertising rates per thousand views, then scale to a month. That is what our [YouTube money calculator](/youtube-money-calculator/) does with typed view counts. It is an unofficial estimate built on public rate ranges."
+    },
+    {
+      "question": "How current are the stats?",
+      "answer": "The analyzer reads YouTube's public data when you run it, so the numbers reflect the moment of the analysis. Subscriber counts update continuously on YouTube's side; view totals and recent uploads update as people watch and as new videos go live."
+    },
+    {
+      "question": "Do I need an account to check channel stats here?",
+      "answer": "No. You can run 2 analyses a day without signing in. If you need more, signing in with Google gives 60 analyses a month free, and the paid plans raise the limit further."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Youtube Channel Analyzer",
-        "applicationCategory": "WebApplication",
-        "operatingSystem": "Web",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is a good average views per video?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "There is no universal number. A common healthy pattern is average views between 10% and 30% of the subscriber count on recent uploads. Watch the trend, not the absolute figure."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I see another channel's stats from YouTube Studio?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. YouTube Studio shows detailed numbers only for channels you own. For any other channel, the public counts are the whole picture."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are estimated earnings accurate?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "They are labelled estimates and can be off by a wide margin, because ad rates differ by topic, season and audience country."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why does the subscriber count on the channel page look rounded?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "YouTube rounds displayed counts for large channels and the live counter can lag; small daily movements are normal."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "Article",
+    "headline": "YouTube channel stats: what the numbers mean",
+    "mainEntityOfPage": "https://youtubechannelanalyzer.com/youtube-channel-stats/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Youtube Channel Analyzer"
+    }
   }
 }
