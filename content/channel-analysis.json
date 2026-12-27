@@ -2,6 +2,7 @@
   "title": "YouTube Channel Analysis – In-Depth, Free | Youtube Channel Analyzer",
   "description": "Read a channel's full health card: subscribers, total views, growth, upload cadence, similar channels and an unofficial earnings range. Free, no sign-up.",
   "h1": "Channel analysis: the full picture of any channel",
+  "heroHint": "Free, no sign-up: paste a channel link, @handle or ID and read the whole card.",
   "heroText": "Paste a channel URL, handle or ID and Youtube Channel Analyzer pulls its public channel data into one health card: subscribers, total view count, recent growth, upload frequency, videos that overperformed, similar channels, and an unofficial earnings range. Nothing to install, no account needed.",
   "ctas": [
     {
@@ -83,6 +84,137 @@
       "id": "start",
       "title": "Run one now",
       "body": "The analyzer sits on the home page, ready for a URL, handle or ID, and [the step-by-step method](/how-to-analyze-a-youtube-channel/) tells you what to do with each card."
+    },
+    {
+      "id": "full-example",
+      "title": "A full example: every step from paste to card",
+      "body": "To analyze a YouTube channel from nothing, here is the whole run for a channel you have never opened: what you paste, what comes back and what to read first. Follow along with any channel — including your own — in another tab.",
+      "items": [
+        {
+          "title": "Paste the link",
+          "body": "Copy any form of the channel's address from YouTube — a /watch URL, a /channel/ ID, a @handle or a custom /c/ address — into the analyzer's box and press Analyze. Every form resolves to the same channel."
+        },
+        {
+          "title": "The card fills in",
+          "body": "Within seconds the health card shows subscribers, total view count, recent growth, upload frequency, the standout videos, similar channels and an unofficial earnings range — one screen instead of pages of public stats."
+        },
+        {
+          "title": "Read it in order",
+          "body": "Start with growth and upload cadence (is it climbing, and can it keep its schedule), then the standout videos (what works for the channel now), then similar channels (a fair comparison set), and only then the earnings range."
+        }
+      ]
+    },
+    {
+      "id": "field-benchmarks",
+      "title": "How to read each field: where the pass line sits",
+      "body": "Each field on the card has a rough pass line. None of them is a rule — the point is a quick honest read of the channel, not a grade.",
+      "items": [
+        {
+          "title": "Growth",
+          "body": "Flat or negative over the recent window is the line to worry about; steady positive movement passes, even when it is small. One viral spike is not growth until the uploads after it hold the new level."
+        },
+        {
+          "title": "Upload frequency",
+          "body": "A cadence the channel actually keeps passes, whether it is weekly or monthly. A schedule that was announced but keeps slipping is the fail."
+        },
+        {
+          "title": "Views per video",
+          "body": "Compare the recent average with the channel's own history, not with another channel's. Holding near its own norm passes; a long slide below it does not."
+        },
+        {
+          "title": "Outliers",
+          "body": "One or two recent videos well above the channel's norm pass — they show what to repeat. A channel whose only wins are years old is coasting."
+        },
+        {
+          "title": "Similar channels",
+          "body": "Useful only when they match the channel in topic and size. If they do not, swap the reference channel (below) and read again."
+        },
+        {
+          "title": "Earnings range",
+          "body": "Read it as a band, never a number. If a deal quotes above the top of the band for this view count, ask what the premium is paying for."
+        }
+      ]
+    },
+    {
+      "id": "cross-tool-check",
+      "title": "When another tool's numbers disagree",
+      "body": "Different tools rarely agree to the digit, and most disagreements have a boring cause. Work down this list before you distrust either number.",
+      "items": [
+        {
+          "title": "Snapshot times",
+          "body": "Subscriber and view counters move all day; two tools sampled an hour apart will differ. Re-run both back to back before comparing."
+        },
+        {
+          "title": "What is being counted",
+          "body": "Lifetime total views, last-28-day views and views per video are different numbers. Check that both tools show the same field before you call the gap an error."
+        },
+        {
+          "title": "Public rounding",
+          "body": "YouTube rounds the counters it shows publicly, so differences under a fraction of a percent are noise, not a defect."
+        },
+        {
+          "title": "Estimates vs measurements",
+          "body": "Growth and earnings are estimates everywhere, and every tool's RPM assumptions differ, so earnings never match across tools. The card labels its range unofficial for exactly this reason."
+        },
+        {
+          "title": "Still stuck",
+          "body": "Paste the same URL here and in the other tool a minute apart. This analyzer reads the channel's public data directly, so a mismatch on the raw fields points at the other tool's cache, not at yours."
+        }
+      ]
+    },
+    {
+      "id": "due-diligence",
+      "title": "The five-minute due-diligence checklist before a deal",
+      "body": "Before a sponsorship, a cross-promotion or any deal that prices a channel, five minutes with the analyzer answers the questions a media kit answers least honestly. Because the youtube channel analysis is free, run the sponsor's channel yourself and check the card against this list.",
+      "items": [
+        {
+          "title": "Size is real",
+          "body": "Subscribers and total view count sit in the range the media kit claims, with no sudden unexplained jump."
+        },
+        {
+          "title": "Growth is current",
+          "body": "The recent window moves up — not just the all-time totals, which can hide a stalled channel."
+        },
+        {
+          "title": "Cadence is kept",
+          "body": "Uploads land as often as promised. A slipping schedule is the first sign that a deal's placements will slip too."
+        },
+        {
+          "title": "Outliers match the pitch",
+          "body": "The videos that overperformed are the kind the sponsor is buying, not one old viral hit in an unrelated format."
+        },
+        {
+          "title": "The comparison set is fair",
+          "body": "The similar channels match in topic and size, so any \"we compare to X\" claim holds up when you paste X's link and read its card."
+        },
+        {
+          "title": "Money quotes inside the band",
+          "body": "What the deal pays sits within the card's unofficial earnings range for this channel — or there is a stated reason for the premium."
+        }
+      ]
+    },
+    {
+      "id": "switch-reference",
+      "title": "When to swap the reference channel",
+      "body": "The similar-channels field is only as good as its reference. Re-run the analysis against a different comparison whenever the card's comp set stops being fair.",
+      "items": [
+        {
+          "title": "Off topic",
+          "body": "The suggested channels share a format rather than a subject. Find a channel in the same niche, paste its link and compare the two cards side by side."
+        },
+        {
+          "title": "Wrong size",
+          "body": "The nearest comps are ten times larger or a tenth the size, so neither cadence nor views-per-video makes a fair benchmark."
+        },
+        {
+          "title": "Stalled comps",
+          "body": "The reference channels themselves have stopped growing, which reads \"normal\" too low for a channel that is still moving."
+        },
+        {
+          "title": "A better comp appears",
+          "body": "You learn the channel a sponsor or collaborator is actually measured against — paste that one and read both cards together."
+        }
+      ]
     }
   ],
   "faq": [
@@ -101,6 +233,18 @@
     {
       "question": "Where does the earnings range come from?",
       "answer": "It applies public RPM ranges to the channel's view count, then labels the result as an unofficial estimate. Real payouts also depend on the creator's own mix of advertisers and formats."
+    },
+    {
+      "question": "How do I analyze a YouTube channel that only shows a handle?",
+      "answer": "Paste the handle with its @, or paste any video from the channel and open the channel from there. The analyzer resolves links, handles and IDs to the same health card."
+    },
+    {
+      "question": "Why does the card disagree with YouTube Studio on my own channel?",
+      "answer": "Studio shows your private analytics, including revenue and retention; the card reads the public counters anyone can see, so it will not match Studio's exact figures. The limits section above lists what an outside analysis cannot see."
+    },
+    {
+      "question": "What should I check first when vetting a sponsor's channel?",
+      "answer": "Growth over the recent window, then upload cadence, then whether the outlier videos match what you are being sold. The five-minute checklist above walks the full order, and the youtube channel analysis is free, so you can run it before the first call."
     }
   ],
   "schema": {

@@ -99,6 +99,125 @@
       "id": "where-to-go-next",
       "title": "Where to go next",
       "body": "You have seen one channel read end to end; the same read works on any public channel, including your own. To run it, [analyze a channel free on the home page](/) — the card follows exactly the order this page read. To go deeper on the numbers behind each section, the [youtube channel stats guide](/youtube-channel-stats/) covers each metric in depth, and the [step-by-step method](/how-to-analyze-a-youtube-channel/) turns this page's reading order into a repeatable routine. When the earnings bracket is the question, the [earnings estimator](/youtube-money-calculator/) gives you the range with your own inputs."
+    },
+    {
+      "id": "complete-example",
+      "title": "A complete example: every step from paste to card",
+      "body": "The walkthrough above summarized a run; here is the same youtube channel analysis as the steps you would press yourself, on a real channel you can edit as you go. Open the [analyzer on the home page](/), paste https://www.youtube.com/@mkbhd — or press its example button, which fills the same handle — and submit. Nothing else is configured: the flow is paste the channel link, get the health card.",
+      "items": [
+        {
+          "title": "Step 1 — paste the channel link",
+          "body": "Copy the channel's URL, @handle or ID from its YouTube page and paste it into the input. All three forms work; a video link is the one form it rejects. The example handle stays editable — replace it with your own channel and every step below still applies to the card you get."
+        },
+        {
+          "title": "Step 2 — submit and wait for the card",
+          "body": "One click starts the run. The card fetches the channel's public page live: subscriber count, lifetime total views, the recent uploads with their dates and view counts, and the channels YouTube itself lists alongside it. A first-time visitor needs no account for the first two analyses a day — the youtube channel analysis free tier covers this example."
+        },
+        {
+          "title": "Step 3 — read the card top to bottom",
+          "body": "Growth first, upload cadence second, outlier videos third, similar channels fourth, the unofficial earnings range last — the same order the reading section above uses. By the last line you have a verdict: is the channel growing, is the rhythm steady, and is the audience still watching."
+        }
+      ]
+    },
+    {
+      "id": "field-benchmarks",
+      "title": "How to read each field: where the passing line sits",
+      "body": "A card is easier to judge with a line to judge against. These are the lines a youtube channel analysis is read by — drawn from what steady mid-size channels tend to show, not from one celebrity case. Read them as ranges: a channel's topic moves its normals, and a news channel uploading daily and a documentary channel uploading monthly can both be healthy.",
+      "items": [
+        {
+          "title": "Growth: flat-to-up is the passing line",
+          "body": "A subscriber base that rises month over month, even slowly, passes. A flat line is survivable if views per video hold; a falling line paired with steady uploads means the audience has stopped arriving — the earliest warning a card can give."
+        },
+        {
+          "title": "Upload cadence: any rhythm, kept",
+          "body": "The line is not a number of uploads; it is the same number every week. One video a week held for six months beats four uploads one month and none the next. On the card, look for cadence that matches the channel's own recent history, not a generic target."
+        },
+        {
+          "title": "Views per video: the channel's own median",
+          "body": "Judge each new upload against the channel's median views per video, not against bigger channels. The line sits where recent videos land near that median; videos stuck at a fraction of it say the audience stopped watching even while subscribing."
+        },
+        {
+          "title": "Outliers: explainable or suspect",
+          "body": "Every channel has outlier videos. The line: you can name why each one spiked — a collaboration, a news cycle, a recommendation push. An unexplained outlier propping up the average is the number a due-diligence read should distrust."
+        },
+        {
+          "title": "Earnings range: a magnitude, never a figure",
+          "body": "The unofficial estimate passes when it answers one question — pocket money or salary — at the right order of magnitude. Any single dollar figure quoted from it as if it were income is a misread of what the bracket claims."
+        }
+      ]
+    },
+    {
+      "id": "cross-tool-check",
+      "title": "When your numbers disagree with another tool",
+      "body": "Two tools analyzing a youtube channel rarely show identical numbers, and the disagreement is usually legible rather than a bug. Before distrusting either card, walk this list — it resolves most mismatches in minutes.",
+      "items": [
+        {
+          "title": "Check the fetch time first",
+          "body": "Every number is live. A card fetched today and a screenshot taken last month can disagree honestly; the fetch-time stamp on each card is the tiebreaker."
+        },
+        {
+          "title": "Check what each tool counts",
+          "body": "Total views here are lifetime views; some tools report only recent uploads. YouTube rounds subscriber counts differently at different sizes. Growth windows differ — a rolling 28 days versus a calendar month moves the number without either read being wrong."
+        },
+        {
+          "title": "Check what the channel itself is doing",
+          "body": "A hidden subscriber count, a renamed handle or a deleted video changes what any tool can read. If one card shows a field and another does not, the channel changed between fetches."
+        },
+        {
+          "title": "When the gap is real, ask which read you need",
+          "body": "Different tools are built for different verdicts. This analysis reads the public page as one health card so any two channels compare on the same format; a tool that optimizes one metric in isolation is fine for that metric, and this card is the verdict."
+        }
+      ]
+    },
+    {
+      "id": "due-diligence-checklist",
+      "title": "The five-minute due-diligence checklist before a collaboration",
+      "body": "Before a sponsorship, a cross-promotion or any deal that prices a channel, five minutes with the analyzer answers the questions a media kit answers least honestly. Run the channel through the [home-page analyzer](/), then check the card against this list.",
+      "items": [
+        {
+          "title": "Growth is not falling",
+          "body": "A flat-or-rising subscriber line is the minimum bar. A channel whose audience stopped arriving charges you for reach that no longer exists."
+        },
+        {
+          "title": "Cadence has not lapsed",
+          "body": "Check when the last upload landed. A channel silent for two months delivers late or not at all; confirm the rhythm on the card before signing."
+        },
+        {
+          "title": "Views sit near the channel's own median",
+          "body": "The screenshots in a pitch deck are cherry-picked. The card's recent videos show whether ordinary uploads pull ordinary numbers."
+        },
+        {
+          "title": "Outliers have names",
+          "body": "Ask what drove each spike. A collaboration or a news moment is fine; an unexplained million-view outlier in an otherwise quiet channel is worth a question before money moves."
+        },
+        {
+          "title": "Similar channels set the tier",
+          "body": "The card's similar-channels section sizes the channel against peers. If its views per video trail every peer listed, its rate should trail the peer rate too — that comparison is your negotiation floor."
+        }
+      ]
+    },
+    {
+      "id": "switching-reference-channels",
+      "title": "When to switch your reference channels",
+      "body": "Most people keep the same handful of reference channels for years, long after those channels stopped being comparable. The reference set is a tool like the analyzer; replace it when it stops answering your actual question. To analyze a youtube channel against a fresh set, re-run the card and rebuild the set from its similar-channels section.",
+      "items": [
+        {
+          "title": "When the size gap grows past about ten times",
+          "body": "A channel ten times your size plays by different rules — different promotion, different audience expectations. Once your channel or your reference outgrows that gap, swap in peers of the new size."
+        },
+        {
+          "title": "When the topic pivots",
+          "body": "A channel that changed niche competes in a new pool. Re-pull similar channels after any pivot and rebuild the reference set from what the card lists now."
+        },
+        {
+          "title": "When the format changes",
+          "body": "Shorts-first channels and longform channels are judged by different cadence and view patterns. If either side switched format, the old comparison quietly stopped meaning anything."
+        },
+        {
+          "title": "Once a quarter, regardless",
+          "body": "Similar channels drift as YouTube reshuffles them. Re-running the card on the same handle every few months keeps the reference set current — and the free daily analyses cover it without a second thought."
+        }
+      ]
     }
   ],
   "faq": [
@@ -109,6 +228,18 @@
     {
       "question": "Why does the card's subscriber count look different from the channel page?",
       "answer": "Both figures move. YouTube rounds and refreshes what it displays, and the analyzer fetches at the moment of your run — which is why every card stamps its fetch time. When two readings disagree by a small margin, the more recent fetch is the one to trust."
+    },
+    {
+      "question": "Is a youtube channel analysis free here?",
+      "answer": "Yes. Your first two analyses a day need no account, and signing in with Google raises the free allowance to 15 analyses a month. Paid plans only raise how many channels you can run and how much history you keep — the card itself is the same read."
+    },
+    {
+      "question": "Can I analyze a youtube channel I don't own?",
+      "answer": "Yes. Every figure comes from the channel's public page, so any public channel works — yours, a competitor's or a potential partner's. No permission, no login and no notification to the owner is involved."
+    },
+    {
+      "question": "How current are the numbers on the card?",
+      "answer": "The card fetches the channel's public page at the moment of your run and stamps the fetch time on every figure. Subscriber counts, view totals and cadence all move as YouTube updates them, so compare two cards by their stamps, not by memory."
     }
   ]
 }

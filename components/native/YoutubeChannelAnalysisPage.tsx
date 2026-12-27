@@ -20,6 +20,7 @@ type PageContent = {
   sections: Section[];
   faq?: { question: string; answer: string }[];
   lastUpdated?: string;
+  heroHint?: string;
 };
 
 // The in-depth analysis page: the real analyzer (the same component the home
@@ -63,6 +64,7 @@ export default function YoutubeChannelAnalysisPage({
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1>{copy.h1}</h1>
+            {copy.heroHint ? <p className="doc-updated">{copy.heroHint}</p> : null}
             {lastUpdatedLabel ? (
               <p className="doc-updated">
                 Last updated{" "}
