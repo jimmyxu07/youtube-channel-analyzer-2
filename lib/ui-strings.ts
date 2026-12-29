@@ -72,6 +72,9 @@ const primary = {
   chPaywallBullet2: "PDF & CSV report card export",
   chPaywallBullet3: "200 analyses a month",
   chPaywallButton: "Get Pro ($9/month)",
+  chUpgradeBenefit: "Free signed-in is 60 analyses a month. Pro is 200 a month for $9.",
+  chUpgradeCta: "Get Pro",
+  chUpgradeSeePricing: "See pricing",
 
   // money-calculator tool
   mcViewsLabel: "Monthly views",
@@ -128,6 +131,8 @@ const primary = {
   pricingResultsZero: "The 7-day analysis counter is live and counts every completed free analysis; none has run in the window yet.",
   pricingCardCtaPro: "Get Pro",
   pricingCardCtaStudio: "Get Studio",
+  pricingCheckoutClosed:
+    "Card checkout is not open yet. It opens as soon as live payments finish registering. Prices stay $9 or $90 for Pro and $19 or $190 for Studio.",
   contactFigureCaption: "Replies are written by one person: notes, not tickets.",
   contactFigureAlt: "A hand writing a note at a desk",
   contactEmailAddress: "hello@youtubechannelanalyzer.com",

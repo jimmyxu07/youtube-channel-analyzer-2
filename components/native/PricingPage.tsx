@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { track } from "@/lib/track";
 import { renderRich } from "./copy";
 import type { NativeRouteProps } from "./registry";
 
@@ -78,11 +79,22 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const copy = content as unknown as PageContent;
   const strings = uiStringsFor(config.language);
   const chrome = config as unknown as ChromeConfig;
-  const [billing, setBilling] = useState<"monthly" | "annual">("monthly");
+  const [billing, setBilling] = useState<"monthly" | "annual">(
+    typeof window === "undefined"
+      ? "monthly"
+      : new URLSearchParams(window.location.search).get("billing") === "annual" ||
+          new URLSearchParams(window.location.search).get("billing") === "yearly"
+        ? "annual"
+        : "monthly"
+  );
   // Real 7-day analysis count from the site's own metered total (never a
   // marketing number); null until the count comes back, hidden on failure.
   const [weekCount, setWeekCount] = useState<number | null>(null);
   useEffect(() => {
+    const fromQuery = new URLSearchParams(window.location.search).get("billing");
+    if (fromQuery === "annual" || fromQuery === "yearly" || fromQuery === "monthly") {
+      setBilling(fromQuery === "monthly" ? "monthly" : "annual");
+    }
     fetch("/api/_site/results-week")
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { count?: number } | null) => {
@@ -92,15 +104,14 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   }, []);
   // Buying is open only while the payment platform's keys and this site's
   // product catalog are both bound: the Worker's /api/pay/status says so.
-  // Null until the answer comes back, so the served HTML always carries the
-  // checkout links; hydration only disables them when buying is not
-  // connected yet (no navigation, no charge can start).
-  const [payReady, setPayReady] = useState<boolean | null>(null);
+  // False until /api/pay/status says keys and products are bound, so the first
+  // paint never offers a buy link that cannot start a charge.
+  const [payReady, setPayReady] = useState(false);
   useEffect(() => {
     fetch("/api/pay/status")
       .then((r) => (r.ok ? r.json() : null))
-      .then((d: { keysBound?: boolean; products?: Record<string, unknown> } | null) => {
-        if (d) setPayReady(Boolean(d.keysBound && Object.keys(d.products ?? {}).length > 0));
+      .then((d: { ready?: boolean } | null) => {
+        if (d) setPayReady(d.ready === true);
       })
       .catch(() => {});
   }, []);
@@ -128,23 +139,23 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             <div className="pricing-head">
               <h2 className="title-md">{plansSec.title}</h2>
               <div className="billing-toggle" role="group" aria-label={strings.pricingBillingLabel}>
-                <button
-                  type="button"
+                <a
                   className={billing === "monthly" ? "billing-btn billing-btn-on" : "billing-btn"}
+                  href="/pricing/?billing=monthly"
                   aria-pressed={billing === "monthly"}
                   onClick={() => setBilling("monthly")}
                 >
                   {strings.pricingMonthly}
-                </button>
-                <button
-                  type="button"
+                </a>
+                <a
                   className={billing === "annual" ? "billing-btn billing-btn-on" : "billing-btn"}
+                  href="/pricing/?billing=annual"
                   aria-pressed={billing === "annual"}
                   onClick={() => setBilling("annual")}
                 >
                   {strings.pricingAnnual}
                   <span className="billing-badge">{strings.pricingAnnualSave}</span>
-                </button>
+                </a>
               </div>
             </div>
             <div className="plan-grid">
@@ -152,7 +163,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 // Each card carries one plans item (what the plan is for) and
                 // one plans-cards item (its billing sentence).
                 const planItem = plansSec.items?.[i];
-                const price = billing === "monthly" ? tier.monthlyPrice : tier.annualPrice;
+                const price = billing === "monthly" ? tier.monthlyPrice : tier.free ? tier.annualPrice : tier.annualTotal;
+                const period = billing === "monthly" ? strings.pricingPerMonth : "/year";
                 return (
                   <article
                     className={tier.featured ? "plan-card featured" : "plan-card"}
@@ -162,16 +174,11 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     <h3>{tier.name}</h3>
                     <p className="price-row">
                       <span className="price">{price}</span>
-                      {!tier.free ? <span className="per">{strings.pricingPerMonth}</span> : null}
+                      {!tier.free ? <span className="per">{period}</span> : null}
                     </p>
                     {/* The recommendation is a caption under the price, never a
                         label above a heading or the number itself. */}
                     {tier.featured ? <p className="plan-note">{strings.pricingRecommended}</p> : null}
-                    {!tier.free && billing === "annual" ? (
-                      <p className="billed-yearly">
-                        {strings.pricingBilledYearly.replace("{amount}", tier.annualTotal)}
-                      </p>
-                    ) : null}
                     {planItem ? (
                       <div className="prose prose-quiet plan-body">{renderRich(planItem.body)}</div>
                     ) : null}
@@ -185,32 +192,26 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                         <a className="btn btn-outline" href="/">
                           {strings.pricingFreeCta}
                         </a>
+                      ) : !payReady ? (
+                        <span className="fine">{strings.pricingCheckoutClosed}</span>
                       ) : (
-                        // Both billing sets stay in the HTML; the toggle only
-                        // switches which one shows. The ladder id (plan=pro-annual)
-                        // charges the yearly product directly.
-                        (["monthly", "annual"] as const).map((period) => {
-                          const planId = period === "annual" ? `${tier.id}-annual` : tier.id;
-                          const disabled = payReady === false;
+                        (() => {
+                          const planId = billing === "annual" ? `${tier.id}-annual` : tier.id;
                           return (
                             <a
-                              key={planId}
-                              className={disabled || !tier.featured ? "btn btn-outline" : "btn btn-primary"}
+                              className={tier.featured ? "btn btn-primary" : "btn btn-outline"}
                               href={`/api/pay/checkout?plan=${planId}`}
                               data-shipsite-checkout
                               data-product={planId}
                               data-shipsite-cta
                               data-shipsite-moment="page"
                               data-shipsite-offer={planId}
-                              data-pay-ready={disabled ? "false" : "true"}
-                              hidden={billing !== period}
-                              aria-disabled={disabled || undefined}
-                              onClick={disabled ? (e) => e.preventDefault() : undefined}
+                              onClick={() => track("checkout", { plan: planId })}
                             >
                               {tier.id === "pro" ? strings.pricingCardCtaPro : strings.pricingCardCtaStudio}
                             </a>
                           );
-                        })
+                        })()
                       )}
                     </p>
                   </article>

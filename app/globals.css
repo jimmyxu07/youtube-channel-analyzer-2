@@ -955,7 +955,7 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 .pricing-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin: 28px 0 18px; }
 
 .billing-toggle { display: inline-flex; border: 1px solid #566059; border-radius: 999px; overflow: hidden; background: var(--surface); }
-.billing-btn { border: 0; background: transparent; padding: 10px 22px; min-height: 44px; font-weight: 600; color: var(--text); cursor: pointer; }
+.billing-btn { border: 0; background: transparent; padding: 10px 22px; min-height: 44px; font-weight: 600; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; text-decoration: none; }
 .billing-btn:hover { color: var(--accent); }
 .billing-btn-on { background: var(--accent); color: var(--on-accent); }
 .billing-btn-on:hover { color: var(--on-accent); }

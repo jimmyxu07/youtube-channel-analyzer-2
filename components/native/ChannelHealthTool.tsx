@@ -20,6 +20,27 @@ const ALLOWANCE_KEY = "channel-analyzer-allowance";
 
 // The result's own download: the card as CSV, built here so nothing leaves
 // the visitor's device. Fields with a comma, quote or newline are quoted.
+function UpgradeCard({ payLive, strings }: { payLive: boolean; strings: UiStrings }) {
+  const href = payLive ? "/api/pay/checkout?plan=pro" : "/pricing/";
+  return (
+    <section className="offer-card" data-upgrade-card="pro" aria-labelledby="upgrade-card-title">
+      <p id="upgrade-card-title">{strings.chUpgradeBenefit}</p>
+      <a
+        className="btn btn-primary"
+        href={href}
+        {...(payLive
+          ? { "data-shipsite-checkout": "", "data-product": "pro", rel: "nofollow" }
+          : {})}
+        onClick={() => {
+          if (payLive) track("checkout", { plan: "pro" });
+        }}
+      >
+        {payLive ? strings.chUpgradeCta : strings.chUpgradeSeePricing}
+      </a>
+    </section>
+  );
+}
+
 function csvField(value: string | number | null | undefined): string {
   const s = value == null ? "" : String(value);
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
@@ -79,6 +100,9 @@ export default function ChannelHealthTool({
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const [payLive, setPayLive] = useState(false);
+  // One upgrade card after a successful analysis (and again at the quota wall
+  // or when the visitor downloads or copies the card).
+  const [upgradeOn, setUpgradeOn] = useState(false);
   const paywallShownFor = useRef<HealthCard | null>(null);
   const paywallRef = useRef<HTMLDivElement | null>(null);
 
@@ -90,8 +114,8 @@ export default function ChannelHealthTool({
     let live = true;
     fetch("/api/pay/status")
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { keysBound?: boolean; products?: Record<string, unknown> } | null) => {
-        if (live && data?.keysBound && Object.keys(data.products ?? {}).length > 0) setPayLive(true);
+      .then((data: { ready?: boolean } | null) => {
+        if (live && data?.ready === true) setPayLive(true);
       })
       .catch(() => {});
     return () => {
@@ -102,10 +126,11 @@ export default function ChannelHealthTool({
   // One paywall_shown per result: the first time the offer shows for a given
   // card; a fresh result reports again.
   useEffect(() => {
-    if (!card || !payLive || paywallShownFor.current === card) return;
+    if (!card || paywallShownFor.current === card) return;
     paywallShownFor.current = card;
+    setUpgradeOn(true);
     track("paywall_shown", { moment: "export", offer_id: "pro" });
-  }, [card, payLive]);
+  }, [card]);
 
   // On a phone the card alone is taller than the viewport, so the offer under
   // it starts off-screen. Bring it into view with the minimal scroll
@@ -252,6 +277,7 @@ export default function ChannelHealthTool({
       if (res.ok && data?.ok && data.card) {
         stopProgress();
         setCard(data.card);
+        setUpgradeOn(true);
         track("task_complete", { tool: "channel-analyzer", attempt_id: attempt.id });
         setState("success");
         return;
@@ -264,13 +290,15 @@ export default function ChannelHealthTool({
         setBlocker("login_required");
         saveInputForSignIn();
         setQuota({ title: strings.chQuotaTitle, detail: strings.chQuotaDetail, planLine: null });
+        setUpgradeOn(true);
       } else if (code === "quota_exceeded" || code === "quota_exhausted") {
         setBlocker("quota_exhausted");
         setQuota({
           title: strings.chQuotaTitle,
           detail: data?.error?.detail ?? strings.chQuotaDetail,
-          planLine: strings.chSeePlans,
+          planLine: null,
         });
+        setUpgradeOn(true);
       } else if (code === "api_key_missing") {
         setBlocker("api_key_missing");
         setStatus({ kind: "error", text: strings.chApiKeyMissing });
@@ -421,6 +449,7 @@ export default function ChannelHealthTool({
                   className="quiet-link"
                   data-shipsite-copy="card"
                   onClick={() => {
+                    setUpgradeOn(true);
                     navigator.clipboard
                       ?.writeText(cardText(card))
                       .then(() => {
@@ -438,7 +467,10 @@ export default function ChannelHealthTool({
                   data-shipsite-export="csv"
                   href={`data:text/csv;charset=utf-8,${encodeURIComponent(cardCsv(card))}`}
                   download={`channel-analyzer-${(card.channelId || "channel").replace(/[^A-Za-z0-9_-]+/g, "").slice(0, 40)}.csv`}
-                  onClick={() => track("export", { format: "csv", tool: "channel-analyzer" })}
+                  onClick={() => {
+                    setUpgradeOn(true);
+                    track("export", { format: "csv", tool: "channel-analyzer" });
+                  }}
                 >
                   {strings.chDownloadLabel}
                 </a>
@@ -459,32 +491,7 @@ export default function ChannelHealthTool({
           />
         ) : null}
 
-        {card && payLive ? (
-          // The export-moment offer beside the free CSV download, which stays
-          // complete. At most one paid CTA at the result: this card is it.
-          <div
-            ref={paywallRef}
-            onClickCapture={(event) => {
-              if ((event.target as HTMLElement).closest("[data-shipsite-cta]")) {
-                track("cta_click", { moment: "export", offer_id: "pro" });
-              }
-            }}
-          >
-            <OfferCard
-              moment="export"
-              offer={{
-                id: "pro",
-                tierId: "pro",
-                button: strings.chPaywallButton,
-                terms: null,
-                href: "/api/pay/checkout?plan=pro",
-              }}
-              title={strings.chPaywallTitle}
-              bullets={[strings.chPaywallBullet1, strings.chPaywallBullet2, strings.chPaywallBullet3]}
-              workaround={strings.chOfferWorkaround}
-            />
-          </div>
-        ) : null}
+        {upgradeOn || quota ? <UpgradeCard payLive={payLive} strings={strings} /> : null}
       </div>
     </section>
   );
