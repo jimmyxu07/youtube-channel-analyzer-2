@@ -31,6 +31,21 @@
       ]
     },
     {
+      "id": "where",
+      "title": "Where to find YouTube Analytics",
+      "body": "Sign in to YouTube, click your profile picture at the top right, and select \"YouTube Studio\" from the menu. Open the \"Analytics\" tab in the left menu: that is YouTube Analytics. From there, use Advanced mode for the full reports. You can also go straight there — studio.youtube.com opens YouTube Analytics directly, with no extra clicks."
+    },
+    {
+      "id": "example",
+      "title": "A worked example: reading one real dashboard",
+      "body": "Read a dashboard in the order the numbers feed decisions: reach first, then attention, then traffic sources. Start with reach. As an illustration only — not figures from any real channel — say a video shows 50,000 impressions and a 3% click-through rate. The impressions say YouTube is offering the video; the rate says how often viewers accept, and that pair feeds the decision to test a new thumbnail or title. Move to attention. Say average view duration is 3:40 on a 10-minute video and the retention curve falls steeply in the first 30 seconds before flattening. That shape points at the opening, and it feeds the decision to restate the video's payoff in its first seconds on the next upload. Finish with traffic sources. Say 60% of views arrive through browse and suggested while search is flat: if the video dips next week, that is the first place the explanation lives, and it feeds the decision about what to change before uploading again. The order matters because each stage filters the next — reach decides whether attention has anything to work on, and attention decides whether traffic sources can compound a video. Every number above is an illustrative example of how to read the dashboard, not a claim about any real channel."
+    },
+    {
+      "id": "troubleshoot",
+      "title": "When the numbers look wrong",
+      "body": "Before you treat a number as a real signal, run these checks. Fresh uploads: analytics can lag 24-48 hours on recent videos, so a day-old video's sparse figures are not yet a verdict. Made-for-kids content: some metrics are filtered or limited for it, so comparing it against ordinary uploads misleads. Low-traffic videos: with few impressions the data is sparse by nature, so read the trend rather than any single value. Time ranges: compare like-for-like periods before concluding a drop is real — a month against a month, a week against a week, and across the same days of the week."
+    },
+    {
       "id": "attention",
       "title": "Attention: watch time and retention",
       "body": "Watch time is total minutes viewed; retention is how much of each video people actually watch before leaving.",
@@ -80,6 +95,10 @@
     {
       "question": "Which number should a small channel watch first?",
       "answer": "Retention. Small channels get few impressions, so click-through data is thin, but retention works at any scale and it is the signal YouTube weighs when deciding to show a video to more people."
+    },
+    {
+      "question": "Where do I find YouTube Analytics?",
+      "answer": "Sign in to YouTube, click your profile picture at the top right, and select \"YouTube Studio\" from the menu. Open the \"Analytics\" tab in the left menu, and use Advanced mode there for the full reports. studio.youtube.com takes you straight to YouTube Analytics."
     }
   ],
   "schema": {

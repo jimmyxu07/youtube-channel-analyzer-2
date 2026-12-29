@@ -1,6 +1,6 @@
 {
-  "title": "YouTube Subscriber Count – Check Any Channel's Subscribers",
-  "description": "Paste a channel URL or handle to see its subscriber count, total views and growth. The first 2 checks a day are free, no account needed.",
+  "title": "YouTube Subscriber Count – Exact Number, Free",
+  "description": "Paste a channel link and get the exact subscriber count behind YouTube's rounded display. Free, no sign-up, with the time of the fetch shown.",
   "h1": "Check any channel's subscriber count",
   "heroText": "Paste a channel URL, a channel handle or a channel ID, and the tool returns the subscriber count the channel reports publicly, its total views and how its views have moved recently. Your first 2 checks a day are free, no account needed.",
   "ctas": [
@@ -53,24 +53,20 @@
   ],
   "faq": [
     {
-      "question": "Is the subscriber count live?",
-      "answer": "It is the current public figure YouTube's data carries at the moment you run the check, not a snapshot from weeks ago. Counts move continuously as people subscribe and unsubscribe, so two checks hours apart can differ slightly."
+      "question": "Why does my YouTube Studio show a different subscriber number than the public count?",
+      "answer": "Studio shows the owner a more immediate view of the channel's own figures, while the public count is the rounded, delayed number every outsider sees. The analyzer reports the public figure, because that is the number collaborators and viewers see — checking it against Studio is exactly the kind of self-check the count is useful for."
     },
     {
-      "question": "Why does the number differ from the channel page?",
-      "answer": "YouTube rounds displayed counts on the public page, for example 1.2M. The data feed behind this tool carries the full figure, so small differences against the rounded display are expected and correct."
+      "question": "Is it allowed to check another channel's subscriber count?",
+      "answer": "Yes. Subscriber counts are public channel data, and YouTube provides them through its official API for exactly this kind of use. The tool only reads what YouTube itself publishes, with the source and fetch time shown."
     },
     {
-      "question": "How often do subscriber counts update?",
-      "answer": "There is no fixed public schedule. Counts refresh as YouTube processes new subscribe and unsubscribe events, usually within a day. Treat any exact figure as a point-in-time reading, not a constant."
+      "question": "Do I need the channel ID or just the link?",
+      "answer": "Just the link or handle from the channel page — paste it as you copied it and the tool resolves it to the channel. No ID lookup, no setup."
     },
     {
-      "question": "Can I see a private channel's subscribers?",
-      "answer": "No. A channel that hides its subscriber count exposes no such figure in public data, and no honest tool can show one. This tool reports only what the channel itself publishes."
-    },
-    {
-      "question": "Do subscribers decide what a channel earns?",
-      "answer": "Not directly. Earnings follow views, watch time and the rates advertisers pay for the channel's topics. Estimate that side separately with our money calculator."
+      "question": "What is the difference between a subscriber count and YouTube stats?",
+      "answer": "A subscriber count is one public number. YouTube stats also cover total views, recent growth and how often the channel uploads. Paste the same link in the checker on this page for the exact count, then open the [YouTube channel stats](/youtube-channel-stats/) page for the wider public picture."
     }
   ],
   "schema": {
