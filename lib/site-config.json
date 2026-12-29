@@ -216,8 +216,8 @@
     {
       "path": "/youtube-subscriber-count/",
       "contentKey": "subscriber-count",
-      "title": "YouTube Subscriber Count – Check Any Channel's Subscribers",
-      "description": "Paste a channel URL or handle to see its subscriber count, total views and growth. The first 2 checks a day are free, no account needed.",
+      "title": "YouTube Subscriber Count – Exact Number, Free",
+      "description": "Paste a channel link and get the exact subscriber count behind YouTube's rounded display. Free, no sign-up, with the time of the fetch shown.",
       "index": true,
       "canonical": "/youtube-subscriber-count/",
       "navLabel": "Subscribers",
