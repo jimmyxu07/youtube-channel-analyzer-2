@@ -50,6 +50,11 @@
       }
     },
     {
+      "id": "direct-answer",
+      "title": "What does a YouTube channel analyzer do?",
+      "body": "It takes a public channel's URL or handle, fetches that channel's official public data through the YouTube Data API, and returns subscribers, growth, upload frequency, average views, outliers, similar channels and an unofficial earnings range in one card — exactly what the tool on this page does. Take a well-known public channel such as MKBHD: paste @MKBHD above and the tool builds that card live from his channel's public data, so every number comes from your own check rather than from this page. For the same card worked end to end on a real channel, the [youtube channel analysis](/youtube-channel-analysis/) page walks one through."
+    },
+    {
       "id": "how-it-works",
       "title": "How to analyze a channel here",
       "body": "Four steps, and the check usually takes seconds.",
