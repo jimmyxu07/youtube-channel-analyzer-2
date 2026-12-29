@@ -133,7 +133,7 @@ export default function YoutubeChannelStatsPage({
 
       {/* FAQ */}
       {copy.faq?.length ? (
-        <section className="section-tight" id="faq">
+        <section className="section-tight" id="questions">
           <div className="container">
             <h2 className="title-md">{strings.faqTitle}</h2>
             <div className="faq">

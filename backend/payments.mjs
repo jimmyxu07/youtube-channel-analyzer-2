@@ -309,10 +309,8 @@ export async function handlePayPortal(request, env, ctx) {
 // What the pricing page reads to decide whether a checkout control belongs on
 // the page at all: no keys or products bound, no checkout control.
 export function handlePayStatus(env) {
-  const ready = paymentReady(env);
   return json({
     ok: true,
-    ready: ready.ready,
     keysBound: Boolean(env.WAFFO_STORE_ID && merchantId(env) && privateKeyPem(env)),
     mode: mode(env) === "live" ? "live" : "test",
     project: env.SHIPSITE_PROJECT_ID,

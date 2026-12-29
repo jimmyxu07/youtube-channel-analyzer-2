@@ -114,8 +114,8 @@ export default function ChannelHealthTool({
     let live = true;
     fetch("/api/pay/status")
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { ready?: boolean } | null) => {
-        if (live && data?.ready === true) setPayLive(true);
+      .then((data: { keysBound?: boolean; products?: Record<string, string> } | null) => {
+        if (live && data?.keysBound && Object.keys(data.products ?? {}).length > 0) setPayLive(true);
       })
       .catch(() => {});
     return () => {

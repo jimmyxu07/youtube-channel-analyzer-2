@@ -110,8 +110,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   useEffect(() => {
     fetch("/api/pay/status")
       .then((r) => (r.ok ? r.json() : null))
-      .then((d: { ready?: boolean } | null) => {
-        if (d) setPayReady(d.ready === true);
+      .then((d: { keysBound?: boolean; products?: Record<string, string> } | null) => {
+        if (d) setPayReady(Boolean(d.keysBound && Object.keys(d.products ?? {}).length > 0));
       })
       .catch(() => {});
   }, []);
