@@ -1,0 +1,122 @@
+{
+  "title": "Live YouTube Subscriber Count – Real-Time Numbers",
+  "description": "See a channel's live subscriber count updating in place. Paste any YouTube URL, handle or ID and watch the real-time number, free, with public data only.",
+  "h1": "Live YouTube Subscriber Count",
+  "heroText": "Paste a channel's URL, handle or ID and the live YouTube subscriber count on this page updates in place while you watch, so you can catch a milestone as it happens. It reads public data only, needs no sign-in, and you can check 2 channels a day free.",
+  "ctas": [
+    {
+      "label": "Open the full channel analyzer",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "counter",
+      "title": "Watch the count",
+      "body": "The counter sits above this text. Give it a channel and it shows the subscriber number, refreshing in place so the figure moves as the channel grows. Use it for a milestone you are tracking live, or to settle whether a channel passed the mark someone quoted."
+    },
+    {
+      "id": "data-source",
+      "title": "Where the number comes from",
+      "body": "One claim: the counter reads the channel's public statistics from YouTube's official Data API, fetched through this site's server, and refreshes the display while the page is open. It shows the same public figure the platform itself publishes; it does not estimate, model or extrapolate a private number. Every analysis sends the channel you enter to the site's server to fetch that public data. Because the source is the official API, the count here matches what any tool reading the same endpoint sees, and [the API's own documentation](https://developers.google.com/youtube/v3/determine_quota_cost) explains how requests to that endpoint are metered."
+    },
+    {
+      "id": "why-the-count-changes",
+      "title": "Why the number moves",
+      "body": "A subscriber count is not a steady figure. Three things make it drift, and knowing them helps you read channel growth honestly.",
+      "items": [
+        {
+          "title": "Daily joining and leaving",
+          "body": "Subscribers come and go every hour, so a channel near a milestone can sit just under it for days before clearing it."
+        },
+        {
+          "title": "YouTube's rounding",
+          "body": "The public-facing number on a channel page rounds to a short form, while the API figure is exact, so this page often shows digits the channel page hides."
+        },
+        {
+          "title": "Purges and cleanup",
+          "body": "When YouTube removes accounts, a channel's count can drop. A drop is not always a scandal; check the channel's growth over weeks before judging."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Go past the headline number",
+      "body": "A subscriber count is one line of a channel's story. Check the [live count](/live-subscriber-count/) above, then read the channel's [full public statistics](/youtube-channel-stats/) or estimate what it earns with the [money calculator](/youtube-money-calculator/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How current is the live subscriber count?",
+      "answer": "The counter fetches the channel's public statistics through the site's server and refreshes the display while the page is open. It shows the exact public figure from YouTube's official API, not a rounded or cached approximation, and the number you see is the number the endpoint returns at that moment."
+    },
+    {
+      "question": "Why does it differ from the number on the channel page?",
+      "answer": "A channel page shows a rounded public figure; the API returns the exact count. If the channel page says 1.2M and this page shows 1,204,318, both are right. Use the exact figure when a milestone is close and the rounding hides the gap."
+    },
+    {
+      "question": "Can I check any channel?",
+      "answer": "Yes. Paste the channel's URL, its @handle, or its channel ID and the counter finds it. The channel needs no sign-in or permission, because the data is public."
+    },
+    {
+      "question": "Is it free, and what if I hit the limit?",
+      "answer": "Checking a channel is free: 2 analyses a day without an account. Sign in with Google for 60 a month, or see the pricing page for Pro at $9 a month with 200 analyses."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Live YouTube Subscriber Count",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "url": "https://youtubechannelanalyzer.com/live-subscriber-count/",
+        "description": "Show a YouTube channel's live subscriber count, updating in place, identified from a pasted URL, handle or ID.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How current is the live subscriber count?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The counter fetches the channel's public statistics through the site's server and refreshes the display while the page is open. It shows the exact public figure from YouTube's official API, not a rounded or cached approximation, and the number you see is the number the endpoint returns at that moment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does it differ from the number on the channel page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A channel page shows a rounded public figure; the API returns the exact count. If the channel page says 1.2M and this page shows 1,204,318, both are right. Use the exact figure when a milestone is close and the rounding hides the gap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I check any channel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paste the channel's URL, its @handle, or its channel ID and the counter finds it. The channel needs no sign-in or permission, because the data is public."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it free, and what if I hit the limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Checking a channel is free: 2 analyses a day without an account. Sign in with Google for 60 a month, or see the pricing page for Pro at $9 a month with 200 analyses."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

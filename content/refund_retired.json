@@ -1,0 +1,35 @@
+{
+  "title": "Page removed – see Terms and Pricing",
+  "description": "The refund page was removed. Refund and cancellation rules now live in the Terms of Service, and plan prices on the pricing page.",
+  "h1": "Page removed – see Terms and Pricing",
+  "heroText": "This page was removed. The refund rules for paid plans are in the Terms of Service, and what each plan costs is on the pricing page.",
+  "ctas": [
+    {
+      "label": "Read the refund terms",
+      "href": "/terms/",
+      "primary": true
+    },
+    {
+      "label": "See plan prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "where-refund-rules-live",
+      "title": "Where refund rules live",
+      "body": "The [terms of service](/terms/) carry the refund conditions, how to request one and what happens when the terms are broken. The [pricing page](/pricing/) lists the Free, Pro and Studio plans and what each analysis allowance is. Questions about a charge go through the [contact page](/contact/) message form."
+    },
+    {
+      "id": "billing-questions",
+      "title": "Billing questions",
+      "body": "If a charge looks wrong, include the date of the charge, the plan name and the email used at checkout when you write. The site runs on plans billed monthly or yearly; nothing is billed outside checkout."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Page removed – see Terms and Pricing"
+  }
+}

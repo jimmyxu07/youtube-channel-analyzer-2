@@ -1,128 +1,127 @@
 {
-  "title": "Youtube Channel Analyzer – Analyze Any Channel Free",
-  "description": "Paste any channel URL or handle and get a free health card: subscribers, growth, upload frequency and an unofficial earnings range. No account needed to start.",
-  "h1": "Youtube Channel Analyzer",
-  "heroText": "Paste a channel URL, @handle or ID into the tool above. Youtube Channel Analyzer reads the channel's public numbers and returns a health card with subscribers, growth, upload frequency and an unofficial earnings range. Your first 2 checks a day need no account.",
+  "title": "Youtube Channel Analyzer – Free YouTube Channel Stats Tool",
+  "description": "Paste a channel URL, handle or ID to get subscriber count, growth, similar channels and an unofficial earnings range. Free to start, no sign-up needed.",
+  "h1": "Free YouTube Channel Analyzer",
+  "heroText": "Paste any YouTube channel URL, @handle or channel ID and get a health card in seconds: subscriber count, total views, growth, upload cadence, similar channels and an unofficial earnings range. Your first look costs nothing — 2 analyses a day free without an account, or sign in with Google for 60 a month.",
   "ctas": [
     {
-      "label": "Estimate a channel's earnings",
-      "href": "/youtube-money-calculator/",
-      "primary": false
+      "label": "Analyze a channel",
+      "href": "/",
+      "primary": true
     },
     {
-      "label": "See plans and allowances",
-      "href": "/pricing/",
+      "label": "Get keyword suggestions",
+      "href": "/keyword-tool-youtube/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "tool-support",
-      "title": "What the health card tells you",
-      "body": "One check returns the whole picture of a public channel, from its official public data fetched through the YouTube Data API. Your input goes to the site's server for the request and is not kept afterwards. Want the same read worked on a real channel? The [youtube channel analysis](/youtube-channel-analysis/) page walks one card end to end.",
-      "items": [
-        {
-          "title": "The core numbers",
-          "body": "Subscribers, total views and average views per recent upload, so you can see reach and consistency at a glance."
-        },
-        {
-          "title": "Growth and cadence",
-          "body": "Recent growth and upload frequency, so you can tell an active channel from a stalled one without scrolling its feed."
-        },
-        {
-          "title": "Outliers and similar channels",
-          "body": "Uploads that over- or under-perform the channel's norm, plus comparable channels to benchmark against."
-        },
-        {
-          "title": "An earnings range",
-          "body": "An unofficial monthly and yearly earnings range, always labelled as an estimate and shown beside the public CPM range behind it."
-        },
-        {
-          "title": "Four allowance states",
-          "body": "2 checks a day without signing in; sign in with Google for 60 a month on the free plan; Pro adds 200 a month; Studio adds 1,000."
-        }
-      ],
-      "image": {
-        "src": "/images/analytics-review-laptop.png",
-        "alt": "A person reviewing channel numbers on a laptop",
-        "credit": "Thirdman via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/a-person-using-silver-laptop-5961125/"
-      }
-    },
-    {
-      "id": "direct-answer",
-      "title": "What does a YouTube channel analyzer do?",
-      "body": "It takes a public channel's URL or handle, fetches that channel's official public data through the YouTube Data API, and returns subscribers, growth, upload frequency, average views, outliers, similar channels and an unofficial earnings range in one card — exactly what the tool on this page does. Take a well-known public channel such as MKBHD: paste @MKBHD above and the tool builds that card live from his channel's public data, so every number comes from your own check rather than from this page. For the same card worked end to end on a real channel, the [youtube channel analysis](/youtube-channel-analysis/) page walks one through."
-    },
-    {
       "id": "how-it-works",
-      "title": "How to analyze a channel here",
-      "body": "Four steps, and the check usually takes seconds.",
+      "title": "How it works",
+      "body": "Three steps, one screen, no setup. The card is ready in a few seconds.",
       "steps": [
         {
           "title": "Paste the channel",
-          "body": "A video URL, an @handle or a channel ID all work. The tool finds the channel from whichever you give it."
+          "body": "Copy a channel URL, @handle or 24-character channel ID from the channel page or any of its videos and drop it into the box."
         },
         {
-          "title": "The server reads public stats",
-          "body": "It fetches the channel's public numbers and its recent uploads from YouTube's official public data."
+          "title": "The tool reads the public record",
+          "body": "It pulls the channel's public stats and its most recent uploads, and identifies the right channel even when you paste a video link instead of the channel page."
         },
         {
           "title": "Read the health card",
-          "body": "Subscribers, growth, upload frequency, average views, outliers and similar channels appear on one card."
-        },
-        {
-          "title": "Check the earnings range",
-          "body": "A labelled unofficial estimate of monthly and yearly earnings, so you know what the numbers are and are not."
+          "body": "One card answers the questions you came with: subscriber count, total views, growth, upload cadence, outlier videos, similar channels and the estimated earnings range."
         }
       ]
+    },
+    {
+      "id": "data-sources",
+      "title": "Data sources",
+      "body": "Youtube Channel Analyzer reads only what YouTube shows publicly. Numbers come from the official [YouTube Data API](https://developers.google.com/youtube/v3/) and every card notes when the figures were pulled.",
+      "items": [
+        {
+          "title": "Channel statistics",
+          "body": "Subscriber count, total views, video count and upload dates, exactly as the channel reports them publicly."
+        },
+        {
+          "title": "Growth and cadence",
+          "body": "Recent upload dates show how steadily the channel publishes, and view counts against each channel's own average flag outlier videos."
+        },
+        {
+          "title": "Earnings range",
+          "body": "An unofficial estimate built from public RPM ranges for the channel's niche. YouTube does not publish creator payouts, so it is a range, not a figure. For a single estimate from typed view counts, use the [money calculator](/youtube-money-calculator/)."
+        },
+        {
+          "title": "Where it runs",
+          "body": "Each analysis sends your input to the site's server, which returns the card. Need more depth? The [channel statistics page](/youtube-channel-stats/) lists every public number in one place."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Run an analysis now",
+      "body": "Paste a channel and see its card."
     }
   ],
   "faq": [
     {
-      "question": "How fresh are the numbers on the health card?",
-      "answer": "They are the public counts YouTube reported at the moment of your check. Subscriber and view counts update throughout the day, so re-run the check right before you make a decision that depends on the current figure."
+      "question": "How accurate is the earnings range?",
+      "answer": "It is an unofficial estimate from public RPM ranges, which vary widely by niche, language and how ads are sold on the videos. Treat the low and high ends as a rough band, not a payout figure, and never quote it as the channel's income."
     },
     {
-      "question": "Does it work on any YouTube channel?",
-      "answer": "It works on public channels, whether you paste a URL, an @handle or a channel ID. It cannot read private videos, unlisted uploads or any data only the channel owner sees inside their own dashboard."
+      "question": "Why does the subscriber count differ from the channel page?",
+      "answer": "YouTube rounds public subscriber counts, and channels can gain or lose subscribers between refreshes. The card shows the count the API returned at the moment of your analysis, so small differences from what you saw earlier are normal."
     },
     {
-      "question": "What happens to the channel I paste in?",
-      "answer": "It is sent to the site's server to fetch that channel's public stats and is used for your request only. It is not kept afterwards, and the tool adds nothing about you to the analysis."
+      "question": "Can I watch a subscriber count change in real time?",
+      "answer": "The analyzer gives a snapshot at the moment you run it. To follow the number as it moves, use the [live subscriber count](/live-subscriber-count/) page, which updates in place."
     },
     {
-      "question": "Can I check several channels in one session?",
-      "answer": "Each channel is one check against your allowance. If you benchmark a batch of channels regularly, the paid plans exist for exactly that: [see what each plan includes](/pricing/)."
+      "question": "What happens to the channel link I paste?",
+      "answer": "It is sent to the server so the analysis can run, and it is not kept after the request unless you save the result yourself."
+    },
+    {
+      "question": "What else does the site do?",
+      "answer": "The same public data powers a free [keyword tool](/keyword-tool-youtube/) that suggests topic ideas from real video titles and tags, with no volume numbers."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Youtube Channel Analyzer",
-    "applicationCategory": "WebApplication",
-    "operatingSystem": "Web",
-    "url": "https://youtubechannelanalyzer.com/",
-    "offers": [
+    "@graph": [
       {
-        "@type": "Offer",
-        "name": "Free",
-        "price": "0",
-        "priceCurrency": "USD"
+        "@type": "SoftwareApplication",
+        "name": "Youtube Channel Analyzer",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "description": "Free YouTube channel stats tool: paste a channel URL, handle or ID for subscriber count, growth, similar channels and an unofficial earnings range.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
       },
       {
-        "@type": "Offer",
-        "name": "Pro",
-        "price": "9.00",
-        "priceCurrency": "USD"
-      },
-      {
-        "@type": "Offer",
-        "name": "Studio",
-        "price": "19.00",
-        "priceCurrency": "USD"
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How accurate is the earnings range?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is an unofficial estimate from public RPM ranges, which vary widely by niche, language and how ads are sold on the videos. Treat the low and high ends as a rough band, not a payout figure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I watch a subscriber count change in real time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The analyzer gives a snapshot at the moment you run it. To follow the number as it moves, use the live subscriber count page, which updates in place."
+            }
+          }
+        ]
       }
-    ],
-    "description": "Paste a YouTube channel URL, handle or ID and get a health card with public stats, growth, upload frequency and an unofficial earnings range."
+    ]
   }
 }

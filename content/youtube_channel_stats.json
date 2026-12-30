@@ -1,0 +1,195 @@
+{
+  "title": "YouTube Channel Stats – Full Public Statistics",
+  "description": "Paste a channel URL, handle or ID and get subscriber count, total views, growth, upload cadence, similar channels and an estimated earnings range. Free to use.",
+  "h1": "YouTube Channel Stats for any channel",
+  "heroText": "Paste any channel's URL, @handle or ID and Youtube Channel Analyzer pulls its full public statistics into one health card: subscriber count, total views, growth, upload cadence, outliers, similar channels and an unofficial estimated earnings range. It runs free with no account.",
+  "ctas": [
+    {
+      "label": "See the Pro plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "analyzer",
+      "title": "Run it here",
+      "body": "This page is set up for full YouTube channel stats, not a quick subscriber glance. The box above already targets it: one input, one card, everything the public data holds about the channel. You get 2 analyses a day without signing in; once they are used, signing in with Google gives you 60 analyses a month, and [the homepage analyzer](/) works the same way.",
+      "steps": [
+        {
+          "title": "Find the channel",
+          "body": "Open the channel on YouTube and copy its address, its @handle or the ID in the URL. Any of the three identifies the channel."
+        },
+        {
+          "title": "Paste it above",
+          "body": "Paste what you copied into the input on this page and start the analysis. The tool finds the channel and reads its public statistics at that moment."
+        },
+        {
+          "title": "Read the health card",
+          "body": "Subscribers, total views, growth, upload cadence, outliers, similar channels and an estimated earnings range appear together in one card you can compare across channels."
+        }
+      ]
+    },
+    {
+      "id": "what-you-get",
+      "title": "What the health card shows",
+      "body": "Every field comes from the channel's public YouTube data, read at the moment you run the analysis. The card is the same for a channel you own and one you are vetting, so the numbers compare fairly.",
+      "items": [
+        {
+          "title": "Subscriber count",
+          "body": "The current public count, plus total lifetime views across all uploads."
+        },
+        {
+          "title": "Channel growth",
+          "body": "How subscribers and views have moved recently, so a plateau or a spike is visible at a glance."
+        },
+        {
+          "title": "Upload cadence",
+          "body": "The average gap between uploads, the number most collaborators care about before they commit."
+        },
+        {
+          "title": "Outliers",
+          "body": "Uploads that performed far above or below the channel's usual views, which show where the audience actually is."
+        },
+        {
+          "title": "Similar channels",
+          "body": "Channels the public data links to this one, ready for benchmarking, and the [money calculator](/youtube-money-calculator/) takes their view counts for an earnings check."
+        },
+        {
+          "title": "Estimated earnings range",
+          "body": "An unofficial monthly and yearly range from public RPM ranges. It is a labelled estimate, not a figure YouTube confirms."
+        }
+      ]
+    },
+    {
+      "id": "data-source",
+      "title": "Where the numbers come from",
+      "body": "The tool reads what YouTube makes public through its [official data API documentation](https://developers.google.com/youtube/v3/determine_quota_cost): profile counts, upload lists and per-video figures. Each analysis sends the channel input to the site's server, which fetches the data and builds the card. Nothing about the channel is edited, modelled or filled in, and numbers refresh only when you run a new analysis.",
+      "items": [
+        {
+          "title": "Public data only",
+          "body": "Private metrics visible only inside a creator's own dashboard are not part of the card, because no public source carries them."
+        },
+        {
+          "title": "Earnings are estimates",
+          "body": "The earnings range applies public RPM ranges to the channel's views. RPM varies by niche, audience country and season, so treat the range as a bracket, not a quote."
+        }
+      ]
+    },
+    {
+      "id": "how-to-read",
+      "title": "Reading the card well",
+      "body": "Three comparisons make the card useful in under a minute, whether you are auditing your own channel or checking someone else's.",
+      "items": [
+        {
+          "title": "Cadence against growth",
+          "body": "A channel that uploads steadily but has not grown in months is plateaued; one that uploads rarely but grew sharply may be scaling. The card shows both so you can tell which."
+        },
+        {
+          "title": "Views against subscribers",
+          "body": "Views well above the subscriber count usually mean a video reached beyond the channel's own audience, often through search or a suggested placement."
+        },
+        {
+          "title": "Engagement in context",
+          "body": "Likes and comments per view say more than raw totals: a channel with 20,000 views and heavy comments often converts viewers better than a bigger channel with passive ones."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Check a channel now",
+      "body": "The analyzer is on this page, free with no account. Paste a URL, handle or ID and read the card."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where do I find my channel ID?",
+      "answer": "Open your channel on YouTube and look at the address bar: the part that starts with UC is the channel ID. You can paste the whole URL instead; the tool reads the ID from it. A @handle or a plain channel URL works the same way."
+    },
+    {
+      "question": "Can I see a video's tags?",
+      "answer": "The analyzer works at channel level, so it does not list a single video's video tags. For keywords and tags, the [keyword tool](/keyword-tool-youtube/) suggests terms from titles and tags of videos the public data returns for a seed topic. It shows suggestions only, no volume numbers."
+    },
+    {
+      "question": "Why is my estimated earnings range different from another site's?",
+      "answer": "Every estimator picks its own RPM ranges. This tool applies public RPM ranges to the channel's view counts and prints the result as an unofficial bracket, so the range is honest about how wide RPM can be. Treat big gaps between sites as a sign the figure is an estimate, not a fact."
+    },
+    {
+      "question": "What counts as one analysis?",
+      "answer": "Each channel lookup is one analysis, and the numbers are read fresh each time, so checking the same channel again tomorrow is a new analysis. Without an account you get 2 a day; a free signed-in account gives 60 a month."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Youtube Channel Analyzer",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "url": "https://youtubechannelanalyzer.com/youtube-channel-stats/",
+        "description": "Free YouTube channel stats tool: subscribers, views, growth, cadence, similar channels and an estimated earnings range from public data.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "2 analyses a day without an account"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.00",
+            "priceCurrency": "USD",
+            "description": "200 analyses a month, billed monthly"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19.00",
+            "priceCurrency": "USD",
+            "description": "1000 analyses a month, billed monthly"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where do I find my channel ID?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open your channel on YouTube and look at the address bar: the part that starts with UC is the channel ID. You can paste the whole URL instead; the tool reads the ID from it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I see a video's tags?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The analyzer works at channel level. For keywords and tags, the keyword tool suggests terms from titles and tags of videos the public data returns for a seed topic, with no volume numbers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is my estimated earnings range different from another site's?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every estimator picks its own RPM ranges. This tool applies public RPM ranges to view counts and prints an unofficial bracket, so gaps between sites are expected."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What counts as one analysis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each channel lookup is one analysis, read fresh each time. Without an account you get 2 a day; a free signed-in account gives 60 a month."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

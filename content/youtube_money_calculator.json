@@ -1,0 +1,136 @@
+{
+  "title": "YouTube Money Calculator – Estimate Channel Earnings",
+  "description": "Estimate what a YouTube channel earns each month and year from its view counts. Free YouTube money calculator with public RPM ranges, shown as an unofficial estimate.",
+  "h1": "YouTube Money Calculator",
+  "heroText": "Paste nothing, sign in to nothing: type a channel's view counts and the calculator returns an estimated monthly and yearly earnings range, built from RPM ranges creators publicly report. Every figure is a labelled unofficial estimate, not a payment YouTube made. You can run 2 analyses a day free, no account needed.",
+  "ctas": [
+    {
+      "label": "Open the full channel analyzer",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "calculator",
+      "title": "Run the estimate",
+      "body": "The calculator sits above this text. Enter monthly view counts for the channel you are checking and read the money calculator's result: an estimated earnings range per month and per year, so you can compare channels before you commit to a niche or a collaboration."
+    },
+    {
+      "id": "methodology",
+      "title": "How the estimate is built",
+      "body": "One claim: the calculator turns view counts into an earnings range by applying RPM ranges, so the number it shows is an estimate band, never a single guaranteed figure.",
+      "steps": [
+        {
+          "title": "Enter the view counts",
+          "body": "Type the channel's monthly views, and yearly views if you have them. The tool works from the numbers you give it; it does not guess a channel's traffic."
+        },
+        {
+          "title": "Apply RPM ranges",
+          "body": "RPM is the revenue a channel earns per 1,000 views after YouTube's share. The calculator applies ranges drawn from what creators publicly report, and narrows them by the context you pick, such as the channel's niche."
+        },
+        {
+          "title": "Read the range",
+          "body": "You get a monthly and a yearly range, each labelled as an unofficial estimate. Treat the top of the range as a best case and the bottom as a slow month, not as a promise."
+        }
+      ]
+    },
+    {
+      "id": "what-changes-the-estimate",
+      "title": "What moves the number",
+      "body": "Two channels with identical views can earn very different amounts. The estimate shifts with the two factors below.",
+      "items": [
+        {
+          "title": "Niche",
+          "body": "Finance, software and business topics command higher ad rates than gaming or entertainment, so the same views can mean several times more revenue."
+        },
+        {
+          "title": "Audience country",
+          "body": "Views from countries where advertisers pay more raise the estimate. A channel whose audience is spread across many countries sits between the two extremes."
+        },
+        {
+          "title": "Formats and monetization",
+          "body": "Memberships, sponsorships and product sales sit outside ad RPM entirely, so channels with strong non-ad income can earn well above the range the estimate shows."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Check a channel properly",
+      "body": "Estimates come later; first a channel needs videos people click. The site's [keyword suggestions tool](/keyword-tool-youtube/) pulls title ideas from public YouTube data for your seed topic, with no volume numbers attached. For the subscriber, view and upload numbers behind an estimate, run the [full channel analyzer](/) or read a channel's [complete public statistics](/youtube-channel-stats/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where do the earnings figures come from?",
+      "answer": "From RPM ranges: the revenue per 1,000 views that creators publicly report for different niches and audiences. The calculator applies those ranges to the view counts you enter. Because real RPMs vary channel by channel, the result is a range labelled as an unofficial estimate, never an exact figure."
+    },
+    {
+      "question": "Can this tell me exactly what a channel earns?",
+      "answer": "No, and no public tool can. Ad revenue depends on private data such as each video's advertiser rates and the channel's non-ad income. The estimate is a realistic band for comparing channels, useful for vetting a collaboration or sizing up a niche."
+    },
+    {
+      "question": "What happens when I run out of free uses?",
+      "answer": "Without signing in you get 2 analyses a day. Sign in with Google for 60 analyses a month free. Beyond that, Pro costs $9 a month for 200 analyses a month; the pricing page shows every plan."
+    },
+    {
+      "question": "Do I need the channel's permission?",
+      "answer": "No. The calculator works from view counts you type in, and the rest of the site analyzes publicly available channel data. Nothing here requires a channel owner's sign-in or approval."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "YouTube Money Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "url": "https://youtubechannelanalyzer.com/youtube-money-calculator/",
+        "description": "Estimate a YouTube channel's monthly and yearly earnings from view counts, using public RPM ranges, shown as an unofficial estimate.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where do the earnings figures come from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "From RPM ranges: the revenue per 1,000 views that creators publicly report for different niches and audiences. The calculator applies those ranges to the view counts you enter. Because real RPMs vary channel by channel, the result is a range labelled as an unofficial estimate, never an exact figure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can this tell me exactly what a channel earns?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, and no public tool can. Ad revenue depends on private data such as each video's advertiser rates and the channel's non-ad income. The estimate is a realistic band for comparing channels, useful for vetting a collaboration or sizing up a niche."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I run out of free uses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Without signing in you get 2 analyses a day. Sign in with Google for 60 analyses a month free. Beyond that, Pro costs $9 a month for 200 analyses a month; the pricing page shows every plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need the channel's permission?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The calculator works from view counts you type in, and the rest of the site analyzes publicly available channel data. Nothing here requires a channel owner's sign-in or approval."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

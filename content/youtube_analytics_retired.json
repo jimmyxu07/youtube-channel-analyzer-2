@@ -1,0 +1,30 @@
+{
+  "title": "Page removed – Youtube Channel Analyzer",
+  "description": "This page was removed. The channel statistics it covered now live on the channel stats page of Youtube Channel Analyzer.",
+  "h1": "Page removed – Youtube Channel Analyzer",
+  "heroText": "This page no longer exists on Youtube Channel Analyzer. Everything it described is now on one page: the channel stats page.",
+  "ctas": [
+    {
+      "label": "Open the channel stats page",
+      "href": "/youtube-channel-stats/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "where-the-content-went",
+      "title": "Where the content went",
+      "body": "The channel statistics this page carried — subscribers, total views, upload cadence, similar channels — are part of the main tool now. Paste a channel URL, handle or ID on the home page and the health card shows them together."
+    },
+    {
+      "id": "start-here",
+      "title": "Start here",
+      "body": "The [free channel analyzer](/) identifies a channel from a pasted URL, handle or ID and returns a health card. The [full public channel statistics page](/youtube-channel-stats/) lists what a channel exposes publicly, including the channel ID lookup behind every result."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Page removed – Youtube Channel Analyzer"
+  }
+}

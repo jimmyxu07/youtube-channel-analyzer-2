@@ -1,0 +1,54 @@
+{
+  "title": "Page removed – Youtube Channel Analyzer",
+  "description": "This guide page was removed. Youtube Channel Analyzer itself runs the analysis: paste a channel and read the health card.",
+  "h1": "Page removed – Youtube Channel Analyzer",
+  "heroText": "This guide was folded into the tool. Youtube Channel Analyzer runs the steps itself: paste a channel URL, handle or ID, and it returns subscribers, growth, upload cadence and an earnings range in one card.",
+  "ctas": [
+    {
+      "label": "Analyze a channel now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-tool-does-for-you",
+      "title": "What the tool does for you",
+      "body": "The old guide told you to check subscriber count, growth, engagement rate and upload cadence by hand. The analyzer reads the same public YouTube data and does it in one pass.",
+      "items": [
+        {
+          "title": "Growth and cadence",
+          "body": "It compares the channel's recent uploads and shows how fast subscribers and views grew, and how regularly new videos appear."
+        },
+        {
+          "title": "Engagement rate",
+          "body": "It compares likes and comments against views, so you can see whether an audience actually reacts, not just watches."
+        },
+        {
+          "title": "Similar channels",
+          "body": "It lists similar channels for context, useful when you benchmark your own channel or vet a collaborator."
+        },
+        {
+          "title": "Earnings range",
+          "body": "It shows an unofficial earnings range built from public RPM ranges and the channel's view counts, labelled as an estimate."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Limits",
+      "body": "Each visitor gets 2 analyses a day without an account, 60 a month after signing in free with Google. Paid plans add more, on the pricing page. All figures come from public YouTube data; the tool reads nothing private.",
+      "items": [
+        {
+          "title": "What to check next",
+          "body": "The [channel stats page](/youtube-channel-stats/) lists every public figure the tool reads, and the [live subscriber count page](/live-subscriber-count/) shows a channel's count updating in place."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Page removed – Youtube Channel Analyzer"
+  }
+}

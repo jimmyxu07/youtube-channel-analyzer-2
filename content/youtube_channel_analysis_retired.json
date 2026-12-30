@@ -1,0 +1,25 @@
+{
+  "title": "Page removed – Youtube Channel Analyzer",
+  "description": "This page was merged into the homepage analyzer. Paste a channel URL, handle or ID there for a full health card with public statistics.",
+  "h1": "Page removed – use Youtube Channel Analyzer",
+  "heroText": "The analysis content that used to sit at this address now lives on the homepage, where the working analyzer sits on the first screen and runs free with no account.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "moved",
+      "title": "Where the analysis went",
+      "body": "Open [Youtube Channel Analyzer](/) and paste any channel's URL, handle or ID. You get the same health card: subscribers, total views, growth, upload cadence, outliers, similar channels and an unofficial estimated earnings range."
+    },
+    {
+      "id": "what-to-do",
+      "title": "If you wanted something narrower",
+      "body": "For a single number updating live, use [the live subscriber count](/live-subscriber-count/). For the full public statistics of one channel, use [channel stats](/youtube-channel-stats/). Both are free with the same analyzer behind them."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Page removed – Youtube Channel Analyzer",
+    "url": "https://youtubechannelanalyzer.com/youtube-channel-analysis/"
+  }
+}

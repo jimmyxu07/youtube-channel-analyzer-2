@@ -1,59 +1,54 @@
 {
   "title": "Privacy Policy – Youtube Channel Analyzer",
-  "description": "How Youtube Channel Analyzer handles your data: what we collect, where analyses run, how long we keep results, and how to request deletion.",
-  "h1": "Privacy policy",
-  "heroText": "Youtube Channel Analyzer is an independent site run by its owner. This page says what we collect when you analyze a channel and what we do with it.",
-  "ctas": [
-    {
-      "label": "Request deletion",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "description": "How Youtube Channel Analyzer handles the channel inputs you send, the account details from Google sign-in, and payments. Written plainly.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy covers Youtube Channel Analyzer. It explains what the site collects, why, and how to have it deleted.",
+  "ctas": [],
   "sections": [
     {
       "id": "what-we-collect",
-      "title": "What we collect",
-      "body": "When you run an analysis, we process the channel URL, handle or ID you entered and the public channel data returned for it. If you sign in with Google, we store your Google account email so your monthly allowance can be recognised. We do not collect anything from your device, and we never ask for your YouTube password.",
+      "title": "What the site collects",
+      "body": "Each analysis sends the channel input you paste to the site's server, which fetches public YouTube data and builds your result. The site keeps the input and a minimal server log for running and counting the service. Nothing stays on your device as a requirement of use.",
       "items": [
         {
-          "title": "Analysis inputs and results",
-          "body": "The channel identifier you paste and the resulting data card, kept so repeated analyses of the same channel stay accurate and so we can debug a wrong result."
+          "title": "Channel inputs",
+          "body": "The URL, handle or ID you paste, kept only to run the analysis and enforce the allowance."
         },
         {
-          "title": "Account email",
-          "body": "Only if you sign in with Google. It identifies your free monthly allowance and any paid plan. We receive no YouTube data about you as a viewer."
+          "title": "Account details",
+          "body": "If you sign in with Google, the site stores your Google account email to recognise your allowance. Your YouTube password is never seen by the site."
         },
         {
-          "title": "Payment details",
-          "body": "Paid plans are billed by card through Waffo, the site's payment processor. We never see or store your card details; Waffo holds them."
+          "title": "Payments",
+          "body": "Paid plans check out through Waffo. Card details go to the payment provider; the site does not store them."
         }
       ]
     },
     {
-      "id": "where-it-runs",
-      "title": "Where it runs and how long we keep it",
-      "body": "Every analysis sends your input to the site's server, which calls YouTube's public data interface and returns the result to your browser. We keep analysis records only as long as needed to run the service and debug problems, and we keep account records while your account or plan is active. We do not sell your data or share it with advertisers."
-    },
-    {
-      "id": "your-choices",
-      "title": "Your choices",
-      "body": "You can request deletion of your account email and analysis records through the message form on the [contact page](/contact/); include the email you signed in with. Questions about this policy go to the same form. The [terms of service page](/terms/) covers refunds and acceptable use."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (the channel identifier entered and whether it succeeded), never a file's content or name."
+      "id": "how-it-is-used",
+      "title": "How the data is used",
+      "body": "Collected data runs the tool: fetching the public data behind your card, counting your analyses against your plan, and keeping the service working. The site does not sell your data and does not use your inputs for advertising.",
+      "items": [
+        {
+          "title": "Deletion requests",
+          "body": "Write through the contact form and ask for deletion of your account data. Requests are processed and confirmed by email reply."
+        },
+        {
+          "title": "Questions",
+          "body": "Anything about this policy goes through the [contact page](/contact/), which reaches the site's owner directly."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Privacy Policy – Youtube Channel Analyzer",
-    "mainEntityOfPage": "https://youtubechannelanalyzer.com/privacy/",
+    "url": "https://youtubechannelanalyzer.com/privacy/",
     "publisher": {
       "@type": "Organization",
-      "name": "Youtube Channel Analyzer"
+      "name": "Youtube Channel Analyzer",
+      "url": "https://youtubechannelanalyzer.com/"
     }
   }
 }

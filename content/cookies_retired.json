@@ -1,0 +1,30 @@
+{
+  "title": "Page removed – see Privacy Policy",
+  "description": "The cookies page was removed. Cookie and data use is now described in the Privacy Policy.",
+  "h1": "Page removed – see Privacy Policy",
+  "heroText": "This page was removed. Cookie use is now covered in one place, the Privacy Policy.",
+  "ctas": [
+    {
+      "label": "Read the Privacy Policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "where-cookie-details-live",
+      "title": "Where cookie details live",
+      "body": "The [Privacy Policy](/privacy/) describes what the site stores, what it sends to its server when you run an analysis, and how to ask for deletion. Requests about your data go through the [contact page](/contact/) message form."
+    },
+    {
+      "id": "what-this-site-stores",
+      "title": "What this site stores",
+      "body": "Youtube Channel Analyzer is an independent tool run by its owner, not affiliated with Google or YouTube. Analyses send the pasted channel URL, handle or ID to the site's server to fetch public YouTube data. Deleting a channel's input or your account details is a request you can send from the contact page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Page removed – see Privacy Policy"
+  }
+}

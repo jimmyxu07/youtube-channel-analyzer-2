@@ -1,0 +1,25 @@
+{
+  "title": "Page removed – Live YouTube Subscriber Count",
+  "description": "This page was merged into the live subscriber count tool. Open the tool to watch any channel's subscriber count update in place.",
+  "h1": "Live YouTube Subscriber Count has moved",
+  "heroText": "The page that used to live at this address has been folded into the live subscriber count tool, which shows the same numbers and updates them in place as the count moves.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "moved",
+      "title": "Where the content went",
+      "body": "Everything this page covered now lives on one page with the working tool on it. Open [the live subscriber count tool](/live-subscriber-count/) to watch a count update in real time, or use [channel stats](/youtube-channel-stats/) for the full card with growth, cadence and an estimated earnings range."
+    },
+    {
+      "id": "update-your-links",
+      "title": "If you linked here",
+      "body": "Point your links at /live-subscriber-count/ instead. Nothing else changed: the tool identifies a channel from a pasted URL, handle or ID just as before."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Page removed – Live YouTube Subscriber Count",
+    "url": "https://youtubechannelanalyzer.com/youtube-subscriber-count/"
+  }
+}

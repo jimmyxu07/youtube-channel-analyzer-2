@@ -1,51 +1,65 @@
 {
   "title": "Terms of Service – Youtube Channel Analyzer",
-  "description": "The terms that govern your use of Youtube Channel Analyzer: allowances, payments, acceptable use, violations and disclaimers.",
+  "description": "The rules for using Youtube Channel Analyzer: accounts, paid plans, cancellation and refunds, acceptable use, and what the estimates are and are not.",
   "h1": "Terms of Service",
-  "heroText": "These terms govern your use of Youtube Channel Analyzer. By using the site you accept them.",
-  "ctas": [
-    {
-      "label": "Back to the tool",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "These terms cover Youtube Channel Analyzer. By using the site you accept them.",
+  "ctas": [],
   "sections": [
     {
       "id": "the-service",
-      "title": "The service",
-      "body": "Youtube Channel Analyzer is an independent site run by its owner. It reads publicly available YouTube data and returns a health card for a channel you identify, plus an unofficial earnings estimate built from public rate ranges. This site is not affiliated with, endorsed by or connected to YouTube or Google."
+      "title": "What the service is",
+      "body": "Youtube Channel Analyzer is an independent tool run by its owner, not affiliated with Google or YouTube. It reads public YouTube data and reports it, including an unofficial estimated earnings range. Figures can be wrong or out of date; they are estimates and statistics, not statements from YouTube.",
+      "items": [
+        {
+          "title": "No affiliation",
+          "body": "The site is not endorsed by, sponsored by or connected to Google or YouTube. YouTube is a trademark of Google LLC and is named here only to describe what the tool reads."
+        },
+        {
+          "title": "Estimates",
+          "body": "Earnings figures are unofficial brackets from public RPM ranges. Never treat them as financial or tax advice."
+        }
+      ]
     },
     {
-      "id": "allowances",
-      "title": "Accounts and allowances",
-      "body": "You may run 2 analyses a day without an account. Signing in with Google raises this to 60 analyses a month, free. Paid plans raise the monthly ceiling further, as stated on the pricing page. Allowances are per person; automated or shared abuse of them is a violation of these terms."
-    },
-    {
-      "id": "payments",
-      "title": "Payments and cancellation",
-      "body": "Paid plans are billed in US dollars, monthly or yearly, and cancel anytime; access continues to the end of the paid period. Refund conditions and the process for requesting one are stated on our [refunds and cancellation](/refund/) page."
+      "id": "accounts-and-billing",
+      "title": "Accounts, plans and refunds",
+      "body": "The tool works without an account up to 2 analyses a day. Signing in with Google raises that to 60 analyses a month free. Paid plans add monthly analysis capacity and are described, with prices, on the [pricing page](/pricing/).",
+      "items": [
+        {
+          "title": "Cancelling",
+          "body": "Paid plans renew automatically. Cancel anytime; the next charge stops, and your plan runs to the end of the period you paid for."
+        },
+        {
+          "title": "Refunds",
+          "body": "Charges made in error are refunded in full when reported through the [contact page](/contact/). Normal cancellations are not refunded for the remainder of a period already started, because the analyses stay available to you until it ends."
+        },
+        {
+          "title": "Abuse of accounts",
+          "body": "Do not share one account to pool allowances, or circumvent the limits with multiple sign-ups. Accounts used this way can be suspended."
+        }
+      ]
     },
     {
       "id": "acceptable-use",
-      "title": "Acceptable use and violations",
-      "body": "You may not use the service to harass or defame anyone, to misrepresent affiliation with YouTube or any creator, to scrape or resell the service, or to circumvent allowances. If you break these terms, we may limit or close your access. We may also report use that appears unlawful to the relevant authorities."
-    },
-    {
-      "id": "disclaimers",
-      "title": "Disclaimers",
-      "body": "The service is provided as is. Public figures come from YouTube's published data and can change at any time. Earnings ranges are labelled estimates and are not statements about any channel's real income."
-    },
-    {
-      "id": "changes-and-contact",
-      "title": "Changes and contact",
-      "body": "We may update these terms; the current version always lives on this page. Questions or reports of misuse go through the message form on our [contact page](/contact/). See also our [privacy policy](/privacy/) and [cookie policy](/cookies/)."
+      "title": "Acceptable use",
+      "body": "Use the tool for checking public channels. Do not use it to harass creators, to build spam at scale, to attack the service, or for any unlawful purpose. Automated bulk scraping of the site is not permitted. Breaking these rules can end your access, and serious violations are reported where the law requires it.",
+      "items": [
+        {
+          "title": "Public data only",
+          "body": "The tool exposes only what YouTube makes public. Do not use its output to claim private knowledge about a person or channel."
+        },
+        {
+          "title": "Reporting problems",
+          "body": "Found a wrong result, a bug or misuse of the site? Report it through the contact form so it can be checked and fixed."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Terms of Service",
+    "headline": "Terms of Service – Youtube Channel Analyzer",
+    "url": "https://youtubechannelanalyzer.com/terms/",
     "publisher": {
       "@type": "Organization",
       "name": "Youtube Channel Analyzer",

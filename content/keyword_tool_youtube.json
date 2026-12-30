@@ -1,0 +1,114 @@
+{
+  "title": "YouTube Keyword Tool – Free Suggestions, No Volume Numbers",
+  "description": "Get YouTube keyword suggestions for any seed topic from public data: autocomplete ideas plus real video titles and tags. No search volume numbers, free to use.",
+  "h1": "YouTube Keyword Tool",
+  "heroText": "Type a seed topic and get keyword suggestions built from what YouTube itself shows: autocomplete ideas and the titles and tags of real related videos. It is a youtube keyword tool free of volume guesses — you see the words viewers actually see, nothing estimated.",
+  "ctas": [
+    {
+      "label": "Get keyword suggestions",
+      "href": "/keyword-tool-youtube/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "suggestion-tool",
+      "title": "The suggestion tool",
+      "body": "This keyword tool youtube creators use for planning reads two public sources and returns both, so one search gives you the words people type and the words that already rank.",
+      "items": [
+        {
+          "title": "Autocomplete suggestions",
+          "body": "YouTube's own search suggestions for your seed topic, the same list a viewer sees while typing. These are the phrases viewers actually search for."
+        },
+        {
+          "title": "Titles and tags from related videos",
+          "body": "The titles and video tags of real public videos that match your topic, as a pattern reference for your own titles and tags."
+        },
+        {
+          "title": "A worked example",
+          "body": "Search a seed like \"home workout\" and you get suggestion phrases around it plus the titles and tags of videos already covering that topic, side by side."
+        }
+      ]
+    },
+    {
+      "id": "how-to-find-keywords",
+      "title": "How to find keywords",
+      "body": "A short method you can repeat for every video. Run one seed per video idea and you will have a title draft before the tab closes.",
+      "steps": [
+        {
+          "title": "Start with one seed phrase",
+          "body": "Write the topic the way a viewer would say it — \"beginner guitar lessons\", not \"guitar pedagogy\". One seed per search keeps the suggestion list clean."
+        },
+        {
+          "title": "Read the suggestions as demand",
+          "body": "Each autocomplete phrase is a question or angle viewers already type. Longer phrases are more specific, which usually means an easier video to rank for and a clearer promise to make in the title."
+        },
+        {
+          "title": "Mine the titles and tags",
+          "body": "Look at the related videos' titles and video tags. Words that repeat across several videos are the vocabulary the topic actually uses; borrow the pattern, not the exact title."
+        },
+        {
+          "title": "Draft the title before you film",
+          "body": "Pick one suggestion phrase as the video's promise, check it against the top titles you found, and write the title while the research is fresh. Then run your next seed or take the idea straight to the [analyzer](/) to check the channels already ranking."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "Limitations",
+      "body": "Said plainly: this tool shows no search volume numbers, because no public YouTube source provides them. Suggestions come from public YouTube data only — autocomplete and public video titles and tags — so they reflect what YouTube surfaces, not a private index, and they change as YouTube changes them. Treat every phrase as a starting point to test, not a guaranteed winner."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why are there no search volume numbers?",
+      "answer": "Search volume comes from private clickstream panels that estimate behaviour YouTube does not publish. This tool sticks to what YouTube itself shows publicly, so it gives no volume estimates instead of numbers it cannot stand behind."
+    },
+    {
+      "question": "How is this different from paid keyword tools?",
+      "answer": "Paid tools sell volume and difficulty estimates from their own data panels. This one shows the raw public signals — autocomplete phrases and the titles and tags of ranking videos — and leaves the estimating to you. The [money calculator](/youtube-money-calculator/) works the same honest way from typed view counts."
+    },
+    {
+      "question": "Do the tags come from real videos?",
+      "answer": "Yes. They are the tags of public videos related to your seed topic, shown as a pattern reference for your own tagging — a guide to vocabulary, not a list to copy wholesale."
+    },
+    {
+      "question": "Is it free to use?",
+      "answer": "Yes. Type a seed topic and get suggestions with no account — this youtube keywords tool costs nothing to run — and pair it with the analyzer's free daily analyses when you want the channels behind those keywords."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Youtube Channel Analyzer – Keyword Tool",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "description": "Free YouTube keyword suggestions from public data: autocomplete ideas plus real video titles and tags, with no search volume numbers.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "Article",
+        "headline": "YouTube Keyword Tool – free suggestions, no volume numbers"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why are there no search volume numbers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Search volume comes from private clickstream panels that estimate behaviour YouTube does not publish. This tool sticks to what YouTube itself shows publicly, so it gives no volume estimates."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
