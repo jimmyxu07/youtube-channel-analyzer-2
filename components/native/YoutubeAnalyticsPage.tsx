@@ -1,16 +1,18 @@
 import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
+import ChannelHealthTool from "./ChannelHealthTool";
+import SampleHealthCard from "./SampleHealthCard";
 import type { NativeRouteProps } from "./registry";
 import { renderRich } from "./copy";
 
 type Cta = { label: string; href: string; primary?: boolean };
-type Step = { title: string; body: string };
 type Section = {
   id: string;
   title: string;
   body: string;
   items?: { title: string; body: string }[];
-  steps?: Step[];
+  steps?: { title: string; body: string }[];
+  table?: { caption: string; columns: string[]; rows: { cells: string[] }[]; lastCheckedAt?: string };
 };
 type PageContent = {
   h1: string;
@@ -18,47 +20,64 @@ type PageContent = {
   ctas?: Cta[];
   sections: Section[];
   faq?: { question: string; answer: string }[];
-  lastUpdated?: string;
 };
 
-// The Studio analytics guide: where the reports live (steps), the numbers
-// that change decisions as a term/definition readout, what stays private,
-// then the action into the public checker. A guide, not a tool page: the
-// analyzer is linked by name, not carried again. Sections render in the
-// content file's own order, each read from the container's shared edge, so
-// a Studio reorder moves the page with it.
-export default function YoutubeAnalyticsPage({
-  content,
-  config,
-}: NativeRouteProps) {
+// The free analytics variant: the analyzer leads ("Analyze a channel"), the
+// lede under it carries the free-look framing. The card's contents are the
+// first prose section, set beside the sample health card so the variant's
+// own output is the proof; the free-use limits and the when-to-use section
+// follow as reading; the page closes back at the paste box.
+export default function YoutubeAnalyticsPage({ content, config }: NativeRouteProps) {
   const copy = content as unknown as PageContent;
   const strings = uiStringsFor(config.language);
   const chrome = config as unknown as ChromeConfig;
-
   const ctas = copy.ctas ?? [];
-  const primaryCta = ctas.find((c) => c.primary) ?? ctas[0];
-  const lastUpdatedLabel = copy.lastUpdated
-    ? new Intl.DateTimeFormat("en-GB", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        timeZone: "UTC",
-      }).format(new Date(`${copy.lastUpdated}T00:00:00Z`))
-    : null;
+
+  const sections = copy.sections.map((section) => {
+    if (section.id === "what-the-report-covers") {
+      return (
+        <section className="section" id={section.id} key={section.id}>
+          <div className="container prose-lead has-aside">
+            <h2 className="title-md">{section.title}</h2>
+            <div className="prose-col">
+              <div className="prose">{renderRich(section.body)}</div>
+              {section.items?.length ? (
+                <ul className="fact-list">
+                  {section.items.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong>
+                      <p>{renderRich(item.body)}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+            <div className="section-aside">
+              <SampleHealthCard strings={strings} />
+            </div>
+          </div>
+        </section>
+      );
+    }
+    return (
+      <section className="section-tight" id={section.id} key={section.id}>
+        <div className="container prose-lead">
+          <h2 className="title-md">{section.title}</h2>
+          <div className="prose">{renderRich(section.body)}</div>
+        </div>
+      </section>
+    );
+  });
 
   return (
     <SiteChrome config={chrome}>
-      <section className="band hero-band">
+      {/* First screen: the h1, the analyzer, then the free-look lede. */}
+      <section className="band hero-band" id="tool">
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1>{copy.h1}</h1>
-            {lastUpdatedLabel ? (
-              <p className="doc-updated">
-                Last updated{" "}
-                <time dateTime={copy.lastUpdated}>{lastUpdatedLabel}</time>
-              </p>
-            ) : null}
           </div>
+          <ChannelHealthTool strings={strings} actionLabel={strings.chActionAnalyze} />
           <div className="hero-under">
             <p className="lede">{copy.heroText}</p>
             {ctas.length ? (
@@ -74,64 +93,33 @@ export default function YoutubeAnalyticsPage({
         </div>
       </section>
 
-      {copy.sections.map((section) => (
-        <section className="section" id={section.id} key={section.id}>
-          <div className="container">
-            <h2 className="title-md">{section.title}</h2>
-            <div className="prose">{renderRich(section.body)}</div>
-            {section.steps?.length ? (
-              <ol className="steps">
-                {section.steps.map((step) => (
-                  <li key={step.title}>
-                    <div>
-                      <strong>{step.title}</strong>
-                      <p>{renderRich(step.body)}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-            {section.items?.length ? (
-              <ul className="plain-list">
-                {section.items.map((item) => (
-                  <li key={item.title}>
-                    <strong>{item.title}</strong>
-                    <p>{renderRich(item.body)}</p>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
-        </section>
-      ))}
+      {sections}
 
-      {/* FAQ */}
-      {copy.faq?.length ? (
-        <section className="section-tight" id="faq">
-          <div className="container">
-            <h2 className="title-md">{strings.faqTitle}</h2>
-            <div className="faq">
-              {copy.faq.map((item) => (
-                <details key={item.question}>
-                  <summary>{item.question}</summary>
-                  <p>{renderRich(item.answer)}</p>
-                </details>
-              ))}
-            </div>
+      <section className="section-tight" id="faq">
+        <div className="container prose-lead">
+          <h2 className="title-md">{strings.faqTitle}</h2>
+        </div>
+        <div className="container">
+          <div className="faq">
+            {copy.faq?.map((item) => (
+              <details key={item.question}>
+                <summary>{item.question}</summary>
+                <p>{renderRich(item.answer)}</p>
+              </details>
+            ))}
           </div>
-        </section>
-      ) : null}
+        </div>
+      </section>
 
+      {/* The page ends back at the analysis with the tool's own verb. */}
       <section className="closing-band">
         <div className="inner">
-          <h2>{strings.csClosingTitle}</h2>
-          {primaryCta ? (
-            <p>
-              <a className="btn btn-on-dark" href={primaryCta.href}>
-                {primaryCta.label}
-              </a>
-            </p>
-          ) : null}
+          <h2>{strings.chClosingTitle}</h2>
+          <p>
+            <a className="btn btn-on-dark" href="#tool">
+              {strings.chActionAnalyze}
+            </a>
+          </p>
         </div>
       </section>
     </SiteChrome>

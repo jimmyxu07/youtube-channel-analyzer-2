@@ -14,10 +14,7 @@ export const TIERS = {
     priceYearly: 0,
     analysesPerMonth: 60,
     trackedChannels: 0, // watchlist channels
-    compareLimit: 0, // side-by-side compare columns
-    batchSize: 0, // batch analysis
     exportFormats: [], // CSV/PDF export is a paid entitlement
-    weeklyDigest: false,
   },
   pro: {
     id: "pro",
@@ -26,10 +23,7 @@ export const TIERS = {
     priceYearly: 90,
     analysesPerMonth: 200,
     trackedChannels: 20,
-    compareLimit: 3,
-    batchSize: 0,
     exportFormats: ["csv", "pdf"],
-    weeklyDigest: false,
     mostPopular: true,
   },
   studio: {
@@ -39,10 +33,7 @@ export const TIERS = {
     priceYearly: 190,
     analysesPerMonth: 1000,
     trackedChannels: 100,
-    compareLimit: 10,
-    batchSize: 25,
     exportFormats: ["csv", "pdf"],
-    weeklyDigest: true,
   },
 };
 

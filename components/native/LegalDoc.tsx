@@ -2,9 +2,12 @@ import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
 import { renderRich } from "./copy";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-// Legal / policy pages: one document reader — h1, lede, dated sections, FAQ.
-// Each policy page wraps this with its own copy and its own h1, and links to
-// the tool by name in the lede, as the plan's page-role rule asks.
+// Legal / policy pages: one document reader — h1, lede, the page's own quiet
+// link (or primary button on the refund page), dated sections, tables and FAQ.
+// Each policy page wraps this with its own copy and its own h1.
+type Cta = { label: string; href: string; primary?: boolean };
+type LegalTable = { caption: string; columns: string[]; rows: string[][] };
+
 export function LegalDoc({
   config,
   copy,
@@ -14,11 +17,13 @@ export function LegalDoc({
     h1: string;
     heroText?: string;
     lastUpdated?: string;
+    ctas?: Cta[];
     sections: {
       id: string;
       title: string;
       body: string;
       items?: { title: string; body: string }[];
+      table?: LegalTable;
     }[];
     faq?: { question: string; answer: string }[];
   };
@@ -30,6 +35,21 @@ export function LegalDoc({
         <div className="container narrow">
           <h1>{copy.h1}</h1>
           {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
+          {copy.ctas?.length ? (
+            <p className="doc-ctas">
+              {copy.ctas.map((cta) =>
+                cta.primary ? (
+                  <a key={cta.href} className="btn btn-primary" href={cta.href} data-cta="primary">
+                    {cta.label}
+                  </a>
+                ) : (
+                  <a key={cta.href} className="link-btn" href={cta.href}>
+                    {cta.label}
+                  </a>
+                ),
+              )}
+            </p>
+          ) : null}
           {copy.lastUpdated ? (
             <p className="doc-updated">
               Last updated{" "}
@@ -51,20 +71,41 @@ export function LegalDoc({
             <section key={section.id} id={section.id} className="doc-section">
               <h2>{section.title}</h2>
               <p>{renderRich(section.body)}</p>
+              {section.table ? (
+                <table className="doc-table">
+                  <caption>{section.table.caption}</caption>
+                  <thead>
+                    <tr>
+                      {section.table.columns.map((column) => (
+                        <th key={column}>{column}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.table.rows.map((row) => (
+                      <tr key={row[0]}>
+                        {row.map((cell) => (
+                          <td key={cell}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : null}
               {section.items?.length ? (
-                <dl className="doc-items">
+                <ul className="doc-items">
                   {section.items.map((item) => (
-                    <div key={item.title}>
-                      <dt>{item.title}</dt>
-                      <dd>{renderRich(item.body)}</dd>
-                    </div>
+                    <li key={item.title}>
+                      <h3>{item.title}</h3>
+                      <p>{renderRich(item.body)}</p>
+                    </li>
                   ))}
-                </dl>
+                </ul>
               ) : null}
             </section>
           ))}
           {copy.faq?.length ? (
-            <section className="doc-section doc-faq">
+            <section className="doc-section doc-faq" id="faq">
               <h2>{strings.faqTitle}</h2>
               <dl className="faq-list">
                 {copy.faq.map((item) => (

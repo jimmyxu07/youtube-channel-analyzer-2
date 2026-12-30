@@ -403,10 +403,7 @@ export async function handleApi(request, env, ctx) {
       limits: {
         analyses: t.analysesPerMonth,
         exports: t.exportFormats.length ? t.analysesPerMonth : 0,
-        compare: t.compareLimit,
         watchlist: t.trackedChannels,
-        batch: t.batchSize,
-        digest: t.weeklyDigest,
         formats: t.exportFormats,
       },
     }));
@@ -459,10 +456,7 @@ export async function handleApi(request, env, ctx) {
         ? {
             analyses: planTier.analysesPerMonth,
             exports: planTier.exportFormats.length ? planTier.analysesPerMonth : 0,
-            compare: planTier.compareLimit,
             watchlist: planTier.trackedChannels,
-            batch: planTier.batchSize,
-            digest: planTier.weeklyDigest,
             formats: planTier.exportFormats,
           }
         : { analyses: ANONYMOUS.analysesPerDay, exports: 0, compare: 0, watchlist: 0 },

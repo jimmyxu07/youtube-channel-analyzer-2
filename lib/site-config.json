@@ -6,1053 +6,545 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "YouTube Channel Analyzer – Free Channel Stats & Earnings",
-    "description": "Paste a channel URL, handle or ID and get subscribers, total views, average views, growth and an unofficial earnings range. 2 analyses a day, no sign-up needed.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Analyzer",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "c899461728d23c14e78a50febe2890f38e1426756e385cab615313a7d89d5823",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:a3ba4d4556827bedce08a48b1d45116683bd8e81f36793a28661c42a609e972d",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing – Plans & Analysis Quotas | Youtube Channel Analyzer",
-    "description": "Free: 2 analyses a day, 60 a month signed in. Pro $9/month for 200 analyses, Studio $19/month for 1,000. First month of Pro is $3 for new customers.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "f6735136ff7b7a6d00c450acc64a712c6908eb3ed8fff2353fca52c078a97deb",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:a3bb0f23aef06c0f174d6da700833cb67348711e861041d36cd0fd478f763da8",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/youtube-money-calculator/",
-    "contentKey": "money-calculator",
-    "title": "YouTube Money Calculator – Estimate Channel Earnings",
-    "description": "Type a view count and see what it earns per month and per year, using public RPM ranges. A labelled unofficial estimate from Youtube Channel Analyzer.",
-    "index": true,
-    "canonical": "/youtube-money-calculator/",
-    "navLabel": "Money calculator",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/youtube-money-calculator/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d4dd0d5f42ba840d4c8d2c08c4ad490b3e8b3997cb3aee0d8ebca937038a683a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:9927f6ae0fb443f89dfe02f9bf677844b928f5256b7f24172f6c684d9dc35bcd",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/live-subscriber-count/",
-    "contentKey": "live-subscriber-count",
-    "title": "Live YouTube Subscriber Count – Check It in Real Time",
-    "description": "See a channel's live YouTube subscriber count in real time. Paste any URL, handle or ID and get the current count, total views and upload frequency free.",
-    "index": true,
-    "canonical": "/live-subscriber-count/",
-    "navLabel": "Live subscriber count",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/live-subscriber-count/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "594aebe1d4d2c4f89d352a4aabe60ea8280fe58128d1ff33a51eda2a9a83aa67",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:a9564e15c11ad92a3a0faea39c1fb62334c78271f6797eba006ba3910cbaf473",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/youtube-channel-stats/",
-    "contentKey": "channel-stats",
-    "title": "YouTube Channel Stats Explained – What the Numbers Mean",
-    "description": "What a YouTube channel's public stats actually tell you: subscriber count, average views, upload frequency, engagement and an honest earnings estimate. Read them in 2 minutes.",
-    "index": true,
-    "canonical": "/youtube-channel-stats/",
-    "navLabel": "Channel stats",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/youtube-channel-stats/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "cdb293e6f107d29e3c866376272af15f7bb6dea22bec48957c3b10cd287b5fce",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:b65dbeee97b0674cce38e3959a9b6b2e20af0c98290358ff3e40c94509f5df31",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Youtube Channel Analyzer",
-    "description": "Write to the team behind Youtube Channel Analyzer: report a wrong result, ask about a paid plan or billing, or send a privacy or deletion request through the form.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ef772a6d4fe8694260cf77538452f5197e09692d84ddb87e837dc338f8d7cd0f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:1b9009441060344de8858fb0660c10885f7d939129735a413e51a6be607b86d6",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – Youtube Channel Analyzer",
-    "description": "How Youtube Channel Analyzer handles your data: what is collected, what is stored, how Google sign-in works, and how to request deletion.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5387c17d4a45759c0fc4cf2c565bd38753f7c46c1d31e8ac15083d9d575d4baa",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:7d961a19c95d08a50cedf6d54d96c2d81878224de4396046541061a6b5ba3a8d",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service – Youtube Channel Analyzer",
-    "description": "The terms for using Youtube Channel Analyzer: allowances, paid plans, billing and refunds, acceptable use, and what happens when the terms are broken.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f3e77eb9594f3e21d07b878a311669eea59d1ed20081bdf3c2fa7e6b5e57533c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:6cb7d6170d67659d0cf378daf82ae6d81aae31f249b82e76b0a1d9facce7964b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/youtube-subscriber-count/",
-    "contentKey": "youtube-subscriber-count",
-    "title": "YouTube Subscriber Count – Check Any Channel's Count Now",
-    "description": "Check any YouTube channel's current subscriber count free. Paste a URL, @handle or ID to see the count, lifetime views and upload frequency in one data card.",
-    "index": false,
-    "canonical": "/live-subscriber-count/",
-    "navLabel": "Subscriber count",
-    "role": "tool_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/youtube-subscriber-count/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "609dbc5b131da0554eb0647ccae98363fffce4a9df3897b7057c1088d2407acf",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:614fd2ba4350707c6547df73d13d7e6a2d27d27274602f391ab27770e90b70c4",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/youtube-channel-analysis/",
-    "contentKey": "channel-analysis",
-    "title": "YouTube Channel Analyzer – Free Channel Stats & Earnings",
-    "description": "Run a channel analysis on any YouTube channel: paste a link, handle or ID and get subscribers, growth, cadence, outliers, similar channels and an unofficial earnings range.",
-    "index": false,
-    "canonical": "/",
-    "navLabel": "Channel analysis",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/youtube-channel-analysis/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6445503ec82834c6570e9663ebd10d7d72100848a15b2c66c9bc4aca38cf076d",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:cebdefce4eb1a1c49677f48b74fb26c2652b35bce23542a024ef84bb1b5cb6b4",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/youtube-analytics/",
-    "contentKey": "youtube-analytics",
-    "title": "Free YouTube Channel Analysis – Stats & Earnings",
-    "description": "A free YouTube channel analysis without sign-up: subscribers, average views, upload cadence, outliers, similar channels and an unofficial earnings estimate for any public channel.",
-    "index": false,
-    "canonical": "/",
-    "navLabel": "YouTube analytics",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/youtube-analytics/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "8ab740201f690a1a4e13f520162edade3dd16ee9887c06d60842790d286c4f0e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:ca3be96fba0984d7f651e2b20e1f74aa7ff9d2d13bac38e6f36a77015af9a06e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/how-to-analyze-a-youtube-channel/",
-    "contentKey": "how-to-analyze-a-youtube-channel",
-    "title": "How to Analyze a YouTube Channel – Step-by-Step Guide",
-    "description": "Learn how to analyze a YouTube channel in six steps: growth, average views, engagement rate, upload cadence and earnings. Free tool included, no sign-up to start.",
-    "index": true,
-    "canonical": "/how-to-analyze-a-youtube-channel/",
-    "navLabel": "How to analyze",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/how-to-analyze-a-youtube-channel/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "561bc9fd672371a7282094867fe586d6731e551b1ac0af043add3050b47eed55",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:43cbe369959acdf122c4e0e8b955834f5996a7e8a82c23b298213b3c0e847ebc",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy – Youtube Channel Analyzer",
-    "description": "How cancellations and refunds work for Youtube Channel Analyzer plans, and how to request one through the contact form.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "facf504b9193e6c6d0f1545bce805d0e2094128dd76e7eee4e63b8bacde82cd3",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:397c4fea6514f8243c44da6a7b03558d45e210fcdaf3949d03664cc0380c4569",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy – Youtube Channel Analyzer",
-    "description": "Which cookies Youtube Channel Analyzer sets, what each is for, and how to control them in your browser.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6def7d7cc4b746dbdcd7c52693911a4aba9e662ade678b39e1040581a792785a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:84d410fd940a14a2ffe0e370c081bdc78120c3084670c8f7fb756cc223863a1b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "YouTube Channel Analyzer – Free Channel Stats & Earnings",
+      "description": "Paste a channel URL, handle or ID and get subscribers, total views, average views, growth and an unofficial earnings range. 2 analyses a day, no sign-up needed.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Analyzer",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "c899461728d23c14e78a50febe2890f38e1426756e385cab615313a7d89d5823",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:a3ba4d4556827bedce08a48b1d45116683bd8e81f36793a28661c42a609e972d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – Plans & Analysis Quotas | Youtube Channel Analyzer",
+      "description": "Free: 2 analyses a day, 60 a month signed in. Pro $9/month for 200 analyses, Studio $19/month for 1,000. First month of Pro is $3 for new customers.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "f6735136ff7b7a6d00c450acc64a712c6908eb3ed8fff2353fca52c078a97deb",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:a3bb0f23aef06c0f174d6da700833cb67348711e861041d36cd0fd478f763da8",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/youtube-money-calculator/",
+      "contentKey": "money-calculator",
+      "title": "YouTube Money Calculator – Estimate Channel Earnings",
+      "description": "Type a view count and see what it earns per month and per year, using public RPM ranges. A labelled unofficial estimate from Youtube Channel Analyzer.",
+      "index": true,
+      "canonical": "/youtube-money-calculator/",
+      "navLabel": "Money calculator",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/youtube-money-calculator/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d4dd0d5f42ba840d4c8d2c08c4ad490b3e8b3997cb3aee0d8ebca937038a683a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:9927f6ae0fb443f89dfe02f9bf677844b928f5256b7f24172f6c684d9dc35bcd",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/live-subscriber-count/",
+      "contentKey": "live-subscriber-count",
+      "title": "Live YouTube Subscriber Count – Check It in Real Time",
+      "description": "See a channel's live YouTube subscriber count in real time. Paste any URL, handle or ID and get the current count, total views and upload frequency free.",
+      "index": true,
+      "canonical": "/live-subscriber-count/",
+      "navLabel": "Live subscriber count",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/live-subscriber-count/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "594aebe1d4d2c4f89d352a4aabe60ea8280fe58128d1ff33a51eda2a9a83aa67",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a9564e15c11ad92a3a0faea39c1fb62334c78271f6797eba006ba3910cbaf473",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/youtube-channel-stats/",
+      "contentKey": "channel-stats",
+      "title": "YouTube Channel Stats Explained – What the Numbers Mean",
+      "description": "What a YouTube channel's public stats actually tell you: subscriber count, average views, upload frequency, engagement and an honest earnings estimate. Read them in 2 minutes.",
+      "index": true,
+      "canonical": "/youtube-channel-stats/",
+      "navLabel": "Channel stats",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/youtube-channel-stats/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "cdb293e6f107d29e3c866376272af15f7bb6dea22bec48957c3b10cd287b5fce",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b65dbeee97b0674cce38e3959a9b6b2e20af0c98290358ff3e40c94509f5df31",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Youtube Channel Analyzer",
+      "description": "Write to the team behind Youtube Channel Analyzer: report a wrong result, ask about a paid plan or billing, or send a privacy or deletion request through the form.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ef772a6d4fe8694260cf77538452f5197e09692d84ddb87e837dc338f8d7cd0f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:1b9009441060344de8858fb0660c10885f7d939129735a413e51a6be607b86d6",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Youtube Channel Analyzer",
+      "description": "How Youtube Channel Analyzer handles your data: what is collected, what is stored, how Google sign-in works, and how to request deletion.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5387c17d4a45759c0fc4cf2c565bd38753f7c46c1d31e8ac15083d9d575d4baa",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:7d961a19c95d08a50cedf6d54d96c2d81878224de4396046541061a6b5ba3a8d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – Youtube Channel Analyzer",
+      "description": "The terms for using Youtube Channel Analyzer: allowances, paid plans, billing and refunds, acceptable use, and what happens when the terms are broken.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f3e77eb9594f3e21d07b878a311669eea59d1ed20081bdf3c2fa7e6b5e57533c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:6cb7d6170d67659d0cf378daf82ae6d81aae31f249b82e76b0a1d9facce7964b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/youtube-subscriber-count/",
+      "contentKey": "youtube-subscriber-count",
+      "title": "YouTube Subscriber Count – Check Any Channel's Count Now",
+      "description": "Check any YouTube channel's current subscriber count free. Paste a URL, @handle or ID to see the count, lifetime views and upload frequency in one data card.",
+      "index": false,
+      "canonical": "/live-subscriber-count/",
+      "navLabel": "Subscriber count",
+      "role": "tool_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/youtube-subscriber-count/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "609dbc5b131da0554eb0647ccae98363fffce4a9df3897b7057c1088d2407acf",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:614fd2ba4350707c6547df73d13d7e6a2d27d27274602f391ab27770e90b70c4",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/youtube-channel-analysis/",
+      "contentKey": "channel-analysis",
+      "title": "YouTube Channel Analyzer – Free Channel Stats & Earnings",
+      "description": "Run a channel analysis on any YouTube channel: paste a link, handle or ID and get subscribers, growth, cadence, outliers, similar channels and an unofficial earnings range.",
+      "index": false,
+      "canonical": "/",
+      "navLabel": "Channel analysis",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/youtube-channel-analysis/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6445503ec82834c6570e9663ebd10d7d72100848a15b2c66c9bc4aca38cf076d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:cebdefce4eb1a1c49677f48b74fb26c2652b35bce23542a024ef84bb1b5cb6b4",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/youtube-analytics/",
+      "contentKey": "youtube-analytics",
+      "title": "Free YouTube Channel Analysis – Stats & Earnings",
+      "description": "A free YouTube channel analysis without sign-up: subscribers, average views, upload cadence, outliers, similar channels and an unofficial earnings estimate for any public channel.",
+      "index": false,
+      "canonical": "/",
+      "navLabel": "YouTube analytics",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/youtube-analytics/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8ab740201f690a1a4e13f520162edade3dd16ee9887c06d60842790d286c4f0e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ca3be96fba0984d7f651e2b20e1f74aa7ff9d2d13bac38e6f36a77015af9a06e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/how-to-analyze-a-youtube-channel/",
+      "contentKey": "how-to-analyze-a-youtube-channel",
+      "title": "How to Analyze a YouTube Channel – Step-by-Step Guide",
+      "description": "Learn how to analyze a YouTube channel in six steps: growth, average views, engagement rate, upload cadence and earnings. Free tool included, no sign-up to start.",
+      "index": true,
+      "canonical": "/how-to-analyze-a-youtube-channel/",
+      "navLabel": "How to analyze",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/how-to-analyze-a-youtube-channel/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "561bc9fd672371a7282094867fe586d6731e551b1ac0af043add3050b47eed55",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:43cbe369959acdf122c4e0e8b955834f5996a7e8a82c23b298213b3c0e847ebc",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy – Youtube Channel Analyzer",
+      "description": "How cancellations and refunds work for Youtube Channel Analyzer plans, and how to request one through the contact form.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "facf504b9193e6c6d0f1545bce805d0e2094128dd76e7eee4e63b8bacde82cd3",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:397c4fea6514f8243c44da6a7b03558d45e210fcdaf3949d03664cc0380c4569",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy – Youtube Channel Analyzer",
+      "description": "Which cookies Youtube Channel Analyzer sets, what each is for, and how to control them in your browser.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6def7d7cc4b746dbdcd7c52693911a4aba9e662ade678b39e1040581a792785a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:84d410fd940a14a2ffe0e370c081bdc78120c3084670c8f7fb756cc223863a1b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/brand/logo-page/",
+      "contentKey": "brand-logo-page",
+      "title": "Brand Logo – Youtube Channel Analyzer",
+      "description": "The Youtube Channel Analyzer logo in SVG and PNG (512x512), free to download and reuse.",
+      "index": false,
+      "canonical": "/brand/logo-page/",
+      "navLabel": "Logo",
+      "role": "brand",
+      "routeArchetype": "utility",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/brand/logo-page/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "download"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    }
+  ],
   "nav": [
-  {
-    "label": "Analyzer",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Analyzer",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "Money calculator",
-        "href": "/youtube-money-calculator/"
-      },
-      {
-        "label": "Live count",
-        "href": "/live-subscriber-count/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Money calculator",
+          "href": "/youtube-money-calculator/"
+        },
+        {
+          "label": "Live count",
+          "href": "/live-subscriber-count/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#11161b",
-  "surface": "#1a2129",
-  "text": "#e9eef2",
-  "accent": "#f2b63c",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "one slate ground; every page is a single column of surfaces:",
-  "navigationModel": "mark and wordmark left, three links grouped centre-left, sig",
-  "heroComposition": "one compact centred line reading as the tool's title; the au",
-  "radiusFamily": "14px on cards and the tool frame, 9px on controls and inputs",
-  "buttonGeometry": "filled amber rectangles 52px tall, 9px radius; the primary i",
-  "surfaceTreatment": "surfaces are one and two tone steps above the slate ground,",
-  "backgroundTexture": "none — the ground is a flat deep slate; the amber ledger bar",
-  "dataDisplay": "labelled ledger rows: muted label, amber bar, tabular figure",
-  "iconLanguage": "no icon tiles; 2px-stroke line glyphs only for copy, export",
-  "sectionSequence": [
-    "tool-stage",
-    "short-answer",
-    "what-the-numbers-mean",
-    "how-it-works",
-    "questions",
-    "back-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [
-    "the amber sweep along the card's top edge while the analysis",
-    "each ledger bar grows to its width when the card lands",
-    "press deepens the amber"
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1160,
-  "colors": {
     "background": "#11161b",
     "surface": "#1a2129",
     "text": "#e9eef2",
     "accent": "#f2b63c",
-    "secondary": "#8ec9dd",
-    "gradient": {
-      "angle": 165,
-      "from": "#2c291f",
-      "to": "#554625"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "one slate ground; every page is a single column of surfaces:",
+    "navigationModel": "mark and wordmark left, three links grouped centre-left, sig",
+    "heroComposition": "one compact centred line reading as the tool's title; the au",
+    "radiusFamily": "14px on cards and the tool frame, 9px on controls and inputs",
+    "buttonGeometry": "filled amber rectangles 52px tall, 9px radius; the primary i",
+    "surfaceTreatment": "surfaces are one and two tone steps above the slate ground,",
+    "backgroundTexture": "none — the ground is a flat deep slate; the amber ledger bar",
+    "dataDisplay": "labelled ledger rows: muted label, amber bar, tabular figure",
+    "iconLanguage": "no icon tiles; 2px-stroke line glyphs only for copy, export",
+    "sectionSequence": [
+      "tool-stage",
+      "short-answer",
+      "what-the-numbers-mean",
+      "how-it-works",
+      "questions",
+      "back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "the amber sweep along the card's top edge while the analysis",
+      "each ledger bar grows to its width when the card lands",
+      "press deepens the amber"
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#11161b",
+      "surface": "#1a2129",
+      "text": "#e9eef2",
+      "accent": "#f2b63c",
+      "secondary": "#8ec9dd",
+      "gradient": {
+        "angle": 165,
+        "from": "#2c291f",
+        "to": "#554625"
+      },
+      "font": "'Atkinson Hyperlegible', 'Segoe UI', sans-serif",
+      "headingFont": "'Bricolage Grotesque', 'Arial', sans-serif"
     },
-    "font": "'Atkinson Hyperlegible', 'Segoe UI', sans-serif",
-    "headingFont": "'Bricolage Grotesque', 'Arial', sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "one compact centred line reading as the page's tool or artic",
-    "tool": "audit card: bounded surface, amber top edge, input row, prim",
-    "faq": "questions as rows on the ground, no boxes",
-    "footer": "deeper slate band, three link groups and the smallprint",
-    "cards": "flat surface cards one tone above the ground; the recommende"
-  },
-  "aestheticDirection": "lamp-lit ledger card",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.15,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "one compact centred line reading as the page's tool or artic",
+      "tool": "audit card: bounded surface, amber top edge, input row, prim",
+      "faq": "questions as rows on the ground, no boxes",
+      "footer": "deeper slate band, three link groups and the smallprint",
+      "cards": "flat surface cards one tone above the ground; the recommende"
     },
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "A channel's numbers, ruled like a ledger.",
-    "lede": "Paste a channel URL, handle or ID and read its full health card with an unofficial earnings range — free, twice a day, no sign-up."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "lamp-lit ledger card",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.2
       },
-      {
-        "type": "stack",
-        "variant": "tool stage on the slate ground",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "one compact line reading as the tool's title, centred, nothi",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "audit card: one bounded surface holding the input row, the o",
-            "capability": "channel-analyzer"
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "what-you-get",
-                "emphasis": "normal"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "quiet side note on a surface tone",
-                "source": "tool-support"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "steps",
-        "variant": "plain numbered rows at text size",
-        "source": "how-it-works"
-      },
-      {
-        "type": "faq",
-        "variant": "quiet accordion on the ground",
-        "source": "faq"
-      },
-      {
-        "type": "actions",
-        "variant": "one closing line whose action is the tool's own verb, linkin",
-        "source": "closing"
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/youtube-money-calculator/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "one compact line reading as this page's tool title",
-              "emphasis": "lead"
-            },
-            {
-              "type": "tool",
-              "variant": "audit card preset for typed views: one number field, the pri",
-              "capability": "money-calculator"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "assumptions"
-        },
-        {
-          "type": "table",
-          "variant": "surface fill, tabular figures, header row muted",
-          "source": "views-to-money"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "source": "closing"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "A channel's numbers, ruled like a ledger.",
+      "lede": "Paste a channel URL, handle or ID and read its full health card with an unofficial earnings range — free, twice a day, no sign-up."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/live-subscriber-count/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "emphasis": "lead"
-            },
-            {
-              "type": "tool",
-              "variant": "audit card preset to live mode: input, primary button, curre",
-              "capability": "channel-analyzer"
-            },
-            {
-              "type": "prose",
-              "source": "refresh"
-            }
-          ]
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/youtube-subscriber-count/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "emphasis": "lead"
-            },
-            {
-              "type": "tool",
-              "variant": "audit card preset to count mode, result narrowed to the coun",
-              "capability": "channel-analyzer"
-            },
-            {
-              "type": "prose",
-              "source": "use-cases"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "count-context"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/youtube-channel-analysis/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "emphasis": "lead"
-            },
-            {
-              "type": "tool",
-              "variant": "the full analyzer card, this page's preset",
-              "capability": "channel-analyzer"
-            },
-            {
-              "type": "prose",
-              "source": "run-your-analysis"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "free-use-and-limits"
-        },
-        {
-          "type": "prose",
-          "source": "what-you-get"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/youtube-analytics/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "emphasis": "lead"
-            },
-            {
-              "type": "tool",
-              "variant": "the analyzer card, analytics framing",
-              "capability": "channel-analyzer"
-            },
-            {
-              "type": "prose",
-              "source": "what-the-report-covers"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "free-use-and-limits"
-        },
-        {
-          "type": "prose",
-          "source": "when-to-use-it"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "one line naming the decision, no lede",
-              "emphasis": "lead"
-            },
-            {
-              "type": "cards",
-              "variant": "plan cards side by side: Free, Pro (recommended band in ambe",
-              "source": "plans"
-            }
-          ]
-        },
-        {
-          "type": "table",
-          "variant": "grouped rows, recommended column tinted, restacks as labelle",
-          "source": "comparison"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "prose",
-          "source": "trust"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/youtube-channel-stats/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "editorial title line over the reading column",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "metrics-explained"
-        },
-        {
-          "type": "steps",
-          "variant": "plain numbered rows",
-          "source": "how-to-read"
-        },
-        {
-          "type": "prose",
-          "variant": "one link into the tool by name, where the reader is ready",
-          "source": "try-analyzer"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/how-to-analyze-a-youtube-channel/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "editorial title with the working-example photograph beside t",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "what-analyzing-covers"
-        },
-        {
-          "type": "steps",
-          "variant": "plain numbered rows",
-          "source": "steps"
-        },
-        {
-          "type": "media",
-          "variant": "attributed figure set to the column's width",
-          "source": "worked-example"
-        },
-        {
-          "type": "prose",
-          "source": "what-the-numbers-cannot-tell-you"
-        },
-        {
-          "type": "prose",
-          "source": "how-many-analyses-you-can-run"
-        },
-        {
-          "type": "actions",
-          "variant": "one line into the analyzer by name",
-          "source": "closing"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-to-write"
-                },
-                {
-                  "type": "prose",
-                  "source": "limits"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "collected"
-        },
-        {
-          "type": "prose",
-          "source": "use-and-retention"
-        },
-        {
-          "type": "prose",
-          "source": "deletion"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "service"
-        },
-        {
-          "type": "prose",
-          "source": "accounts-and-allowances"
-        },
-        {
-          "type": "prose",
-          "source": "acceptable-use"
-        },
-        {
-          "type": "prose",
-          "source": "violations"
-        },
-        {
-          "type": "prose",
-          "source": "changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "cancelling"
-        },
-        {
-          "type": "prose",
-          "source": "intro-offer"
-        },
-        {
-          "type": "prose",
-          "source": "requesting-a-refund"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-cannot-refund"
-        },
-        {
-          "type": "prose",
-          "source": "violations"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "cookies-we-set"
-        },
-        {
-          "type": "prose",
-          "source": "cookies-we-do-not-set"
-        },
-        {
-          "type": "prose",
-          "source": "controlling-cookies"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -1122,626 +614,1176 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/youtube-money-calculator/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one compact line reading as this page's tool title",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "audit card preset for typed views: one number field, the pri",
+                "capability": "money-calculator"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "assumptions"
+          },
+          {
+            "type": "table",
+            "variant": "surface fill, tabular figures, header row muted",
+            "source": "views-to-money"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/live-subscriber-count/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "audit card preset to live mode: input, primary button, curre",
+                "capability": "channel-analyzer"
+              },
+              {
+                "type": "prose",
+                "source": "refresh"
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/youtube-subscriber-count/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "audit card preset to count mode, result narrowed to the coun",
+                "capability": "channel-analyzer"
+              },
+              {
+                "type": "prose",
+                "source": "use-cases"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "count-context"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/youtube-channel-analysis/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "the full analyzer card, this page's preset",
+                "capability": "channel-analyzer"
+              },
+              {
+                "type": "prose",
+                "source": "run-your-analysis"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "free-use-and-limits"
+          },
+          {
+            "type": "prose",
+            "source": "what-you-get"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/youtube-analytics/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "the analyzer card, analytics framing",
+                "capability": "channel-analyzer"
+              },
+              {
+                "type": "prose",
+                "source": "what-the-report-covers"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "free-use-and-limits"
+          },
+          {
+            "type": "prose",
+            "source": "when-to-use-it"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one line naming the decision, no lede",
+                "emphasis": "lead"
+              },
+              {
+                "type": "cards",
+                "variant": "plan cards side by side: Free, Pro (recommended band in ambe",
+                "source": "plans"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "variant": "grouped rows, recommended column tinted, restacks as labelle",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "prose",
+            "source": "trust"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/youtube-channel-stats/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "editorial title line over the reading column",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "metrics-explained"
+          },
+          {
+            "type": "steps",
+            "variant": "plain numbered rows",
+            "source": "how-to-read"
+          },
+          {
+            "type": "prose",
+            "variant": "one link into the tool by name, where the reader is ready",
+            "source": "try-analyzer"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/how-to-analyze-a-youtube-channel/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "editorial title with the working-example photograph beside t",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-analyzing-covers"
+          },
+          {
+            "type": "steps",
+            "variant": "plain numbered rows",
+            "source": "steps"
+          },
+          {
+            "type": "media",
+            "variant": "attributed figure set to the column's width",
+            "source": "worked-example"
+          },
+          {
+            "type": "prose",
+            "source": "what-the-numbers-cannot-tell-you"
+          },
+          {
+            "type": "prose",
+            "source": "how-many-analyses-you-can-run"
+          },
+          {
+            "type": "actions",
+            "variant": "one line into the analyzer by name",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "collected"
+          },
+          {
+            "type": "prose",
+            "source": "use-and-retention"
+          },
+          {
+            "type": "prose",
+            "source": "deletion"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "service"
+          },
+          {
+            "type": "prose",
+            "source": "accounts-and-allowances"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "violations"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "cancelling"
+          },
+          {
+            "type": "prose",
+            "source": "intro-offer"
+          },
+          {
+            "type": "prose",
+            "source": "requesting-a-refund"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-cannot-refund"
+          },
+          {
+            "type": "prose",
+            "source": "violations"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "cookies-we-set"
+          },
+          {
+            "type": "prose",
+            "source": "cookies-we-do-not-set"
+          },
+          {
+            "type": "prose",
+            "source": "controlling-cookies"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "tool stage on the slate ground",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one compact line reading as the tool's title, centred, nothi",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "audit card: one bounded surface holding the input row, the o",
+                "capability": "channel-analyzer"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-you-get",
+                    "emphasis": "normal"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "quiet side note on a surface tone",
+                    "source": "tool-support"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "variant": "plain numbered rows at text size",
+            "source": "how-it-works"
+          },
+          {
+            "type": "faq",
+            "variant": "quiet accordion on the ground",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing line whose action is the tool's own verb, linkin",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "channel-analyzer",
-    "title": "Channel analyzer",
-    "jtbd": "Identify a YouTube channel from a pasted URL, handle or ID; fetch its public stats and recent uploads; render a health card with subscribers, total views, growth, upload cadence, outliers, similar channels and an unofficial earnings range.",
-    "inputs": [
-      {
-        "id": "channel",
-        "kind": "text",
-        "label": "Channel URL, @handle or ID",
-        "placeholder": "youtube.com/@mkbhd",
-        "required": true,
-        "typical": {
+    {
+      "id": "channel-analyzer",
+      "title": "Channel analyzer",
+      "jtbd": "Identify a YouTube channel from a pasted URL, handle or ID; fetch its public stats and recent uploads; render a health card with subscribers, total views, growth, upload cadence, outliers, similar channels and an unofficial earnings range.",
+      "inputs": [
+        {
+          "id": "channel",
           "kind": "text",
-          "profile": "one pasted channel URL, @handle or channel ID"
+          "label": "Channel URL, @handle or ID",
+          "placeholder": "youtube.com/@mkbhd",
+          "required": true,
+          "typical": {
+            "kind": "text",
+            "profile": "one pasted channel URL, @handle or channel ID"
+          }
         }
-      }
-    ],
-    "output": {
-      "label": "Channel health card",
-      "description": "One card: channel name and handle, subscribers, total views, growth over the last 30 days, upload cadence, average views, the strongest outlier video, three similar channels, and an unofficial earning"
+      ],
+      "output": {
+        "label": "Channel health card",
+        "description": "One card: channel name and handle, subscribers, total views, growth over the last 30 days, upload cadence, average views, the strongest outlier video, three similar channels, and an unofficial earning"
+      },
+      "acceptance": [
+        {
+          "id": "mkbhd-url",
+          "given": {
+            "channel": "https://www.youtube.com/@mkbhd"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "@mkbhd"
+            },
+            {
+              "kind": "contains",
+              "value": "Subscribers"
+            },
+            {
+              "kind": "contains",
+              "value": "similar channels"
+            },
+            {
+              "kind": "contains",
+              "value": "unofficial estimate"
+            }
+          ]
+        },
+        {
+          "id": "handle-only",
+          "given": {
+            "channel": "@veritasium"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "@veritasium"
+            },
+            {
+              "kind": "contains",
+              "value": "Upload cadence"
+            }
+          ]
+        },
+        {
+          "id": "invalid",
+          "given": {
+            "channel": "hello world"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Enter a YouTube channel URL, @handle or ID"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "The pasted identifier is sent to the site's server to call the public YouTube Data API; no channel history is stored against the visitor."
     },
-    "acceptance": [
-      {
-        "id": "mkbhd-url",
-        "given": {
-          "channel": "https://www.youtube.com/@mkbhd"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "@mkbhd"
-          },
-          {
-            "kind": "contains",
-            "value": "Subscribers"
-          },
-          {
-            "kind": "contains",
-            "value": "similar channels"
-          },
-          {
-            "kind": "contains",
-            "value": "unofficial estimate"
-          }
-        ]
+    {
+      "id": "money-calculator",
+      "title": "Money calculator",
+      "jtbd": "Estimate a YouTube channel's monthly and yearly earnings from typed view counts, using public RPM ranges, shown as a labelled unofficial estimate.",
+      "inputs": [
+        {
+          "id": "monthlyviews",
+          "kind": "number",
+          "label": "Monthly views",
+          "placeholder": "500000",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Earnings estimate",
+        "description": "A low-to-high monthly dollar range and the yearly equivalent from the same views, labelled as an unofficial estimate"
       },
-      {
-        "id": "handle-only",
-        "given": {
-          "channel": "@veritasium"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "@veritasium"
+      "acceptance": [
+        {
+          "id": "half-million",
+          "given": {
+            "monthlyviews": "500000"
           },
-          {
-            "kind": "contains",
-            "value": "Upload cadence"
-          }
-        ]
-      },
-      {
-        "id": "invalid",
-        "given": {
-          "channel": "hello world"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "500,000"
+            },
+            {
+              "kind": "contains",
+              "value": "per month"
+            },
+            {
+              "kind": "contains",
+              "value": "per year"
+            },
+            {
+              "kind": "contains",
+              "value": "unofficial estimate"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Enter a YouTube channel URL, @handle or ID"
-          }
-        ],
-        "expectedState": "error"
-      }
+        {
+          "id": "two-million",
+          "given": {
+            "monthlyviews": "2000000"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "2,000,000"
+            },
+            {
+              "kind": "contains",
+              "value": "unofficial estimate"
+            }
+          ]
+        },
+        {
+          "id": "empty-error",
+          "given": {
+            "monthlyviews": ""
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Enter a monthly view count"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The typed view count never leaves the browser; the estimate is computed locally from public RPM ranges."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Identify a YouTube channel from a pasted URL, handle or ID; fetch its public stats and recent uploads; render a health card with subscribers, total views, growth, upload cadence, outliers, similar channels and an unofficial earnings range.",
+      "Estimate a YouTube channel's monthly and yearly earnings from typed view counts, using public RPM ranges, shown as a labelled unofficial estimate."
     ],
-    "execution": "server",
-    "privacy": "upload-ephemeral",
-    "privacyNote": "The pasted identifier is sent to the site's server to call the public YouTube Data API; no channel history is stored against the visitor."
+    "requiresAuth": true,
+    "requiresBilling": true
   },
-  {
-    "id": "money-calculator",
-    "title": "Money calculator",
-    "jtbd": "Estimate a YouTube channel's monthly and yearly earnings from typed view counts, using public RPM ranges, shown as a labelled unofficial estimate.",
-    "inputs": [
-      {
-        "id": "monthlyviews",
-        "kind": "number",
-        "label": "Monthly views",
-        "placeholder": "500000",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "Earnings estimate",
-      "description": "A low-to-high monthly dollar range and the yearly equivalent from the same views, labelled as an unofficial estimate"
-    },
-    "acceptance": [
-      {
-        "id": "half-million",
-        "given": {
-          "monthlyviews": "500000"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "500,000"
-          },
-          {
-            "kind": "contains",
-            "value": "per month"
-          },
-          {
-            "kind": "contains",
-            "value": "per year"
-          },
-          {
-            "kind": "contains",
-            "value": "unofficial estimate"
-          }
-        ]
-      },
-      {
-        "id": "two-million",
-        "given": {
-          "monthlyviews": "2000000"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "2,000,000"
-          },
-          {
-            "kind": "contains",
-            "value": "unofficial estimate"
-          }
-        ]
-      },
-      {
-        "id": "empty-error",
-        "given": {
-          "monthlyviews": ""
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Enter a monthly view count"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The typed view count never leaves the browser; the estimate is computed locally from public RPM ranges."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Identify a YouTube channel from a pasted URL, handle or ID; fetch its public stats and recent uploads; render a health card with subscribers, total views, growth, upload cadence, outliers, similar channels and an unofficial earnings range.","Estimate a YouTube channel's monthly and yearly earnings from typed view counts, using public RPM ranges, shown as a labelled unofficial estimate."],"requiresAuth":true,"requiresBilling":true},
   "publicSalesAllowed": true,
   "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "4d3faea1cdef198e894de4babdfb3a9ec6dae4b24cf6c87d5daf44435f51ff9e",
   "assetPlan": [
-  {
-    "path": "/images/creator-filming-desk.png",
-    "subject": "A hand holding a camera over a cluttered creator's desk with monitor, lenses, headphones, notebook and coffee",
-    "purpose": "",
-    "alt": "A creator's hand holding a camera above a cluttered desk with a monitor, lenses, headphones, notebook and coffee",
-    "source": "https://images.pexels.com/photos/38097318/pexels-photo-38097318.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/creative-workspace-with-vintage-photography-gear-38097318/",
-    "license": "pexels-license",
-    "attribution": "Jakub Zerdzicki via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/how-to-analyze-a-youtube-channel/",
-    "sectionId": "worked-example",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "set beside the guide's reading column as a figure with rounded 14px corners and a small muted credit line, cut nothing off; never above any tool",
-    "shape": "rounded rectangle",
-    "caption": "The desk a working creator analyses from: gear, notes and one screen of numbers."
-  },
-  {
-    "path": "/images/analytics-review-laptop.png",
-    "subject": "Overhead view of hands using a laptop showing charts, surrounded by printed sales graphs and a pen",
-    "purpose": "",
-    "alt": "Overhead view of hands using a laptop showing charts, surrounded by printed graphs and a pen",
-    "source": "https://images.pexels.com/photos/5961125/pexels-photo-5961125.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/a-person-using-silver-laptop-5961125/",
-    "license": "pexels-license",
-    "attribution": "Thirdman via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/youtube-channel-stats/",
-    "sectionId": "metrics-explained",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "an attributed figure set to the reading column's width under the opening section, rounded corners, muted credit; never a hero banner above content",
-    "shape": "rounded rectangle",
-    "caption": "Reading a channel's numbers: one screen of charts, a pen, and printed figures to check against."
-  },
-  {
-    "path": "/images/entities/tier-pro.svg",
-    "subject": "Pro",
-    "purpose": "",
-    "alt": "Pro",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-pro",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-studio.svg",
-    "subject": "Studio",
-    "purpose": "",
-    "alt": "Studio",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-studio",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-quota.svg",
-    "subject": "Analyses per month",
-    "purpose": "",
-    "alt": "Analyses per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-quota",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-price.svg",
-    "subject": "Monthly price",
-    "purpose": "",
-    "alt": "Monthly price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-yearly.svg",
-    "subject": "Yearly price",
-    "purpose": "",
-    "alt": "Yearly price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-yearly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-checkout.svg",
-    "subject": "Where you pay from",
-    "purpose": "",
-    "alt": "Where you pay from",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-checkout",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rpm-example-50k.svg",
-    "subject": "50,000",
-    "purpose": "",
-    "alt": "50,000",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rpm-example-50k",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rpm-example-250k.svg",
-    "subject": "250,000",
-    "purpose": "",
-    "alt": "250,000",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rpm-example-250k",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rpm-example-1m.svg",
-    "subject": "1,000,000",
-    "purpose": "",
-    "alt": "1,000,000",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rpm-example-1m",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/subscriber-count.svg",
-    "subject": "Subscriber count",
-    "purpose": "",
-    "alt": "Subscriber count",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Subscriber count",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/total-views.svg",
-    "subject": "Total views",
-    "purpose": "",
-    "alt": "Total views",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Total views",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/upload-frequency.svg",
-    "subject": "Upload frequency",
-    "purpose": "",
-    "alt": "Upload frequency",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Upload frequency",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/average-views-per-video.svg",
-    "subject": "Average views per video",
-    "purpose": "",
-    "alt": "Average views per video",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Average views per video",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/engagement-rate.svg",
-    "subject": "Engagement rate",
-    "purpose": "",
-    "alt": "Engagement rate",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Engagement rate",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/estimated-earnings.svg",
-    "subject": "Estimated earnings",
-    "purpose": "",
-    "alt": "Estimated earnings",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Estimated earnings",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/allowance-counter.svg",
-    "subject": "Allowance counter",
-    "purpose": "",
-    "alt": "Allowance counter",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Allowance counter",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/sign-in-session.svg",
-    "subject": "Sign-in session",
-    "purpose": "",
-    "alt": "Sign-in session",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Sign-in session",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/checkout-session.svg",
-    "subject": "Checkout session",
-    "purpose": "",
-    "alt": "Checkout session",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Checkout session",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/creator-filming-desk.png",
+      "subject": "A hand holding a camera over a cluttered creator's desk with monitor, lenses, headphones, notebook and coffee",
+      "purpose": "",
+      "alt": "A creator's hand holding a camera above a cluttered desk with a monitor, lenses, headphones, notebook and coffee",
+      "source": "https://images.pexels.com/photos/38097318/pexels-photo-38097318.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/creative-workspace-with-vintage-photography-gear-38097318/",
+      "license": "pexels-license",
+      "attribution": "Jakub Zerdzicki via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/how-to-analyze-a-youtube-channel/",
+      "sectionId": "worked-example",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "set beside the guide's reading column as a figure with rounded 14px corners and a small muted credit line, cut nothing off; never above any tool",
+      "shape": "rounded rectangle",
+      "caption": "The desk a working creator analyses from: gear, notes and one screen of numbers."
+    },
+    {
+      "path": "/images/analytics-review-laptop.png",
+      "subject": "Overhead view of hands using a laptop showing charts, surrounded by printed sales graphs and a pen",
+      "purpose": "",
+      "alt": "Overhead view of hands using a laptop showing charts, surrounded by printed graphs and a pen",
+      "source": "https://images.pexels.com/photos/5961125/pexels-photo-5961125.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-using-silver-laptop-5961125/",
+      "license": "pexels-license",
+      "attribution": "Thirdman via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/youtube-channel-stats/",
+      "sectionId": "metrics-explained",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "an attributed figure set to the reading column's width under the opening section, rounded corners, muted credit; never a hero banner above content",
+      "shape": "rounded rectangle",
+      "caption": "Reading a channel's numbers: one screen of charts, a pen, and printed figures to check against."
+    },
+    {
+      "path": "/images/entities/tier-pro.svg",
+      "subject": "Pro",
+      "purpose": "",
+      "alt": "Pro",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-pro",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-studio.svg",
+      "subject": "Studio",
+      "purpose": "",
+      "alt": "Studio",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-studio",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-quota.svg",
+      "subject": "Analyses per month",
+      "purpose": "",
+      "alt": "Analyses per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-quota",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-price.svg",
+      "subject": "Monthly price",
+      "purpose": "",
+      "alt": "Monthly price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-yearly.svg",
+      "subject": "Yearly price",
+      "purpose": "",
+      "alt": "Yearly price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-checkout.svg",
+      "subject": "Where you pay from",
+      "purpose": "",
+      "alt": "Where you pay from",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-checkout",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rpm-example-50k.svg",
+      "subject": "50,000",
+      "purpose": "",
+      "alt": "50,000",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rpm-example-50k",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rpm-example-250k.svg",
+      "subject": "250,000",
+      "purpose": "",
+      "alt": "250,000",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rpm-example-250k",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rpm-example-1m.svg",
+      "subject": "1,000,000",
+      "purpose": "",
+      "alt": "1,000,000",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rpm-example-1m",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/subscriber-count.svg",
+      "subject": "Subscriber count",
+      "purpose": "",
+      "alt": "Subscriber count",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Subscriber count",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/total-views.svg",
+      "subject": "Total views",
+      "purpose": "",
+      "alt": "Total views",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Total views",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/upload-frequency.svg",
+      "subject": "Upload frequency",
+      "purpose": "",
+      "alt": "Upload frequency",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Upload frequency",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/average-views-per-video.svg",
+      "subject": "Average views per video",
+      "purpose": "",
+      "alt": "Average views per video",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Average views per video",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/engagement-rate.svg",
+      "subject": "Engagement rate",
+      "purpose": "",
+      "alt": "Engagement rate",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Engagement rate",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/estimated-earnings.svg",
+      "subject": "Estimated earnings",
+      "purpose": "",
+      "alt": "Estimated earnings",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Estimated earnings",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/allowance-counter.svg",
+      "subject": "Allowance counter",
+      "purpose": "",
+      "alt": "Allowance counter",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Allowance counter",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sign-in-session.svg",
+      "subject": "Sign-in session",
+      "purpose": "",
+      "alt": "Sign-in session",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Sign-in session",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/checkout-session.svg",
+      "subject": "Checkout session",
+      "purpose": "",
+      "alt": "Checkout session",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Checkout session",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#11161b;--surface:#1a2129;--surface-alt:#222b34;--text:#e9eef2;--text-soft:#a7b3bd;--accent:#f2b63c;--accent-deep:#d99a1f;--on-accent:#1c1403;--secondary:#8ec9dd;--line:#2e3944;--radius:14px;--radius-sm:9px;--font-display:'Bricolage Grotesque',sans-serif;--font-body:'Atkinson Hyperlegible',sans-serif}\nhtml{background:var(--background);color:var(--text)}\nbody{font-family:var(--font-body);font-size:17px;line-height:1.6}\nh1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-0.015em;text-wrap:balance}\na{color:var(--secondary)}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.ss-header{background:var(--surface)}\nbutton.ss-primary,a.ss-primary{background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius-sm);min-height:52px;padding:12px 28px;font:inherit;font-weight:700;cursor:pointer}\nbutton.ss-primary:hover{background:var(--accent-deep)}\nbutton.ss-primary:active{background:#c4881a}\nbutton.ss-primary[aria-disabled=\"true\"]{background:var(--accent);opacity:.45;cursor:not-allowed}\n.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:var(--radius-sm);min-height:48px;padding:10px 22px;font:inherit;font-weight:600;cursor:pointer}\n.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}\n.link-btn{background:none;border:none;font:inherit;font-weight:600;color:var(--secondary);text-decoration:underline;cursor:pointer;padding:8px 2px}\n.link-btn:hover{color:var(--text)}\n.ss-tool{background:var(--surface);border-radius:var(--radius);overflow:hidden;position:relative}\n.ss-tool::before{content:\"\";position:absolute;left:0;top:0;right:0;height:5px;background:var(--accent)}\n.ss-drop{border:2px dashed var(--line);border-radius:var(--radius-sm);min-height:96px;display:flex;align-items:center;justify-content:center;gap:14px}\n.ss-drop.dragover{border-color:var(--accent)}\n.ss-select{appearance:none;width:100%;background:var(--background);color:var(--text);border:2px solid var(--line);border-radius:var(--radius-sm);min-height:52px;padding:12px 40px 12px 16px;font:inherit;font-size:17px;cursor:pointer}\n.ss-select::after{content:\"\"}\n.ss-select:hover{border-color:var(--secondary)}\n.ss-select:focus{border-color:var(--accent);outline:none}\n.ss-field input{width:100%;background:var(--background);color:var(--text);border:2px solid var(--line);border-radius:var(--radius-sm);min-height:52px;padding:12px 16px;font:inherit;font-size:17px}\n.ss-field input:hover{border-color:var(--secondary)}\n.ss-field input:focus{border-color:var(--accent);outline:none}\ninput[type=\"range\"]{appearance:none;width:100%;height:4px;border-radius:2px;background:var(--line)}\ninput[type=\"range\"]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent);border:2px solid var(--background);cursor:pointer}\ninput[type=\"range\"]:focus-visible{outline:3px solid var(--accent)}\n.vital{display:grid;grid-template-columns:170px 1fr 130px;gap:12px;align-items:center;padding:9px 0}\n.vital .lbl{color:var(--text-soft);font-size:15px}\n.vital .num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}\n.vitals-bar{height:8px;border-radius:4px;background:var(--surface-alt);overflow:hidden}\n.vitals-bar>span{display:block;height:100%;background:var(--accent);width:0}\n[data-state=\"done\"] .vitals-bar>span{width:var(--w);transition:width .5s cubic-bezier(.3,0,.2,1)}\n[data-state=\"working\"] .ss-tool::before{background:var(--accent);animation:sweep 1.3s ease-in-out infinite}\n@keyframes sweep{0%,100%{opacity:.4}50%{opacity:1}}\n@media (prefers-reduced-motion: reduce){.vitals-bar>span{transition:none}[data-state=\"working\"] .ss-tool::before{animation:none}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "channel-analyzer",
-    "money-calculator"
+    "executableCapabilityIds": [
+      "channel-analyzer",
+      "money-calculator"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"],
   "ogImage": "/images/creator-filming-desk.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tools",
-    "links": [
-      {
-        "label": "Channel analyzer",
-        "href": "/"
-      },
-      {
-        "label": "Channel analysis",
-        "href": "/youtube-channel-analysis/"
-      },
-      {
-        "label": "YouTube analytics",
-        "href": "/youtube-analytics/"
-      },
-      {
-        "label": "Money calculator",
-        "href": "/youtube-money-calculator/"
-      },
-      {
-        "label": "Live subscriber count",
-        "href": "/live-subscriber-count/"
-      },
-      {
-        "label": "Subscriber count",
-        "href": "/youtube-subscriber-count/"
-      }
-    ]
-  },
-  {
-    "title": "Guides",
-    "links": [
-      {
-        "label": "How to analyze a channel",
-        "href": "/how-to-analyze-a-youtube-channel/"
-      },
-      {
-        "label": "Channel stats explained",
-        "href": "/youtube-channel-stats/"
-      }
-    ]
-  },
-  {
-    "title": "Account & trust",
-    "links": [
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      },
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      }
-    ]
-  }
-],
+    {
+      "title": "Tools",
+      "links": [
+        {
+          "label": "Channel analyzer",
+          "href": "/"
+        },
+        {
+          "label": "Channel analysis",
+          "href": "/youtube-channel-analysis/"
+        },
+        {
+          "label": "YouTube analytics",
+          "href": "/youtube-analytics/"
+        },
+        {
+          "label": "Money calculator",
+          "href": "/youtube-money-calculator/"
+        },
+        {
+          "label": "Live subscriber count",
+          "href": "/live-subscriber-count/"
+        },
+        {
+          "label": "Subscriber count",
+          "href": "/youtube-subscriber-count/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "How to analyze a channel",
+          "href": "/how-to-analyze-a-youtube-channel/"
+        },
+        {
+          "label": "Channel stats explained",
+          "href": "/youtube-channel-stats/"
+        }
+      ]
+    },
+    {
+      "title": "Account & trust",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
   "footerNote": "Youtube Channel Analyzer is an independent site run by its owner, not affiliated with YouTube or Google. Earnings figures are unofficial estimates, not financial advice."
 }

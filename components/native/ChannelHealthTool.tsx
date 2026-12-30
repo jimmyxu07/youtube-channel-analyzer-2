@@ -60,6 +60,123 @@ function cardText(card: HealthCard): string {
   ].join("\n");
 }
 
+// Text profile: when what was pasted is not a channel reference but a block
+// of writing, the tool measures the text right here instead of sending it
+// anywhere. A channel reference is a YouTube URL, a @handle, a UC id, or a
+// single bare token that could be a channel name; spaced prose is text.
+function looksLikeChannelRef(raw: string): boolean {
+  const t = raw.trim();
+  if (/youtube\.com\/|youtu\.be\//i.test(t)) return true;
+  if (/^@[\p{L}\p{N}_.-]{1,30}$/u.test(t)) return true;
+  if (/^UC[\w-]{22}$/.test(t)) return true;
+  return /^\S{1,80}$/.test(t);
+}
+
+type TextStats = {
+  words: number;
+  readingMin: number;
+  sentences: number;
+  avgSentence: number;
+  opening: string;
+  closing: string;
+  topWords: string[];
+};
+
+const TEXT_STOPWORDS = new Set([
+  "the", "and", "that", "have", "for", "not", "with", "you", "this", "but",
+  "his", "from", "they", "she", "will", "one", "all", "would", "there",
+  "their", "what", "out", "about", "who", "get", "which", "when", "make",
+  "can", "like", "just", "him", "know", "take", "into", "your", "some",
+  "could", "them", "than", "then", "now", "look", "only", "come", "over",
+  "also", "back", "after", "use", "two", "how", "our", "work", "first",
+  "well", "way", "even", "new", "want", "because", "any", "these", "give",
+  "day", "most", "was", "were", "been", "has", "had", "did", "its", "her",
+  "said",
+]);
+
+function analyzeText(raw: string): TextStats {
+  const wordList = raw.match(/[\p{L}\p{N}'’-]+/gu) ?? [];
+  const sentenceList = raw
+    .split(/(?:[.!?]+["'”’)\]]*\s*)|(?:\n+)\s*/u)
+    .map((s) => s.replace(/\s+/g, " ").trim())
+    .filter((s) => /[\p{L}\p{N}]/u.test(s));
+  const sentences = Math.max(sentenceList.length, 1);
+  const trimSentence = (s: string): string =>
+    s.length > 180 ? `${s.slice(0, 177).trimEnd()}…` : s;
+  const counts = new Map<string, number>();
+  for (const word of wordList) {
+    const key = word.toLowerCase().replace(/^[-'’]+|[-'’]+$/g, "");
+    if (key.length < 3 || TEXT_STOPWORDS.has(key)) continue;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  const topWords = [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 6)
+    .map(([word]) => word);
+  return {
+    words: wordList.length,
+    readingMin: Math.max(1, Math.ceil(wordList.length / 220)),
+    sentences,
+    avgSentence: Math.round(wordList.length / sentences),
+    opening: trimSentence(sentenceList[0] ?? ""),
+    closing: trimSentence(sentenceList[sentenceList.length - 1] ?? ""),
+    topWords,
+  };
+}
+
+function textCsv(stats: TextStats): string {
+  const rows: (string | number)[][] = [
+    ["field", "value"],
+    ["words", stats.words],
+    ["reading_minutes", stats.readingMin],
+    ["sentences", stats.sentences],
+    ["avg_sentence_words", stats.avgSentence],
+    ["opening_line", stats.opening],
+    ["closing_line", stats.closing],
+    ["top_words", stats.topWords.join(" ")],
+  ];
+  return rows
+    .map((row) => row.map((cell) => (typeof cell === "string" ? csvField(cell) : String(cell))).join(","))
+    .join("\r\n");
+}
+
+function textSummary(stats: TextStats): string {
+  return [
+    "Text analysis",
+    `words: ${stats.words.toLocaleString("en-US")}`,
+    `reading time: ~${stats.readingMin} min`,
+    `sentences: ${stats.sentences.toLocaleString("en-US")}`,
+    `avg sentence: ${stats.avgSentence} words`,
+    `most used words: ${stats.topWords.join(", ")}`,
+  ].join("\n");
+}
+
+// Clipboard write with the DOM fallback a button gesture allows, so the
+// "Copied" confirmation is honest in browsers that refuse the async API.
+function copyPlain(raw: string, done: () => void): void {
+  const viaSelection = (): void => {
+    try {
+      const area = document.createElement("textarea");
+      area.value = raw;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(area);
+      if (ok) done();
+    } catch {
+      /* clipboard unavailable in this browser */
+    }
+  };
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(raw).then(done).catch(viaSelection);
+  } else {
+    viaSelection();
+  }
+}
+
 export default function ChannelHealthTool({
   strings,
   actionLabel,
@@ -74,6 +191,7 @@ export default function ChannelHealthTool({
   const [progress, setProgress] = useState(0);
   const [stage, setStage] = useState<string | null>(null);
   const [card, setCard] = useState<HealthCard | null>(null);
+  const [text, setText] = useState<TextStats | null>(null);
   const [allowance, setAllowance] = useState<string | null>(null);
   const [quota, setQuota] = useState<{ title: string; detail: string; planLine: string | null } | null>(null);
   const [copied, setCopied] = useState(false);
@@ -219,6 +337,27 @@ export default function ChannelHealthTool({
       setStatus({ kind: "error", text: strings.chEmptyInput });
       return;
     }
+    // Pasted writing that is clearly not a channel reference gets an honest
+    // text profile, measured on the visitor's device: nothing is sent, no
+    // quota is spent, and a non-channel input never dead-ends in an error.
+    if (!looksLikeChannelRef(input) && input.length >= 40) {
+      const attempt = taskAttempt("channel-analyzer");
+      track("task_start", { tool: "channel-analyzer", attempt_id: attempt.id, retry: attempt.retry || undefined });
+      setState("working");
+      setBlocker(null);
+      setCard(null);
+      setText(null);
+      setQuota(null);
+      setStatus(null);
+      setProgress(70);
+      setStage(strings.chTextMeasuring);
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      stopProgress();
+      setText(analyzeText(input));
+      track("task_complete", { tool: "channel-analyzer", attempt_id: attempt.id });
+      setState("success");
+      return;
+    }
     const attempt = taskAttempt("channel-analyzer");
     track("task_start", { tool: "channel-analyzer", attempt_id: attempt.id, retry: attempt.retry || undefined });
     setState("working");
@@ -351,7 +490,7 @@ export default function ChannelHealthTool({
             type="submit"
             className="btn btn-primary primary"
             data-jtbd-action="analyze-channel"
-            aria-disabled={!ready || undefined}
+            data-ready={ready ? undefined : "false"}
             aria-busy={state === "working" || undefined}
             onClick={(e) => {
               if (!ready) {
@@ -483,6 +622,85 @@ export default function ChannelHealthTool({
               bullets={[strings.chPaywallBullet1, strings.chPaywallBullet2, strings.chPaywallBullet3]}
               workaround={strings.chOfferWorkaround}
             />
+          </div>
+        ) : null}
+
+        {text ? (
+          // Pasted-text profile: the honest answer for a non-channel input,
+          // measured locally, in the same card language as the channel card.
+          <div className="health-card text-card">
+            <h3 className="text-card-title">{strings.chTextTitle}</h3>
+            <p className="tool-status">
+              {formatMessage(strings.chTextLead, { words: text.words.toLocaleString("en-US") })}
+            </p>
+            <dl className="health-vitals">
+              <div className="vital">
+                <dt>{strings.chTextWords}</dt>
+                <dd>{text.words.toLocaleString("en-US")}</dd>
+              </div>
+              <div className="vital">
+                <dt>{strings.chTextReading}</dt>
+                <dd>
+                  ~{text.readingMin} <span className="est-unit">{strings.chTextMin}</span>
+                </dd>
+              </div>
+              <div className="vital">
+                <dt>{strings.chTextSentences}</dt>
+                <dd>{text.sentences.toLocaleString("en-US")}</dd>
+              </div>
+              <div className="vital">
+                <dt>{strings.chTextAvgSentence}</dt>
+                <dd>{text.avgSentence}</dd>
+              </div>
+            </dl>
+            <figure className="text-quote">
+              <blockquote>{text.opening}</blockquote>
+              <figcaption>{strings.chTextOpening}</figcaption>
+            </figure>
+            <figure className="text-quote">
+              <blockquote>{text.closing}</blockquote>
+              <figcaption>{strings.chTextClosing}</figcaption>
+            </figure>
+            <p className="text-topwords">
+              <strong>{strings.chTextTopWords}:</strong> {text.topWords.join(", ")}
+            </p>
+            <p className="tool-status">{strings.chTextLocal}</p>
+            <p className="tool-status">
+              <button
+                type="button"
+                className="quiet-link"
+                data-shipsite-copy="text"
+                onClick={() => copyPlain(textSummary(text), () => {
+                  setCopied(true);
+                  window.setTimeout(() => setCopied(false), 2000);
+                })}
+              >
+                {copied ? strings.chTextCopied : strings.chTextCopy}
+              </button>
+              {" · "}
+              <a
+                className="quiet-link"
+                data-shipsite-export="csv"
+                href={`data:text/csv;charset=utf-8,${encodeURIComponent(textCsv(text))}`}
+                download={`${strings.chTextFilename}.csv`}
+                onClick={() => track("export", { format: "csv", tool: "channel-analyzer" })}
+              >
+                {strings.chDownloadLabel}
+              </a>
+              {" · "}
+              <button
+                type="button"
+                className="quiet-link"
+                onClick={() => {
+                  setText(null);
+                  setState("idle");
+                  setStatus(null);
+                  setValue("");
+                }}
+              >
+                {strings.chAnalyzeAnother}
+              </button>
+            </p>
           </div>
         ) : null}
       </div>

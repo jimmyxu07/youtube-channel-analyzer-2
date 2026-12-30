@@ -25,28 +25,8 @@ type HomeContent = {
   faq?: { question: string; answer: string }[];
 };
 
+import CreditFigure from "./CreditFigure";
 import { renderRich } from "./copy";
-
-function CreditFigure({ image, strings }: { image: HomeSectionImage; strings: ReturnType<typeof uiStringsFor> }) {
-  const viaPexels = (image.credit ?? "").includes("via Pexels");
-  const name = viaPexels ? image.credit!.replace(/\s*via Pexels$/, "") : (image.credit ?? "");
-  return (
-    <figure className="credit-figure">
-      <img src={image.src} alt={image.alt} loading="lazy" width={960} height={640} />
-      <figcaption className="figure-credit">
-        <span>{strings.imageCreditPrefix} {name}</span>
-        {image.sourceUrl ? (
-          <span>
-            {" "}via{" "}
-            <a href={image.sourceUrl} rel="noopener">
-              Pexels
-            </a>
-          </span>
-        ) : null}
-      </figcaption>
-    </figure>
-  );
-}
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const copy = content as unknown as HomeContent;

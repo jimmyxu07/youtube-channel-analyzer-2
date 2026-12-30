@@ -3,7 +3,7 @@
 // YouTube money calculator — typed views + RPM compute in-browser; a pasted
 // channel link estimates server-side (POST /api/estimate).
 // DOM contract: data-capability="money-calculator" data-operation="tool-spec",
-// data-tool-input="monthly-views", data-tool-input="rpm",
+// data-tool-input="monthlyviews", data-tool-input="rpm",
 // .capability-actions button.primary, data-tool-output,
 // data-tool-blocker on the error state.
 // Every word comes from the strings prop (lib/ui-strings), never inline.
@@ -213,7 +213,7 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
             type="number"
             min={0}
             inputMode="numeric"
-            data-tool-input="monthly-views"
+            data-tool-input="monthlyviews"
             value={views}
             onChange={(e) => setViews(e.target.value)}
             placeholder={strings.mcViewsPlaceholder}
@@ -240,7 +240,7 @@ export default function MoneyCalculatorTool({ strings }: { strings: UiStrings })
               type="submit"
               className="btn btn-primary primary"
               data-jtbd-action="estimate-earnings"
-              aria-disabled={!ready || undefined}
+              data-ready={ready ? undefined : "false"}
               aria-busy={state === "working" || undefined}
               onClick={(e) => {
                 if (!ready) {

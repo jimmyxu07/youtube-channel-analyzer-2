@@ -12,10 +12,8 @@ type Section = { id: string; title: string; body: string; items?: Item[] };
 type PageContent = {
   h1: string;
   heroText: string;
-  lastUpdated?: string;
   ctas?: Cta[];
   sections: Section[];
-  faq?: { question: string; answer: string }[];
 };
 
 export default function ContactPage({ content, config }: NativeRouteProps) {
@@ -49,52 +47,23 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
     }
   }
 
-  // Sections render in the content file's own order (the writing tips lead,
-  // what we cannot help with follows), then the form card with its reply
-  // aside — so a Studio reorder moves the page with it.
+  const whatToWrite = copy.sections.find((section) => section.id === "what-to-write");
+  const limits = copy.sections.find((section) => section.id === "limits");
+
+  // The working form is the first thing on the page (the contact role):
+  // form card on the left, what to write and the reply expectation beside it,
+  // then what the site cannot help with, then the closing band.
   return (
     <SiteChrome config={chrome}>
       <section className="band hero-band" id="contact">
         <div className="container narrow">
           <h1>{copy.h1}</h1>
           <p className="lede">{renderRich(copy.heroText)}</p>
-          {copy.lastUpdated ? (
-            <p className="doc-updated">
-              Last updated{" "}
-              <time dateTime={copy.lastUpdated}>
-                {new Intl.DateTimeFormat("en-GB", {
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                  timeZone: "UTC",
-                }).format(new Date(`${copy.lastUpdated}T00:00:00Z`))}
-              </time>
-            </p>
-          ) : null}
         </div>
       </section>
 
       <article>
-        {copy.sections.map((section) => (
-          <section className="section-tight" id={section.id} key={section.id}>
-            <div className="container">
-              <h2 className="title-md">{section.title}</h2>
-              <div className="prose">{renderRich(section.body)}</div>
-              {section.items?.length ? (
-                <div className="tips-grid">
-                  {section.items.map((item) => (
-                    <div key={item.title}>
-                      <h3>{item.title}</h3>
-                      <p>{renderRich(item.body)}</p>
-                    </div>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-          </section>
-        ))}
-
-        <section className="section" id="reach-us">
+        <section className="section" id="message-form">
           <div className="container contact-grid">
             <div className="contact-card">
               <h2 className="title-md">{strings.contactTitle}</h2>
@@ -140,22 +109,29 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
                 {strings.contactOrEmail}{" "}
                 <a href={`mailto:${strings.contactEmailAddress}`}>{strings.contactEmailAddress}</a>
               </p>
+              {whatToWrite ? (
+                <div className="aside-tips" id={whatToWrite.id}>
+                  <h3 className="title-sm">{whatToWrite.title}</h3>
+                  <p className="prose prose-quiet">{renderRich(whatToWrite.body)}</p>
+                  <ul className="tips-list">
+                    {whatToWrite.items?.map((item) => (
+                      <li key={item.title}>
+                        <h4>{item.title}</h4>
+                        <p>{renderRich(item.body)}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
             </aside>
           </div>
         </section>
 
-        {copy.faq?.length ? (
-          <section className="section-tight" id="faq">
+        {limits ? (
+          <section className="section-tight" id={limits.id}>
             <div className="container">
-              <h2 className="title-md">{strings.faqTitle}</h2>
-              <div className="faq">
-                {copy.faq.map((item) => (
-                  <details key={item.question}>
-                    <summary>{item.question}</summary>
-                    <p>{renderRich(item.answer)}</p>
-                  </details>
-                ))}
-              </div>
+              <h2 className="title-md">{limits.title}</h2>
+              <div className="prose">{renderRich(limits.body)}</div>
             </div>
           </section>
         ) : null}

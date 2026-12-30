@@ -1,8 +1,7 @@
 import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import ChannelHealthTool from "./ChannelHealthTool";
-import SectionFigure from "./SectionFigure";
-import TableFigure from "./TableFigure";
+import SampleHealthCard from "./SampleHealthCard";
 import type { NativeRouteProps } from "./registry";
 import { renderRich } from "./copy";
 
@@ -13,11 +12,7 @@ type Section = {
   body: string;
   items?: { title: string; body: string }[];
   steps?: { title: string; body: string }[];
-  table?: {
-    caption: string;
-    columns: string[];
-    rows: { cells: string[] }[];
-  };
+  table?: { caption: string; columns: string[]; rows: { cells: string[] }[]; lastCheckedAt?: string };
 };
 type PageContent = {
   h1: string;
@@ -25,37 +20,68 @@ type PageContent = {
   ctas?: Cta[];
   sections: Section[];
   faq?: { question: string; answer: string }[];
-  lastUpdated?: string;
 };
 
-// The approved design puts the desk photo of hands reviewing charts beside
-// the walk-through of what the card shows: the printed rows are the same
-// figures the card returns, so the picture is the section's evidence.
-const CARD_PHOTO = {
-  src: "/images/analytics-review-laptop.png",
-  alt: "Hands pointing at printed channel charts beside a laptop showing analytics",
-  credit: "Thirdman via Pexels",
-  sourceUrl: "https://www.pexels.com/photo/a-person-using-silver-laptop-5961125/",
-};
-
-// The deep-dive analysis page: the full analyzer (the same component the home
-// page uses, labelled "Analyze a channel") leads the first screen; below it
-// the page reads the card's field set beside the desk photo, how the earnings
-// estimate works, and who runs this check — then the action back into the
-// tool.
+// The channel-analysis variant: the analyzer leads, preset to a full read
+// (the action reads "Analyze a channel"), the lede sits under it, the three
+// steps run beside the sample health card, and the page closes back at the
+// paste box with the tool's own verb.
 export default function YoutubeChannelAnalysisPage({ content, config }: NativeRouteProps) {
   const copy = content as unknown as PageContent;
   const strings = uiStringsFor(config.language);
   const chrome = config as unknown as ChromeConfig;
-
   const ctas = copy.ctas ?? [];
-  const primaryCta = ctas.find((c) => c.primary) ?? ctas[0];
-  const secondaryCta = ctas.find((c) => c !== primaryCta);
+
+  const sections = copy.sections.map((section) => {
+    if (section.id === "run-your-analysis") {
+      return (
+        <section className="section" id={section.id} key={section.id}>
+          <div className="container prose-lead has-aside">
+            <h2 className="title-md">{section.title}</h2>
+            <div className="prose-col">
+              <div className="prose">{renderRich(section.body)}</div>
+              {section.steps?.length ? (
+                <ol className="steps">
+                  {section.steps.map((step) => (
+                    <li key={step.title}>
+                      <h3>{step.title}</h3>
+                      <p>{renderRich(step.body)}</p>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+            </div>
+            <div className="section-aside">
+              <SampleHealthCard strings={strings} />
+            </div>
+          </div>
+        </section>
+      );
+    }
+    return (
+      <section className="section-tight" id={section.id} key={section.id}>
+        <div className="container prose-lead">
+          <h2 className="title-md">{section.title}</h2>
+          <div className="prose">{renderRich(section.body)}</div>
+          {section.items?.length ? (
+            <ul className="fact-list">
+              {section.items.map((item) => (
+                <li key={item.title}>
+                  <strong>{item.title}</strong>
+                  <p>{renderRich(item.body)}</p>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      </section>
+    );
+  });
 
   return (
     <SiteChrome config={chrome}>
-      {/* First screen: h1, the analyzer, then the lede under it — the copy
-          speaks of the card the tool returns, so the tool leads. */}
+      {/* First screen: the h1, the analyzer preset to a full analysis, then
+          the lede under it. */}
       <section className="band hero-band" id="tool">
         <div className="container hero-grid">
           <div className="hero-copy">
@@ -64,107 +90,46 @@ export default function YoutubeChannelAnalysisPage({ content, config }: NativeRo
           <ChannelHealthTool strings={strings} actionLabel={strings.chActionAnalyze} />
           <div className="hero-under">
             <p className="lede">{copy.heroText}</p>
-            {secondaryCta ? (
+            {ctas.length ? (
               <p className="hero-aside">
-                <a className="quiet-link" href={secondaryCta.href}>
-                  {secondaryCta.label}
-                </a>
+                {ctas.map((cta) => (
+                  <a key={cta.href} className="quiet-link" href={cta.href}>
+                    {cta.label}
+                  </a>
+                ))}
               </p>
             ) : null}
           </div>
         </div>
       </section>
 
-      {/* Sections render in the content file's own order. */}
-      {copy.sections.map((section) => {
-        if (section.id === "what-the-card-shows") {
-          return (
-            <section className="section" id={section.id} key={section.id}>
-              <div className="container prose-lead has-aside">
-                <h2 className="title-md">{section.title}</h2>
-                <div className="prose">
-                  {renderRich(section.body)}
-                  {section.items?.length ? (
-                    <ul className="fact-list">
-                      {section.items.map((item) => (
-                        <li key={item.title}>
-                          <strong>{item.title}</strong>
-                          <p>{renderRich(item.body)}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-                <div className="section-aside">
-                  <SectionFigure image={CARD_PHOTO} strings={strings} />
-                </div>
-              </div>
-            </section>
-          );
-        }
-        return (
-          <section className="section-tight" id={section.id} key={section.id}>
-            <div className="container doc-col">
-              <h2 className="title-md">{section.title}</h2>
-              <div className="prose prose-quiet">
-                {renderRich(section.body)}
-                {section.items?.length ? (
-                  <ul className="fact-list">
-                    {section.items.map((item) => (
-                      <li key={item.title}>
-                        <strong>{item.title}</strong>
-                        <p>{renderRich(item.body)}</p>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                {section.steps?.length ? (
-                  <ol className="steps">
-                    {section.steps.map((step) => (
-                      <li key={step.title}>
-                        <div>
-                          <strong>{step.title}</strong>
-                          <p>{renderRich(step.body)}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                ) : null}
-                {section.table ? <TableFigure table={section.table} /> : null}
-              </div>
-            </div>
-          </section>
-        );
-      })}
+      {sections}
 
-      {/* FAQ */}
-      {copy.faq?.length ? (
-        <section className="section-tight" id="faq">
-          <div className="container">
-            <h2 className="title-md">{strings.faqTitle}</h2>
-            <div className="faq">
-              {copy.faq.map((item) => (
-                <details key={item.question}>
-                  <summary>{item.question}</summary>
-                  <p>{renderRich(item.answer)}</p>
-                </details>
-              ))}
-            </div>
+      <section className="section-tight" id="faq">
+        <div className="container prose-lead">
+          <h2 className="title-md">{strings.faqTitle}</h2>
+        </div>
+        <div className="container">
+          <div className="faq">
+            {copy.faq?.map((item) => (
+              <details key={item.question}>
+                <summary>{item.question}</summary>
+                <p>{renderRich(item.answer)}</p>
+              </details>
+            ))}
           </div>
-        </section>
-      ) : null}
+        </div>
+      </section>
 
-      {/* The page ends back at the tool with its own verb. */}
+      {/* The page ends back at the analysis with the tool's own verb. */}
       <section className="closing-band">
         <div className="inner">
           <h2>{strings.chClosingTitle}</h2>
-          {primaryCta ? (
-            <p>
-              <a className="btn btn-on-dark" href="#tool">
-                {primaryCta.label}
-              </a>
-            </p>
-          ) : null}
+          <p>
+            <a className="btn btn-on-dark" href="#tool">
+              {strings.chActionAnalyze}
+            </a>
+          </p>
         </div>
       </section>
     </SiteChrome>

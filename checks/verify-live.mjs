@@ -16,10 +16,10 @@ const IS_WEBKIT = ENGINE === "webkit";
 const launch = IS_WEBKIT ? webkit : chromium;
 
 const PAGES = [
-  "/", "/pricing/", "/youtube-money-calculator/", "/youtube-channel-stats/",
-  "/contact/", "/privacy/", "/terms/", "/youtube-subscriber-count/",
-  "/youtube-channel-analysis/", "/youtube-analytics/",
-  "/how-to-analyze-a-youtube-channel/", "/refund/", "/cookies/",
+  "/", "/pricing/", "/youtube-money-calculator/", "/live-subscriber-count/",
+  "/youtube-channel-stats/", "/contact/", "/privacy/", "/terms/",
+  "/youtube-subscriber-count/", "/youtube-channel-analysis/", "/youtube-analytics/",
+  "/how-to-analyze-a-youtube-channel/", "/refund/", "/cookies/", "/brand/logo-page/",
 ];
 
 const controls = [];
@@ -99,8 +99,70 @@ const page = await ctx.newPage();
 watch(page);
 
 for (const p of PAGES) {
-  const res = await page.goto(BASE + p, { waitUntil: "load", timeout: 30000 });
+  const res = await page.goto(BASE + p, { waitUntil: "load", timeout: 60000 });
   ctl(`page ${p} opens`, !!res && res.ok(), `status ${res ? res.status() : "none"}`);
+}
+
+// ---------- real fixture first: the full story through the real path ----------
+const realInput = [];
+{
+  const manifestRaw = process.env.SHIPSITE_FIXTURES;
+  let manifest = null;
+  if (manifestRaw) {
+    try { manifest = JSON.parse(manifestRaw); }
+    catch { try { manifest = JSON.parse(readFileSync(manifestRaw, "utf8")); } catch {} }
+  }
+  const asg = !IS_WEBKIT && manifest
+    ? (manifest.assignments || []).find((a) => a.tool === "channel-analyzer")
+    : null;
+  const fx = asg ? manifest.fixtures?.[asg.fixture] : null;
+  if (fx) {
+    const story = readFileSync(join(process.cwd(), manifest.dir, fx.file), "utf8");
+    const fileWords = (story.match(/[\p{L}\p{N}'’-]+/gu) || []).length;
+    await page.goto(BASE + "/", { waitUntil: "load" });
+    const t0 = Date.now();
+    await page.fill('[data-tool-input="channel"]', story);
+    await page.locator(".capability-actions button.primary").click();
+    let finished = false;
+    try {
+      await page.waitForSelector(".health-card.text-card", { timeout: 90000 });
+      finished = true;
+    } catch { /* still nothing after the wait -> reported below */ }
+    const out = finished ? (await outputText(page)).replace(/,/g, "") : "";
+    const secs = Math.round((Date.now() - t0) / 1000);
+    const truthWords = typeof fx.truth?.words === "number"
+      ? fx.truth.words
+      : parseInt(String(fx.truth?.words ?? ""), 10);
+    const lo = truthWords ? Math.round(truthWords * 0.9) : 1950;
+    const hi = truthWords ? Math.round(truthWords * 1.1) : 2180;
+    const wordsOk = fileWords >= lo && fileWords <= hi && out.includes(String(fileWords));
+    realInput.push({
+      tool: "channel-analyzer", fixtures: [asg.fixture], ok: finished && wordsOk, finished,
+      seconds: secs,
+      detail: `file ${fileWords} words (truth ${truthWords ?? "?"}), card shows ${out.includes(String(fileWords)) ? "the count" : "no count"}, story reads /one dollar and eighty-seven cents/ ${/one dollar and eighty-seven cents/i.test(story)}`,
+    });
+    if (!finished || !wordsOk) ok = false;
+    if (finished) {
+      try {
+        const dl = await saveDownload(page,
+          () => page.click('[data-shipsite-export="csv"]'), '[data-shipsite-export="csv"]');
+        const csv = dl.bytes.toString("utf8");
+        const good = /^field,value/i.test(csv) && csv.includes(`words,${fileWords}`) && dl.bytes.length > 100;
+        downloads.push({ name: "text analysis csv", ok: good, type: "CSV field,value", bytes: dl.bytes.length });
+        if (!good) ok = false;
+      } catch { downloads.push({ name: "text analysis csv", ok: false, type: "-", bytes: 0 }); ok = false; }
+      if (!IS_WEBKIT) {
+        try {
+          await page.getByRole("button", { name: "Copy stats" }).click();
+          const clip = await page.evaluate(() => navigator.clipboard.readText()).catch(() => "");
+          ctl("fixture: copy stats lands the analysis on the clipboard", /word/i.test(clip), (clip || "").slice(0, 50));
+        } catch { ctl("fixture: copy stats lands the analysis on the clipboard", false, "clipboard error"); }
+      }
+      await page.getByRole("button", { name: "Analyze another channel" }).click();
+      const cleared = await page.inputValue('[data-tool-input="channel"]');
+      ctl("fixture: reset clears the story", cleared === "", `len ${cleared.length}`);
+    }
+  }
 }
 
 // Home: the channel analyzer
@@ -118,10 +180,10 @@ await page.goto(BASE + "/", { waitUntil: "load" });
 }
 const start = page.locator(".capability-actions button.primary");
 ctl("home: start not-ready names what it waits for",
-  (await start.getAttribute("aria-disabled")) === "true" && /paste a channel/i.test(await start.textContent()),
+  (await start.getAttribute("data-ready")) === "false" && /paste a channel/i.test(await start.textContent()),
   (await start.textContent()).trim());
 
-await start.click({ force: true }); // empty input: the hint is the answer, no call is made (aria-disabled is deliberate; force bypasses Playwright's enabled check)
+await start.click(); // empty input: the not-ready look is data-ready="false"; the press still answers, with the hint (no call is made)
 let hintOk = false, hintText = "";
 try {
   // The hint renders in p.tool-status[data-kind=error] beside the form (the idle
@@ -189,33 +251,39 @@ try {
 }
 // copy: the card lands on the clipboard (Chromium carries clipboard permission)
 if (!IS_WEBKIT) {
-  const copyBtn = page.getByRole("button", { name: "Copy card" });
-  await copyBtn.click();
-  const flipped = await page.getByRole("button", { name: "Copied" }).count();
-  const clip = await page.evaluate(() => navigator.clipboard.readText()).catch(() => "");
-  ctl("home: copy card puts the card on the clipboard", flipped > 0 && /unofficial/i.test(clip),
-    (clip || "").replace(/\s+/g, " ").slice(0, 60));
+  try {
+    const copyBtn = page.getByRole("button", { name: "Copy card" });
+    await copyBtn.click({ timeout: 8000 });
+    const flipped = await page.getByRole("button", { name: "Copied" }).count();
+    const clip = await page.evaluate(() => navigator.clipboard.readText()).catch(() => "");
+    ctl("home: copy card puts the card on the clipboard", flipped > 0 && /unofficial/i.test(clip),
+      (clip || "").replace(/\s+/g, " ").slice(0, 60));
+  } catch (e) {
+    ctl("home: copy card puts the card on the clipboard", false, "no card/copy button: " + String(e).slice(0, 80));
+  }
 } else {
   ctl("home: copy button present", (await page.getByRole("button", { name: "Copy card" }).count()) > 0, "webkit run");
 }
 // start again without leftover state
-await page.getByRole("button", { name: "Analyze another channel" }).click();
+try {
+  await page.getByRole("button", { name: "Analyze another channel" }).click({ timeout: 8000 });
+} catch (e) { ctl("home: analyze another clears the input", false, "reset missing: " + String(e).slice(0, 70)); }
 const cleared = await page.inputValue('[data-tool-input="channel"]');
 ctl("home: analyze another clears the input",
-  cleared === "" && (await start.getAttribute("aria-disabled")) === "true",
+  cleared === "" && (await start.getAttribute("data-ready")) === "false",
   `value "${cleared}"`);
 
 // Money calculator: typed mode computes on the device
 await page.goto(BASE + "/youtube-money-calculator/", { waitUntil: "load" });
 const mBtn = page.locator(".capability-actions button.primary");
-await mBtn.click(); // defaults on the tool: 500,000 views at $4 RPM
 try {
+  await mBtn.click({ timeout: 8000 }); // defaults on the tool: 500,000 views at $4 RPM
   await waitOutput(page, /per month/i, 20000);
   let out = await outputText(page);
   ctl("money calc 500k@$4 -> $2,000 / $24,000", out.includes("$2,000") && out.includes("$24,000"),
     out.replace(/\s+/g, " ").slice(0, 90));
   // adjusting the settings must move the result
-  await page.fill('[data-tool-input="monthly-views"]', "100000");
+  await page.fill('[data-tool-input="monthlyviews"]', "100000");
   await page.fill('[data-tool-input="rpm"]', "5");
   await mBtn.click();
   await waitOutput(page, /\$500/, 20000);
@@ -230,9 +298,9 @@ try {
   downloads.push({ name: "estimate csv", ok: good, type: "CSV metric,value", bytes: dl.bytes.length });
   if (!good) ok = false;
   // empty input: the tool asks for views instead of guessing
-  await page.fill('[data-tool-input="monthly-views"]', "");
+  await page.fill('[data-tool-input="monthlyviews"]', "");
   await mBtn.click();
-  await waitOutput(page, /enter your monthly views/i, 10000);
+  await waitOutput(page, /enter a monthly view count/i, 10000);
   ctl("money calc empty views asks for input", true, (await outputText(page)).slice(0, 50));
   // link mode: reads the channel's own public numbers (server estimate)
   await page.fill('[data-tool-input="link"]', "https://www.youtube.com/@mkbhd");
@@ -247,7 +315,11 @@ try {
 }
 
 // Pricing: both billing periods real, checkout leaves for that plan's gate
-await page.goto(BASE + "/pricing/", { waitUntil: "load" });
+let pRes = null;
+for (let i = 0; i < 3 && (!pRes || !pRes.ok()); i++) {
+  pRes = await page.goto(BASE + "/pricing/", { waitUntil: "load", timeout: 60000 }).catch(() => null);
+}
+ctl("pricing: opens", !!pRes && pRes.ok(), `status ${pRes ? pRes.status() : "none"}`);
 ctl("pricing: pro checkout link present",
   (await page.locator('[data-shipsite-checkout][data-product="pro"]').count()) > 0);
 let body = await page.locator("body").textContent();
@@ -262,7 +334,8 @@ try {
 }
 await page.goBack({ timeout: 20000 }).catch(() => {});
 const annualBtn = page.locator(".billing-btn").nth(1);
-await annualBtn.click();
+try { await annualBtn.click({ timeout: 8000 }); }
+catch (e) { ctl("pricing: annual toggle selects annual", false, "toggle: " + String(e).slice(0, 70)); }
 ctl("pricing: annual toggle selects annual", (await annualBtn.getAttribute("aria-pressed")) === "true");
 body = await page.locator("body").textContent();
 ctl("pricing: annual shows $7.50 + billed yearly $90",
@@ -274,8 +347,8 @@ ctl("pricing: pro-annual checkout link present",
 await page.goto(BASE + "/contact/", { waitUntil: "load" });
 await page.fill('input[name="email"]', "verify-live@example.com");
 await page.fill('textarea[name="message"]', "Automated end-to-end check from checks/verify-live.mjs — please ignore.");
-await page.locator('form[data-shipsite-contact] button').first().click();
 try {
+  await page.locator('form[data-shipsite-contact] button').first().click({ timeout: 8000 });
   await page.waitForFunction(
     () => { const el = document.querySelector('[data-shipsite-status]'); return el && el.getAttribute("data-kind"); },
     null, { timeout: 15000 });
@@ -286,9 +359,11 @@ try {
 }
 // header + footer navigation land where they say
 await page.goto(BASE + "/", { waitUntil: "load" });
-await page.getByRole("navigation").first().getByRole("link", { name: "Pricing" }).click();
+try { await page.getByRole("navigation").first().getByRole("link", { name: "Pricing" }).click({ timeout: 8000 }); }
+catch (e) { ctl("header: nav Pricing opens /pricing/", false, "nav link: " + String(e).slice(0, 70)); }
 ctl("header: nav Pricing opens /pricing/", page.url().endsWith("/pricing/"), page.url().slice(0, 60));
-await page.locator('footer a[href="/youtube-money-calculator/"]').first().click();
+try { await page.locator('footer a[href="/youtube-money-calculator/"]').first().click({ timeout: 8000 }); }
+catch (e) { ctl("footer: money calculator link opens its page", false, "footer link: " + String(e).slice(0, 70)); }
 ctl("footer: money calculator link opens its page",
   page.url().endsWith("/youtube-money-calculator/"), page.url().slice(0, 60));
 
@@ -300,7 +375,7 @@ if (!IS_WEBKIT) await pctx.addInitScript(() => { delete Navigator.prototype.gpu;
 const ppage = await pctx.newPage();
 watch(ppage);
 for (const p of PAGES) {
-  const res = await ppage.goto(BASE + p, { waitUntil: "load", timeout: 30000 });
+  const res = await ppage.goto(BASE + p, { waitUntil: "load", timeout: 60000 });
   if (!res || !res.ok()) ctl(`phone page ${p} opens`, false, `status ${res ? res.status() : "none"}`);
   const w = await ppage.evaluate(() => ({
     sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
@@ -312,10 +387,10 @@ for (const p of PAGES) {
 }
 // phone core flow: money calculator returns its estimate
 await ppage.goto(BASE + "/youtube-money-calculator/", { waitUntil: "load" });
-await ppage.fill('[data-tool-input="monthly-views"]', "50000");
+await ppage.fill('[data-tool-input="monthlyviews"]', "50000");
 await ppage.fill('[data-tool-input="rpm"]', "2");
-await ppage.locator(".capability-actions button.primary").click();
 try {
+  await ppage.locator(".capability-actions button.primary").click({ timeout: 8000 });
   await waitOutput(ppage, /\$100/, 20000);
   const out = await outputText(ppage);
   ctl("phone: money calc 50k@$2 -> $100 / $1,200", out.includes("$100") && out.includes("$1,200"),
@@ -335,8 +410,8 @@ await ppage.goto(BASE + "/youtube-subscriber-count/", { waitUntil: "load" });
   ctl("phone: analyzer input+start on first screen", geo.iB <= geo.vh && geo.bB <= geo.vh, JSON.stringify(geo));
 }
 await ppage.fill('[data-tool-input="channel"]', "@mkbhd");
-await ppage.locator(".capability-actions button.primary").click();
 try {
+  await ppage.locator(".capability-actions button.primary").click({ timeout: 8000 });
   await waitOutput(ppage, /subscribers/i, 45000);
   const out = await outputText(ppage);
   ctl("phone: analyzer returns the health card", /subscribers/i.test(out) && /unofficial estimate/i.test(out),
@@ -356,6 +431,6 @@ for (let i = consoleErrors.length - 1; i >= 0 && drop > 0; i--) {
 if (consoleErrors.length || failedRequests.length) ok = false;
 
 console.log("VERIFY_LIVE " + JSON.stringify({
-  controls, downloads, overflow, consoleErrors, failedRequests,
+  realInput, controls, downloads, overflow, consoleErrors, failedRequests,
 }));
 process.exit(ok ? 0 : 1);

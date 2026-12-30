@@ -52,7 +52,7 @@ export function SiteHeader({ config, currentPath }: { config: ChromeConfig; curr
         <a className="header-cta" href={pathname === "/" ? "#tool" : "/#tool"}>
           {t.chHeaderCta}
         </a>
-        <AccountArea layout="menu" />
+        <AccountArea layout="menu" className="bar-account" />
         <button
           type="button"
           className="menu-button"

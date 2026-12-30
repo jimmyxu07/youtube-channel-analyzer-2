@@ -43,6 +43,7 @@ type Tier = {
   annualPrice: string;
   annualTotal: string;
   saved: string;
+  intro?: string;
 };
 
 const TIERS: Tier[] = [
@@ -59,6 +60,7 @@ const TIERS: Tier[] = [
     id: "pro",
     name: "Pro",
     featured: true,
+    intro: "$3",
     monthlyPrice: "$9",
     annualPrice: "$7.50",
     annualTotal: "$90",
@@ -110,6 +112,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const plansSec = byId.get("plans");
   const comparison = byId.get("comparison");
   const faqSec = byId.get("faq");
+  const trustSec = byId.get("trust");
   const ctas = copy.ctas ?? [];
   const toolsCta = ctas.find((c) => !c.action);
 
@@ -160,10 +163,25 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     data-plan={tier.id}
                   >
                     <h3>{tier.name}</h3>
-                    <p className="price-row">
-                      <span className="price">{price}</span>
-                      {!tier.free ? <span className="per">{strings.pricingPerMonth}</span> : null}
-                    </p>
+                    {!tier.free && billing === "monthly" && tier.intro ? (
+                      // The contract's headline price is the first payment:
+                      // $3 big, the regular $9 struck beside it.
+                      <p className="price-row">
+                        <span className="price">{tier.intro}</span>
+                        <span className="per">{strings.pricingFirstMonth}</span>
+                        <s className="price-was">{price}</s>
+                      </p>
+                    ) : (
+                      <p className="price-row">
+                        <span className="price">{price}</span>
+                        {!tier.free ? <span className="per">{strings.pricingPerMonth}</span> : null}
+                      </p>
+                    )}
+                    {!tier.free && billing === "monthly" && tier.intro ? (
+                      <p className="then-line">
+                        {strings.pricingThen.replace("{price}", price).replace("{period}", strings.pricingPerMonth)}
+                      </p>
+                    ) : null}
                     {/* The recommendation is a caption under the price, never a
                         label above a heading or the number itself. */}
                     {tier.featured ? <p className="plan-note">{strings.pricingRecommended}</p> : null}
@@ -203,11 +221,17 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                               data-shipsite-moment="page"
                               data-shipsite-offer={planId}
                               data-pay-ready={disabled ? "false" : "true"}
-                              hidden={billing !== period}
+                              hidden={billing !== period || disabled}
                               aria-disabled={disabled || undefined}
                               onClick={disabled ? (e) => e.preventDefault() : undefined}
                             >
-                              {tier.id === "pro" ? strings.pricingCardCtaPro : strings.pricingCardCtaStudio}
+                              {period === "annual"
+                                ? tier.id === "pro"
+                                  ? strings.pricingCardCtaProYearly
+                                  : strings.pricingCardCtaStudioYearly
+                                : tier.id === "pro"
+                                  ? strings.pricingCardCtaPro
+                                  : strings.pricingCardCtaStudio}
                             </a>
                           );
                         })
@@ -217,6 +241,11 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 );
               })}
             </div>
+            {/* Not connected yet: no buy button, one honest sentence (the
+                owner's decision — a disabled pay button is still a fake one). */}
+            {payReady === false ? (
+              <p className="fine checkout-closed">{strings.pricingCheckoutClosed}</p>
+            ) : null}
             <p className="prose prose-quiet plans-lead">{renderRich(plansSec.body)}</p>
             {/* The trust line beside the offer is the real 7-day analysis count
                 from the site's own metered total — never a marketing number. */}
@@ -254,8 +283,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     <th scope="col">
                       <span className="visually-hidden">{comparison.table.caption}</span>
                     </th>
-                    {comparison.table.columns.map((col) => (
-                      <th scope="col" key={col}>
+                    {comparison.table.columns.map((col, i) => (
+                      <th scope="col" key={col} className={i === 1 ? "pro-col" : undefined}>
                         {col}
                       </th>
                     ))}
@@ -270,7 +299,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                             {cell}
                           </th>
                         ) : (
-                          <td key={ci}>{cell}</td>
+                          <td key={ci} className={ci === 2 ? "pro-col" : undefined}>
+                            {cell}
+                          </td>
                         )
                       )}
                     </tr>
@@ -300,6 +331,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 <time dateTime={comparison.table.lastCheckedAt}>{comparison.table.lastCheckedAt}</time>
               </p>
             ) : null}
+            {comparison.items?.length ? (
+              <p className="prose prose-quiet">{renderRich(comparison.items[0].body)}</p>
+            ) : null}
           </div>
         </section>
       ) : null}
@@ -321,6 +355,15 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 </details>
               ))}
             </div>
+          </div>
+        </section>
+      ) : null}
+
+      {trustSec ? (
+        <section className="section-tight" id={trustSec.id}>
+          <div className="container narrow">
+            <h2 className="title-md">{trustSec.title}</h2>
+            <p className="prose">{renderRich(trustSec.body)}</p>
           </div>
         </section>
       ) : null}
