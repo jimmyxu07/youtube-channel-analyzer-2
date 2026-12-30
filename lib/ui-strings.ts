@@ -181,9 +181,9 @@ const primary = {
   // Money calculator, typed edition: views + niche + Shorts share, computed
   // in the browser (tool spec: execution client, privacy in-browser).
   mcCategoryLabel: "Category",
-  mcCatEntertainment: "Entertainment / vlog (RPM $1–$4)",
-  mcCatTech: "Tech / education (RPM $3–$8)",
-  mcCatFinance: "Finance / business (RPM $8–$20)",
+  mcCatEntertainment: "Entertainment / vlog",
+  mcCatTech: "Tech / education",
+  mcCatFinance: "Finance / business",
   mcShortsLabel: "Shorts share of views (%)",
   mcShortsPlaceholder: "0",
   mcErrorShorts: "Enter the Shorts share as a percentage from 0 to 100.",
