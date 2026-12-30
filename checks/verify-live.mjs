@@ -10,6 +10,7 @@
 // phone context = 1 analyzer run. Contexts are fresh, so each gets its own
 // allowance.
 import { chromium, webkit } from "playwright";
+import { readFile as fsRead } from "node:fs/promises";
 
 const URL_ = (process.env.SHIPSITE_URL || "").replace(/\/+$/, "");
 const BROWSER = (process.env.SHIPSITE_BROWSER || "chromium").toLowerCase();
@@ -218,8 +219,10 @@ async function liveCountFlow(ctx) {
   await page.close();
 }
 
-// --- Money calculator: change views, toggle shorts, read the answer against
-// the API's own response ---
+// --- Money calculator (typed, client-side): the category's RPM band and the
+// Shorts share set the range; every control re-shapes the answer; the CSV
+// export is checked by its bytes. The UI never calls /api/estimate — that
+// endpoint is measured separately in checks/measure-tool-api.mjs. ---
 async function moneyFlow(ctx) {
   const page = await ctx.newPage();
   wire(page, "money");
@@ -227,42 +230,107 @@ async function moneyFlow(ctx) {
   const views = page.locator('[data-tool-input="views"]');
   await views.waitFor({ timeout: 20000 });
   await views.fill("1234567");
+  const category = page.locator('[data-tool-input="category"]');
+  if (await category.count()) {
+    await category.selectOption("finance");
+    ok("category control takes the new value", (await category.inputValue()) === "finance", "finance selected");
+  } else {
+    ok("category control present", false, 'no [data-tool-input="category"] select');
+  }
   const shorts = page.locator('[data-tool-input="shorts"]');
-  if (await shorts.count()) await shorts.check();
-  let api = null;
-  page.on("response", async (res) => {
-    if (!res.url().includes("/api/estimate")) return;
-    try { api = await res.json(); } catch { /* read is best-effort */ }
-  });
+  if (await shorts.count()) {
+    await shorts.fill("40");
+    ok("shorts share control takes the new value", (await shorts.inputValue()) === "40", "40% typed");
+  } else {
+    ok("shorts share control present", false, 'no [data-tool-input="shorts"] input');
+  }
+  // Band math the page itself documents: finance long-form $8-$20 per 1k
+  // views, Shorts $0.25-$2 per 1k, 40% of views are Shorts.
+  const long = (1234567 * 0.6) / 1000;
+  const short = (1234567 * 0.4) / 1000;
+  const low = Math.round(long * 8 + short * 0.25);
+  const high = Math.round(long * 20 + short * 2);
+  const fmt = (n) => n.toLocaleString("en-US");
   const btn = page.locator("button.primary").first();
   await btn.click();
   await page.waitForFunction(
-    () => {
+    (lowTxt) => {
       const el = document.querySelector('[data-tool-output]');
-      return Boolean(el && /\$/.test(el.textContent) && el.textContent.trim().length > 20);
+      return Boolean(el && el.textContent.includes(lowTxt));
     },
-    null,
+    fmt(low),
     { timeout: 60000 },
   );
   const shown = await page.evaluate(() => document.querySelector('[data-tool-output]')?.textContent ?? "");
   ok("estimate renders a dollar range", /\$/.test(shown), shown.slice(0, 80));
-  if (api && api.estimate) {
-    const low = api.estimate.monthly_low;
-    const high = api.estimate.monthly_high;
-    const lowTxt = Number(low).toLocaleString("en-US");
-    const highTxt = Number(high).toLocaleString("en-US");
-    const hit = shown.includes(lowTxt) && shown.includes(highTxt);
-    ok("shown range equals the API answer", hit, `api ${lowTxt}-${highTxt}; shown: ${shown.slice(0, 60)}`);
-    const reLow = Math.round((1234567 / 1000) * 2.5);
-    const reHigh = Math.round((1234567 / 1000) * 40);
-    ok(
-      "API range equals the published RPM band recomputed",
-      low === reLow && high === reHigh,
-      `api ${low}-${high}; band math ${reLow}-${reHigh}`,
-    );
+  ok(
+    "shown range equals the band math recomputed (finance, 40% Shorts)",
+    shown.includes(fmt(low)) && shown.includes(fmt(high)),
+    `band math $${fmt(low)}-$${fmt(high)}; shown: ${shown.slice(0, 60)}`,
+  );
+  // The export: the download must open and its bytes be a real CSV of this
+  // estimate (metric,value header plus this run's numbers).
+  const exportLink = page.locator('a[data-shipsite-export="csv"]').first();
+  if (await exportLink.count()) {
+    let csvOk = false;
+    let detail = "";
+    try {
+      const [download] = await Promise.all([
+        page.waitForEvent("download", { timeout: 15000 }),
+        exportLink.click(),
+      ]);
+      const path = await download.path();
+      const bytes = await fsRead(path, "utf8");
+      csvOk = /^metric,value/.test(bytes) && bytes.includes(String(low)) && bytes.includes(String(high));
+      detail = `${download.suggestedFilename()}: ${bytes.slice(0, 44).replace(/\n/g, " | ")}`;
+    } catch {
+      const href = await exportLink.getAttribute("href");
+      if (href && href.startsWith("data:")) {
+        const bytes = decodeURIComponent(href.split(",")[1] ?? "");
+        csvOk = /^metric,value/.test(bytes) && bytes.includes(String(low)) && bytes.includes(String(high));
+        detail = `data href: ${bytes.slice(0, 44).replace(/\n/g, " | ")}`;
+      } else {
+        detail = "no download event and no data: href";
+      }
+    }
+    ok("CSV export downloads with this run's numbers", csvOk, detail);
   } else {
-    ok("estimate API response captured", false, "no /api/estimate response seen");
+    ok("CSV export link present", false, 'no a[data-shipsite-export="csv"] in the result');
   }
+  // Two-way control: back to tech, the answer follows (recomputing live where
+  // the tool does, else on a second press).
+  await category.selectOption("tech");
+  const techLow = Math.round(long * 3 + short * 0.25);
+  let follows = false;
+  let how = "live";
+  try {
+    await page.waitForFunction(
+      (lowTxt) => {
+        const el = document.querySelector('[data-tool-output]');
+        return Boolean(el && el.textContent.includes(lowTxt));
+      },
+      fmt(techLow),
+      { timeout: 5000 },
+    );
+    follows = true;
+  } catch {
+    await btn.click();
+    try {
+      await page.waitForFunction(
+        (lowTxt) => {
+          const el = document.querySelector('[data-tool-output]');
+          return Boolean(el && el.textContent.includes(lowTxt));
+        },
+        fmt(techLow),
+        { timeout: 30000 },
+      );
+      follows = true;
+      how = "on re-submit";
+    } catch {
+      follows = false;
+    }
+  }
+  ok("changing the category recomputes the shown range", follows, `tech band low $${fmt(techLow)} (${how})`);
   await page.close();
 }
 
@@ -352,7 +420,12 @@ async function phoneAnalyze(ctx) {
     const el = document.querySelector('[data-tool-output]');
     return Boolean(el && el.textContent.trim().length > 60);
   });
-  if (!already) await btn.click();
+  if (!already) {
+    // The analyzer opens empty (nothing stands in for a result); give it a
+    // channel so the press runs the real job, the way a visitor would.
+    await input.fill("@mkbhd");
+    await btn.click();
+  }
   await page.waitForFunction(
     () => {
       const el = document.querySelector('[data-tool-output]');
