@@ -1,55 +1,54 @@
 {
   "title": "Terms of Service – Youtube Channel Analyzer",
-  "description": "The terms that govern your use of Youtube Channel Analyzer: allowances, payments, acceptable use, violations and disclaimers.",
+  "description": "The terms for using Youtube Channel Analyzer: allowances, paid plans, billing and refunds, acceptable use, and what happens when the terms are broken.",
   "h1": "Terms of Service",
-  "heroText": "These terms govern your use of Youtube Channel Analyzer. By using the site you accept them.",
+  "heroText": "These terms cover using Youtube Channel Analyzer: what the service does, how allowances and paid plans work, what you may not do with it, and what happens if the terms are broken.",
   "ctas": [
     {
-      "label": "Back to the tool",
-      "href": "/",
-      "primary": true
+      "label": "Read the refund policy",
+      "href": "/refund/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "the-service",
+      "id": "service",
       "title": "The service",
-      "body": "Youtube Channel Analyzer is an independent site run by its owner. It reads publicly available YouTube data and returns a health card for a channel you identify, plus an unofficial earnings estimate built from public rate ranges. This site is not affiliated with, endorsed by or connected to YouTube or Google."
+      "body": "Youtube Channel Analyzer is an independent tool that reads publicly available YouTube channel data and returns a report, including an unofficial estimated earnings range. It is not affiliated with, endorsed by, or connected to YouTube or Google. Earnings figures are estimates from public RPM ranges and are not a guarantee of income."
     },
     {
-      "id": "allowances",
-      "title": "Accounts and allowances",
-      "body": "You may run 2 analyses a day without an account. Signing in with Google raises this to 60 analyses a month, free. Paid plans raise the monthly ceiling further, as stated on the pricing page. Allowances are per person; automated or shared abuse of them is a violation of these terms."
-    },
-    {
-      "id": "payments",
-      "title": "Payments and cancellation",
-      "body": "Paid plans are billed in US dollars, monthly or yearly, and cancel anytime; access continues to the end of the paid period. Refund conditions and the process for requesting one are stated on our [refunds and cancellation](/refund/) page."
+      "id": "accounts-and-allowances",
+      "title": "Accounts, allowances and plans",
+      "body": "Anonymous visitors get 2 analyses a day. Signing in with Google raises the free allowance to 60 analyses a month. Paid plans add monthly analysis quotas: Pro is $9 a month with 200 analyses, Studio is $19 a month with 1000. Subscriptions renew each month until cancelled, and cancelling stops the next renewal while keeping access to the end of the paid period. Refund conditions are set out in the refund policy."
     },
     {
       "id": "acceptable-use",
-      "title": "Acceptable use and violations",
-      "body": "You may not use the service to harass or defame anyone, to misrepresent affiliation with YouTube or any creator, to scrape or resell the service, or to circumvent allowances. If you break these terms, we may limit or close your access. We may also report use that appears unlawful to the relevant authorities."
+      "title": "Acceptable use",
+      "body": "You agree not to abuse the service. Prohibited uses include automating access outside the tool's interface, reselling or republishing the reports as your own product, attempting to bypass allowances or payment, and using the service for harassment or to misrepresent a channel's data to third parties. Fair use of a report is quoting it with a link to this site."
     },
     {
-      "id": "disclaimers",
-      "title": "Disclaimers",
-      "body": "The service is provided as is. Public figures come from YouTube's published data and can change at any time. Earnings ranges are labelled estimates and are not statements about any channel's real income."
+      "id": "violations",
+      "title": "Breaking these terms",
+      "body": "If these terms are broken, the owner may limit, suspend or close an account and its allowance without refund where the refund policy allows, and may block further use of the service. Serious abuse may be reported where the law requires it. If you believe an account was limited in error, write through the contact form and the decision will be reviewed."
     },
     {
-      "id": "changes-and-contact",
-      "title": "Changes and contact",
-      "body": "We may update these terms; the current version always lives on this page. Questions or reports of misuse go through the message form on our [contact page](/contact/). See also our [privacy policy](/privacy/) and [cookie policy](/cookies/)."
+      "id": "changes",
+      "title": "Changes and liability",
+      "body": "These terms may be updated as the service changes; the current version on this page is the one that applies. The service is provided as is, and the owner is not liable for decisions made on the basis of its estimates, which are clearly labelled as estimates on every page that shows them."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Terms of Service",
+    "author": {
+      "@type": "Organization",
+      "name": "Youtube Channel Analyzer"
+    },
     "publisher": {
       "@type": "Organization",
-      "name": "Youtube Channel Analyzer",
-      "url": "https://youtubechannelanalyzer.com/"
-    }
+      "name": "Youtube Channel Analyzer"
+    },
+    "url": "https://youtubechannelanalyzer.com/terms/"
   }
 }

@@ -8,9 +8,24 @@
     "/images/pricing-creators-desk.png",
     "/images/video-gear-shelf.png",
     "/images/vision-manifest.json",
-    "/images/entities/plan-free.svg",
-    "/images/entities/plan-pro.svg",
-    "/images/entities/plan-studio.svg"
+    "/images/entities/tier-pro.svg",
+    "/images/entities/tier-studio.svg",
+    "/images/entities/cmp-quota.svg",
+    "/images/entities/cmp-price.svg",
+    "/images/entities/cmp-yearly.svg",
+    "/images/entities/cmp-checkout.svg",
+    "/images/entities/rpm-example-50k.svg",
+    "/images/entities/rpm-example-250k.svg",
+    "/images/entities/rpm-example-1m.svg",
+    "/images/entities/subscriber-count.svg",
+    "/images/entities/total-views.svg",
+    "/images/entities/upload-frequency.svg",
+    "/images/entities/average-views-per-video.svg",
+    "/images/entities/engagement-rate.svg",
+    "/images/entities/estimated-earnings.svg",
+    "/images/entities/allowance-counter.svg",
+    "/images/entities/sign-in-session.svg",
+    "/images/entities/checkout-session.svg"
   ],
   "missing": []
 }

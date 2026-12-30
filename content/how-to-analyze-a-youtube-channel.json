@@ -1,9 +1,8 @@
 {
-  "title": "How to Analyze a YouTube Channel | Youtube Channel Analyzer",
-  "description": "Get a step-by-step YouTube channel analysis with the free analyzer: health card, upload cadence, outlier videos and an earnings range. No sign-up.",
+  "title": "How to Analyze a YouTube Channel – Step-by-Step Guide",
+  "description": "Learn how to analyze a YouTube channel in six steps: growth, average views, engagement rate, upload cadence and earnings. Free tool included, no sign-up to start.",
   "h1": "How to Analyze a YouTube Channel",
-  "lastUpdated": "2026-12-14",
-  "heroText": "Analyzing a YouTube channel means reading several numbers together - reach, engagement, growth and earnings signals - and ending with a verdict you can act on: is this channel rising, stalling or declining, and what is worth learning from it. This guide walks through each signal in order, then shows you how to run the whole analysis on any channel in a few seconds with the free analyzer.",
+  "heroText": "Analyzing a YouTube channel means reading its public numbers in the right order: how fast it grows, what a typical video reaches, how viewers respond, and what that is roughly worth. This guide walks through each step with a worked example, then hands you a free tool that does the whole pass in one run. Your first 2 analyses a day need no account.",
   "ctas": [
     {
       "label": "Analyze a channel now",
@@ -11,117 +10,202 @@
       "primary": true
     },
     {
-      "label": "Metric definitions",
-      "href": "/youtube-channel-stats/"
+      "label": "Estimate its earnings",
+      "href": "/youtube-money-calculator/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "method-overview",
-      "title": "The method: four signals, one verdict",
-      "body": "A channel analysis looks at four things together: how far the channel's videos reach (what YouTube reports as [thumbnail impressions and click-through rate](https://support.google.com/youtube/answer/9314486)), how engaged the audience is, how fast the channel is growing, and what its monetization signals look like. No single number settles the question. A channel with a huge subscriber count but weak per-video reach is coasting on its past; a channel with a small audience but strong engagement and steady growth is on the way up. The point of the analysis is not a pile of numbers - it is a plain conclusion about the channel's direction that tells you whether to learn from it, compete with it, or move on. Work through the signals below in order, and the verdict falls out of them. The exact definition of every metric in this method sits in the [youtube channel stats](/youtube-channel-stats/) guide."
-    },
-    {
-      "id": "what-to-look-at-first",
-      "title": "What to look at first: reach, not subscriber count",
-      "body": "Start with the three reach numbers, because they set the stage for everything else.",
+      "id": "what-analyzing-covers",
+      "title": "What a channel analysis covers",
+      "body": "A useful analysis answers four questions a plain subscriber count cannot. Each one comes from public data, and together they tell you whether a channel is growing, consistent and worth partnering with or studying.",
       "items": [
         {
-          "title": "Subscriber count",
-          "body": "The total audience that has ever chosen to follow the channel. It is useful as a sense of scale, but it counts everyone the channel has accumulated over its whole life, including people who no longer watch. To grab the exact count for any channel in seconds, paste its link into the [youtube subscriber count](/youtube-subscriber-count/) checker - free, no sign-up."
+          "title": "Growth, not size",
+          "body": "A channel with 40,000 subscribers gaining 5,000 a month beats a stagnant million. Growth shows momentum; size alone shows history."
         },
         {
-          "title": "Average views per video",
-          "body": "What a typical upload actually reaches. This is the number that describes the channel's present, which is why it matters more than the subscriber count when you judge the channel's current strength."
+          "title": "Typical reach",
+          "body": "Average views per video, checked against outliers, tells you what a normal upload delivers rather than what one viral hit did."
         },
         {
-          "title": "The view-to-subscriber ratio",
-          "body": "Average views divided by subscribers. It shows what share of the audience the channel actually reaches now. A low ratio on a large channel is the clearest sign that the subscriber count is flattering the channel - which is exactly why subscriber count alone misleads."
+          "title": "Audience response",
+          "body": "The engagement rate, meaning likes plus comments as a share of views, shows whether viewers actually watch and react."
+        },
+        {
+          "title": "Rough value",
+          "body": "An estimated earnings range from public RPM bands sizes the channel's monthly income, with the caveat that only the creator sees real numbers."
         }
       ]
     },
     {
-      "id": "engagement-signals",
-      "title": "Engagement signals: are the viewers responding?",
-      "body": "Reach tells you how many people saw a video; engagement tells you whether those people cared. Read three things: the like count relative to views, the comment sections (are there real conversations under recent uploads, or silence?), and the community tab, where an active creator keeps a channel's audience alive between uploads. A healthy engagement rate scales with the niche and format more than with channel size, so compare a channel against similar channels rather than against a universal benchmark. The pattern to watch is direction: engagement holding steady or climbing alongside growth means the channel is converting new viewers into people who care; engagement shrinking while reach grows means the audience is becoming passive."
-    },
-    {
-      "id": "growth-trend",
-      "title": "Growth trend: rising, stalling or declining",
-      "body": "The growth trend is where the verdict forms. Look at how recent videos perform against the channel's average, and at the growth rate of the audience over recent months. Recent uploads matching or beating the channel's average views means momentum; every recent upload underperforming means decay that the lifetime numbers are hiding. One caution dominates this step: outlier videos. A single viral hit can lift the average, spike the totals and mask months of decline, so before you call a channel rising, check that its strength comes from a consistent run of videos rather than one exception. Steady, repeatable growth is the pattern that separates a channel worth studying from one that got lucky once. Every number in these steps is public or a ratio of public numbers; the [youtube stats](/youtube-analytics/) guide separates that public layer from what only Studio reports."
-    },
-    {
-      "id": "monetization-signals",
-      "title": "Monetization signals: upload rhythm, niche and earnings",
-      "body": "The last signal set is about money. Upload consistency shows whether the channel sustains the publishing rhythm that [ad revenue](https://support.google.com/youtube/answer/72851) and sponsorships depend on; a niche with strong advertiser demand earns more per view than the same view count in a low-paying niche; sponsored uploads visible on the channel add income that view-based estimates never capture. Putting recent views together with niche rates gives you an estimated earnings range for the channel — the [youtube views to money calculator](/youtube-money-calculator/) turns a view count into one directly. Treat that range as exactly what it is - a non-official estimate, never a confirmed figure - and treat every number here as a signal about the channel's sustainability rather than a statement of its accounts."
-    },
-    {
-      "id": "step-by-step-walkthrough",
-      "title": "Run the analysis yourself, step by step",
-      "body": "That is how to analyze a YouTube channel by hand - reach, engagement, growth and monetization read together - but the analyzer does it in one pass: it turns the four signal sets into a one-screen health card, free and with no sign up. Here is the walkthrough.",
-      "items": [
-        {
-          "title": "Copy the channel link",
-          "body": "Open the YouTube channel and copy its URL from the browser's address bar. The handle page or a link from search both work."
-        },
-        {
-          "title": "Paste it into the analyzer",
-          "body": "Paste the link into the box on the [youtube channel analyzer](/) home page and run it. No account is needed - the result renders on screen."
-        },
-        {
-          "title": "Read the health card",
-          "body": "Start with the verdict at the top, then work down through the growth curve, upload rhythm and per-video reach - the four signal sets from this guide, already read together for you. Every number carries its source and fetch time, and anything estimated is labelled as such."
-        },
-        {
-          "title": "Act on the verdict",
-          "body": "Use the card to make the call: study a rising channel's recent uploads, note what a declining one stopped doing, or rerun the card in a month to see which way your own channel is moving. For where YouTube's own reports live and how to read a competitor's channel from its public numbers, see the [youtube analytics](/youtube-analytics/) guide."
-        }
-      ]
-    },
-    {
-      "id": "from-readings-to-fixes",
-      "title": "From health-card readings to fixes",
-      "body": "A reading only earns its place once it names a change. The analyzer's health card does not stop at a verdict: each of its readings - upload cadence, outlier videos, growth, similar channels - points at one concrete move. This is the part most guides skip: they tell you how to analyze a YouTube channel, then leave you holding numbers with no next step. Below, the readings that most often need action are translated into the actionable improvements they call for, in the order you should run them.",
+      "id": "steps",
+      "title": "The six steps",
+      "body": "Work through them in order. Each step takes under a minute once the channel is loaded.",
       "steps": [
         {
-          "title": "Upload cadence slipping? Set a pace you can hold",
-          "body": "The card's upload-cadence reading flags a broken publishing rhythm: uploads that stopped, doubled up, or stretch longer apart each time. The fix is not more volume - it is a schedule you will actually keep. Look back over the last three months and pick the busiest cadence you never broke - one video a week, or one every two weeks - and commit to that for the next eight weeks. Batch-record two videos before you publish anything, so one busy week cannot break the streak. A pace you hold beats an ambitious one you abandon, for the audience and for the algorithm alike."
+          "title": "1. Find the channel",
+          "body": "Paste the channel's URL, its channel handle (the @name under the channel title) or its channel ID. All three identify the same channel, so a link copied from any video page works.",
+          "image": {
+            "src": "/images/phone-creator-commute.png",
+            "alt": "A person checking a YouTube channel page on a phone",
+            "credit": "Mikhail Nilov via Pexels",
+            "sourceUrl": "https://www.pexels.com/photo/a-person-holding-a-cellphone-while-having-a-video-call-7681019/"
+          }
         },
         {
-          "title": "Per-video views falling? Mine the outliers for topics and titles",
-          "body": "When the card's outlier-videos reading shows recent uploads sitting under the channel's own average, the fix is already in the data: the uploads that once broke the range. Open each high-side outlier and write down what it shares - the topic, the promise in the title, the thumbnail, the format - then make the next four uploads from that pattern instead of from fresh guesses. Outliers are the only topic research already proven on your own audience, and reshaping new videos in their image is the fastest way to lift a falling per-video average."
+          "title": "2. Read the health card",
+          "body": "The result card shows subscribers, total views, growth and upload cadence side by side. Start with growth: a positive monthly rate over recent uploads matters more than the raw count."
         },
         {
-          "title": "Subscribers rising while views stall? Check the old videos and your funnels",
-          "body": "The card's growth reading puts subscribers and total views side by side, and the combination is the tell: a subscriber count that climbs while per-video views stay flat means new people are arriving without watching. Find where they land - usually an old video or one breakout upload still collecting subscribers. Open those entry videos and make sure what a viewer sees next leads somewhere: end screens pointing at your best recent upload, a pinned comment with a next step, playlists that group the topic together. Fixing the funnel turns the subscribers the channel already gains into the views the card says are missing."
+          "title": "3. Check average views against outliers",
+          "body": "Compare the average views per video with the biggest and smallest recent ones. If one video holds 20 times the average, treat its views as an outlier and judge the channel by the middle of the pack."
         },
         {
-          "title": "Two weeks after the fix, run the analysis again and compare",
-          "body": "Growth strategies only prove themselves with a before-and-after, and the card gives you one: run the same analysis again after two weeks and put the new readings next to the old card. Cadence keeps its streak or breaks it; the per-video average moves toward or away from the outlier band; the growth line shows whether the fixed funnel turned subscribers into views. Where a reading still flags the channel, compare your trajectory against the similar channels the card lists at your size, and change one thing at a time rather than all of them at once. When you are ready to start, run a free [youtube channel analysis](/) on the home tool and follow the card."
+          "title": "4. Read the engagement rate",
+          "body": "A healthy engagement rate for mid-size channels usually sits around 1–5% of views in likes and comments. Lower on a large channel is normal; near zero on a growing one is a warning sign."
+        },
+        {
+          "title": "5. Estimate earnings",
+          "body": "Read the unofficial earnings range on the card, which applies public RPM bands to the channel's views. RPM is the revenue a channel earns per thousand views, and it varies with topic and audience country. For a specific number on specific view counts, use the site's [youtube money calculator](/youtube-money-calculator/).",
+          "image": {
+            "src": "/images/analytics-review-laptop.png",
+            "alt": "A person reviewing numbers on a laptop",
+            "credit": "Thirdman via Pexels",
+            "sourceUrl": "https://www.pexels.com/photo/a-person-using-silver-laptop-5961125/"
+          }
+        },
+        {
+          "title": "6. Compare similar channels",
+          "body": "The result lists similar channels. Run the same analysis on two or three of them to see whether the niche itself is healthy or only one channel is. For a deeper read of each figure on the card, the [channel stats guide](/youtube-channel-stats/) explains what each number means."
         }
       ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "Say a cooking channel shows 120,000 subscribers, 2,400 new ones a month, 18 uploads in the last 90 days, an average of 45,000 views per video and a 3.1% engagement rate. Read aloud, that is: growing about 2% a month, uploading roughly every five days, reaching a fairly consistent audience, and earning viewer response in the normal band. On typical RPM ranges for the food niche, its monthly earnings estimate would land in the low thousands of dollars — an unofficial figure, since ad rates change by season and geography.",
+      "image": {
+        "src": "/images/creator-filming-desk.png",
+        "alt": "A creator's filming desk with camera gear",
+        "credit": "Jakub Zerdzicki via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/creative-workspace-with-vintage-photography-gear-38097318/"
+      }
+    },
+    {
+      "id": "what-the-numbers-cannot-tell-you",
+      "title": "What the numbers cannot tell you",
+      "body": "Public stats show what happened, not why. They cannot reveal watch time, audience demographics, traffic sources or revenue. YouTube keeps those private for the channel owner, and any third-party estimate, including this site's, is a labelled approximation drawn from public RPM ranges. Decide with that limit in mind: an analysis qualifies a channel for a closer look; it does not replace the creator's own reports.",
+      "image": {
+        "src": "/images/creator-planning-notebook.png",
+        "alt": "A laptop and notebook on a table during planning",
+        "credit": "Mikhail Nilov via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/silver-and-black-laptop-on-the-table-6893340/"
+      }
+    },
+    {
+      "id": "how-many-analyses-you-can-run",
+      "title": "How many analyses you get",
+      "body": "Without an account you can run 2 analyses a day. Signing in with Google raises that to 60 a month on the free plan, and the paid Pro plan covers 200 a month — current quotas sit on the [pricing page](/pricing/). Each analysis sends the channel you enter to the site's server, which reads the channel's public data and returns the card.",
+      "image": {
+        "src": "/images/pricing-creators-desk.png",
+        "alt": "A modern workspace with editing tools",
+        "credit": "Jakub Zerdzicki via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/modern-digital-workspace-with-editing-tools-29542363/"
+      }
+    },
+    {
+      "id": "closing",
+      "title": "Run your first analysis",
+      "body": "Pick a channel, paste its link, and [analyze a channel now](/) to see its full health card in seconds."
     }
   ],
   "faq": [
     {
-      "question": "What does a healthy engagement rate look like?",
-      "answer": "It depends on the niche and format, so there is no single benchmark that fits every channel. The reliable reading is comparative and directional: engagement that holds or climbs as the channel grows is healthy, and engagement that falls while reach grows is not."
+      "question": "What data does a channel analysis use?",
+      "answer": "Public data only: subscriber count, total views, recent uploads, likes and comments, and the channel handle and ID. The numbers come from YouTube's public YouTube Data API, the same interface any developer can register to use. Nothing is read from a channel's private dashboard, and the analysis never needs your YouTube password."
     },
     {
-      "question": "Can I analyze a channel without owning it?",
-      "answer": "Yes. Everything the analysis uses - public stats, official public data sources and public videos - is visible for any channel, so you can run the same read on competitors, collaborators or channels you benchmark against."
+      "question": "How accurate is the earnings estimate?",
+      "answer": "It is a range, not a number, and it is labelled unofficial on every card. It applies typical RPM ranges to the channel's views. Real revenue depends on the channel's topic, audience countries, season and ad formats, so a channel can earn above or below the range."
     },
     {
-      "question": "How accurate are estimated channel earnings?",
-      "answer": "They are ranges, not figures. Earnings estimates are non-official by nature: they model ad revenue from views and niche rates, and they cannot see sponsorships, memberships or YouTube's internal payouts. Use them to gauge magnitude, not to state income."
+      "question": "Can I analyze my own channel before it has many views?",
+      "answer": "Yes. The tool reads whatever public data the channel has, so a small channel with a few uploads still gets a card. With little history the growth and average-views figures rest on few videos, so read them as early signals rather than trends."
     },
     {
-      "question": "How long does a channel analysis take?",
-      "answer": "Reading the four signal sets by hand takes a while across a channel page and its videos. The analyzer produces the health card in seconds after you paste a link, and the reading itself takes about as long as this page did."
+      "question": "Do I need to install anything?",
+      "answer": "No. The analysis runs from this website in your browser: you paste a link, the server reads the channel's public data, and the card renders on the page. There is nothing to download and no browser extension."
     },
     {
-      "question": "Where can I find the exact definitions of the metrics used?",
-      "answer": "The [channel stats guide](/youtube-channel-stats/) defines each metric - subscribers, views per video, engagement rate, upload consistency and the rest - and explains how to read them individually."
+      "question": "What is a good upload frequency?",
+      "answer": "There is no single right number. What matters is consistency: a channel that uploads every five days for a year usually serves its audience better than one that posts daily for a month and stops. Compare the cadence shown on the card against the channel's own history, not against a universal rule."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Analyze a YouTube Channel – Step-by-Step Guide",
+        "description": "A six-step method for reading a YouTube channel's growth, average views, engagement rate, upload cadence and estimated earnings.",
+        "author": {
+          "@type": "Organization",
+          "name": "Youtube Channel Analyzer"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Youtube Channel Analyzer",
+          "url": "https://youtubechannelanalyzer.com/"
+        },
+        "mainEntityOfPage": "https://youtubechannelanalyzer.com/how-to-analyze-a-youtube-channel/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What data does a channel analysis use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Public data only: subscriber count, total views, recent uploads, likes and comments, and the channel handle and ID. The numbers come from YouTube's public YouTube Data API. Nothing is read from a channel's private dashboard, and the analysis never needs your YouTube password."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate is the earnings estimate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is a range, not a number, and it is labelled unofficial on every card. It applies typical RPM ranges to the channel's views. Real revenue depends on the channel's topic, audience countries, season and ad formats."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I analyze my own channel before it has many views?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The tool reads whatever public data the channel has, so a small channel with a few uploads still gets a card. With little history, read growth and average views as early signals rather than trends."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You paste a link, the server reads the channel's public data, and the card renders on the page. There is nothing to download and no browser extension."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a good upload frequency?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is no single right number. Consistency matters more than volume: a channel that uploads steadily for a year usually serves its audience better than one that posts daily for a month and stops."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

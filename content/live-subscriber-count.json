@@ -1,0 +1,145 @@
+{
+  "title": "Live YouTube Subscriber Count – Check It in Real Time",
+  "description": "See a channel's live YouTube subscriber count in real time. Paste any URL, handle or ID and get the current count, total views and upload frequency free.",
+  "h1": "Live YouTube Subscriber Count",
+  "heroText": "Paste a YouTube channel URL, @handle or channel ID and this page shows the channel's live subscriber count, total views, upload frequency and an unofficial estimated earnings range. It is free, no sign-up needed, and each visitor can run 2 analyses a day.",
+  "ctas": [
+    {
+      "label": "Check a subscriber count now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Estimate channel earnings",
+      "href": "/youtube-money-calculator/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool-support",
+      "title": "What the count check gives you",
+      "body": "The tool runs the same analyzer that powers the site's home page, preset so the [channel stats](/youtube-channel-stats/) you see first are the ones a subscriber count question asks about. Each result is a data card built from the channel's public numbers, read through the YouTube Data API [getting-started guide](https://developers.google.com/youtube/v3/getting-started).",
+      "items": [
+        {
+          "title": "Current subscriber count",
+          "body": "The latest public number, with the channel's handle and title, so you can confirm you are looking at the right channel."
+        },
+        {
+          "title": "Total views and video count",
+          "body": "Lifetime views and how many public videos the channel has uploaded, which put the subscriber count in proportion."
+        },
+        {
+          "title": "Upload frequency",
+          "body": "The recent upload cadence in uploads per week, worked out from the channel's newest uploads."
+        },
+        {
+          "title": "Estimated earnings",
+          "body": "An unofficial monthly and yearly range derived from public RPM ranges, for context next to the count."
+        }
+      ],
+      "image": {
+        "src": "/images/analytics-review-laptop.png",
+        "alt": "A person reviewing channel numbers on a laptop",
+        "credit": "Thirdman via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-person-using-silver-laptop-5961125/"
+      }
+    },
+    {
+      "id": "refresh",
+      "title": "How fresh the number is",
+      "body": "The count is read live from YouTube's public channel data when you run the analysis. YouTube rounds the public subscriber count on the channel page, so the figure you see here can differ by a little from what a viewer watches tick over. Public counts can also lag briefly behind the real number. Run the analysis again and the page fetches the newest public value: that is what refreshes it, there is no stored snapshot. Because every check reaches the site's server, repeated one-second polling is not possible on the free allowance; the honest rhythm is one read when you ask for it.",
+      "table": {
+        "caption": "Example of what a count check returns (sample values, for illustration)",
+        "columns": [
+          "Field",
+          "Example value",
+          "What it means"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Subscriber count",
+              "1,240,000",
+              "Rounded public count"
+            ],
+            "status": "working",
+            "evidenceRefs": [
+              "ev_089"
+            ],
+            "observedAt": "2026-12-27",
+            "sourceUrl": "https://developers.google.com/youtube/v3/getting-started"
+          },
+          {
+            "cells": [
+              "Total views",
+              "318,450,210",
+              "Lifetime public views"
+            ],
+            "status": "working",
+            "evidenceRefs": [
+              "ev_089"
+            ],
+            "observedAt": "2026-12-27",
+            "sourceUrl": "https://developers.google.com/youtube/v3/getting-started"
+          },
+          {
+            "cells": [
+              "Upload frequency",
+              "2.3 uploads a week",
+              "From recent uploads"
+            ],
+            "status": "working",
+            "evidenceRefs": [
+              "ev_089"
+            ],
+            "observedAt": "2026-12-27",
+            "sourceUrl": "https://developers.google.com/youtube/v3/getting-started"
+          }
+        ],
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Subscriber count questions",
+      "body": "Answers to the questions people ask after their first count check. Anything about allowances or billing that a section above already settles is answered there, not here."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does the count differ from the number on the channel page?",
+      "answer": "YouTube rounds the public subscriber count it shows and the public data feed can lag a little behind it, so the number here can differ slightly from the ticker a viewer sees on the channel page. Both come from the same public source, read at different moments, so neither is wrong: they are two readings of a moving number. For an exact private figure, the channel owner needs YouTube's own creator dashboard, which only they can see."
+    },
+    {
+      "question": "How many counts can I check for free?",
+      "answer": "Without signing in, every visitor gets 2 analyses a day, and each count check is one analysis. Sign in with Google and the free allowance becomes 60 analyses a month, which replaces the daily limit rather than adding to it. Paid plans start at $9 a month for 200 analyses, on the pricing page. The first two checks each day never ask you to sign in."
+    },
+    {
+      "question": "Does checking a subscriber count cost anything?",
+      "answer": "No. The count check is free to try with 2 analyses a day, and no account is needed for those. If you check counts often, signing in raises the allowance to 60 a month at no charge, and a paid plan covers heavier use. There is no per-check fee at any point."
+    },
+    {
+      "question": "Can I watch the count move in real time on this page?",
+      "answer": "The page shows the newest public count each time you run an analysis, not a continuously ticking counter. A continuously ticking figure would need constant re-reads, which the free and paid allowances do not cover. If you want growth over time instead of a live ticker, the [channel analyzer](/) report gives trend and outlier information alongside the count."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Youtube Channel Analyzer",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "url": "https://youtubechannelanalyzer.com/live-subscriber-count/",
+        "description": "Check a YouTube channel's live public subscriber count, total views, upload frequency and an unofficial estimated earnings range.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}
