@@ -63,11 +63,19 @@ function cardText(card: HealthCard): string {
 export default function ChannelHealthTool({
   strings,
   actionLabel,
+  placeholder,
+  initialSource,
 }: {
   strings: UiStrings;
   actionLabel?: string;
+  // Route preset: a placeholder that speaks the page's variant of the
+  // analyzer (the stats page uses the spec's shape), and the sample source
+  // the input opens filled with, so the opening example runs on the first
+  // click of the primary button.
+  placeholder?: string;
+  initialSource?: string;
 }) {
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState(initialSource ?? "https://www.youtube.com/@mkbhd");
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [blocker, setBlocker] = useState<Blocker>(null);
   const [status, setStatus] = useState<Status>(null);
@@ -314,7 +322,7 @@ export default function ChannelHealthTool({
           data-tool-input="channel"
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder={strings.chPlaceholder}
+          placeholder={placeholder ?? strings.chPlaceholder}
           autoComplete="off"
           spellCheck={false}
         />

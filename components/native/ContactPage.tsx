@@ -4,11 +4,12 @@ import { useState } from "react";
 import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { renderRich } from "./copy";
+import SectionFigure, { type SectionImage } from "./SectionFigure";
 import type { NativeRouteProps } from "./registry";
 
 type Cta = { label: string; href: string; primary: boolean };
 type Item = { title: string; body: string };
-type Section = { id: string; title: string; body: string; items?: Item[] };
+type Section = { id: string; title: string; body: string; items?: Item[]; image?: SectionImage };
 type PageContent = {
   h1: string;
   heroText: string;
@@ -49,9 +50,13 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
     }
   }
 
-  // Sections render in the content file's own order (the writing tips lead,
-  // what we cannot help with follows), then the form card with its reply
-  // aside — so a Studio reorder moves the page with it.
+  // The approved drawing: the form sits where the eye lands (span 7); beside
+  // it (span 5) the writing notes with the sticky-note photograph, then the
+  // quiet cannot-help prose. Sections keep their content order inside the
+  // aside, so a Studio reorder moves the page with it.
+  const whatToWrite = copy.sections.find((s) => s.id === "what-to-write");
+  const cannotHelp = copy.sections.find((s) => s.id === "cannot-help");
+
   return (
     <SiteChrome config={chrome}>
       <section className="band hero-band" id="contact">
@@ -74,27 +79,8 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
         </div>
       </section>
 
-      <article>
-        {copy.sections.map((section) => (
-          <section className="section-tight" id={section.id} key={section.id}>
-            <div className="container">
-              <h2 className="title-md">{section.title}</h2>
-              <div className="prose">{renderRich(section.body)}</div>
-              {section.items?.length ? (
-                <div className="tips-grid">
-                  {section.items.map((item) => (
-                    <div key={item.title}>
-                      <h3>{item.title}</h3>
-                      <p>{renderRich(item.body)}</p>
-                    </div>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-          </section>
-        ))}
-
-        <section className="section" id="reach-us">
+      <article className="contact-doc">
+        <section className="section-tight" id="reach-us">
           <div className="container contact-grid">
             <div className="contact-card">
               <h2 className="title-md">{strings.contactTitle}</h2>
@@ -132,14 +118,41 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
                   </p>
                 </div>
               </form>
-            </div>
-            <aside className="contact-aside">
-              <h2 className="title-sm">{strings.contactReplyTitle}</h2>
-              <p className="prose prose-quiet">{strings.contactReplyNote}</p>
+              <p className="prose prose-quiet reply-note">{strings.contactReplyNote}</p>
               <p className="fine">
                 {strings.contactOrEmail}{" "}
                 <a href={`mailto:${strings.contactEmailAddress}`}>{strings.contactEmailAddress}</a>
               </p>
+            </div>
+            <aside className="contact-aside">
+              {whatToWrite ? (
+                <section id="what-to-write">
+                  <h2 className="title-sm">{whatToWrite.title}</h2>
+                  <div className="prose prose-quiet">{renderRich(whatToWrite.body)}</div>
+                  {whatToWrite.items?.length ? (
+                    <div className="entry-list">
+                      {whatToWrite.items.map((item) => (
+                        <div key={item.title} className="entry">
+                          <h3>{item.title}</h3>
+                          <p>{renderRich(item.body)}</p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                  {whatToWrite.image ? (
+                    <>
+                      <SectionFigure image={whatToWrite.image} strings={strings} alt={strings.contactFigureAlt} />
+                      <p className="fine">{strings.contactFigureCaption}</p>
+                    </>
+                  ) : null}
+                </section>
+              ) : null}
+              {cannotHelp ? (
+                <section id="cannot-help">
+                  <h2 className="title-sm">{cannotHelp.title}</h2>
+                  <div className="prose prose-quiet">{renderRich(cannotHelp.body)}</div>
+                </section>
+              ) : null}
             </aside>
           </div>
         </section>

@@ -55,8 +55,23 @@ async function api(path, key, cost) {
 const NON_LATIN_DISPLAY =
   /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Cyrillic}\p{Script=Greek}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Thai}\p{Script=Devanagari}\p{Script=Bengali}\p{Script=Tamil}\p{Script=Telugu}\p{Script=Kannada}\p{Script=Malayalam}\p{Script=Gujarati}\p{Script=Gurmukhi}\u3000-\u303F\u3200-\u33FF\uF900-\uFAFF\uFE00-\uFE0F\uFEFF\uFF01-\uFF60\uFFE0-\uFFE6\u{1F100}-\u{1F2FF}]/gu;
 
+const NAMED_ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00A0" };
+function decodeEntities(s) {
+  if (!s.includes("&")) return s;
+  return s.replace(/&(#x[0-9a-fA-F]+|#\d+|[a-zA-Z][a-zA-Z0-9]*);/g, (whole, body) => {
+    if (body[0] === "#") {
+      const code = body[1] === "x" || body[1] === "X" ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
+    }
+    return Object.prototype.hasOwnProperty.call(NAMED_ENTITIES, body) ? NAMED_ENTITIES[body] : whole;
+  });
+}
+
 export function displayTitle(raw, fallback = null) {
-  const cleaned = String(raw ?? "")
+  // search.list snippet titles arrive XML-escaped ("&amp;"): decode the few
+  // named and numeric entities before cleaning, so a visitor reads "A & B",
+  // never the raw escape.
+  const cleaned = decodeEntities(String(raw ?? ""))
     .replace(NON_LATIN_DISPLAY, "")
     .replace(/\s+/g, " ")
     .trim()
@@ -89,8 +104,12 @@ function buildCard(meta, videos, source) {
     monthMap.set(key, (monthMap.get(key) ?? 0) + (v.views || 0));
   }
   const months = [];
+  const anchor = new Date(now);
+  anchor.setUTCDate(1);
   for (let i = 11; i >= 0; i--) {
-    const d = new Date(now - i * 30.44 * 86400000);
+    // Calendar months, not 30.44-day steps: fixed-length steps drift across
+    // month boundaries and produce duplicate or skipped month keys.
+    const d = new Date(Date.UTC(anchor.getUTCFullYear(), anchor.getUTCMonth() - i, 1));
     const key = d.toISOString().slice(0, 7);
     months.push({ month: key, views: monthMap.get(key) ?? null });
   }

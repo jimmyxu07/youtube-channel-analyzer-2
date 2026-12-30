@@ -59,7 +59,7 @@ function sampleCard(): HealthCard {
 
 export default function SampleHealthCard({ strings }: { strings: UiStrings }) {
   return (
-    <figure className="sample-figure">
+    <figure className="sample-figure" data-shipsite-sample>
       <HealthCardView card={sampleCard()} strings={strings} />
       <figcaption className="sample-tag" data-shipsite-variant="sample-card">
         {strings.sampleLabel}

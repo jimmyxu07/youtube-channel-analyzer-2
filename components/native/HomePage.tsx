@@ -2,11 +2,9 @@ import { SiteChrome, type ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import ChannelHealthTool from "./ChannelHealthTool";
 import TableFigure from "./TableFigure";
-import SampleHealthCard from "./SampleHealthCard";
 import type { NativeRouteProps } from "./registry";
 
 type Cta = { label: string; href: string; primary: boolean };
-type HomeSectionImage = { src: string; alt: string; credit?: string; sourceUrl?: string };
 type HomeSection = {
   id: string;
   title: string;
@@ -14,82 +12,36 @@ type HomeSection = {
   items?: { title: string; body: string }[];
   steps?: { title: string; body: string }[];
   table?: { caption: string; columns: string[]; rows: { cells: string[] }[]; lastCheckedAt?: string };
-  image?: HomeSectionImage;
-};
-type HomeContent = {
-  h1: string;
-  heroText: string;
-  lastUpdated?: string;
-  ctas?: Cta[];
-  sections: HomeSection[];
-  faq?: { question: string; answer: string }[];
 };
 
 import { renderRich } from "./copy";
 
-function CreditFigure({ image, strings }: { image: HomeSectionImage; strings: ReturnType<typeof uiStringsFor> }) {
-  const viaPexels = (image.credit ?? "").includes("via Pexels");
-  const name = viaPexels ? image.credit!.replace(/\s*via Pexels$/, "") : (image.credit ?? "");
-  return (
-    <figure className="credit-figure">
-      <img src={image.src} alt={image.alt} loading="lazy" width={960} height={640} />
-      <figcaption className="figure-credit">
-        <span>{strings.imageCreditPrefix} {name}</span>
-        {image.sourceUrl ? (
-          <span>
-            {" "}via{" "}
-            <a href={image.sourceUrl} rel="noopener">
-              Pexels
-            </a>
-          </span>
-        ) : null}
-      </figcaption>
-    </figure>
-  );
-}
-
 export default function HomePage({ content, config }: NativeRouteProps) {
-  const copy = content as unknown as HomeContent;
+  const copy = content as unknown as {
+    h1: string;
+    heroText: string;
+    lastUpdated?: string;
+    ctas?: Cta[];
+    sections: HomeSection[];
+    faq?: { question: string; answer: string }[];
+  };
   const strings = uiStringsFor(config.language);
   const chrome = config as unknown as ChromeConfig;
   const ctas = copy.ctas ?? [];
 
-  // Sections render in content order; each named one gets its composition.
+  // Sections render in content order. The approved composition pairs the
+  // first two — "how it works" (span 7) beside "data sources" (span 5) — as
+  // one row; the FAQ sits after the row, and the closing section is the
+  // page's way back to the tool, so it renders last with the tool's own verb.
+  const sourcesSec = copy.sections.find((s) => s.id === "data-sources");
   const rendered = copy.sections.map((section) => {
-    if (section.id === "tool-support") {
-      return (
-        <section className="section" id={section.id} key={section.id}>
-          <div className="container prose-lead has-aside">
-            <h2 className="title-md">{section.title}</h2>
-            <div className="prose-col">
-              <div className="prose">{renderRich(section.body)}</div>
-              <div className="item-grid item-grid-stack">
-                {section.items?.map((item) => (
-                  <div key={item.title} className="item-card">
-                    <h3>{item.title}</h3>
-                    <p>{renderRich(item.body)}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="section-aside">
-              <SampleHealthCard strings={strings} />
-            </div>
-          </div>
-          <div className="container">
-            {section.table ? <TableFigure table={section.table} /> : null}
-            {section.image ? <CreditFigure image={section.image} strings={strings} /> : null}
-          </div>
-        </section>
-      );
-    }
     if (section.id === "how-it-works") {
       return (
         <section className="section-tight" id={section.id} key={section.id}>
-          <div className="container">
-            <h2 className="title-md">{section.title}</h2>
-            <div className="prose">{renderRich(section.body)}</div>
-            <div className="steps-with-aside">
+          <div className="container home-row">
+            <div className="row-main">
+              <h2 className="title-md">{section.title}</h2>
+              <div className="prose">{renderRich(section.body)}</div>
               <ol className="steps">
                 {section.steps?.map((step) => (
                   <li key={step.title}>
@@ -100,11 +52,35 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   </li>
                 ))}
               </ol>
-              <aside className="steps-aside prose prose-quiet">
-                <h3 className="aside-title">{strings.howAsideTitle}</h3>
-                <div className="prose">{renderRich(strings.howAsideProse)}</div>
-              </aside>
             </div>
+            {sourcesSec ? (
+              <aside className="row-aside" id={sourcesSec.id}>
+                <h2 className="title-md">{sourcesSec.title}</h2>
+                <div className="prose prose-quiet">{renderRich(sourcesSec.body)}</div>
+                <div className="entry-list">
+                  {sourcesSec.items?.map((item) => (
+                    <div key={item.title} className="entry">
+                      <h3>{item.title}</h3>
+                      <p>{renderRich(item.body)}</p>
+                    </div>
+                  ))}
+                </div>
+              </aside>
+            ) : null}
+          </div>
+        </section>
+      );
+    }
+    if (section.id === "data-sources") return null;
+    if (section.id === "closing") {
+      return (
+        <section className="closing-band" id={section.id} key={section.id}>
+          <div className="inner">
+            <h2>{section.title}</h2>
+            <p>{renderRich(section.body)}</p>
+            <a className="btn btn-on-dark" href="#tool">
+              {strings.chClosingCta}
+            </a>
           </div>
         </section>
       );
@@ -153,7 +129,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         </div>
       </section>
 
-      {rendered}
+      {rendered[0]}
 
       {/* FAQ (top-level in the approved copy) */}
       {copy.faq?.length ? (
@@ -185,19 +161,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         </section>
       ) : null}
 
-      {/* The page ends back at the tool: the analyzer's own verb, a link that
-          returns the visitor to the input on the first screen. */}
-      <section className="section-tight closing-section">
-        <div className="container closing-line">
-          <div>
-            <h2 className="title-md">{strings.homeCloseTitle}</h2>
-            <p className="prose prose-quiet">{strings.homeCloseProse}</p>
-          </div>
-          <a className="link-btn" href="#tool">
-            {strings.chAnalyzeAnother}
-          </a>
-        </div>
-      </section>
+      {rendered.slice(1)}
     </SiteChrome>
   );
 }

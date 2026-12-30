@@ -118,7 +118,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
       <section className="pricing-hero">
         <div className="container narrow">
           <h1>{copy.h1}</h1>
-          <p className="lede">{copy.heroText}</p>
+          <p className="lede">{renderRich(copy.heroText)}</p>
         </div>
       </section>
 
@@ -151,7 +151,15 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               {TIERS.map((tier, i) => {
                 // Each card carries one plans item (what the plan is for) and
                 // one plans-cards item (its billing sentence).
-                const planItem = plansSec.items?.[i];
+                // Plans items carry one card per billing form ("Pro — …" and
+                // "Pro yearly"): pick the one this tier + toggle shows, so
+                // Studio never borrows Pro's yearly sentence.
+                const wantsYearly = !tier.free && billing === "annual";
+                const planItem = plansSec.items?.find(
+                  (it) =>
+                    it.title.toLowerCase().startsWith(tier.name.toLowerCase()) &&
+                    it.title.toLowerCase().includes("yearly") === wantsYearly,
+                );
                 const price = billing === "monthly" ? tier.monthlyPrice : tier.annualPrice;
                 return (
                   <article
@@ -285,7 +293,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 <div className="cmp-card" key={row.cells[0]}>
                   <h3>{row.cells[0]}</h3>
                   <dl>
-                    {comparison.table!.columns.map((col, ci) => (
+                    {/* The plan name is the card's h3, so the pairs start at
+                        the Price column: each dt/dd lines up with its cell. */}
+                    {comparison.table!.columns.slice(1).map((col, ci) => (
                       <div className="pair" key={col}>
                         <dt>{col}</dt>
                         <dd>{row.cells[ci + 1] ?? strings.cmpEmptyCell}</dd>
@@ -297,6 +307,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             </div>
             {comparison.table.lastCheckedAt ? (
               <p className="fine">
+                {strings.cmpCheckedLabel}{" "}
                 <time dateTime={comparison.table.lastCheckedAt}>{comparison.table.lastCheckedAt}</time>
               </p>
             ) : null}

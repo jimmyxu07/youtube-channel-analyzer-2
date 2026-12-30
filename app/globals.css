@@ -1,32 +1,35 @@
-@import url("https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 /* Youtube Channel Analyzer's own design system.
-   Ground: near-black petrol green; one accent: readout red; teal for good values.
-   Type: Sora for headings, Hanken Grotesk for text. */
+   Ground: warm stone; one accent: spruce green; amber stamp for the signature.
+   Type: Fraunces for headings, Karla for text. */
 
 :root {
-  --background: #161a18;
-  --surface: #202523;
-  --surface-alt: #282e2b;
-  --text: #eef0ec;
-  --text-muted: #a6aea8;
-  --line: #3a423e;
-  --accent: #d64035;
+  --background: #ece7df;
+  --surface: #ffffff;
+  --surface-alt: #f7f4ee;
+  --text: #1e2a26;
+  --text-muted: #4a5952;
+  --line: #d9d2c6;
+  --accent: #14624e;
   --accent-ink: color-mix(in srgb, var(--text) 92%, var(--background));
   --on-accent: #ffffff;
-  --accent-soft: #3d201d;
-  --accent-line: #8a4438;
-  --secondary: #6fae9c;
+  --accent-soft: #e7efe9;
+  --accent-line: #b9cdbf;
+  --secondary: #33685a;
   --secondary-ink: color-mix(in srgb, var(--text) 92%, var(--background));
-  --secondary-soft: #1d332d;
-  --secondary-line: #3f5f55;
-  --ok: #4fbf8f;
-  --ok-soft: #16382a;
-  --warn: #e3b95f;
-  --warn-soft: #40341a;
-  --bad: #e8786a;
-  --bad-soft: #3e211c;
+  --secondary-soft: #e9f1ec;
+  --secondary-line: #b9cdbf;
+  --ok: #17714a;
+  --ok-soft: #e3f0e6;
+  --warn: #8a5712;
+  --warn-soft: #f6ecd9;
+  --bad: #b3362a;
+  --bad-soft: #f7e6e1;
+  --stamp: #a16a1f;
+  --stamp-soft: #f4ead8;
+  --band: #e2dcd2;
   --radius: 12px;
   --radius-control: 8px;
   /* Prose measure in rendered characters: 66ch of this face measures ~78 body
@@ -98,14 +101,14 @@ html {
 body {
   background: var(--background);
   color: var(--text);
-  font-family: "Hanken Grotesk", system-ui, sans-serif;
-  font-size: 1rem;
+  font-family: "Karla", system-ui, sans-serif;
+  font-size: 1.0625rem;
   line-height: 1.6;
   margin: 0;
 }
 
 h1, h2, h3 {
-  font-family: "Sora", sans-serif;
+  font-family: "Fraunces", serif;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -169,14 +172,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: "Sora", sans-serif;
+  font-family: "Fraunces", serif;
   font-weight: 700;
   font-size: 1.05rem;
   color: var(--accent);
   text-decoration: none;
 }
 .brand img { width: 28px; height: 28px; }
-.nav-links { display: flex; gap: 20px; margin-left: auto; align-items: center; }
+.nav-links { display: flex; gap: 20px; align-items: center; }
+/* Actions group (CTA + account) at the far right, nav reading next to the
+   brand (t15 review: the account area's own marginInlineStart:auto opened a
+   large gap between the green CTA and Sign in). */
+.header-cta { margin-left: auto; }
+.site-header [data-shipsite-account] { margin-inline-start: 0 !important; }
 .nav-links a {
   text-decoration: none;
   font-weight: 600;
@@ -232,7 +240,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ---------- page scaffolding ---------- */
 
 .band {
-  background: #1b211e;
+  background: #e2dcd2;
 }
 .band-solid { background: var(--accent); color: var(--on-accent); }
 .container {
@@ -277,6 +285,10 @@ p.prose { margin: 0 0 16px; }
 }
 .prose-lead.has-aside > h2 { grid-column: 1 / -1; }
 .prose-lead.has-aside > .section-aside { margin-top: 0; }
+/* A prose section with no aside keeps its reading measure, centred in the
+   container like the guide pages' .doc-col (money page's image-less sections
+   sat left-anchored with a full empty right half). */
+.prose-lead:not(.has-aside) { max-width: var(--measure); margin-inline: auto; }
 /* The aside layout's left column: the prose and its own items share one grid
    track, so the column fills down toward the aside's depth instead of ending
    three lines in (t5 finding). The stacked grid beats any 2-col item rule. */
@@ -311,12 +323,15 @@ p.prose { margin: 0 0 16px; }
 .closing-band .inner {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: var(--space-section) 24px;
+  /* Trimmed from --space-section (96px): the band holds one heading, one
+     line and one button, so 96px of air above and below read as oversized
+     (t15 review, money page). */
+  padding: 64px 24px;
   display: grid;
   gap: 16px;
 }
 .closing-band h2 { color: var(--on-accent); }
-.closing-band p { color: #ffddd8; max-width: var(--measure); }
+.closing-band p { color: #dbeae3; max-width: var(--measure); }
 /* The band's CTA buttons carry their own 2px border + 24px padding between
    the band's text edge and their label; pull the control back so its label
    starts on the same edge the page's other blocks share. Below the container
@@ -344,17 +359,17 @@ p.prose { margin: 0 0 16px; }
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .btn-primary { background: var(--accent); color: var(--on-accent); }
-.btn-primary:hover { background: #b02e26; }
-.btn-primary:active { background: #931f19; }
+.btn-primary:hover { background: #0f5343; }
+.btn-primary:active { background: #0d4536; }
 
 .btn-primary[data-ready="false"], .btn-primary[aria-disabled="true"] { background: var(--accent); color: var(--on-accent); opacity: 0.45; }
 .btn-primary[data-ready="false"]:hover, .btn-primary[aria-disabled="true"]:hover { background: var(--accent); color: var(--on-accent); opacity: 0.55; }
 .btn-secondary { background: var(--surface); color: var(--accent); border-color: var(--accent); }
 .btn-secondary:hover { background: var(--accent-soft); }
-.btn-secondary:active { background: #191e1b; }
+.btn-secondary:active { background: #d9e6df; }
 .btn-on-dark { background: var(--surface); color: var(--accent); }
-.btn-on-dark:hover { background: #2a302d; }
-.btn-on-dark:active { background: #343b37; }
+.btn-on-dark:hover { background: #f1ede4; }
+.btn-on-dark:active { background: #e6e0d2; }
 .btn-busy { cursor: progress; }
 
 .quiet-link {
@@ -369,10 +384,10 @@ p.prose { margin: 0 0 16px; }
   font: inherit;
   cursor: pointer;
 }
-.quiet-link:hover { color: #93c9b9; }
+.quiet-link:hover { color: #0d4536; }
 
 .input, .select, .textarea {
-  border: 1px solid #566059;
+  border: 1px solid #7d766b;
   border-radius: var(--radius-control);
   background: var(--surface);
   min-height: 48px;
@@ -382,11 +397,11 @@ p.prose { margin: 0 0 16px; }
   width: 100%;
   box-sizing: border-box;
 }
-.input::placeholder, .textarea::placeholder { color: #a6aea8; }
+.input::placeholder, .textarea::placeholder { color: #5f6b66; }
 .input:focus-visible, .select:focus-visible, .textarea:focus-visible { border-color: var(--accent); }
 .select {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23a6aea8' stroke-width='2'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%235f6b66' stroke-width='2'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
   padding-right: 40px;
@@ -405,6 +420,10 @@ p.prose { margin: 0 0 16px; }
    matching primary action, so the idle card carries the first screen. */
 .tool-card .field-label { font-weight: 600; font-size: 1.0625rem; display: block; margin-bottom: 8px; }
 .tool-card .input { min-height: 84px; padding: 16px 20px; font-size: 1.25rem; }
+/* Settings that are not the subject (niche select, Shorts share) stay
+   control-sized; only the subject input takes the display height. */
+.tool-card select.input { min-height: 48px; padding: 10px 40px 10px 14px; font-size: 1.0625rem; }
+.tool-card .input-compact { min-height: 48px; padding: 10px 14px; font-size: 1.0625rem; }
 .tool-card .ss-tool-more { margin-top: 10px; }
 .tool-card .ss-tool-more > summary { min-block-size: 48px; }
 .tool-card .capability-actions { margin-top: 10px; }
@@ -456,12 +475,38 @@ p.prose { margin: 0 0 16px; }
 }
 .health-vitals .vital { background: var(--accent-soft); padding: 12px 14px; }
 .health-vitals .vital dt { font-size: 0.8125rem; color: var(--text-muted); font-weight: 600; margin: 0; }
-.health-vitals .vital dd { margin: 0; font-family: "Sora", sans-serif; font-weight: 700; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.health-vitals .vital dd { margin: 0; font-family: "Fraunces", serif; font-weight: 700; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
 .estimate-note { font-size: 0.8125rem; color: var(--secondary); font-weight: 600; margin: 4px 0 0; }
 .estimate-card { background: var(--accent-soft); border-radius: var(--radius-control); padding: 14px 16px; }
 .estimate-card .est-figures { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 10px 0 0; }
-.estimate-card .est-figures strong { font-family: "Sora", sans-serif; font-weight: 700; font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+.estimate-card .est-figures strong { font-family: "Fraunces", serif; font-weight: 700; font-size: 1.45rem; font-variant-numeric: tabular-nums; }
 .estimate-card .est-unit { margin-left: 6px; color: var(--text-muted); font-size: 0.9375rem; font-weight: 600; }
+.estimate-card .est-stamp {
+  display: inline-block;
+  margin: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--stamp-soft);
+  color: var(--stamp);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+/* Shorts share waffle: one square per 1% of the month's views, spruce for
+   long-form, stamp for Shorts (the proportion chart pattern, after the MIT
+   flipping-cells chart). Decorative — the same numbers are stated in the
+   method lines, so the whole figure is aria-hidden in the tool. */
+.estimate-card .waffle { display: flex; align-items: center; gap: 16px; margin: 14px 0 0; }
+.estimate-card .waffle-grid { display: grid; grid-template-columns: repeat(10, 11px); grid-auto-rows: 11px; gap: 2px; flex: none; }
+.estimate-card .waffle-cell { background: var(--accent); border-radius: 2px; transition: background-color 0.3s ease; }
+.estimate-card .waffle-cell-short { background: var(--stamp); }
+.estimate-card .waffle-caption { display: grid; gap: 3px; min-width: 0; }
+.estimate-card .waffle-title { font-weight: 700; font-size: 0.875rem; color: var(--text); }
+.estimate-card .waffle-key { color: var(--text-muted); font-size: 0.8125rem; font-weight: 600; }
+.estimate-card .waffle-key::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; background: var(--accent); }
+.estimate-card .waffle-key-shorts::before { background: var(--stamp); }
+@media (prefers-reduced-motion: reduce) {
+  .estimate-card .waffle-cell { transition: none; }
+}
 /* The money calculator lands its result beside the input on desktop and
    under it on a phone (comp: the ranges restack as two labelled rows).
    Before a result exists the right column holds nothing drawn — no slot. */
@@ -469,6 +514,16 @@ p.prose { margin: 0 0 16px; }
 .mc-grid form { min-width: 0; }
 .mc-grid form .input { width: 100%; }
 .mc-out { min-width: 0; }
+/* Before a result exists (and on an error) the calculator is one short
+   centred form — no empty second column drawn waiting for a result. The
+   result state opens the second column beside the inputs. */
+.tool-card[data-state="idle"] .mc-grid,
+.tool-card[data-state="error"] .mc-grid { display: block; }
+.tool-card[data-state="idle"] .mc-grid form,
+.tool-card[data-state="error"] .mc-grid form,
+.tool-card[data-state="idle"] .mc-out,
+.tool-card[data-state="error"] .mc-out { max-width: 560px; margin-inline: auto; }
+.tool-card[data-state="idle"] .mc-out { margin-top: 0; }
 .estimate-card[data-state="result"] { animation: est-in 240ms ease-out; }
 @keyframes est-in {
   from { opacity: 0; transform: translateY(6px); }
@@ -478,6 +533,61 @@ p.prose { margin: 0 0 16px; }
 }
 @media (max-width: 760px) {
   .mc-grid { grid-template-columns: 1fr; }
+}
+
+/* Keyword suggester + live subscriber count share the calculator's
+   two-column tool grid; before a result exists the right column holds
+   nothing drawn — no slot, no placeholder. */
+.tool-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 36px; align-items: start; }
+.tool-grid form { min-width: 0; }
+.tool-grid form .input { width: 100%; }
+/* Same rule as the calculator: one short centred form until there is a
+   result, then the result opens beside the inputs. */
+.tool-card[data-state="idle"] .tool-grid,
+.tool-card[data-state="error"] .tool-grid { display: block; }
+.tool-card[data-state="idle"] .tool-grid form,
+.tool-card[data-state="error"] .tool-grid form,
+.tool-card[data-state="idle"] .kw-out,
+.tool-card[data-state="error"] .kw-out { max-width: 560px; margin-inline: auto; }
+@media (max-width: 760px) {
+  .tool-grid { grid-template-columns: 1fr; }
+}
+
+/* Keyword result: phrases in YouTube's own order, then real videos + tags. */
+.kw-out { min-width: 0; }
+.kw-result[data-state="result"] { animation: est-in 240ms ease-out; }
+.kw-block { margin-top: 18px; min-width: 0; }
+.kw-block h4 { font-size: 1.0625rem; font-weight: 700; margin: 0; }
+.kw-phrases { margin: 10px 0 0; padding-left: 1.3rem; }
+.kw-phrases li { padding: 5px 0; font-weight: 600; overflow-wrap: anywhere; }
+.kw-videos { margin: 10px 0 0; padding: 0; list-style: none; }
+.kw-videos li { padding: 10px 0; min-width: 0; }
+.kw-videos strong { display: block; font-weight: 700; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.kw-channel { display: block; color: var(--text-muted); font-size: 0.9375rem; margin-top: 2px; overflow-wrap: anywhere; }
+.kw-tags { margin: 4px 0 0; color: var(--text-muted); font-size: 0.9375rem; overflow-wrap: anywhere; }
+.kw-tags span { font-weight: 700; color: var(--text); }
+
+/* Live counter: the number is the display; the refresh interval sits with it. */
+.lc-out { min-width: 0; }
+.live-card { background: var(--accent-soft); border-radius: var(--radius-control); padding: 16px 18px; }
+.live-card[data-state="result"] { animation: est-in 240ms ease-out; }
+.lc-head { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.lc-avatar { width: 56px; height: 56px; border-radius: 999px; flex: none; }
+.lc-title { display: block; font-weight: 700; font-size: 1.1875rem; overflow-wrap: anywhere; }
+.lc-updated { margin: 2px 0 0; color: var(--text-muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.lc-count { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.lc-count strong { font-family: "Fraunces", serif; font-weight: 700; font-size: 2.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.lc-count span { color: var(--text-muted); font-weight: 600; }
+.lc-stats { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 12px; }
+.lc-stats span { display: block; color: var(--text-muted); font-size: 0.9375rem; font-weight: 600; }
+.lc-stats strong { font-family: "Fraunces", serif; font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.lc-refresh { display: flex; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+.lc-refresh .field-label { margin: 0; }
+.lc-refresh .select { width: auto; }
+.lc-hidden { margin-top: 14px; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) {
+  .kw-result[data-state="result"],
+  .live-card[data-state="result"] { animation: none; }
 }
 
 .growth-bars { display: grid; gap: 10px; }
@@ -500,7 +610,7 @@ p.prose { margin: 0 0 16px; }
 .steps li p { max-width: var(--measure); }
 .steps li::before {
   content: counter(step);
-  font-family: "Sora", sans-serif;
+  font-family: "Fraunces", serif;
   font-weight: 700;
   color: var(--accent);
   font-size: 1.15rem;
@@ -552,7 +662,7 @@ p.prose { margin: 0 0 16px; }
   width: 6px;
   background: var(--accent);
 }
-.plan-card .price { font-family: "Sora", sans-serif; font-weight: 700; font-size: 2.2rem; font-variant-numeric: tabular-nums; }
+.plan-card .price { font-family: "Fraunces", serif; font-weight: 700; font-size: 2.2rem; font-variant-numeric: tabular-nums; }
 .plan-card .per { color: var(--text-muted); font-size: 0.9375rem; }
 .plan-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--text-muted); }
 .plan-card ul li::before { content: "✓"; color: var(--accent); margin-right: 8px; font-weight: 700; }
@@ -570,7 +680,7 @@ p.prose { margin: 0 0 16px; }
 /* comparison + contact form */
 .compare { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
 .compare th, .compare td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
-.compare th { font-family: "Sora", sans-serif; font-weight: 600; }
+.compare th { font-family: "Fraunces", serif; font-weight: 600; }
 .compare td:not(:first-child), .compare th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
 
 .contact-form { display: grid; gap: 16px; max-width: 560px; }
@@ -592,7 +702,7 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
   .tool-card .btn.primary { min-height: 56px; }
   .site-header .bar { gap: 12px; padding: 10px 16px; }
   .brand { font-size: 0.95rem; gap: 8px; min-width: 0; }
-  .brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand span { white-space: normal; overflow-wrap: anywhere; }
 }
 @media (max-width: 480px) {
   .container { padding-inline: 16px; }
@@ -689,7 +799,7 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
   .closing-line { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 .row-aside { background: var(--surface-alt); border-radius: var(--radius); padding: 24px; }
-.aside-title { font-family: "Sora", sans-serif; font-size: var(--type-heading); margin: 0 0 12px; }
+.aside-title { font-family: "Fraunces", serif; font-size: var(--type-heading); margin: 0 0 12px; }
 /* The limits note as a full-width callout: led as a 1fr aside beside the
    2fr steps it left 225px of empty column (1440 finding), so the short note
    now shares one wide strip with the title instead. */
@@ -783,7 +893,7 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
   padding: 9px 16px;
   margin-left: auto;
 }
-.header-cta:hover { background: #b02e26; }
+.header-cta:hover { background: #0f5343; }
 .header-cta:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
 /* Sign in is a quiet outline control, not a second primary: the bar's one
    filled accent button is the header CTA. AccountArea sets its look inline,
@@ -870,14 +980,14 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 }
 .data-table th, .data-table td { text-align: left; padding: 10px 16px; }
 .data-table th:first-child, .data-table td:first-child { min-width: 9em; }
-.data-table thead th { border-bottom: 2px solid var(--accent); font-family: "Sora", sans-serif; }
+.data-table thead th { border-bottom: 2px solid var(--accent); font-family: "Fraunces", serif; }
 .data-table tbody tr + tr { border-top: 1px solid var(--line); }
 
 /* code-drawn diagram: the three growth-chart patterns, one panel each */
 .pattern-figure .pattern-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; max-width: var(--measure); }
 .pattern-figure .pattern-panel { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 16px; display: grid; gap: 10px; }
 .pattern-figure .pattern-panel svg { width: 100%; height: auto; color: var(--accent); }
-.pattern-figure .pattern-panel span { font-family: "Sora", sans-serif; font-weight: 600; font-size: 0.875rem; }
+.pattern-figure .pattern-panel span { font-family: "Fraunces", serif; font-weight: 600; font-size: 0.875rem; }
 
 .visually-hidden {
   position: absolute;
@@ -918,7 +1028,7 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
   display: grid;
   gap: 4px;
 }
-.est-band .est-big { font-family: "Sora", sans-serif; font-weight: 700; font-size: 1.45rem; font-variant-numeric: tabular-nums; margin: 0; }
+.est-band .est-big { font-family: "Fraunces", serif; font-weight: 700; font-size: 1.45rem; font-variant-numeric: tabular-nums; margin: 0; }
 .est-band .est-sub { color: var(--text-muted); margin: 0; font-size: 0.9375rem; }
 
 .outlier-list, .sim-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.9375rem; }
@@ -954,7 +1064,7 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 @media (max-width: 820px) { .plan-grid { grid-template-columns: 1fr; } }
 .pricing-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin: 28px 0 18px; }
 
-.billing-toggle { display: inline-flex; border: 1px solid #566059; border-radius: 999px; overflow: hidden; background: var(--surface); }
+.billing-toggle { display: inline-flex; border: 1px solid #7d766b; border-radius: 999px; overflow: hidden; background: var(--surface); }
 .billing-btn { border: 0; background: transparent; padding: 10px 22px; min-height: 44px; font-weight: 600; color: var(--text); cursor: pointer; }
 .billing-btn:hover { color: var(--accent); }
 .billing-btn-on { background: var(--accent); color: var(--on-accent); }
@@ -1007,9 +1117,19 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 /* ---- Legal / policy document reader ---- */
 .doc-page { background: var(--surface-alt); padding: 56px 0 72px; }
 .doc-inner { max-width: calc(var(--measure) + 48px); margin: 0 auto; padding: 0 24px; }
-.doc-h1 { font-family: "Sora", sans-serif; font-weight: 700; font-size: var(--text-title); line-height: 1.15; margin: 0 0 12px; text-wrap: balance; }
+.doc-h1 { font-family: "Fraunces", serif; font-weight: 700; font-size: var(--text-title); line-height: 1.15; margin: 0 0 12px; text-wrap: balance; }
 .doc-lede { color: var(--text-muted); font-size: 1.0625rem; line-height: 1.6; margin: 0 0 32px; max-width: var(--measure); text-wrap: balance; }
 .doc-section { margin: 0 0 28px; }
+/* The last section ends the page: no margin below it and no wrapper padding,
+   so the tail gap to the footer is the site-wide 96px footer strip, not the
+   220px stack (28 margin + 96 wrapper pad + 96 footer margin) measured on the
+   policy pages at 1440. */
+.doc-inner > .doc-section:last-child { margin-bottom: 0; }
+#policy-body, #notice-body { padding-bottom: 0; }
+/* Contact: the FAQ section is the page's last block. Its own 96px bottom
+   padding would stack on the footer's 96px margin-top (measured 196px gap at
+   1440 vs the site-wide 96px seam), so the article's last section drops it. */
+.contact-doc > .section-tight:last-child { padding-bottom: 0; }
 .doc-section h2 { font-size: var(--text-title); line-height: 1.25; font-weight: 700; margin: 0 0 10px; }
 .doc-section p { margin: 0 0 12px; line-height: 1.65; max-width: var(--measure); }
 .doc-section p:last-child { margin-bottom: 0; }
@@ -1087,7 +1207,7 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 /* ---------- contact page: form beside the notes aside, tips grid ---------- */
 
 @media (min-width: 821px) {
-  .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+  .contact-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px 48px; }
 }
 
 .tips-grid {
@@ -1103,13 +1223,11 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
 .tips-grid p { margin: 0; color: var(--text-muted); }
 
 .title-sm { font-size: 1.125rem; margin: 0 0 8px; }
-.contact-aside { align-self: start; padding: 24px; border-radius: var(--radius); background: var(--surface-alt); display: grid; gap: 10px; }
+.contact-aside { align-self: start; display: grid; gap: 24px; }
 .contact-aside .title-sm { margin: 0; }
 .contact-aside .fine { margin: 0; }
-/* The quiet notes (limits, who reads) live in the aside: a short replies
-   note alone beside the form left most of the aside column empty (1440
-   column-void finding); the sections get their own separation here. */
-.contact-aside section { margin-top: 14px; }
+/* The notes aside is a reading column, not a panel: the sections and the
+   photograph separate by the grid gap, not a painted box. */
 
 @media (max-width: 820px) {
   .tips-grid { grid-template-columns: 1fr; }
@@ -1121,3 +1239,42 @@ figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 10px; }
   .item-grid { grid-template-columns: repeat(2, 1fr); }
   .item-grid > :last-child { grid-column: 1 / -1; }
 }
+
+/* ---------- home: the two questions under the tool, side by side ---------- */
+
+/* How-it-works steps (span 7) beside the data-sources reading column
+   (span 5): the same tracks as .steps-with-aside so every page that pairs
+   prose with a column shares one column line. */
+.home-row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 16px 48px;
+  align-items: start;
+}
+.home-row .steps { margin-inline: 0; max-width: none; }
+.home-row .prose { max-width: none; }
+
+/* Short entries (home data sources, contact what-to-write): a small bold
+   lead and its line, separated by space — no rules between entries. */
+.entry-list { display: grid; gap: 16px; margin-top: 12px; }
+.entry h3 { font-size: 1rem; font-weight: 600; margin: 0 0 2px; }
+.entry p { margin: 0; color: var(--text-muted); }
+/* Inside the home aside card the five entries set a shade denser, so the
+   card's height stays near the steps column's instead of running a third
+   taller and leaving the left half of the row empty. */
+.row-aside .entry-list { gap: 11px; margin-top: 10px; }
+.row-aside .entry p { font-size: 0.9375rem; line-height: 1.5; }
+.row-aside { padding: 20px 22px; }
+
+@media (max-width: 860px) {
+  .home-row { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+
+/* The contact photograph sits inside the notes aside: full column width,
+   slightly smaller than the page figure so it keeps the column's rhythm. */
+.contact-aside .credit-figure { margin: 4px 0 0; max-width: none; }
+.contact-aside .credit-figure img { aspect-ratio: 4 / 3; }
+
+
+/* A notice page's single action under its lede (moved/removed pages). */
+.band-cta { margin: 26px 0 0; }

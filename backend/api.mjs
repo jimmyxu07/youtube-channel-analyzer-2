@@ -9,6 +9,13 @@ import { handleGoogleStart, handleGoogleCallback, googleClientReady, currentAcco
 import { ANONYMOUS, TIERS } from "./plans.mjs";
 // One RPM range for the money calculator, shared with the site's own pages
 // (lib/estimate-shared.ts reads the same file).
+import { fetchAutocomplete, fetchKeywordVideos, fetchLiveChannel } from "./youtube-tools.mjs";
+
+// The keyword tool's honest line about numbers: real autocomplete order, real
+// videos, no invented metric (the tool spec's not-contains: the result never
+// shows or mentions any search-volume figure).
+const KEYWORDS_NOTE = "Ideas come from YouTube's public autocomplete and from real public videos that match the seed today, in YouTube's own order. This tool gives no estimate of how often any phrase is searched — take the strong phrases to the analyzer instead.";
+  const KEYWORDS_NOTE_SUGGEST_DOWN = "YouTube's suggestion service did not answer just now, so the autocomplete list is empty — the video ideas below are still fresh. Run the seed again in a moment for the full list.";
 import bands from "../lib/rpm-bands.json";
 import {
   handlePayCheckout,
@@ -333,6 +340,181 @@ export async function handleApi(request, env, ctx) {
       },
       rate_limit: { limit: gate.limit, period: gate.periodName },
     }, 200, gate.headers);
+  }
+
+  // --- POST /api/keywords (tool keyword-suggester): a seed in, real YouTube
+  // autocomplete plus real video titles and tags out. Gates on the shared
+  // allowance (an over-quota visitor cannot hammer the Data API), caps the
+  // burst at 20 runs a minute per visitor (contract rate_limit), and a fresh
+  // seed costs one analysis — the contract's metered:true; re-running a seed
+  // inside the 7-day cache is free, like a page refresh. Designed outcomes
+  // answer 200 + ok:false so a mistyped seed stays out of the browser
+  // console. ---
+  if (path === "/api/keywords" && method === "POST") {
+    const gate = await checkAllowance(env, request);
+    if (gate.blocked) {
+      settleTrial(env, ctx, request, { route: path, gate, input: "", outcome: "error", blocked: true });
+      return gate.blocked;
+    }
+    if (!env.YOUTUBE_DATA_API_KEY) {
+      return errorJson(503, "youtube_not_connected", "The YouTube data source is not connected yet.", gate.headers);
+    }
+    const body = await readJson(request);
+    const seed = typeof body?.seed === "string" ? body.seed.trim().slice(0, 80) : "";
+    if (!seed) {
+      settleTrial(env, ctx, request, { route: path, gate, input: "", outcome: "error" });
+      return errorJson(200, "invalid_seed", "Enter a seed topic", gate.headers);
+    }
+    // Burst meter: 20 keyword runs a minute for one visitor (contract).
+    const minute = `burst:kw:${Math.floor(Date.now() / 60000)}`;
+    let burstN = 0;
+    try {
+      const row = await env.DB?.prepare("SELECT analyses_used AS n FROM usage_counters WHERE visitor_or_account_key = ? AND period = ?")
+        .bind(gate.key, minute)
+        .first();
+      burstN = row?.n ?? 0;
+    } catch {
+      // A lost burst row only loses the cap, never the tool itself.
+    }
+    if (burstN >= 20) {
+      return errorJson(429, "limit_reached", "Slow down a little — try again in a minute.", gate.headers);
+    }
+    // Cache: the same seed within 7 days answers from analysis_cache and
+    // costs the visitor nothing (a refresh, not a new analysis).
+    let cacheId = null;
+    try {
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`kw:${seed.toLowerCase()}`));
+      cacheId = `kw:${Array.from(new Uint8Array(digest)).slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("")}`;
+      const row = await env.DB?.prepare("SELECT payload, created_at FROM analysis_cache WHERE analysis_id = ?")
+        .bind(cacheId)
+        .first();
+      if (row?.payload && Date.now() - Date.parse(row.created_at) < 7 * 24 * 3600 * 1000) {
+        const cached = JSON.parse(row.payload);
+        if (cached && Array.isArray(cached.autocomplete)) {
+          settleTrial(env, ctx, request, { route: path, gate, input: seed, outcome: "ok", apiUnits: 0 });
+          return json({ ok: true, seed, ...cached, cached: true, rate_limit: { limit: gate.limit, period: gate.periodName } }, 200, gate.headers);
+        }
+      }
+    } catch {
+      // A lost cache is just a fresh run.
+    }
+    if (!env.DB) {
+      return errorJson(503, "storage_unavailable", "Keyword suggestions are not connected right now.", gate.headers);
+    }
+    const cost = { units: 0 };
+    try {
+      const [autoRes, videoIdeasRes] = await Promise.allSettled([fetchAutocomplete(seed), fetchKeywordVideos(env, seed)]);
+      if (videoIdeasRes.status === "rejected") throw videoIdeasRes.reason;
+      cost.units = 101; // search.list 100 + videos.list 1; autocomplete is quota-free
+      recordUse(env, gate.key, gate.period);
+      settleTrial(env, ctx, request, { route: path, gate, input: seed, outcome: "ok", apiUnits: cost.units });
+      const autocomplete = autoRes.status === "fulfilled" ? autoRes.value : [];
+      const payload = { autocomplete, video_ideas: videoIdeasRes.value, note: autoRes.status === "fulfilled" ? KEYWORDS_NOTE : KEYWORDS_NOTE_SUGGEST_DOWN };
+      ctx?.waitUntil?.(
+        env.DB
+          .prepare("INSERT INTO analysis_cache (analysis_id, payload, created_at) VALUES (?, ?, ?)")
+          .bind(cacheId, JSON.stringify(payload), new Date().toISOString())
+          .run(),
+      );
+      return json({ ok: true, seed, ...payload, cached: false, rate_limit: { limit: gate.limit, period: gate.periodName } }, 200, gate.headers);
+    } catch (error) {
+      settleTrial(env, ctx, request, { route: path, gate, input: seed, outcome: "error", apiUnits: cost.units });
+      const designed = error.code === "quota_exceeded" || error.code === "channel_not_found";
+      const status = designed ? 200 : (error.status ?? 500);
+      return errorJson(status, error.code ?? "upstream", error.detail ?? "YouTube's data API did not answer. Try again in a moment.", gate.headers);
+    }
+  }
+
+  // --- POST /api/live-subscriber-count (tool live-subscriber-count): a
+  // channel in, its public subscriber count out, refreshed in place. Gates on
+  // the shared allowance, caps the burst at 6 checks a minute (contract) and
+  // 300 polls a day so a page left open cannot spend the Data API quota.
+  // Checking a NEW channel costs one analysis; watching the same channel
+  // refresh costs nothing (the page's promise: 2 channels a day free). ---
+  if (path === "/api/live-subscriber-count" && method === "POST") {
+    const gate = await checkAllowance(env, request);
+    if (gate.blocked) {
+      settleTrial(env, ctx, request, { route: path, gate, input: "", outcome: "error", blocked: true });
+      return gate.blocked;
+    }
+    if (!env.YOUTUBE_DATA_API_KEY) {
+      return errorJson(503, "youtube_not_connected", "The YouTube data source is not connected yet.", gate.headers);
+    }
+    const body = await readJson(request);
+    const source = typeof body?.source === "string" ? body.source.trim().slice(0, 200) : "";
+    const resolved = resolveChannelInput(source);
+    if (!resolved) {
+      settleTrial(env, ctx, request, { route: path, gate, input: source, outcome: "error" });
+      return errorJson(200, "invalid_source", "Enter a channel URL, @handle or channel ID", gate.headers);
+    }
+    // Burst and daily-poll meters for one visitor key (contract: 6/min).
+    const minute = `burst:lc:${Math.floor(Date.now() / 60000)}`;
+    const day = `polls:${new Date().toISOString().slice(0, 10)}`;
+    let burstN = 0;
+    let pollsN = 0;
+    try {
+      const rows = await env.DB?.prepare("SELECT period, analyses_used AS n FROM usage_counters WHERE visitor_or_account_key = ? AND period IN (?, ?)")
+        .bind(gate.key, minute, day)
+        .all();
+      for (const row of rows?.results ?? []) {
+        if (row.period === minute) burstN = row.n ?? 0;
+        if (row.period === day) pollsN = row.n ?? 0;
+      }
+    } catch {
+      // A lost meter row only loses the cap, never the tool itself.
+    }
+    if (burstN >= 6) {
+      return errorJson(429, "limit_reached", "The counter refreshes at most 6 times a minute — give it a moment.", gate.headers);
+    }
+    if (pollsN >= 300) {
+      return errorJson(429, "limit_reached", "This browser has watched counters long enough today — come back tomorrow.", gate.headers);
+    }
+    try {
+      recordUse(env, gate.key, minute);
+      recordUse(env, gate.key, day);
+    } catch {
+      // Metering never blocks the count itself.
+    }
+    const cost = { units: 0 };
+    try {
+      const channel = await fetchLiveChannel(env, resolved);
+      cost.units = resolved.channelId ? 1 : 2;
+      // First check of a channel in this period consumes one analysis;
+      // refreshing the same channel is free.
+      let fresh = true;
+      try {
+        const inserted = await env.DB.prepare("INSERT OR IGNORE INTO usage_counters (visitor_or_account_key, period, analyses_used) VALUES (?, ?, 1)")
+          .bind(`${gate.key}:${channel.channel_id}`, `live:${gate.period}`)
+          .run();
+        fresh = (inserted?.meta?.changes ?? 0) > 0;
+        if (fresh) recordUse(env, gate.key, gate.period);
+      } catch {
+        // Metering never blocks the count itself.
+      }
+      settleTrial(env, ctx, request, { route: path, gate, input: channel.channel_id, outcome: "ok", apiUnits: cost.units });
+      return json(
+        {
+          ok: true,
+          channel_id: channel.channel_id,
+          title: channel.title,
+          subscribers: channel.subscribers,
+          hidden: channel.hidden,
+          total_views: channel.total_views,
+          video_count: channel.video_count,
+          avatar: channel.avatar,
+          fetched_at: new Date().toISOString(),
+          counted: fresh,
+          rate_limit: { limit: gate.limit, period: gate.periodName },
+        },
+        200,
+        gate.headers,
+      );
+    } catch (error) {
+      settleTrial(env, ctx, request, { route: path, gate, input: source, outcome: "error", apiUnits: cost.units });
+      const designed = error.code === "channel_not_found" || error.code === "quota_exceeded";
+      const status = designed ? 200 : (error.status ?? 500);
+      return errorJson(status, error.code ?? "upstream", error.detail ?? "YouTube's data API did not answer. Try again in a moment.", gate.headers);
+    }
   }
 
   // --- Tracked channels: signed-in visitors on Pro (20) or Studio (100);

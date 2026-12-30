@@ -44,7 +44,7 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
   const sideCtas = (copy.ctas ?? []).filter((c) => c.href !== "/youtube-money-calculator/");
   // Titled factor items read as a ruled definition list (fact-list), not
   // another equal-card grid.
-  const listItems = new Set(["assumptions"]);
+  const listItems = new Set(["assumptions", "what-changes-the-estimate"]);
 
   return (
     <SiteChrome config={chrome}>
@@ -82,7 +82,7 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
             // picture beside on desktop.
             return (
               <section className="section" id={section.id} key={section.id}>
-                <div className="container prose-lead has-aside">
+                <div className={`container prose-lead${section.image ? " has-aside" : ""}`}>
                   <h2 className="title-md">{section.title}</h2>
                   <div className="prose">
                     {renderRich(section.body)}
@@ -97,9 +97,11 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
                       </ul>
                     ) : null}
                   </div>
-                  <div className="section-aside">
-                    {section.image ? <SectionFigure image={section.image} strings={strings} /> : null}
-                  </div>
+                  {section.image ? (
+                    <div className="section-aside">
+                      <SectionFigure image={section.image} strings={strings} />
+                    </div>
+                  ) : null}
                 </div>
               </section>
             );
@@ -109,7 +111,7 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
             // beside on desktop.
             return (
               <section className="section" id={section.id} key={section.id}>
-                <div className="container prose-lead has-aside">
+                <div className={`container prose-lead${section.image ? " has-aside" : ""}`}>
                   <h2 className="title-md">{section.title}</h2>
                   <div className="prose">
                     {renderRich(section.body)}
@@ -124,9 +126,11 @@ export default function YoutubeMoneyCalculatorPage({ content, config }: NativeRo
                       ))}
                     </ol>
                   </div>
-                  <div className="section-aside">
-                    {section.image ? <SectionFigure image={section.image} strings={strings} /> : null}
-                  </div>
+                  {section.image ? (
+                    <div className="section-aside">
+                      <SectionFigure image={section.image} strings={strings} />
+                    </div>
+                  ) : null}
                 </div>
               </section>
             );

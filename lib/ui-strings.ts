@@ -9,6 +9,7 @@ const primary = {
   closeMenu: "Close menu",
   menu: "Menu",
   chHeaderCta: "Analyze a channel",
+  chClosingCta: "Analyze a channel now",
 
   // channel-health tool
   chLabel: "Channel link, @handle or ID",
@@ -72,6 +73,8 @@ const primary = {
   chPaywallBullet2: "PDF & CSV report card export",
   chPaywallBullet3: "200 analyses a month",
   chPaywallButton: "Get Pro ($9/month)",
+  csInputPlaceholder: "https://youtube.com/@handle, @handle or UC… ID",
+  csCloseCta: "Analyze a channel",
 
   // money-calculator tool
   mcViewsLabel: "Monthly views",
@@ -174,6 +177,73 @@ const primary = {
   mcSourceApi: "YouTube Data API",
   mcSourceRss: "the channel's public uploads feed",
   mcAnalyzeCta: "Run the full channel analysis",
+
+  // Money calculator, typed edition: views + niche + Shorts share, computed
+  // in the browser (tool spec: execution client, privacy in-browser).
+  mcCategoryLabel: "Category",
+  mcCatEntertainment: "Entertainment / vlog (RPM $1–$4)",
+  mcCatTech: "Tech / education (RPM $3–$8)",
+  mcCatFinance: "Finance / business (RPM $8–$20)",
+  mcShortsLabel: "Shorts share of views (%)",
+  mcShortsPlaceholder: "0",
+  mcErrorShorts: "Enter the Shorts share as a percentage from 0 to 100.",
+  mcMethodLong:
+    "Long-form views: {long} of {views} at ${low}–${high} per 1,000; Shorts views: {short} at $0.25–$2 per 1,000.",
+  mcMethodFoot: "These figures are an unofficial estimate built from public RPM ranges — not a payment YouTube has made.",
+  mcWaffleTitle: "Shorts share of this estimate",
+  mcLegendLong: "Long-form {pct}%",
+  mcLegendShorts: "Shorts {pct}%",
+  mcPrivacyLine: "The typed view counts never leave your browser: the RPM bands are constants in the page.",
+  cmpCheckedLabel: "Plan details checked",
+
+  // Keyword tool (page /keyword-tool-youtube/, backend POST /api/keywords)
+  kwCardLabel: "YouTube keyword tool",
+  kwSeedLabel: "Seed topic",
+  kwSeedPlaceholder: "e.g. sourdough starter",
+  kwSeedHelper: "Type a phrase your viewers would type. The tool answers with YouTube's own autocomplete list plus real video titles and tags that match it today.",
+  kwStartWaiting: "Type a seed topic first",
+  kwStartReady: "Get keyword ideas",
+  kwStartWorking: "Reading YouTube…",
+  kwAutocompleteTitle: "Autocomplete phrases",
+  kwAutocompleteLead: "What YouTube suggests while people type around “{seed}” — in YouTube's own order.",
+  kwVideoIdeasTitle: "Real videos matching “{seed}”",
+  kwVideoIdeasLead: "Titles and tags of public videos the seed matches today — the patterns worth borrowing.",
+  kwEmptyInput: "Enter a seed topic",
+  kwQuotaLine: "Today's free allowance is used up, so the keyword tool is paused. Sign in for 60 analyses a month, or come back tomorrow.",
+  kwErrorNetwork: "The keyword service did not answer. Check your connection and try again.",
+  kwCachedLine: "This seed was answered within the last 7 days, so it came from the cache — no allowance used.",
+  kwTagsLabel: "Tags",
+  kwDownloadCsv: "Download CSV",
+  kwNoResults: "No suggestions came back for that seed — try a plainer phrase, like the topic without jargon.",
+  kwAnalyzeCta: "Run the full channel analysis",
+  kwClosingTitle: "Plan your next video on real words",
+  kwClosingCta: "Get keyword ideas",
+
+  // Live subscriber counter (page /live-subscriber-count/, POST /api/live-subscriber-count)
+  lcCardLabel: "Live YouTube subscriber count",
+  lcSourceLabel: "Channel URL, @handle or channel ID",
+  lcSourcePlaceholder: "https://youtube.com/@handle, @handle or UC… ID",
+  lcSourceHelper: "Paste a channel link, @handle or UC… ID. The first check of a channel uses one free analysis; watching it refresh costs nothing.",
+  lcStartWaiting: "Enter a channel to watch",
+  lcStartReady: "Watch live",
+  lcStop: "Pause",
+  lcRefreshLabel: "Refresh every",
+  lcRefresh10s: "10 seconds",
+  lcRefresh30s: "30 seconds",
+  lcRefresh60s: "60 seconds",
+  lcSubscribersLabel: "Subscribers",
+  lcTotalViewsLabel: "Total views",
+  lcVideosLabel: "Videos",
+  lcUpdatedLine: "Checked {time}",
+  lcWorkingLine: "Reading {source}…",
+  lcPausedLine: "Paused. Press watch to refresh again.",
+  lcHiddenLine: "This channel hides its subscriber count — YouTube reports it as private.",
+  lcNotFound: "No channel answers to that input. Check the spelling, or paste the channel ID (UC…).",
+  lcQuotaLine: "Today's free allowance is used up, so the live counter is paused. Sign in for 60 analyses a month, or come back tomorrow.",
+  lcErrorNetwork: "The live count service did not answer. Check your connection and try again.",
+  lcAnalyzeCta: "Run the full channel analysis",
+  lcClosingTitle: "Catch the next subscriber milestone",
+  lcClosingCta: "Watch a live subscriber count",
 };
 
 export type UiStringKey = keyof typeof primary;

@@ -1,30 +1,25 @@
 {
-  "title": "Page removed – see Privacy Policy",
-  "description": "The cookies page was removed. Cookie and data use is now described in the Privacy Policy.",
-  "h1": "Page removed – see Privacy Policy",
-  "heroText": "This page was removed. Cookie use is now covered in one place, the Privacy Policy.",
-  "ctas": [
-    {
-      "label": "Read the Privacy Policy",
-      "href": "/privacy/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — Youtube Channel Analyzer",
+  "description": "Cookie Policy for Youtube Channel Analyzer: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Youtube Channel Analyzer. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "where-cookie-details-live",
-      "title": "Where cookie details live",
-      "body": "The [Privacy Policy](/privacy/) describes what the site stores, what it sends to its server when you run an analysis, and how to ask for deletion. Requests about your data go through the [contact page](/contact/) message form."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "what-this-site-stores",
-      "title": "What this site stores",
-      "body": "Youtube Channel Analyzer is an independent tool run by its owner, not affiliated with Google or YouTube. Analyses send the pasted channel URL, handle or ID to the site's server to fetch public YouTube data. Deleting a channel's input or your account details is a request you can send from the contact page."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Page removed – see Privacy Policy"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-30"
   }
 }
