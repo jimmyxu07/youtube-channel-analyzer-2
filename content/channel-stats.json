@@ -85,7 +85,7 @@
     {
       "id": "try-analyzer",
       "title": "Read a real data card",
-      "body": "The analyzer on the homepage takes any channel URL, handle or ID and returns a health data card with these stats side by side: subscribers, total views, growth, upload cadence, outliers, similar channels and an unofficial earnings range. Without signing in you can run 2 analyses a day; signing in with Google raises it to 60 a month. For a single number in a hurry, our [subscriber count lookup](/youtube-subscriber-count/) checks one channel fast, and the [step-by-step analysis guide](/how-to-analyze-a-youtube-channel/) walks a full review end to end."
+      "body": "The analyzer on the homepage takes any channel URL, handle or ID and returns a health data card with these stats side by side: subscribers, total views, growth, upload cadence, outliers, similar channels and an unofficial earnings range. Without signing in you can run 2 analyses a day; signing in with Google raises it to 60 a month. For a single number in a hurry, our [subscriber count lookup](/youtube-subscriber-count/) checks one channel fast, the [step-by-step analysis guide](/how-to-analyze-a-youtube-channel/) walks a full review end to end, and the [youtube channel analysis](/youtube-channel-analysis/) page works through one real card stat by stat."
     },
     {
       "id": "faq",

@@ -45,7 +45,7 @@
     {
       "id": "what-public-data-covers",
       "title": "What public data covers, and what it does not",
-      "body": "YouTube exposes each channel's core public stats through its official data API, so any tool can read subscribers, views and uploads for you, as [the API's own documentation](https://developers.google.com/youtube/v3/getting-started) describes. Private numbers stay private: watch time, retention and revenue are visible only to the channel owner in their own dashboard."
+      "body": "YouTube exposes each channel's core public stats through its official data API, so any tool can read subscribers, views and uploads for you, as [the API's own documentation](https://developers.google.com/youtube/v3/getting-started) describes. Private numbers stay private: watch time, retention and revenue are visible only to the channel owner in their own dashboard — the official reports the [youtube analytics](/youtube-analytics/) guide explains section by section."
     },
     {
       "id": "common-mistakes",
