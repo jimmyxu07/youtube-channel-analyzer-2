@@ -19,7 +19,7 @@
     {
       "id": "tool-support",
       "title": "What the health card tells you",
-      "body": "One check returns the whole picture of a public channel, from its official public data fetched through the YouTube Data API. Your input goes to the site's server for the request and is not kept afterwards. Want the same read worked on a real channel? The [youtube channel analysis](/youtube-channel-analysis/) page walks one card end to end.",
+      "body": "One check returns the whole picture of a public channel, from its official public data fetched through the YouTube Data API. Your input goes to the site's server for the request and is not kept afterwards. Want the same read worked on a real channel? The [youtube channel analysis](/youtube-channel-analysis/) page walks one card end to end. To read the same signals inside YouTube's own dashboards instead, the [youtube analytics](/youtube-analytics/) guide covers the official reports.",
       "items": [
         {
           "title": "The core numbers",
