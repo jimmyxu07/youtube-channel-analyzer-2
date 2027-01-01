@@ -255,8 +255,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // hreflang cluster for this page: empty on single-language sites and on
   // pages no locale translated, so those emit no alternate markup at all.
   const alternates = hreflangAlternates(route.path);
-  const pageLanguage = locale?.code ?? (config.language || "en");
-  const ogLocale = locale ? ogLocaleFor(locale.code, locale.ogLocale) : ogLocaleFor(config.language || "en");
+  const pageLanguage = locale?.code ?? route.language ?? (config.language || "en");
+  const ogLocale = locale ? ogLocaleFor(locale.code, locale.ogLocale) : ogLocaleFor((route.language ?? config.language) || "en");
   const ogLocaleAlternates = [...new Set(alternates
     .filter((alt) => alt.hrefLang !== "x-default")
     .map((alt) => {

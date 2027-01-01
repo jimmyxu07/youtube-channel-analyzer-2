@@ -1,0 +1,193 @@
+{
+  "title": "YouTube Kanal Analyse – Kostenlos & Ohne Anmeldung",
+  "description": "YouTube-Kanal analysieren: Link oder @handle einfügen und sofort die Gesundheits-Karte mit Abos, Aufrufen, Wachstum und Einnahmen-Spanne sehen – kostenlos.",
+  "h1": "YouTube Kanal Analyse – Kanaldaten auf einen Blick",
+  "heroText": "Fügen Sie die Adresse eines Kanals ein — ein Link, ein @Handle oder eine Kanal-ID genügen — und starten Sie die Analyse. Die Karte mit Kernzahlen, Wachstum und Einnahmen-Spanne erscheint direkt hier auf der Seite.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "das-ganze-bild-eines-kanals",
+      "title": "YouTube-Kanal analysieren: das ganze Bild eines Kanals",
+      "body": "Wer einen Kanal einschätzen will, scrollt meist durch die Videoseite, liest den Abonnentenstand und bildet sich ein Bauchgefühl. Für eine Entscheidung reicht das selten: Der Feed zeigt nur die neuesten Titel, die Abonnentenzahl allein verrät nichts über die heutige Reichweite, und der Upload-Rhythmus lässt sich aus dem Feed nur mühsam abzählen. Eine strukturierte YouTube Kanal Analyse beantwortet in einem Durchgang, wofür Sie sonst mehrere Werkzeuge und Rechenarbeit bräuchten: Ist der Kanal gewachsen oder stagniert? Passt die Aufrufzahl der neuen Videos zur Kanalgröße? Wie regelmäßig erscheint etwas Neues, und welche Videos brechen aus dieser Linie nach oben oder unten aus? Die Gesundheits-Karte legt diese Zahlen nebeneinander, statt sie aus Feed, About-Seite und fremden Statistikseiten mühsam zusammenzusuchen.",
+      "items": [
+        {
+          "title": "Ein Durchgang statt drei Quellen",
+          "body": "Die Kanalseite bei YouTube zeigt gerundete Zahlen ohne Verlauf, reine Statistikseiten zeigen den Verlauf ohne Einordnung, und das eigene Studio kennt nur den eigenen Kanal. Die Karte hier verbindet Stand, Trend und Einordnung in einer Ansicht — bei fremden Kanälen genauso wie beim eigenen."
+        },
+        {
+          "title": "Deutschsprachig von der Bedienung bis zur Auswertung",
+          "body": "Die meisten Werkzeuge, die für diese Suche sichtbar sind, laufen komplett auf Englisch — Oberfläche, Fachbegriffe und Erklärungen. Diese YouTube Kanal Analyse ist durchgehend deutschsprachig, sodass Sie jede Bezeichnung der Karte sofort zuordnen können, ohne nebenbei zu übersetzen."
+        },
+        {
+          "title": "Ergebnis statt Registrierung",
+          "body": "Viele Werkzeuge für diese Aufgabe verlangen zuerst ein Konto, einen Login oder eine App-Installation. Hier erscheint die Karte, sobald Sie eine Kanal-Adresse eingegeben und die Analyse gestartet haben — dazwischen liegt kein Formular."
+        }
+      ]
+    },
+    {
+      "id": "was-die-analyse-karte-zeigt",
+      "title": "Was die Analyse-Karte zeigt",
+      "body": "Die Karte fasst die öffentlich verfügbaren Daten eines Kanals in einer Ansicht zusammen. Jedes Feld beantwortet eine Frage, die Sie sonst einzeln und per Hand klären müssten:",
+      "items": [
+        {
+          "title": "Abonnenten",
+          "body": "Der aktuelle Stand, der hinter der gerundeten Anzeige auf der Kanalseite steckt."
+        },
+        {
+          "title": "Gesamtaufrufe",
+          "body": "Alle Aufrufe, die sämtliche Uploads des Kanals bis zum Abrufzeitpunkt gesammelt haben."
+        },
+        {
+          "title": "Durchschnittliche Aufrufe neuerer Videos",
+          "body": "Die mittlere Aufrufzahl der jüngsten Uploads — der ehrlichste Gradmesser für die Reichweite von heute."
+        },
+        {
+          "title": "Wachstum",
+          "body": "Die Richtung der letzten Wochen: steigen Abonnenten und Aufrufe, bleiben sie stabil oder bewegen sie sich abwärts?"
+        },
+        {
+          "title": "Upload-Frequenz",
+          "body": "Wie regelmäßig neue Videos erscheinen, vom festen Wochenrhythmus bis zum monatelangen Aussetzen."
+        },
+        {
+          "title": "Ausreißer-Videos",
+          "body": "Uploads, die deutlich über oder unter dem Kanaldurchschnitt liegen — oft der Beginn eines Trends, manchmal ein einmaliger Treffer."
+        },
+        {
+          "title": "Ähnliche Kanäle",
+          "body": "Nachbarn in Größe und Thema, an denen Sie einen Kanal sinnvoll messen können."
+        },
+        {
+          "title": "Einnahmen-Spanne",
+          "body": "Eine als Schätzung gekennzeichnete, inoffizielle Spanne möglicher Werbeeinnahmen — stets zusammen mit den öffentlichen CPM-Annahmen angezeigt, die dieser Rechnung zugrunde liegen."
+        }
+      ]
+    },
+    {
+      "id": "so-laeuft-die-analyse",
+      "title": "So läuft die Analyse: Kanal einfügen, Karte lesen",
+      "body": "Die YouTube Kanal Analyse ist kostenlos und ohne Anmeldung nutzbar und läuft in drei kurzen Schritten ab. Kopieren Sie die Adresse des Kanals aus der Adressleiste Ihres Browsers — ein vollständiger Link, ein @Handle oder die Kanal-ID genügen, das Werkzeug erkennt alle drei Formen. Nach dem Start ruft die Auswertung die öffentlich verfügbaren Kanaldaten über die offizielle YouTube Data API ab. Auf der Karte sehen Sie deshalb zu jeder Zahl die Datenquelle und den genauen Zeitpunkt des Abrufs; Sie wissen also jederzeit, wie frisch die Werte sind, die Sie gerade lesen.",
+      "items": [
+        {
+          "title": "Adresse einfügen",
+          "body": "Link, @Handle oder Kanal-ID ins Eingabefeld einsetzen und die Analyse starten. Sie brauchen dafür weder ein Konto hier noch irgendeinen Zugang zum Kanal selbst."
+        },
+        {
+          "title": "Karte lesen",
+          "body": "Die Ergebnisse erscheinen als eine zusammenhängende Karte: Kernzahlen oben, Wachstum und Ausreißer darunter, die Einnahmen-Spanne samt ihrer CPM-Annahmen am Ende."
+        },
+        {
+          "title": "Werte abgleichen",
+          "body": "Weil jede Zahl Quelle und Abrufzeitpunkt nennt, lässt sie sich unmittelbar gegen die Kanalseite bei YouTube prüfen — Sie müssen der Karte nichts glauben, Sie können alles nachsehen."
+        }
+      ]
+    },
+    {
+      "id": "rechenbeispiel-von-der-eingabe-zur-karte",
+      "title": "Rechenbeispiel: von der Eingabe zur fertigen Karte",
+      "body": "Am besten verstehen Sie die Karte, wenn Sie eine Analyse selbst nachvollziehen. Nehmen wir einen echten, gut dokumentierten Kanal: Kurzgesagt – In a Nutshell. Öffnen Sie den Kanal bei YouTube, kopieren Sie die Adresse youtube.com/@kurzgesagt aus der Adressleiste und fügen Sie sie in das Eingabefeld oben auf dieser Seite ein. Die YouTube Kanal Analyse löst das Handle zunächst zu der eindeutigen Kanal-ID auf, die YouTube für jeden Kanal vergibt — die Karte zeigt diese ID an, sodass Sie vor dem Lesen der Zahlen prüfen können, ob wirklich der gemeinte Kanal analysiert wurde.",
+      "items": [
+        {
+          "title": "Schritt 1: Eingabe bestätigen",
+          "body": "Nach dem Start nennt die Karte Kanalname, Profilbild und Kanal-ID. Stimmt das Bild zu dem Kanal, den Sie meinten, war die Eingabe korrekt — das ist die erste Kontrolle, bevor irgendeine Zahl interpretiert wird."
+        },
+        {
+          "title": "Schritt 2: Kernzahlen abgleichen",
+          "body": "Die Kernzahlen der YouTube Kanal Analyse gleichen Sie mit der Kanalseite ab: Die Abonnentenzahl der Karte ist der genaue Wert, den YouTube für Außenstehende rundet; die Gesamtaufrufe finden Sie im Tab „Über den Kanal“ unter den Statistiken. Beide Werte müssen innerhalb weniger Minuten übereinstimmen."
+        },
+        {
+          "title": "Schritt 3: Durchschnitt nachrechnen",
+          "body": "Öffnen Sie den Tab „Videos“ des Kanals, sortieren Sie nach „Neueste“ und notieren Sie die Aufrufzahlen der letzten Uploads. Der Mittelwert dieser Werte ist genau das, was das Feld „durchschnittliche Aufrufe neuerer Videos“ zeigt — Sie können ihn mit dem Taschenrechner nachprüfen."
+        },
+        {
+          "title": "Schritt 4: Spanne nachvollziehen",
+          "body": "Die Einnahmen-Spanne rechnet die Aufrufe mit dem öffentlichen CPM-Bereich, der direkt daneben steht. Setzen Sie im Kopf eine andere CPM-Annahme ein, sehen Sie sofort, warum die Spanne so breit ausfällt — das ist der Unterschied zwischen einer nachvollziehbaren Schätzung und einer einfach behaupteten Zahl."
+        },
+        {
+          "title": "Wenn etwas nicht klappt",
+          "body": "Wird der Kanal nicht gefunden, prüfen Sie das Handle auf Tippfehler und versehentliche Leerzeichen. Ältere Kanäle ohne Handle erkennt das Werkzeug auch über den vollständigen Link oder die Kanal-ID — eine dieser drei Eingabeformen führt immer zum Ziel."
+        }
+      ]
+    },
+    {
+      "id": "richtwerte-und-grenzen",
+      "title": "Jede Zahl richtig lesen: Richtwerte und Grenzen",
+      "body": "Öffentliche Daten zeigen, was ein Kanal nach außen trägt — und verschweigen, was nur der Inhaber sieht. Wenn Sie einen YouTube Kanal analysieren, bekommen Sie aus öffentlichen Quellen keine Wiedergabezeit, keine Zuschauerdemografie und keine Herkunft der Aufrufe; diese Zahlen stehen ausschließlich im eigenen Analytics-Bereich des Kanalinhabers. Die öffentliche Karte ist damit das Außenbild eines Kanals, nicht die Innenansicht — und genau für das Außenbild ist sie gebaut. Wer einzelne Kennzahlen tiefer verstehen will, findet auf unserer Seite zur [YouTube Kanal Statistik](/youtube-channel-stats/) eine Erklärung für jeden Wert einzeln.",
+      "items": [
+        {
+          "title": "Was öffentliche Daten zuverlässig leisten",
+          "body": "Stand, Trend, Upload-Rhythmus und Ausreißer lassen sich aus den offiziellen öffentlichen Daten sauber ablesen. Für Selbstcheck, Vergleich und Entscheidung vor einer Zusammenarbeit reichen sie vollständig aus."
+        },
+        {
+          "title": "Warum die Einnahmen-Spanne inoffiziell bleibt",
+          "body": "YouTube veröffentlicht keine Kanal-Einnahmen. Die Spanne entsteht, weil Werbeeinnahmen vom CPM abhängen, der je nach Thema, Zuschauern und Saison schwankt. Deshalb zeigt die Karte die Schätzung nie allein, sondern immer neben den öffentlichen CPM-Annahmen und ihrem Ursprung — Sie sehen jederzeit, welche Rechnung dahintersteht."
+        },
+        {
+          "title": "Was die Karte absichtlich nicht behauptet",
+          "body": "Kein exakter Verdienst, keine Prognose über künftiges Wachstum, keine Aussage über private Kanaldaten. Wo die Karte schätzt, steht es auf der Karte; wo sie misst, nennt sie Quelle und Zeitpunkt."
+        }
+      ]
+    },
+    {
+      "id": "andere-tools-andere-zahlen",
+      "title": "Wenn andere Tools andere Zahlen zeigen",
+      "body": "Führen Sie dieselbe YouTube Kanal Analyse bei zwei Werkzeugen aus, können die Werte leicht voneinander abweichen — das ist normal und hat fast immer eine dieser drei Ursachen. Erstens der Zeitpunkt: Abonnenten und Aufrufe ändern sich laufend, eine Zahl von gestern vergleicht sich nicht mit einer von heute. Zweitens die Annahmen: Jede Einnahmen-Schätzung rechnet mit CPM-Werten, und zwei Werkzeuge, die unterschiedliche CPM-Bereiche ansetzen, liefern zwangsläufig unterschiedliche Spannen. Drittens die Anzeige: Manche Seiten runden bereits exakte Werte weiter, sodass aus 1.284.500 Abonnenten schnell „1,28 Mio.“ werden.",
+      "items": [
+        {
+          "title": "So finden Sie die aktuelle Zahl",
+          "body": "Starten Sie die Analyse erneut und achten Sie auf den auf der Karte vermerkten Abrufzeitpunkt — er verrät Ihnen, wie alt jeder Wert ist. Zwei Karten aus demselben Augenblick sollten bei den Kernzahlen übereinstimmen."
+        },
+        {
+          "title": "Woran Sie eine seriöse Schätzung erkennen",
+          "body": "Eine Schätzung, die ihre CPM-Annahmen offenlegt, können Sie prüfen und gedanklich anpassen. Eine einzelne Einnahmen-Zahl ohne Annahmen können Sie nur glauben — oder eben nicht."
+        },
+        {
+          "title": "Wo öffentliche und offizielle Zahlen auseinandergehen",
+          "body": "Der Kanalinhaber sieht in seinem Analytics-Bereich Werte, die Außenstehende nie bekommen. Wie diese beiden Sichtweisen zusammenhängen, erklärt unsere Seite zu [YouTube Analytics](/youtube-analytics/)."
+        }
+      ]
+    },
+    {
+      "id": "weiterfuehren-und-starten",
+      "title": "Verwandte Seiten und der nächste Schritt",
+      "body": "Damit haben Sie alle Bausteine beisammen: Eingabe, Karte, Grenzen und Vergleich mit anderen Quellen. Für andere Anwendungsfälle führen die verwandten Seiten weiter: Die englischsprachige Seite zur [YouTube Channel Analysis](/youtube-channel-analysis/) beschreibt dieselbe Auswertung für internationale Leser, die [Startseite](/) bündelt alle Werkzeuge des Angebots auf einem Platz, und die Seiten zur [YouTube Kanal Statistik](/youtube-channel-stats/) und zu [YouTube Analytics](/youtube-analytics/) vertiefen die einzelnen Kennzahlen. Der schnellste Weg bleibt aber derselbe: Blättern Sie nach oben, fügen Sie eine Kanal-Adresse ein und starten Sie die Analyse direkt hier auf dieser Seite."
+    },
+    {
+      "id": "zweites-beispiel-entscheidung",
+      "title": "Ein zweites Beispiel: einen Kanal vor einer Entscheidung lesen",
+      "body": "Wie Sie eine Karte lesen, hängt von der Frage ab, die Sie mitbringen. Im Rechenbeispiel oben steht ein großer Kanal im Mittelpunkt; in der Praxis prüfen Sie aber oft kleinere Kanäle, etwa den eines potenziellen Kooperationspartners oder eines direkten Wettbewerbs. Auch dafür genügt eine einzige YouTube Kanal Analyse: Kanal einfügen, Karte abrufen, drei Dinge vergleichen — statt Abonnentenstand, Videoliste und Aufrufe aus verschiedenen Quellen von Hand zusammenzurechnen.\n\nGehen Sie dabei in dieser Reihenfolge vor. Erstens: Setzen Sie die durchschnittlichen Aufrufe der neueren Videos ins Verhältnis zur Abonnentenzahl. Erreicht ein Kanal mit vielen Abonnenten nur einen Bruchteil davon, spricht das für eine wenig aktive Zuschauerschaft. Zweitens: Lesen Sie die Wachstumskurve. Hohe Gesamtaufrufe mit stagnierendem Wachstum bedeuten für eine Zusammenarbeit oft weniger als ein kleinerer Kanal, der konsequent zulegt. Drittens: Prüfen Sie Upload-Frequenz und Ausreißer-Videos gemeinsam. Die Frequenz zeigt, ob ein Kanal sein Niveau systematisch hält; die Ausreißer zeigen, in welchem Format es entsteht. Erst dieses Zusammenspiel macht aus den Zahlen eine Entscheidung — zum Beispiel, ob sich ein Testprojekt oder ein gemeinsames Video lohnt.\n\nEin praktischer Nebeneffekt: Führen Sie dieselben drei Schritte auch für Ihren eigenen Kanal aus. Liegen beide Karten nebeneinander, springen die Unterschiede ins Auge — etwa wenn Ihr Gegenüber öfter hochlädt, Sie aber die aktivere Zuschauerschaft halten. Genau solche Paarungen führen schneller von rohen Zahlen zu einer begründeten Einschätzung als jede Tabelle. Wenn Sie einzelne Kennwerte und ihre typische Deutung tiefer verstehen wollen, ergänzt die Seite [YouTube Kanal Statistiken](/youtube-channel-stats/) diese Lektüre: Sie beschreibt, wie sich jeder Wert einzeln lesen lässt — nützlich, bevor Sie aus einer einzelnen Zahl eine Entscheidung ableiten."
+    },
+    {
+      "id": "haeufige-fehler-loesungen",
+      "title": "Wenn die Analyse hakt: häufige Fehler und Lösungen",
+      "body": "Meist läuft eine YouTube Kanal Analyse glatt durch. Wenn nicht, steckt fast immer ein kleines Eingabe- oder Datenproblem dahinter, das sich in wenigen Augenblicken beheben lässt. Technische Vorkenntnisse brauchen Sie dafür nicht. Diese Fälle kommen am häufigsten vor:\n\nDer Kanal wird nicht gefunden: Prüfen Sie, ob die Eingabe wirklich auf einen Kanal zeigt und nicht auf ein einzelnes Video oder eine Playlist. Öffnen Sie im Zweifel die Kanalseite und kopieren Sie die Adresse direkt aus der Adressleiste Ihres Browsers.\n\nEinzelne Felder bleiben leer: Manche Kanäle legen nicht alle Daten offen. Die Karte füllt dann nur die Felder, für die öffentliche Werte vorliegen, und lässt den Rest frei, statt Lücken mit Vermutungen zu füllen. Eine unvollständige Karte ist also kein Fehler, sondern ein Hinweis darauf, wie viel der Kanal nach außen zeigt.\n\nDie Karte zeigt einen anderen Kanal als erwartet: Gerade bei ähnlichen Namen oder übernommenen Kanälen lohnt ein Blick auf das Kanalbild und den Abonnentenstand auf der Karte, bevor Sie weiterlesen.\n\nDie Analyse bricht mit einer Fehlermeldung ab: Kurzzeitige Störungen bei der Datenübertragung beheben sich meist von selbst. Warten Sie einen Moment, laden Sie die Seite neu und starten Sie den Vorgang erneut. Tritt derselbe Fehler mehrfach hintereinander auf, hilft es, einen anderen Kanal zu testen — bleibt auch dessen Karte leer, liegt es an der Verbindung und nicht an Ihrer Eingabe.\n\nPassend dazu: Wenn Sie den eigenen Kanal gegenprüfen wollen, ergänzt die Seite [YouTube Analytics](/youtube-analytics/) die öffentliche Karte um die Zahlen, die nur der Kanalinhaber sieht."
+    },
+    {
+      "id": "drei-situationen-karte",
+      "title": "Drei Situationen, in denen die Karte weiterhilft",
+      "body": "Eine YouTube Kanal Analyse zahlt sich vor allem dann aus, wenn eine Entscheidung ansteht. Vor einem Sponsoring-Gespräch zeigt die Karte, ob die aktuellen Aufrufe zur geforderten Vergütung passen. Vor einer Kooperation verrät der Abgleich von Wachstum und Upload-Frequenz, ob zwei Kanäle ein ähnlich aktives Publikum erreichen. Und im eigenen Rückblick macht sie sichtbar, ob die letzten Uploads das Publikum gehalten haben oder ob die durchschnittlichen Aufrufe leiser werden. Auch wer in eine neue Nische einsteigt und einzelne Kanäle als Vorbild prüft, liest auf der Karte schneller, ob ein Kanal sein Versprechen systematisch einlöst, als in jeder Videoliste.\n\nIn allen drei Fällen ist der Weg derselbe: Adresse einfügen, Analyse starten, Karte lesen. Scrollen Sie zum Analyzer am Anfang dieser Seite und starten Sie dort Ihre YouTube Kanal Analyse — der erste Durchlauf zeigt Ihnen bereits, welche der drei Fragen Ihre Karte am schnellsten beantwortet."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Funktioniert die Analyse auch für Kanäle in anderen Sprachen?",
+      "answer": "Ja. Die Auswertung liest öffentliche Kanaldaten über die offizielle API und arbeitet mit jedem öffentlich zugänglichen Kanal — deutsche Kanäle genauso wie englischsprachige oder solche in jeder anderen Sprache."
+    },
+    {
+      "question": "Brauche ich ein Konto oder Zugriff auf den Kanalinhaber-Account?",
+      "answer": "Nein. Die Karte arbeitet ausschließlich mit Daten, die YouTube für jeden Besucher öffentlich bereitstellt. Ein Login beim Kanal selbst würde private Zahlen zeigen, die bewusst nicht Teil dieser Auswertung sind — die Karte zeigt bewusst das Außenbild."
+    },
+    {
+      "question": "Kann ich die fertige Karte speichern oder teilen?",
+      "answer": "Ja. Die Karte ist als eine zusammenhängende Ansicht aufgebaut und lässt sich per Bildschirmfoto festhalten — inklusive Quellenangabe und Abrufzeitpunkt, sodass jeder, der das Bild sieht, auch erkennt, wann die Zahlen galten."
+    },
+    {
+      "question": "Was passiert, wenn ein Kanal seinen Handle ändert?",
+      "answer": "Ein alter Handle-Link kann dann ins Leere laufen. Die Kanal-ID dagegen bleibt über die gesamte Lebensdauer eines Kanals gleich — wenn Sie sie einmal notiert haben, identifiziert sie den Kanal dauerhaft, auch nach jeder Umbenennung."
+    },
+    {
+      "question": "Zeigt die Analyse auch einzelne Videos im Detail?",
+      "answer": "Die Karte arbeitet auf Kanalebene: Ausreißer-Videos werden als solche sichtbar gemacht, damit Sie sie gezielt öffnen und selbst ansehen. Eine vertiefte Einzelvideo-Auswertung mit Wiedergabezeiten gehört nicht zum Umfang dieser Seite."
+    }
+  ]
+}

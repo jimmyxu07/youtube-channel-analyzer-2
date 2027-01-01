@@ -380,6 +380,18 @@
       "copyContractRef": "copy:c18175cae95f73aefb767b25702d8d417d7f2cb752e8f0e1df7c0feeba960ae8",
       "verdict": "not_applicable",
       "lastModified": "2026-12-27"
+    },
+    {
+      "path": "/youtube-kanal-analyse/",
+      "contentKey": "youtube-kanal-analyse",
+      "role": "tool_variant",
+      "title": "YouTube Kanal Analyse – Kostenlos & Ohne Anmeldung",
+      "description": "YouTube-Kanal analysieren: Link oder @handle einfügen und sofort die Gesundheits-Karte mit Abos, Aufrufen, Wachstum und Einnahmen-Spanne sehen – kostenlos.",
+      "index": true,
+      "navLabel": "Kanal Analyse (DE)",
+      "language": "de",
+      "lastModified": "2027-01-01",
+      "canonical": "/youtube-kanal-analyse/"
     }
   ],
   "nav": [
@@ -403,6 +415,10 @@
         {
           "label": "Subscribers",
           "href": "/youtube-subscriber-count/"
+        },
+        {
+          "label": "Kanal Analyse (DE)",
+          "href": "/youtube-kanal-analyse/"
         }
       ]
     }
@@ -1495,6 +1511,10 @@
         {
           "label": "Channel analysis",
           "href": "/youtube-channel-analysis/"
+        },
+        {
+          "label": "Kanal Analyse (DE)",
+          "href": "/youtube-kanal-analyse/"
         }
       ]
     },
