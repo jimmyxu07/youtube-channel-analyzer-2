@@ -372,7 +372,8 @@ p.prose { margin: 0 0 16px; }
 .quiet-link:hover { color: #93c9b9; }
 
 .input, .select, .textarea {
-  border: 1px solid #566059;
+  /* Field edge needs 3:1 against the surface fill (#202523); #566059 was 2.38:1. */
+  border: 1px solid #6b756e;
   border-radius: var(--radius-control);
   background: var(--surface);
   min-height: 48px;
@@ -396,6 +397,8 @@ p.prose { margin: 0 0 16px; }
 
 .tool-card {
   background: var(--surface);
+  /* One visible edge so the tool reads as one card against the page band. */
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 56px;
   display: grid;
@@ -408,7 +411,7 @@ p.prose { margin: 0 0 16px; }
 .tool-card .ss-tool-more { margin-top: 10px; }
 .tool-card .ss-tool-more > summary { min-block-size: 48px; }
 .tool-card .capability-actions { margin-top: 10px; }
-.tool-card .btn.primary { min-height: 72px; padding: 18px 30px; font-size: 1.25rem; }
+.tool-card .btn.primary { min-height: 56px; padding: 14px 28px; font-size: 1.125rem; }
 .tool-card .tool-status { min-height: 32px; font-size: 1.0625rem; }
 .example-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 10px; }
 .example-btn { font-size: 0.875rem; padding: 8px 14px; min-height: 36px; }
