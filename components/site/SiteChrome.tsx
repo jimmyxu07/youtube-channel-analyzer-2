@@ -5,6 +5,7 @@
 
 import { usePathname } from "next/navigation";
 import Measurement from "@/components/site/Measurement";
+import { CheckoutFunnel } from "@/components/site/CheckoutFunnel";
 import { AccountArea } from "@/components/AccountArea";
 import { useState } from "react";
 import type { ReactNode } from "react";
@@ -115,6 +116,7 @@ export function SiteChrome({ config, children }: { config: ChromeConfig; childre
       <main id="main" className="site-main">{children}</main>
       <SiteFooter config={config} />
       <Measurement />
+      <CheckoutFunnel />
     </div>
   );
 }

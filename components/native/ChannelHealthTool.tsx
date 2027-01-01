@@ -79,7 +79,12 @@ export default function ChannelHealthTool({
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const [payLive, setPayLive] = useState(false);
-  const paywallShownFor = useRef<HealthCard | null>(null);
+  // Which paywall moment the offer is in: the result moment when the card
+  // lands, the export moment once the visitor takes the free CSV download.
+  // One offer shows at a time; the moments never stack.
+  const [offerMoment, setOfferMoment] = useState<"result" | "export">("result");
+  const paywallShownFor = useRef<{ card: HealthCard; moment: "result" | "export" } | null>(null);
+  const quotaOfferShown = useRef(false);
   const paywallRef = useRef<HTMLDivElement | null>(null);
 
   // Buying opens only when the payment platform's keys are saved and the
@@ -99,13 +104,23 @@ export default function ChannelHealthTool({
     };
   }, []);
 
-  // One paywall_shown per result: the first time the offer shows for a given
-  // card; a fresh result reports again.
+  // One paywall_shown per moment per result: the result-moment offer when
+  // the card lands, then the export-moment offer if the visitor downloads;
+  // a fresh result reports again.
   useEffect(() => {
-    if (!card || !payLive || paywallShownFor.current === card) return;
-    paywallShownFor.current = card;
+    if (!card || !payLive) return;
+    const shown = paywallShownFor.current;
+    if (shown && shown.card === card && shown.moment === offerMoment) return;
+    paywallShownFor.current = { card, moment: offerMoment };
+    track("paywall_shown", { moment: offerMoment, offer_id: "pro" });
+  }, [card, payLive, offerMoment]);
+
+  // The quota moment is its own showing: the free allowance just ran out.
+  useEffect(() => {
+    if (!quota || blocker !== "quota_exhausted" || !payLive || quotaOfferShown.current) return;
+    quotaOfferShown.current = true;
     track("paywall_shown", { moment: "export", offer_id: "pro" });
-  }, [card, payLive]);
+  }, [quota, blocker, payLive]);
 
   // On a phone the card alone is taller than the viewport, so the offer under
   // it starts off-screen. Bring it into view with the minimal scroll
@@ -118,7 +133,7 @@ export default function ChannelHealthTool({
       paywallRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
     return () => window.cancelAnimationFrame(id);
-  }, [card, payLive]);
+  }, [card, payLive, offerMoment]);
 
   // A sign-in reloads the page: restore what the visitor had typed.
   useEffect(() => {
@@ -252,6 +267,8 @@ export default function ChannelHealthTool({
       if (res.ok && data?.ok && data.card) {
         stopProgress();
         setCard(data.card);
+        // A fresh result starts the offer sequence over at the result moment.
+        setOfferMoment("result");
         track("task_complete", { tool: "channel-analyzer", attempt_id: attempt.id });
         setState("success");
         return;
@@ -399,6 +416,25 @@ export default function ChannelHealthTool({
         </div>
       ) : null}
 
+      {quota && blocker === "quota_exhausted" && payLive ? (
+        // The quota moment: the free allowance just ran out, so the concrete
+        // upgrade card sits under the blocker (Pro's 200 analyses a month
+        // against the free cap).
+        <OfferCard
+          moment="export"
+          offer={{
+            id: "pro",
+            tierId: "pro",
+            button: strings.chPaywallButton,
+            terms: null,
+            href: "/api/pay/checkout?plan=pro",
+          }}
+          title={strings.chQuotaTitle}
+          bullets={[strings.chPaywallBullet3, strings.chPaywallBullet1, strings.chPaywallBullet2]}
+          workaround={strings.chOfferWorkaround}
+        />
+      ) : null}
+
       {allowance ? <p className="allowance-line">{allowance}</p> : null}
 
       <div data-tool-output>
@@ -438,7 +474,12 @@ export default function ChannelHealthTool({
                   data-shipsite-export="csv"
                   href={`data:text/csv;charset=utf-8,${encodeURIComponent(cardCsv(card))}`}
                   download={`channel-analyzer-${(card.channelId || "channel").replace(/[^A-Za-z0-9_-]+/g, "").slice(0, 40)}.csv`}
-                  onClick={() => track("export", { format: "csv", tool: "channel-analyzer" })}
+                  onClick={() => {
+                    // The download just happened: the offer moves to its
+                    // export moment (same card, one CTA at a time).
+                    setOfferMoment("export");
+                    track("export", { format: "csv", tool: "channel-analyzer" });
+                  }}
                 >
                   {strings.chDownloadLabel}
                 </a>
@@ -460,18 +501,20 @@ export default function ChannelHealthTool({
         ) : null}
 
         {card && payLive ? (
-          // The export-moment offer beside the free CSV download, which stays
-          // complete. At most one paid CTA at the result: this card is it.
+          // The result-moment offer lands with the card; once the visitor
+          // takes the free CSV download (which stays complete), the same
+          // offer shows in its export moment beside that download. At most
+          // one paid CTA at the result: this card is it.
           <div
             ref={paywallRef}
             onClickCapture={(event) => {
               if ((event.target as HTMLElement).closest("[data-shipsite-cta]")) {
-                track("cta_click", { moment: "export", offer_id: "pro" });
+                track("cta_click", { moment: offerMoment, offer_id: "pro" });
               }
             }}
           >
             <OfferCard
-              moment="export"
+              moment={offerMoment}
               offer={{
                 id: "pro",
                 tierId: "pro",
