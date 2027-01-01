@@ -205,7 +205,7 @@
     {
       "id": "switch-reference-channels",
       "title": "When to switch reference channels",
-      "body": "The similar-channels section is only as useful as the peers it surfaces, and peers drift. A reference set that fit your channel last year can quietly stop being a fair comparison. Swap your references when any of the below is true.",
+      "body": "The similar-channels section is only as useful as the peers it surfaces, and peers drift. A reference set that fit your channel last year can quietly stop being a fair comparison. Swap your references when any of the below is true. Prefer reading in German? The [YouTube Kanal Analyse](/youtube-kanal-analyse/) page runs the same health card with German labels.",
       "items": [
         {
           "title": "Your channel changed shape",

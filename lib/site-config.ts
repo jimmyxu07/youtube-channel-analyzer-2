@@ -8,6 +8,8 @@ export type Route = {
   index: boolean;
   canonical: string;
   navLabel: string;
+  /** The page's UI language when it differs from the site's (BCP-47); sets <html lang> and og:locale for this page only. */
+  language?: string;
   routeArchetype?: "home_tool" | "tool" | "article_guide" | "pricing" | "auth" | "account" | "billing" | "purchase_status" | "legal";
   coverageMode?: "direct_screen" | "inherited_template" | "redirect";
   representativeScreenId?: string | null;

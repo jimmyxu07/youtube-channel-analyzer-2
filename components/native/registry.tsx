@@ -18,6 +18,7 @@ import YoutubeChannelAnalysisPage from "./YoutubeChannelAnalysisPage";
 import YoutubeChannelStatsPage from "./YoutubeChannelStatsPage";
 import YoutubeMoneyCalculatorPage from "./YoutubeMoneyCalculatorPage";
 import YoutubeSubscriberCountPage from "./YoutubeSubscriberCountPage";
+import YoutubeKanalAnalysePage from "./YoutubeKanalAnalysePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -44,5 +45,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/youtube-channel-stats/": YoutubeChannelStatsPage,
   "/youtube-money-calculator/": YoutubeMoneyCalculatorPage,
   "/youtube-subscriber-count/": YoutubeSubscriberCountPage,
+  "/youtube-kanal-analyse/": YoutubeKanalAnalysePage,
 };
 

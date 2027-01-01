@@ -179,7 +179,80 @@ const primary = {
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-const translations: Record<string, Partial<UiStrings>> = {};
+export const translations: Record<string, Partial<UiStrings>> = {};
+
+// German: the strings the /youtube-kanal-analyse/ page and its chrome render.
+// Mirrors the primary's free lanes exactly: 2 analyses a day unsigned, 60 a
+// month signed in with Google.
+translations["de"] = {
+  skipToContent: "Zum Inhalt springen",
+  openMenu: "Menü öffnen",
+  closeMenu: "Menü schließen",
+  menu: "Menü",
+  chHeaderCta: "Kanal analysieren",
+  chLabel: "Kanal-Link, @Handle oder Kanal-ID",
+  chPlaceholder: "youtube.com/@mkbhd",
+  chStartReady: "Analyse starten",
+  chActionSubscribers: "Abonnenten prüfen",
+  chActionAnalyze: "Kanal analysieren",
+  chClosingTitle: "Die ganze Karte ist ein Einfügen entfernt",
+  chStartWaiting: "Kanal einfügen, um zu analysieren",
+  chStartWorking: "Analyse läuft…",
+  chEmptyInput: "Kanal-URL, @Handle oder Kanal-ID einfügen",
+  chWorkingResolve: "Kanal wird gesucht…",
+  chWorkingFetch: "Neueste Uploads werden gelesen…",
+  chWorkingCompute: "Kanal-Gesundheit wird bewertet…",
+  chErrorTitle: "Diese Analyse ist nicht durchgelaufen",
+  chTryAgain: "Erneut versuchen",
+  chAnalyzeAnother: "Anderen Kanal analysieren",
+  chCopyCard: "Karte kopieren",
+  chCopied: "Kopiert",
+  chQuotaTitle: "Die heutigen kostenlosen Analysen sind aufgebraucht",
+  chQuotaDetail:
+    "Jeder Besucher erhält 2 kostenlose Analysen pro Tag; die nächsten 2 sind morgen um 00:00 UTC wieder verfügbar. Mit Google anmelden: der kostenlose Plan gibt 60 Analysen pro Monat.",
+  chApiKeyMissing: "Der Analysedienst ist noch nicht verbunden. Bitte versuchen Sie es später erneut.",
+  chSubscribers: "Abonnenten",
+  chUploads: "Uploads pro Woche",
+  chTotalViews: "Gesamtaufrufe",
+  chAvgViews: "Ø Aufrufe pro Video",
+  chEstimate: "Geschätzte Einnahmen",
+  chEstimateMonthly: "pro Monat",
+  chEstimateYearly: "pro Jahr",
+  chUnofficial: "Inoffizielle Schätzung bei $2–$11 je 1.000 Aufrufe.",
+  chGrowthTitle: "Monatliche Aufrufe, neue Uploads",
+  chOutliersTitle: "Auffällige neue Videos",
+  chSimilarTitle: "Ähnliche Kanäle",
+  chMoreFindings: "Auffällige Videos und ähnliche Kanäle",
+  chDataGaps: "Einige Werte sind Näherungen: Sie stammen aus dem öffentlichen Feed von YouTube.",
+  chPerVideo: "Aufrufe",
+  chErrorInvalid: "Gültigen Kanal-Link, @Handle oder Kanal-ID einfügen.",
+  chErrorNotFound: "Dieser Kanal wurde nicht gefunden. Link prüfen und erneut versuchen.",
+  chErrorNetwork: "YouTube hat nicht geantwortet. Versuchen Sie es gleich erneut.",
+  chHint: "Kanal-Link, Handle oder ID einfügen und auf Analysieren drücken.",
+  chAllowanceLeft: "{left} von {limit} übrig in diesem {period}",
+  chUpgradeLine: "Kostenlos gibt 2 Analysen pro Tag. {name}: {price}/{period} für {limit} Analysen pro Monat.",
+  chSeePlans: "Pläne ansehen",
+  chDailyCap: "Die kostenlose Tagesquote beträgt 2 Analysen; die nächsten 2 kommen morgen um 00:00 UTC. Pro gibt 200 Analysen pro Monat für $9/Monat.",
+  chSignInGoogle: "Mit Google anmelden",
+  chGrowthAlt: "Monatliche Aufrufe der letzten Monate, die wir lesen konnten",
+  chCardLabel: "Kanal-Gesundheitskarte",
+  chMoreOptions: "Weitere Optionen",
+  chExampleLabel: "Beispiel ausprobieren",
+  chExampleCredit: "Beispielkanal: Marques Brownlee (MKBHD),",
+  chDownloadLabel: "Bericht herunterladen (CSV)",
+  chFetchedStamp: "Quelle: YouTube Data API · abgerufen {time} UTC",
+  chOfferTitle: "Kanalhistorie behalten und den Bericht mitnehmen",
+  chOfferBullet1: "Tägliche Historie Ihrer Kanäle ab dem Tag des Abschlusses",
+  chOfferBullet2: "1 teilbare PDF-Berichtskarte pro Monat, bereit für Marken",
+  chOfferBullet3: "200 vollständige Kanalanalysen pro Monat",
+  chOfferWorkaround: "Ihr CSV-Download hier bleibt kostenlos.",
+  chPaywallTitle: "Diese Karte behalten und den Kanal täglich verfolgen",
+  chPaywallBullet1: "Watchlist für 20 Kanäle",
+  chPaywallBullet2: "PDF- & CSV-Export der Berichtskarte",
+  chPaywallBullet3: "200 Analysen pro Monat",
+  chPaywallButton: "Pro holen ($9/Monat)",
+  faqTitle: "Häufige Fragen",
+};
 
 export function uiStringsFor(language: string): UiStrings {
   const code = (language || "").trim().toLowerCase();
