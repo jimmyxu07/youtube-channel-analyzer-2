@@ -587,10 +587,10 @@ export async function handleApi(request, env, ctx) {
 
   // --- Payments on Waffo (backend/payments.mjs): checkout, return, portal,
   // status and webhook. ---
-  if (path === "/api/pay/checkout") return handlePayCheckout(request, env);
+  if (path === "/api/pay/checkout") return handlePayCheckout(request, env, ctx);
   if (path === "/api/pay/portal") return handlePayPortal(request, env);
   if (path === "/api/pay/return") return handlePayReturn(request, env);
-  if (path === "/api/pay/status" && method === "GET") return handlePayStatus(env);
+  if (path === "/api/pay/status" && method === "GET") return handlePayStatus(request, env, ctx);
   if (path === "/api/pay/webhook" && method === "POST") return handlePayWebhook(request, env);
 
   // --- Sign-in: the site's own Google client (backend/auth.mjs) turns itself

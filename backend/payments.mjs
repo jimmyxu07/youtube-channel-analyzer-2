@@ -149,6 +149,52 @@ function amountUsd(data) {
   return Number.isFinite(value) ? value : 0;
 }
 
+// The events Waffo actually sends (same set every store's webhook carries).
+// The old handler listened for "checkout.completed" and
+// "subscription.renewed"/"subscription.recovered", names Waffo never delivers,
+// so a paid event could arrive and grant nothing.
+const WEBHOOK_EVENTS = [
+  "order.completed",
+  "subscription.activated",
+  "subscription.payment_succeeded",
+  "subscription.updated",
+  "subscription.canceling",
+  "subscription.uncanceled",
+  "subscription.canceled",
+  "subscription.past_due",
+  "refund.succeeded",
+  "refund.failed",
+];
+
+// Waffo delivers nothing until the store has a webhook, and the live keys
+// exist only on the production Worker — so registration happens there. It is
+// idempotent (list first, create only when the live webhook is missing) and
+// never fatal: a failed registration must not block a checkout, and the
+// /api/pay/return path still grants server-side from the provider session.
+async function ensureLiveWebhook(env, origin) {
+  if (mode(env) !== "live" || !env.WAFFO_STORE_ID || !origin) return;
+  const webhookUrl = `${origin}/api/pay/webhook`;
+  try {
+    const client = waffoClient(env);
+    const listed = await client.graphql.query({
+      query: `query($storeId: String!){ storeWebhooks(storeId: $storeId){ id url events testMode } }`,
+      variables: { storeId: env.WAFFO_STORE_ID },
+    });
+    const hooks = Array.isArray(listed?.data?.storeWebhooks) ? listed.data.storeWebhooks : [];
+    if (hooks.some((hook) => !hook.testMode && hook.url === webhookUrl)) return;
+    await client.webhooks.add({
+      storeId: env.WAFFO_STORE_ID,
+      channel: "http",
+      url: webhookUrl,
+      events: WEBHOOK_EVENTS,
+      testMode: false,
+    });
+    console.warn(`webhook_registered: ${webhookUrl}`);
+  } catch (error) {
+    console.warn(`webhook_register_failed: ${error?.message ?? error}`);
+  }
+}
+
 // Flip the pending order to completed and grant the plan, exactly once
 // (the UPDATE is guarded, so a retried webhook cannot double-grant or
 // double-record).
@@ -187,6 +233,17 @@ export async function handlePayCheckout(request, env, ctx) {
     return browser
       ? redirect(`${origin}/pricing/?payment=unavailable`)
       : errorJson(503, "payment_not_connected", "Payments are not connected yet.");
+  }
+  // The store's live webhook is registered lazily on the first live checkout
+  // (the payment rules: never while the site is only being tested). Waffo's
+  // API is read-only for webhooks from the client side, so this runs on the
+  // Worker where the live key lives; a failure never blocks the checkout.
+  if (ctx?.waitUntil && mode(env) === "live") {
+    try {
+      ctx.waitUntil(ensureLiveWebhook(env, origin));
+    } catch {
+      /* non-fatal */
+    }
   }
   let result;
   try {
@@ -308,7 +365,17 @@ export async function handlePayPortal(request, env, ctx) {
 
 // What the pricing page reads to decide whether a checkout control belongs on
 // the page at all: no keys or products bound, no checkout control.
-export function handlePayStatus(env) {
+export function handlePayStatus(request, env, ctx) {
+  // Same lazy live-webhook registration as checkout (idempotent, live mode
+  // only): /api/pay/status is polled without a sign-in, so this is the path
+  // that registers the webhook on a live site as soon as it serves traffic.
+  if (ctx?.waitUntil && mode(env) === "live") {
+    try {
+      ctx.waitUntil(ensureLiveWebhook(env, new URL(request.url).origin));
+    } catch {
+      /* non-fatal */
+    }
+  }
   const ready = paymentReady(env);
   return json({
     ok: true,
@@ -337,14 +404,31 @@ export async function handlePayWebhook(request, env, ctx) {
   const orderId = data.orderId ?? data.checkoutSession?.orderId ?? "";
   const sessionId = data.sessionId ?? data.checkoutSession?.id ?? "";
   try {
-    if (type === "checkout.completed") {
-      const order = await findOrder(env, sessionId);
+    // Waffo's real event name for a finished checkout is "order.completed"
+    // (the store's own webhooks deliver it; "checkout.completed" never arrives).
+    if (type === "checkout.completed" || type === "order.completed") {
+      const order = sessionId ? await findOrder(env, sessionId) : null;
       if (order) {
         await completeOrder(env, order, orderId);
+      } else if (
+        metadata.project === env.SHIPSITE_PROJECT_ID &&
+        (metadata.tier === "pro" || metadata.tier === "studio") &&
+        metadata.accountId
+      ) {
+        // No order row (e.g. the insert failed at checkout time): grant only on
+        // the checkout's own metadata binding, never from a lookup.
+        const tier = metadata.tier;
+        const period = metadata.period === "yearly" ? "yearly" : "monthly";
+        await grantPlan(env, metadata.accountId, tier, period);
+        await recordWorkerEvent(env, "purchase", { tier, period, amount_usd: amountUsd(data), orderId });
       } else {
         await recordWorkerEvent(env, "purchase", { tier: metadata.tier ?? "", period: metadata.period ?? "", amount_usd: amountUsd(data), orderId });
       }
-    } else if (type === "subscription.activated" || type === "subscription.renewed" || type === "subscription.recovered") {
+    } else if (
+      type === "subscription.activated" ||
+      type === "subscription.payment_succeeded" ||
+      type === "subscription.uncanceled"
+    ) {
       const tier = metadata.tier ?? "";
       const accountId = metadata.accountId ?? "";
       if ((tier === "pro" || tier === "studio") && accountId) {
