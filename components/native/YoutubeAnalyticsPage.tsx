@@ -105,6 +105,18 @@ export default function YoutubeAnalyticsPage({
         </section>
       ))}
 
+      {/* Internal link to the German analyzer, inserted here in the
+          component so the approved copy in content/youtube-analytics.json
+          stays untouched. */}
+      <section className="section-tight" id="analyzer-in-german">
+        <div className="container">
+          <p>
+            The same analyzer also runs in German at{" "}
+            <a href="/youtube-kanal-analyse/">youtube kanal analyse</a>.
+          </p>
+        </div>
+      </section>
+
       {/* FAQ */}
       {copy.faq?.length ? (
         <section className="section-tight" id="faq">
