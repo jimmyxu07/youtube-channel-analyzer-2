@@ -130,6 +130,12 @@ export default function YoutubeChannelAnalysisPage({ content, config }: NativeRo
                     ))}
                   </ol>
                 ) : null}
+                {section.id === "where-to-go-next" ? (
+                  <p>
+                    For the reports that live inside YouTube Studio itself — watch time, traffic sources, demographics
+                    — the <a href="/youtube-analytics/">youtube analytics</a> guide walks through each screen.
+                  </p>
+                ) : null}
                 {section.table ? <TableFigure table={section.table} /> : null}
               </div>
             </div>
