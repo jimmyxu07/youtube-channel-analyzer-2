@@ -192,6 +192,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <div>
             <h2 className="title-md">{strings.homeCloseTitle}</h2>
             <p className="prose prose-quiet">{strings.homeCloseProse}</p>
+            {/* Internal link to the Studio analytics guide, added per
+                strat-2027-01-02-b1a5e4f4: the only page with search clicks. */}
+            <p className="prose prose-quiet">
+              Want the Studio reports behind these numbers? Our guide to{" "}
+              <a href="/youtube-analytics/">youtube analytics</a> walks through
+              the reports this tool reads.
+            </p>
           </div>
           <a className="link-btn" href="#tool">
             {strings.chAnalyzeAnother}
